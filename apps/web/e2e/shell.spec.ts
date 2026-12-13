@@ -13,17 +13,16 @@ test("skip link moves focus to the main content", async ({ page, browserName }) 
 
 test("theme toggle switches theme and persists across reloads", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.getByRole("button", { name: "Switch to light theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(page.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByRole("button", { name: "Switch to light theme" })).toBeVisible();
 });
 
-test("saved light theme is applied before first paint (no flash)", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("si-theme", "light"));
-  // Capture the attribute as early as the DOM exists, before React hydrates.
+/** Reads the theme attribute at DOMContentLoaded, i.e. before React hydrates. */
+async function themeBeforeHydration(page: import("@playwright/test").Page) {
   await page.addInitScript(() => {
     document.addEventListener("DOMContentLoaded", () => {
       (window as unknown as { __themeAtDCL: string | null }).__themeAtDCL =
@@ -31,8 +30,27 @@ test("saved light theme is applied before first paint (no flash)", async ({ page
     });
   });
   await page.goto("/");
-  const early = await page.evaluate(() => (window as unknown as { __themeAtDCL: string | null }).__themeAtDCL);
-  expect(early).toBe("light");
+  return page.evaluate(() => (window as unknown as { __themeAtDCL: string | null }).__themeAtDCL);
+}
+
+test("a saved theme is applied before first paint (no flash)", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("si-theme", "dark"));
+  expect(await themeBeforeHydration(page)).toBe("dark");
+});
+
+test.describe("with an OS dark-mode preference and no saved choice", () => {
+  test.use({ colorScheme: "dark" });
+  test("follows the OS preference before first paint", async ({ page }) => {
+    expect(await themeBeforeHydration(page)).toBe("dark");
+  });
+});
+
+test.describe("with an OS dark-mode preference and a saved light choice", () => {
+  test.use({ colorScheme: "dark" });
+  test("the saved choice wins", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("si-theme", "light"));
+    expect(await themeBeforeHydration(page)).toBe("light");
+  });
 });
 
 test("unknown routes return a 404 page", async ({ page }) => {

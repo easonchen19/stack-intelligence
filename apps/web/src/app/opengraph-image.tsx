@@ -47,23 +47,23 @@ export default async function OpengraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#0B1014",
-        color: "#F1F4F2",
+        background: "#FBFBFD",
+        color: "#06080C",
         padding: "64px 72px",
         fontFamily: "Geist",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-          <div style={{ width: 34, height: 7, borderRadius: 3, background: "#A5ED83" }} />
-          <div style={{ width: 25, height: 7, borderRadius: 3, background: "#A5ED83", opacity: 0.72 }} />
-          <div style={{ width: 15, height: 7, borderRadius: 3, background: "#A5ED83", opacity: 0.46 }} />
+          <div style={{ width: 34, height: 7, borderRadius: 3, background: "#6A3CF0" }} />
+          <div style={{ width: 25, height: 7, borderRadius: 3, background: "#6A3CF0", opacity: 0.72 }} />
+          <div style={{ width: 15, height: 7, borderRadius: 3, background: "#6A3CF0", opacity: 0.46 }} />
         </div>
         <div style={{ fontSize: 30, letterSpacing: -0.5 }}>stack intelligence</div>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-        <div style={{ fontFamily: "Geist Mono", fontSize: 22, color: "#A5ED83", letterSpacing: 3 }}>
+        <div style={{ fontFamily: "Geist Mono", fontSize: 22, color: "#5A2DE0", letterSpacing: 3 }}>
           INDEPENDENT INTELLIGENCE FOR AI AGENTS
         </div>
         <div style={{ fontSize: 76, lineHeight: 1.05, letterSpacing: -2.5, maxWidth: 900 }}>
@@ -80,18 +80,18 @@ export default async function OpengraphImage() {
                 display: "flex",
                 flexDirection: "column",
                 flex: 1,
-                border: "1px solid #28343D",
-                background: "#141E25",
+                border: "1px solid #E7E8ED",
+                background: "#FFFFFF",
                 borderRadius: 12,
                 padding: "18px 22px",
               }}
             >
               <div style={{ fontSize: 40, letterSpacing: -1 }}>{value}</div>
-              <div style={{ fontSize: 20, color: "#9BA9B3" }}>{label}</div>
+              <div style={{ fontSize: 20, color: "#535A65" }}>{label}</div>
             </div>
           ))}
         </div>
-        <div style={{ fontFamily: "Geist Mono", fontSize: 16, color: "#7F8E98" }}>
+        <div style={{ fontFamily: "Geist Mono", fontSize: 16, color: "#5F6672" }}>
           {`Source: Official MCP Registry, observed ${formatDate(registrySnapshot.observedAt)} · Compare · Compose · Connect`}
         </div>
       </div>

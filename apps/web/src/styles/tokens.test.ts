@@ -8,14 +8,18 @@ import { describe, expect, it } from "vitest";
  */
 const css = readFileSync(fileURLToPath(new URL("../app/globals.css", import.meta.url)), "utf8");
 
-function block(selectorStart: string): Record<string, string> {
-  const start = css.indexOf(selectorStart);
-  if (start < 0) throw new Error(`Missing theme block: ${selectorStart}`);
-  const body = css.slice(css.indexOf("{", start) + 1, css.indexOf("}", start));
+function block(selector: string): Record<string, string> {
+  // Match only where the selector opens a rule ("<selector> {"), never e.g.
+  // inside @custom-variant, so each theme is checked against its own tokens.
+  const opener = `${selector} {`;
+  const start = css.indexOf(opener);
+  if (start < 0 || css.indexOf(opener, start + 1) >= 0) throw new Error(`Expected exactly one rule: ${opener}`);
+  const body = css.slice(start + opener.length, css.indexOf("}", start));
   const vars: Record<string, string> = {};
   for (const [, name, value] of body.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)) {
     vars[name!] = value!.toLowerCase();
   }
+  if (Object.keys(vars).length < 20) throw new Error(`Theme block ${selector} looks incomplete`);
   return vars;
 }
 
@@ -33,8 +37,8 @@ function contrast(a: string, b: string): number {
 }
 
 const themes = {
-  dark: block(':root,\n[data-theme="dark"]'),
-  light: block('[data-theme="light"]'),
+  light: block(':root,\n[data-theme="light"]'),
+  dark: block('[data-theme="dark"]'),
 };
 
 const BACKGROUNDS = ["canvas", "canvas-2", "surface", "surface-2"];
@@ -91,4 +95,9 @@ it("dark chart series clear 3:1 on the dark chart surface", () => {
   for (let i = 1; i <= 8; i++) {
     expect(contrast(themes.dark[`series-${i}`]!, themes.dark["chart-surface"]!)).toBeGreaterThanOrEqual(3);
   }
+});
+
+it("light and dark blocks are parsed separately", () => {
+  expect(themes.light.canvas).not.toBe(themes.dark.canvas);
+  expect(themes.light["chart-surface"]).toBe("#ffffff");
 });

@@ -198,3 +198,31 @@ against a standalone build (traced files only). It **fails on the original
 code** (5 of 48) and passes on the fix (48/48), and is now in CI. A new test
 clicks every blueprint card. AGENTS.md now has rules for runtime file access
 and post-deploy verification.
+
+### Design refresh: OpenRouter-inspired look (2026-12-13)
+
+At the owner's request, the visual direction now follows the *feel* of
+OpenRouter's landing page. We studied it from live screenshots (network access
+granted through a dedicated `stack-intelligence` environment):
+- light-first, OS-preference aware;
+- violet accent (our own hue);
+- bold, tight headlines;
+- an orbit-style hero graphic;
+- alternating feature rows with product-UI panels.
+
+No third-party branding, logos or copy are used, and all figures stay real and
+sourced.
+
+| Check | Result |
+| --- | --- |
+| Token contrast (both themes, now parsed separately) | ✅ 112 assertions |
+| Unit tests | ✅ 147 (contracts 15, web 132) |
+| E2E | ✅ 121 passed, 2 skipped |
+| Standalone (deployment-shaped) e2e | ✅ 54 passed |
+| axe WCAG 2.1 AA, both themes, 3 viewports | ✅ 0 violations |
+
+Found and fixed: the token test matched the `@custom-variant` line instead of
+the dark block, so dark mode had been checked against light tokens (fixed, and
+now guarded); invalid `<dl>` nesting in the registry panel (axe); a hard edge
+on the hero haze; orbit labels colliding with dots and the centre tile.
+Screenshots: [`docs/screenshots/design-refresh/`](screenshots/design-refresh/).

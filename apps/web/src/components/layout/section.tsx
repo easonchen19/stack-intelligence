@@ -18,7 +18,7 @@ export function Section({ id, eyebrow, title, description, children, className, 
       id={id}
       aria-labelledby={title ? headingId : undefined}
       className={cn(
-        "scroll-mt-20 py-14 md:py-20",
+        "scroll-mt-20 py-20 md:py-28",
         tone === "raised" && "border-y border-border bg-canvas-2",
         className,
       )}
@@ -28,7 +28,7 @@ export function Section({ id, eyebrow, title, description, children, className, 
           <div className="mb-8 max-w-2xl md:mb-10">
             {eyebrow && <p className="eyebrow mb-3 text-accent-text">{eyebrow}</p>}
             {title && (
-              <h2 id={headingId} className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+              <h2 id={headingId} className="display-2 text-3xl text-balance md:text-[2.5rem]">
                 {title}
               </h2>
             )}

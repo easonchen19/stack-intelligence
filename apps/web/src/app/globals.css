@@ -6,100 +6,50 @@
  * src/styles/tokens.test.ts; chart series are validated with the dataviz
  * palette validator against --chart-surface in both themes.
  *
- * Themes are selected by [data-theme] on <html>. Dark is the default.
+ * Light-first and airy, with a restrained violet accent. Themes are selected
+ * by [data-theme] on <html>; without a saved choice the OS preference wins
+ * (see lib/theme.ts).
  */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* ── Dark theme (default) ─────────────────────────────────────────────── */
+/* ── Light theme (default) ────────────────────────────────────────────── */
 :root,
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  --canvas: #0b1014;
-  --canvas-2: #111920;
-  --surface: #141e25;
-  --surface-2: #1a262f;
-  --border: #28343d;
-  --border-strong: #687882;
-
-  --text: #f1f4f2;
-  --text-muted: #9ba9b3;
-  --text-subtle: #7f8e98;
-
-  --accent: #a5ed83;
-  --accent-hover: #b9f39e;
-  --accent-fg: #0b1014;
-  --accent-text: #a5ed83;
-  --accent-soft: rgb(165 237 131 / 0.12);
-  --accent-border: transparent;
-  --focus: #a5ed83;
-
-  --positive: #74d48e;
-  --warning: #f0c25a;
-  --danger: #f58c87;
-  --info: #82b9f2;
-
-  --overlay: rgb(3 6 8 / 0.72);
-  --shadow-color: 0 0% 0%;
-
-  /* Charts: categorical slots (fixed order), validated on #141e25 */
-  --chart-surface: #141e25;
-  --chart-grid: #222e37;
-  --chart-axis: #3a4852;
-  --series-1: #338ced;
-  --series-2: #e76624;
-  --series-3: #00a888;
-  --series-4: #d28e05;
-  --series-5: #e24d8b;
-  --series-6: #0aac23;
-  --series-7: #9887ef;
-  --series-8: #eb6263;
-  /* Label ink inside each series fill: whichever of white / near-black meets 4.5:1 */
-  --on-series-1: #0b1014;
-  --on-series-2: #0b1014;
-  --on-series-3: #0b1014;
-  --on-series-4: #0b1014;
-  --on-series-5: #0b1014;
-  --on-series-6: #0b1014;
-  --on-series-7: #0b1014;
-  --on-series-8: #0b1014;
-}
-
-/* ── Light theme ──────────────────────────────────────────────────────── */
 [data-theme="light"] {
   color-scheme: light;
 
-  --canvas: #f6f7f5;
-  --canvas-2: #eef1ee;
+  --canvas: #fbfbfd;
+  --canvas-2: #f4f4f8;
   --surface: #ffffff;
-  --surface-2: #f2f5f2;
-  --border: #dce2de;
-  --border-strong: #7a878f;
+  --surface-2: #f6f6f9;
+  --border: #e7e8ed;
+  --border-strong: #868c96;
 
-  --text: #0e1519;
-  --text-muted: #4a5862;
-  --text-subtle: #5f6d76;
+  --text: #06080c;
+  --text-muted: #535a65;
+  --text-subtle: #5f6672;
 
-  --accent: #a5ed83;
-  --accent-hover: #93e26d;
-  --accent-fg: #0b1014;
-  --accent-text: #2b7414;
-  --accent-soft: rgb(43 116 20 / 0.1);
-  --accent-border: #6cbf47;
-  --focus: #2b7414;
+  --accent: #6a3cf0;
+  --accent-hover: #5a2de0;
+  --accent-fg: #ffffff;
+  --accent-text: #5a2de0;
+  --accent-soft: rgb(106 60 240 / 0.08);
+  --accent-border: transparent;
+  --focus: #6a3cf0;
 
   --positive: #1b7030;
   --warning: #8a5a00;
   --danger: #b42f2b;
   --info: #1f5fae;
 
-  --overlay: rgb(14 21 25 / 0.4);
-  --shadow-color: 210 20% 20%;
+  --overlay: rgb(6 8 12 / 0.36);
+  --shadow-color: 240 10% 20%;
+  --haze: rgb(6 8 12 / 0.06);
 
+  /* Charts: categorical slots (fixed order), validated on #ffffff */
   --chart-surface: #ffffff;
-  --chart-grid: #e8ece9;
-  --chart-axis: #c4ccc7;
+  --chart-grid: #eceef2;
+  --chart-axis: #c9ccd3;
   --series-1: #257de0;
   --series-2: #f47230;
   --series-3: #00b894;
@@ -108,6 +58,7 @@
   --series-6: #008a17;
   --series-7: #6a4ce2;
   --series-8: #ec4647;
+  /* Label ink inside each series fill: whichever of white / near-black meets 4.5:1 */
   --on-series-1: #0b1014;
   --on-series-2: #0b1014;
   --on-series-3: #0b1014;
@@ -115,6 +66,60 @@
   --on-series-5: #0b1014;
   --on-series-6: #ffffff;
   --on-series-7: #ffffff;
+  --on-series-8: #0b1014;
+}
+
+/* ── Dark theme ───────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #07090d;
+  --canvas-2: #0c1016;
+  --surface: #10151c;
+  --surface-2: #161c24;
+  --border: #232a33;
+  --border-strong: #69737f;
+
+  --text: #f3f4f6;
+  --text-muted: #9aa3ae;
+  --text-subtle: #858f9b;
+
+  --accent: #6e4cf5;
+  --accent-hover: #7d5ff7;
+  --accent-fg: #ffffff;
+  --accent-text: #a897ff;
+  --accent-soft: rgb(168 151 255 / 0.12);
+  --accent-border: transparent;
+  --focus: #a897ff;
+
+  --positive: #74d48e;
+  --warning: #f0c25a;
+  --danger: #f58c87;
+  --info: #82b9f2;
+
+  --overlay: rgb(0 0 0 / 0.64);
+  --shadow-color: 0 0% 0%;
+  --haze: rgb(255 255 255 / 0.05);
+
+  /* Charts: validated on #10151c */
+  --chart-surface: #10151c;
+  --chart-grid: #1e252e;
+  --chart-axis: #39424d;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --on-series-1: #0b1014;
+  --on-series-2: #0b1014;
+  --on-series-3: #0b1014;
+  --on-series-4: #0b1014;
+  --on-series-5: #0b1014;
+  --on-series-6: #0b1014;
+  --on-series-7: #0b1014;
   --on-series-8: #0b1014;
 }
 
@@ -147,9 +152,9 @@
 
 @theme {
   /* Medium corner radii: 6 / 8 / 12px */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
 
   /* Restrained depth: borders and surface contrast do most of the work */
   --shadow-sm: 0 1px 2px hsl(var(--shadow-color) / 0.18);
@@ -229,6 +234,18 @@
   text-transform: uppercase;
 }
 
+@utility display-1 {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+@utility display-2 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
 @utility tabular {
   font-variant-numeric: tabular-nums;
 }
@@ -255,26 +272,12 @@
   }
 }
 
-/* ── Composition flow connector (homepage diagram) ────────────────────── */
-.si-flow {
-  background-image: repeating-linear-gradient(to bottom, var(--accent-text) 0 4px, transparent 4px 8px);
-  background-size: 100% 16px;
-  animation: si-flow-y 1.2s linear infinite;
+/* ── Hero orbit: dashed links flow toward the stack ───────────────────── */
+.si-orbit-link {
+  animation: si-dash 1.6s linear infinite;
 }
-@media (width >= 48rem) {
-  .si-flow {
-    background-image: repeating-linear-gradient(to right, var(--accent-text) 0 4px, transparent 4px 8px);
-    background-size: 16px 100%;
-    animation-name: si-flow-x;
-  }
-}
-@keyframes si-flow-y {
+@keyframes si-dash {
   to {
-    background-position: 0 16px;
-  }
-}
-@keyframes si-flow-x {
-  to {
-    background-position: 16px 0;
+    stroke-dashoffset: -18;
   }
 }

@@ -13,49 +13,63 @@ scientific, and trustworthy. Hierarchy, whitespace, typography, and information
 density do the work, not decoration. **Our charts, tool graphs, and benchmark
 evidence are the visual identity.**
 
+**Design refresh (13 Dec 2026, at the owner's request):** the look now takes
+its *vibe* from OpenRouter's landing page. That means light-first and airy,
+bold and tightly tracked headlines, a restrained violet accent, hairline cards
+without shadows, and alternating "copy + product-UI panel" feature rows. We
+borrow layout rhythm and colour feel only. Our violet (`#6A3CF0`) is our own,
+and there is no OpenRouter branding, logo, imagery or copy. The earlier
+dark/lime direction is superseded.
+
 **Avoid:** excessive gradients, glassmorphism, generic AI illustrations,
 glowing orbs, fake customer logos, marketing buzzwords, and long runs of
 identical feature-card grids.
 
 ## Tokens
 
-Themes are selected by `data-theme` on `<html>`. Dark is the default. A
-saved preference (`localStorage["si-theme"]`) is applied by an inline `<head>`
-script before first paint, so there's no flash (verified by an e2e test).
+Themes are selected by `data-theme` on `<html>`. **Light is the default.**
+Without a saved choice, the OS preference (`prefers-color-scheme`) decides. A
+saved choice (`localStorage["si-theme"]`) always wins. An inline `<head>`
+script applies the theme before first paint, so there's no flash (e2e-tested
+for saved and OS-preference cases).
 
-| Token | Dark | Light | Use |
+| Token | Light (default) | Dark | Use |
 | --- | --- | --- | --- |
-| `--canvas` | `#0B1014` | `#F6F7F5` | Page background |
-| `--canvas-2` | `#111920` | `#EEF1EE` | Alternating sections, table headers, footer |
-| `--surface` | `#141E25` | `#FFFFFF` | Cards, panels, inputs |
-| `--surface-2` | `#1A262F` | `#F2F5F2` | Hover, raised elements, chips |
-| `--border` | `#28343D` | `#DCE2DE` | Hairline dividers (decorative) |
-| `--border-strong` | `#687882` | `#7A878F` | Input boundaries (≥ 3:1) |
-| `--text` | `#F1F4F2` | `#0E1519` | Primary text |
-| `--text-muted` | `#9BA9B3` | `#4A5862` | Secondary text |
-| `--text-subtle` | `#7F8E98` | `#5F6D76` | Tertiary text and metadata (still ≥ 4.5:1) |
-| `--accent` | `#A5ED83` | `#A5ED83` | Primary action fill |
-| `--accent-fg` | `#0B1014` | `#0B1014` | Text on the accent fill |
-| `--accent-text` | `#A5ED83` | `#2B7414` | Accent used as text (eyebrows, active states) |
-| `--focus` | `#A5ED83` | `#2B7414` | Focus ring (≥ 3:1) |
-| `--positive` / `--warning` / `--danger` / `--info` | `#74D48E` / `#F0C25A` / `#F58C87` / `#82B9F2` | `#1B7030` / `#8A5A00` / `#B42F2B` / `#1F5FAE` | Status text and badges |
+| `--canvas` | `#FBFBFD` | `#07090D` | Page background |
+| `--canvas-2` | `#F4F4F8` | `#0C1016` | Tinted areas, inputs-in-panels, footer |
+| `--surface` | `#FFFFFF` | `#10151C` | Cards, panels, inputs |
+| `--surface-2` | `#F6F6F9` | `#161C24` | Hover, tracks, raised elements |
+| `--border` | `#E7E8ED` | `#232A33` | Hairline borders (decorative) |
+| `--border-strong` | `#868C96` | `#69737F` | Input boundaries (≥ 3:1) |
+| `--text` | `#06080C` | `#F3F4F6` | Primary text |
+| `--text-muted` | `#535A65` | `#9AA3AE` | Secondary text |
+| `--text-subtle` | `#5F6672` | `#858F9B` | Tertiary text and metadata (≥ 4.5:1) |
+| `--accent` | `#6A3CF0` | `#6E4CF5` | Primary action fill (white text ≥ 5:1) |
+| `--accent-text` / `--focus` | `#5A2DE0` / `#6A3CF0` | `#A897FF` / `#A897FF` | Accent as text; focus ring |
+| `--positive` / `--warning` / `--danger` / `--info` | `#1B7030` / `#8A5A00` / `#B42F2B` / `#1F5FAE` | `#74D48E` / `#F0C25A` / `#F58C87` / `#82B9F2` | Status text and badges |
+| `--haze` | 6% ink | 5% white | Soft background haze behind the hero graphic |
 
-**Guarded by tests.** `src/styles/tokens.test.ts` parses `globals.css` and
-asserts WCAG 2.x contrast for every text token on every background (≥ 4.5:1),
-input boundaries and focus rings (≥ 3:1), text on the accent fill, status-badge
-text on its own tint, and label ink inside each chart fill. Changing a token
-that breaks AA fails CI.
+**Guarded by tests.** `src/styles/tokens.test.ts` parses each theme block
+separately, failing if a block can't be found unambiguously. It asserts WCAG
+2.x contrast for every text token on every background (≥ 4.5:1), input
+boundaries and focus rings (≥ 3:1), text on the accent fill, status-badge text
+on its own tint, and label ink inside each chart fill. The chart palette was
+re-validated with the dataviz validator against both chart surfaces.
 
 ### Shape, depth, motion
 
 | | Value |
 | --- | --- |
-| Radii | `rounded-sm` 6px · `rounded-md` 8px · `rounded-lg` 12px |
+| Radii | `rounded-sm` 4px · `rounded-md` 6px · `rounded-lg` 10px; pills (`rounded-full`) for chips |
 | Shadows | `shadow-sm/md/lg`: restrained, theme-aware; borders and surface contrast do most of the work |
-| Spacing | Tailwind 4px scale; sections `py-14 md:py-20`; page gutter `container-page` (max 80rem, 20px → 32px) |
+| Spacing | Tailwind 4px scale; airy sections `py-20 md:py-28`; page gutter `container-page` (max 80rem, 20px → 32px) |
 | Motion | `animate-fade-in`, `animate-slide-in-right/up` (160–200ms). All motion is disabled under `prefers-reduced-motion`. |
 
 ### Typography
+
+- **Display headings:** the `display-1` utility (700, −0.04em, leading 1.04) is
+  for the hero and final CTA, and `display-2` (700, −0.03em) is for section
+  headings.
 
 - **Geist Sans** for interface text, self-hosted through the `geist` package
   (no network at build time).
@@ -146,6 +160,16 @@ palette is validated, and every chart is accessible.
   uses `Math.random()` during render, which Next 16 forbids in prerendering. A
   fixed-height placeholder prevents layout shift, and the server-rendered table
   keeps values accessible.
+
+## Homepage patterns
+
+| Pattern | Component | Notes |
+| --- | --- | --- |
+| Announcement bar | `home/announcement.tsx` | One line in an accent-soft tint, linking to a real section |
+| Hero | `page.tsx` + `home/capability-orbit.tsx` + `home/hero-stats.tsx` | Left: headline, sub, intent form, secondary CTA, real stat row with source. Right (a band above the text on phones): decorative capability orbit (`aria-hidden`, no logos, no numbers, deterministic dots) |
+| Ecosystem strip | `home/registry-strip.tsx` | Typographic counts per package registry, from the snapshot (no customer logos) |
+| Feature row | `home/feature-row.tsx` (`FeatureRow`, `UiPanel`) | Kicker, H2, body, optional link next to a product-UI panel, alternating sides |
+| Panels | `home/panels.tsx` | Registry breakdown (real), pilot study (design only, "Not measured"), builder preview (our blueprint), gateway policy (labelled placeholders), run anatomy; `PreviewSwitch` is a visual switch with `role="img"`, not a control |
 
 ## Accessibility baseline
 

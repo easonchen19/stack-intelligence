@@ -68,10 +68,22 @@ test.describe("homepage", () => {
 
   test("registry figures match the attributed snapshot", async ({ page }) => {
     await page.goto("/");
-    const figures = page.getByRole("figure").filter({ hasText: "The MCP landscape today" });
-    await expect(figures).toContainText(fmt(snapshot.totals.active));
-    await expect(figures).toContainText(fmt(snapshot.totals.namespaces));
-    await expect(figures.getByRole("link", { name: /Official MCP Registry/ })).toHaveAttribute("rel", /noopener/);
+    const hero = page.locator("section", { has: page.getByRole("heading", { level: 1 }) });
+    await expect(hero).toContainText(fmt(snapshot.totals.active));
+    await expect(hero).toContainText(fmt(snapshot.totals.namespaces));
+    await expect(hero).toContainText("Official MCP Registry");
+    const panel = page.locator("#problem");
+    await expect(panel).toContainText(fmt(snapshot.totals.withRemote));
+    await expect(panel).toContainText(fmt(snapshot.totals.packageOnly));
+    await expect(panel.getByRole("link", { name: /Source: registry API/ })).toHaveAttribute("rel", /noopener/);
+  });
+
+  test("ecosystem strip shows real package-registry counts", async ({ page }) => {
+    await page.goto("/");
+    const strip = page.locator("section", { has: page.locator("#ecosystem-heading") });
+    for (const count of Object.values(snapshot.packagesByRegistry)) {
+      await expect(strip).toContainText(`${fmt(count)} servers`);
+    }
   });
 
   test("the pilot study shows no measured results", async ({ page }) => {

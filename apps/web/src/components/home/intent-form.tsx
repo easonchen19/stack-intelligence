@@ -22,11 +22,11 @@ export function IntentForm({ examples }: { examples: Example[] }) {
       action="/builder"
       method="get"
       className={cn(
-        "rounded-lg border border-border-strong/70 bg-surface shadow-md transition-colors",
+        "rounded-lg border border-border bg-surface shadow-[0_1px_2px_rgb(6_8_12/0.04),0_8px_24px_-12px_rgb(6_8_12/0.12)] transition-colors",
         "focus-within:border-focus focus-within:ring-2 focus-within:ring-focus/30",
       )}
     >
-      <label htmlFor="intent-input" className="eyebrow block px-4 pt-4 text-text-muted">
+      <label htmlFor="intent-input" className="block px-4 pt-4 text-sm font-medium text-text">
         What are you building?
       </label>
       <textarea
@@ -67,10 +67,10 @@ export function IntentForm({ examples }: { examples: Example[] }) {
                 textarea.current?.focus();
               }}
               className={cn(
-                "inline-flex h-8 items-center rounded-md border px-2.5 text-sm transition-colors",
+                "inline-flex h-8 items-center rounded-full border px-3 text-sm transition-colors",
                 exampleId === ex.id
                   ? "border-accent-text/50 bg-accent-soft text-text"
-                  : "border-border bg-canvas-2 text-text-muted hover:border-border-strong hover:text-text",
+                  : "border-border bg-surface text-text-muted hover:border-border-strong hover:text-text",
               )}
             >
               {ex.label}
