@@ -90,7 +90,9 @@ export async function finishRun(id: number, status: "succeeded" | "failed", coun
 
 export async function lastSuccessfulRun(sourceId: SourceId, modes: string[]): Promise<Date | null> {
   const rows = await query<{ started_at: Date }>(
+    // A run capped with --max-pages is a test, not a complete sync: never a baseline.
     `select started_at from ingestion_runs where source_id = $1 and status = 'succeeded' and mode = any($2::text[])
+       and not coalesce((params->>'partial')::boolean, false)
      order by started_at desc limit 1`,
     [sourceId, modes],
   );

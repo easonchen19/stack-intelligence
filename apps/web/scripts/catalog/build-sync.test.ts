@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { buildSyncGate } from "./build-sync";
+
+const db = { DATABASE_URL: "postgres://pooled.example/db", DATABASE_URL_UNPOOLED: "postgres://direct.example/db" };
+
+describe("buildSyncGate", () => {
+  it("skips local, CI and preview builds even when the flag and a database are present", () => {
+    expect(buildSyncGate({ ...db, SI_CATALOG_ON_BUILD: "1" })).toMatchObject({ run: false });
+    expect(buildSyncGate({ ...db, SI_CATALOG_ON_BUILD: "1", VERCEL_ENV: "preview" })).toMatchObject({ run: false });
+    expect(buildSyncGate({ ...db, SI_CATALOG_ON_BUILD: "1", VERCEL_ENV: "development" })).toMatchObject({
+      run: false,
+    });
+  });
+
+  it("skips production builds unless the flag is exactly 1", () => {
+    expect(buildSyncGate({ ...db, VERCEL_ENV: "production" })).toMatchObject({ run: false });
+    expect(buildSyncGate({ ...db, VERCEL_ENV: "production", SI_CATALOG_ON_BUILD: "true" })).toMatchObject({
+      run: false,
+    });
+  });
+
+  it("runs on production with the flag, preferring the direct connection", () => {
+    expect(buildSyncGate({ ...db, VERCEL_ENV: "production", SI_CATALOG_ON_BUILD: "1" })).toEqual({
+      run: true,
+      databaseUrl: db.DATABASE_URL_UNPOOLED,
+    });
+    expect(
+      buildSyncGate({ VERCEL_ENV: "production", SI_CATALOG_ON_BUILD: "1", POSTGRES_URL: "postgres://p.example/db" }),
+    ).toEqual({ run: true, databaseUrl: "postgres://p.example/db" });
+  });
+
+  it("fails the build when the flag is on but no database is configured", () => {
+    expect(() => buildSyncGate({ VERCEL_ENV: "production", SI_CATALOG_ON_BUILD: "1" })).toThrow(/no database URL/);
+  });
+});

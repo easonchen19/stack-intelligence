@@ -10,10 +10,30 @@ import type { NavItem } from "./nav-links";
 
 type MobileNavProps = { primary: NavItem[]; secondary: NavItem[]; cta?: NavItem };
 
+/** Reads the URL. Mounted only while the drawer is open, so never during prerendering. */
+function PrimaryLinks({ items, onNavigate }: { items: NavItem[]; onNavigate: () => void }) {
+  const pathname = usePathname();
+  return (
+    <ul className="flex flex-col">
+      {items.map((item) => (
+        <li key={item.href + item.label}>
+          <Link
+            href={item.href}
+            onClick={onNavigate}
+            aria-current={pathname === item.href ? "page" : undefined}
+            className="flex h-12 items-center border-b border-border text-base text-text aria-[current=page]:text-accent-text"
+          >
+            {item.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Rendered only when there is at least one live destination to show. */
 export function MobileNav({ primary, secondary, cta }: MobileNavProps) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
   const close = () => setOpen(false);
 
   return (
@@ -26,20 +46,7 @@ export function MobileNav({ primary, secondary, cta }: MobileNavProps) {
       </DialogTrigger>
       <DrawerContent title="Menu">
         <nav aria-label="Mobile">
-          <ul className="flex flex-col">
-            {primary.map((item) => (
-              <li key={item.href + item.label}>
-                <Link
-                  href={item.href}
-                  onClick={close}
-                  aria-current={pathname === item.href ? "page" : undefined}
-                  className="flex h-12 items-center border-b border-border text-base text-text aria-[current=page]:text-accent-text"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <PrimaryLinks items={primary} onNavigate={close} />
           {secondary.length > 0 && (
             <ul className="mt-4 flex flex-col">
               {secondary.map((item) => (

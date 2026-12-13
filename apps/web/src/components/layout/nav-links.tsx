@@ -1,18 +1,26 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import { cn } from "@/lib/cn";
+import { ActiveNavList } from "./active-nav-list";
 
 export type NavItem = { label: string; href: string };
 
-function isActive(pathname: string, href: string) {
+export function isActive(pathname: string | null, href: string) {
+  if (pathname === null) return false;
   const path = href.split("#")[0] ?? href;
   return path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(`${path}/`);
 }
 
-export function NavLinks({ items, className }: { items: NavItem[]; className?: string }) {
-  const pathname = usePathname();
+/** Presentational list. `pathname` null means "not known yet": no link is marked current. */
+export function NavList({
+  items,
+  pathname,
+  className,
+}: {
+  items: NavItem[];
+  pathname: string | null;
+  className?: string;
+}) {
   return (
     <ul className={cn("flex items-center gap-1", className)}>
       {items.map((item) => {
@@ -33,5 +41,19 @@ export function NavLinks({ items, className }: { items: NavItem[]; className?: s
         );
       })}
     </ul>
+  );
+}
+
+/**
+ * Header links. The links themselves are part of the static shell; only the
+ * "current page" state depends on the URL, which dynamic routes don't know
+ * while prerendering (Cache Components). So the URL read sits behind Suspense,
+ * with the same links, none marked current, as the fallback.
+ */
+export function NavLinks({ items, className }: { items: NavItem[]; className?: string }) {
+  return (
+    <Suspense fallback={<NavList items={items} pathname={null} className={className} />}>
+      <ActiveNavList items={items} className={className} />
+    </Suspense>
   );
 }

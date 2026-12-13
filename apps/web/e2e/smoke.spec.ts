@@ -32,11 +32,21 @@ test("every link on the home page resolves and every button is named", async ({ 
   }
 });
 
-test("navigation shows only live destinations", async ({ page }) => {
+test("navigation shows only live destinations, and each one loads", async ({ page }) => {
   await page.goto("/");
-  // Nothing beyond the home page is live yet, so no primary nav or menu is rendered.
-  await expect(page.getByRole("navigation", { name: "Primary" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Open menu" })).toHaveCount(0);
+  // Explore is the only live destination beyond the home page (features.ts).
+  // Wide headers show the primary nav; narrow ones collapse it into a menu.
+  const menu = page.getByRole("button", { name: "Open menu" });
+  let links = page.getByRole("navigation", { name: "Primary" }).getByRole("link");
+  if (await menu.isVisible()) {
+    await menu.click();
+    links = page.getByRole("navigation", { name: "Mobile" }).getByRole("link");
+  }
+  await expect(links).toHaveText(["Explore"]);
+  const href = await links.first().getAttribute("href");
+  expect(href).toBe("/explore");
+  const response = await page.request.get(href!);
+  expect(response.status()).toBe(200);
 });
 
 for (const path of ["/", "/builder?example=deep-research", "/dev/components"]) {
@@ -50,3 +60,18 @@ for (const path of ["/", "/builder?example=deep-research", "/dev/components"]) {
     expect(duplicates).toEqual([]);
   });
 }
+
+test("the current section is marked in the header", async ({ page }) => {
+  await page.goto("/explore");
+  const menu = page.getByRole("button", { name: "Open menu" });
+  if (await menu.isVisible()) {
+    await menu.click();
+    await expect(
+      page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Explore" }),
+    ).toHaveAttribute("aria-current", "page");
+  } else {
+    await expect(
+      page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Explore" }),
+    ).toHaveAttribute("aria-current", "page");
+  }
+});

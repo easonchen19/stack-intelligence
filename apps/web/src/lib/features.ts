@@ -42,7 +42,7 @@ export const FEATURES: readonly Feature[] = [
     id: "explore",
     label: "Explore",
     href: "/explore",
-    availability: "planned",
+    availability: "live",
     nav: "primary",
     footer: "product",
     milestone: "public_research",

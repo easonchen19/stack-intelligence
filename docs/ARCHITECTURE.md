@@ -123,6 +123,18 @@ ranking. The LLM never invents tools, and unknown measurements stay unknown.
   treated as untrusted text. Failures are recorded; nothing is substituted.
 - **Never executed:** local packages (npm, PyPI, OCI, …). Their tools are
   reported as "not observed".
+- **Production loading (build-time).** The production connection string exists
+  only inside Vercel (a sensitive variable set by the Neon integration), so the
+  production build loads the catalog itself: `apps/web/vercel.json` runs
+  `catalog deploy-sync` before `next build`. It runs only when
+  `VERCEL_ENV=production` and `SI_CATALOG_ON_BUILD=1`, uses the direct
+  (unpooled) connection, and holds a Postgres advisory lock so two builds never
+  write at once. Order: migrations (failure fails the build), then a full sync
+  if no complete full sync exists (failure fails the build, so a partial
+  catalog never ships as complete) or an incremental sync otherwise (failure is
+  logged and the previous catalog stays), then tool discovery. Every production
+  deploy therefore refreshes the catalog; preview, CI and local builds never
+  write. A scheduled refresh between deploys is a launch item.
 
 ## Frontend structure (`apps/web/src`)
 

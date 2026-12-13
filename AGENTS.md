@@ -122,6 +122,8 @@ pnpm --filter web registry:snapshot  # refresh homepage registry figures (~5 min
 pnpm --filter web logos:verify       # re-check homepage provider logos against the registry
 scripts/dev-db.sh start              # local Postgres 16 on 127.0.0.1:54329 (prints DATABASE_URL)
 pnpm --filter web catalog migrate|sync --full|sync --incremental|discover|stats   # catalog (needs DATABASE_URL)
+# Production catalog: loaded by Vercel production builds (vercel.json -> catalog deploy-sync,
+# gated by VERCEL_ENV=production + SI_CATALOG_ON_BUILD=1). Never point local commands at production.
 E2E_DATABASE_URL=postgres://postgres@127.0.0.1:54329/stack_intel_test pnpm test:e2e  # include catalog browser tests
 pnpm check            # format:check + lint + typecheck + test + build
 ```

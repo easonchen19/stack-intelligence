@@ -7,12 +7,13 @@
  *   pnpm --filter web catalog discover [--server NAME]      # tools/list on approved endpoints only
  *   pnpm --filter web catalog load-fixture PATH             # synthetic test data, local databases only
  *   pnpm --filter web catalog stats
+ *   pnpm --filter web catalog deploy-sync                   # Vercel production builds only (see build-sync.ts)
  *
  * Requires DATABASE_URL. Behind an HTTPS proxy, run with NODE_USE_ENV_PROXY=1.
  * Every run is recorded in ingestion_runs, including failures.
  */
 import { readFileSync } from "node:fs";
-import { closePool, databaseUrl, isLocalDatabaseUrl, query } from "../src/server/db/client";
+import { closePool, databaseUrl, getPool, isLocalDatabaseUrl, query } from "../src/server/db/client";
 import { migrate } from "../src/server/db/migrate";
 import {
   dedupeLatest,
@@ -34,6 +35,7 @@ import {
   type RunCounts,
 } from "./catalog/writer";
 import { replaceServerTools, resetLocalCatalog } from "./catalog/tools-writer";
+import { buildSyncGate, CATALOG_SYNC_LOCK } from "./catalog/build-sync";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
@@ -48,10 +50,15 @@ async function prepare() {
   await ensureReferenceData();
 }
 
-async function sync() {
+async function syncCommand() {
   const incremental = flag("--incremental");
   if (!incremental && !flag("--full")) throw new Error("Choose --full or --incremental");
   const maxPages = option("--max-pages") ? Number(option("--max-pages")) : undefined;
+  await sync(incremental ? "incremental" : "full", maxPages);
+}
+
+async function sync(mode: "full" | "incremental", maxPages?: number) {
+  const incremental = mode === "incremental";
   await prepare();
 
   let updatedSince: Date | undefined;
@@ -62,7 +69,6 @@ async function sync() {
   }
 
   const observedAt = new Date();
-  const mode = incremental ? "incremental" : "full";
   const partial = maxPages !== undefined;
   const runId = await startRun(REGISTRY_SOURCE_ID, mode, {
     updatedSince: updatedSince?.toISOString() ?? null,
@@ -103,9 +109,12 @@ async function sync() {
   }
 }
 
-async function discover() {
+async function discoverCommand() {
+  if ((await discover(option("--server"))) === "failed") process.exitCode = 1;
+}
+
+async function discover(only?: string): Promise<"succeeded" | "failed"> {
   await prepare();
-  const only = option("--server");
   const endpoints = APPROVED_ENDPOINTS.filter((e) => !only || e.server === only);
   if (endpoints.length === 0) throw new Error(`No approved endpoint for ${only}`);
   const runId = await startRun("tools_list_discovery", "discovery", { servers: endpoints.map((e) => e.server) });
@@ -135,7 +144,53 @@ async function discover() {
   const status = failures.length === endpoints.length ? "failed" : "succeeded";
   await finishRun(runId, status, counts, failures.length ? failures.join("\n") : undefined);
   if (failures.length) console.error(`Discovery failures:\n  ${failures.join("\n  ")}`);
-  if (status === "failed") process.exitCode = 1;
+  return status;
+}
+
+/**
+ * Loads the catalog during a Vercel production build (gate: build-sync.ts).
+ * First run: migrations + full registry sync, which must succeed or the build
+ * fails (a partial catalog never ships as if complete). Later runs: incremental
+ * sync and tool discovery; their failures are logged and the build continues,
+ * leaving the last complete catalog in place.
+ */
+async function deploySync() {
+  const gate = buildSyncGate(process.env);
+  if (!gate.run) {
+    console.log(`Catalog build sync skipped: ${gate.reason}`);
+    return;
+  }
+  process.env.DATABASE_URL = gate.databaseUrl;
+  // Bulk writes on a small, possibly cold compute need more than the page default.
+  process.env.DATABASE_STATEMENT_TIMEOUT_MS ??= "120000";
+
+  const lock = await getPool().connect();
+  try {
+    const { rows } = await lock.query<{ locked: boolean }>("select pg_try_advisory_lock($1) as locked", [
+      CATALOG_SYNC_LOCK,
+    ]);
+    if (!rows[0]?.locked) {
+      console.log("Catalog build sync skipped: another sync holds the lock");
+      return;
+    }
+    await prepare();
+    const complete = await lastSuccessfulRun(REGISTRY_SOURCE_ID, ["full"]);
+    if (!complete) {
+      console.log("No complete catalog yet: running a full registry sync");
+      await sync("full");
+    } else {
+      try {
+        await sync("incremental");
+      } catch (err) {
+        console.warn(`Incremental sync failed; keeping the catalog from ${complete.toISOString()}: ${String(err)}`);
+      }
+    }
+    if ((await discover()) === "failed") console.warn("Tool discovery failed; previous tool lists are kept");
+    await stats();
+  } finally {
+    await lock.query("select pg_advisory_unlock($1)", [CATALOG_SYNC_LOCK]).catch(() => undefined);
+    lock.release();
+  }
 }
 
 async function loadFixture() {
@@ -211,10 +266,11 @@ const commands: Record<string, () => Promise<void>> = {
     const r = await migrate();
     console.log(`Applied: ${r.applied.join(", ") || "none"}; already applied: ${r.alreadyApplied.length}`);
   },
-  sync,
-  discover,
+  sync: syncCommand,
+  discover: discoverCommand,
   "load-fixture": loadFixture,
   stats,
+  "deploy-sync": deploySync,
 };
 
 const command = commands[args[0] ?? ""];

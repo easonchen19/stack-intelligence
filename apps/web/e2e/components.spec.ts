@@ -66,7 +66,8 @@ test.describe("component preview (internal route)", () => {
   test("header collapses to a working menu when narrow", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "mobile", "narrow layouts only");
     await page.goto(URL);
-    await page.getByRole("button", { name: "Open menu" }).click();
+    // The page's own site header has a menu too; use the preview header's.
+    await page.locator("#navigation").getByRole("button", { name: "Open menu" }).click();
     const menu = page.getByRole("dialog", { name: "Menu" });
     await expect(menu.getByRole("link", { name: "Benchmarks" })).toBeVisible();
     await menu.getByRole("link", { name: "Benchmarks" }).click();
