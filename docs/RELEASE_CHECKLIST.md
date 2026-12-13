@@ -1,6 +1,6 @@
 # Release Checklist and Implementation Status
 
-Last updated: 2026-12-13 (Step 2).
+Last updated: 2026-12-13 (Step 3).
 
 ## Build plan
 
@@ -12,8 +12,8 @@ a live gateway.
 | --- | --- | --- | --- | --- |
 | 1 | 00 | Foundation: monorepo, contracts, agent context, docs, test pipeline | 01 | ✅ Done |
 | 2 | 01 | Design system, app shell, component preview route | 01 | ✅ Done |
-| 3 | 02 | Production homepage | 01 | ⏳ Next |
-| 4 | 03 | Real catalog ingestion (Official MCP Registry) + MCP/tool explorer; Postgres | 01 | Planned |
+| 3 | 02 | Production homepage | 01 | ✅ Done |
+| 4 | 03 | Real catalog ingestion (Official MCP Registry) + MCP/tool explorer; Postgres | 01 | ⏳ Next |
 | 5 | 06 | Stack Builder: deterministic, catalog-grounded recommendations | 01 | Planned |
 | 6 | 09 + 05 (public shell) | Research center, methodology, publishers, early access, analytics, SEO, benchmark pages in "research in progress" state | 01 | Planned |
 | 7 | 10 + 11 (public scope) | QA, security review, `PUBLIC_RESEARCH_READY` gate, deploy | 01 | Planned |
@@ -43,10 +43,12 @@ longer block the public launch.
 | Design system & shell | ✅ Built | Tokens (dark + light), primitives, shell, domain components, charts. See DESIGN_SYSTEM.md |
 | Vercel deployments | ✅ Live (protected) | Every push to `main` deploys; viewable only when logged in to Vercel |
 | Component preview route | ✅ Built | `/dev/components`, gated by `SI_INTERNAL_ROUTES=1` (404 otherwise), noindex |
-| Homepage | 🟡 Placeholder only | Static placeholder inside the real shell; Step 3 |
-| Catalog / Explorer | ❌ Not started | Registry API verified reachable (HTTP 200) on 2026-12-13 |
+| Homepage | ✅ Built | Intent-first hero, real registry figures, 9 sections; research section hidden until publications exist |
+| Registry snapshot | ✅ Built | `pnpm --filter web registry:snapshot`: aggregate stats + tracked pilot servers from the Official MCP Registry, validated, committed with provenance |
+| Stack Builder | 🟡 Interim page | `/builder` preserves the objective and states that recommendations are not live; not in navigation (`builder` stays `planned`) |
+| Social / SEO basics | ✅ Built | `metadataBase`, canonical, Open Graph + Twitter card, generated OG image (prerendered) |
+| Catalog / Explorer | ❌ Not started | Registry API verified; full paginated read takes ~5 min (909 pages, 90,833 latest entries) |
 | Database | ❌ Not started | Step 4 |
-| Stack Builder | ❌ Not started | |
 | Research / Publishers / Forms | ❌ Not started | |
 | Benchmarks | ❌ Not started | No experimental data exists yet |
 | Stack Lab | ❌ Not started | |
@@ -66,6 +68,18 @@ longer block the public launch.
 | Frontend hosting (Vercel) | Previews now; launch at Step 7 | ✅ Project `stack-intelligence` (team "eason-9892's projects"), Git-linked to `main`, root `apps/web`, Node 22.x. **All `*.vercel.app` deployments require Vercel login** (`all_except_custom_domains`). |
 | Gateway hosting (Railway / Render / Fly.io) | Step 10 | Not provisioned |
 | Domain | Step 7 | Not registered |
+
+## Research findings to carry forward
+
+- **Pilot provider endpoints (observed 13 Dec 2026).** In the Official MCP
+  Registry, `ai.exa/exa` and `io.github.firecrawl/firecrawl-mcp-server` list
+  remote endpoints. `io.github.tavily-ai/tavily-mcp` and
+  `io.github.brave/brave-search-mcp-server` list **packages only**. Stack Lab
+  does not execute local packages, so Stacks A and C need verified official
+  hosted endpoints (or a revised configuration) before the pilot can run.
+- **Registry scale.** 89,500 active servers from 55,061 namespaces, 71% with a
+  remote endpoint. Step 4 ingestion must be incremental (cursor + `updated_since`),
+  rate-limited, and must not load everything into the browser.
 
 ## Release gates
 
@@ -128,3 +142,27 @@ absolutely-positioned screen-reader label escaping its table and causing
 horizontal overflow at 360px; chart-fill label contrast below AA; light-mode
 positive badge contrast (4.38:1); a horizontally scrollable command that wasn't
 keyboard-focusable; header items wrapping in narrow containers.
+
+### Step 3: Production homepage (2026-12-13)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Format / lint / typecheck | `pnpm format:check && pnpm lint && pnpm typecheck` | ✅ pass |
+| Unit tests | `pnpm test` | ✅ 146 passed (contracts 15, web 131) |
+| Build | `pnpm build` | ✅ `/` and `/opengraph-image` static; `/builder` partial prerender |
+| E2E | `pnpm test:e2e` | ✅ 109 passed, 2 skipped (mobile-only menu test on desktop/tablet) |
+| Journeys | typed objective → `/builder`; example chip (with and without JS) → `/builder`; empty objective blocked; in-page CTAs; HTML-injection rendered as text; 500-char cap | ✅ |
+| Accessibility | axe WCAG 2.1 A/AA on `/`, `/builder`, `/dev/components`, both themes, 3 viewports; no duplicate ids | ✅ 0 violations |
+| Data integrity | homepage figures equal the committed registry snapshot; pilot shows "Not measured"; no research section without publications | ✅ |
+
+Found and fixed during QA: a duplicate `id="intent"` left the objective
+textarea without an accessible name (axe no longer checks duplicate ids, so a
+dedicated test now guards all pages); pilot design figures took a full screen on
+phones (now one row); the configurations table hid the endpoint status off-screen
+on phones (now cards); "Unknown" replaced by "Not measured" where a study simply
+has not run; placeholder tool names unified across diagram and integration
+preview; the OG image initially rendered per-request (fonts now read at build).
+
+Screenshots: [`docs/screenshots/step-3/`](screenshots/step-3/), with the home
+page at 1440 (dark, light) and 360, the benchmark section at 1440 and 360, the
+builder, and the OG image.

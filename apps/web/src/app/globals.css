@@ -254,3 +254,27 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Composition flow connector (homepage diagram) ────────────────────── */
+.si-flow {
+  background-image: repeating-linear-gradient(to bottom, var(--accent-text) 0 4px, transparent 4px 8px);
+  background-size: 100% 16px;
+  animation: si-flow-y 1.2s linear infinite;
+}
+@media (width >= 48rem) {
+  .si-flow {
+    background-image: repeating-linear-gradient(to right, var(--accent-text) 0 4px, transparent 4px 8px);
+    background-size: 16px 100%;
+    animation-name: si-flow-x;
+  }
+}
+@keyframes si-flow-y {
+  to {
+    background-position: 0 16px;
+  }
+}
+@keyframes si-flow-x {
+  to {
+    background-position: 16px 0;
+  }
+}

@@ -107,6 +107,7 @@ pnpm test             # vitest unit tests, all packages
 pnpm build            # contracts JSON Schema export + Next.js production build
 pnpm test:e2e         # Playwright incl. axe a11y scans (run after pnpm build)
 pnpm format           # prettier (CI runs format:check)
+pnpm --filter web registry:snapshot  # refresh homepage registry figures (~5 min; NODE_USE_ENV_PROXY=1 behind a proxy)
 pnpm check            # format:check + lint + typecheck + test + build
 ```
 

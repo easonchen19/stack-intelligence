@@ -1,0 +1,120 @@
+import { expect, test } from "@playwright/test";
+import snapshot from "../src/content/registry-snapshot.json" with { type: "json" };
+
+const fmt = (n: number) => n.toLocaleString("en-US");
+
+test.describe("homepage", () => {
+  test("hero explains the product and offers the intent form above the fold", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Better agents start with better tools.");
+    const intent = page.getByRole("textbox", { name: "What are you building?" });
+    await expect(intent).toBeVisible();
+    const box = await intent.boundingBox();
+    expect(box && box.y + box.height).toBeLessThan(page.viewportSize()!.height + 200);
+  });
+
+  test("submitting an objective carries it to the Stack Builder", async ({ page }) => {
+    await page.goto("/");
+    const objective = "An agent that monitors competitor pricing pages every week.";
+    await page.getByRole("textbox", { name: "What are you building?" }).fill(objective);
+    await page.getByRole("button", { name: "Find my stack" }).click();
+    await expect(page).toHaveURL(/\/builder\?intent=/);
+    await expect(page.getByTestId("objective")).toHaveText(objective);
+    await expect(page.getByRole("heading", { name: "Recommendations are not live yet" })).toBeVisible();
+  });
+
+  test("an empty objective is not submitted", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Find my stack" }).click();
+    await expect(page).toHaveURL(/\/$|\/#?$/);
+  });
+
+  test("example chips fill the form, then carry the example to the builder", async ({ page }) => {
+    await page.goto("/");
+    const chip = page.getByRole("button", { name: "Company intelligence" });
+    await chip.click();
+    await expect(chip).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("textbox", { name: "What are you building?" })).toHaveValue(/researches companies/);
+    await page.getByRole("button", { name: "Find my stack" }).click();
+    await expect(page).toHaveURL(/example=company-intelligence/);
+    await expect(page.getByRole("heading", { name: "Capability blueprint for the example you picked" })).toBeVisible();
+  });
+
+  test("in-page CTAs point at real sections", async ({ page }) => {
+    await page.goto("/");
+    for (const id of ["intent", "benchmarks", "blueprints"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+    await page
+      .getByRole("link", { name: /Explore benchmarks/ })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/#benchmarks$/);
+    await expect(page.getByRole("heading", { name: "Measured, not claimed." })).toBeInViewport();
+  });
+
+  test("registry figures match the attributed snapshot", async ({ page }) => {
+    await page.goto("/");
+    const figures = page.getByRole("figure").filter({ hasText: "The MCP landscape today" });
+    await expect(figures).toContainText(fmt(snapshot.totals.active));
+    await expect(figures).toContainText(fmt(snapshot.totals.namespaces));
+    await expect(figures.getByRole("link", { name: /Official MCP Registry/ })).toHaveAttribute("rel", /noopener/);
+  });
+
+  test("the pilot study shows no measured results", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("#benchmarks");
+    await expect(section).toContainText("No runs have been executed yet");
+    await expect(section.getByText("Not measured").filter({ visible: true }).first()).toBeVisible();
+    await expect(section).not.toContainText("%");
+  });
+
+  test("no research section is rendered without real publications", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#research")).toHaveCount(0);
+  });
+
+  test("social metadata and image are served", async ({ page, request }) => {
+    await page.goto("/");
+    const og = await page.locator('meta[property="og:image"]').getAttribute("content");
+    expect(og).toBeTruthy();
+    const res = await request.get(new URL(og!).pathname + new URL(og!).search);
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toBe("image/png");
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+  });
+});
+
+test.describe("homepage without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("example chips still reach the builder", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Deep research" }).click();
+    await expect(page).toHaveURL(/example=deep-research/);
+    await expect(page.getByTestId("objective")).toContainText("cited report");
+  });
+});
+
+test.describe("stack builder (interim)", () => {
+  test("asks for an objective when none is given", async ({ page }) => {
+    await page.goto("/builder");
+    await expect(page.getByRole("heading", { name: "Describe what your agent should do" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Describe your agent" })).toHaveAttribute("href", "/#intent");
+  });
+
+  test("renders the objective as text, never as markup", async ({ page }) => {
+    let dialogs = 0;
+    page.on("dialog", (d) => {
+      dialogs++;
+      void d.dismiss();
+    });
+    const payload = '<img src=x onerror="alert(1)"><script>alert(2)</script>';
+    await page.goto(`/builder?intent=${encodeURIComponent(payload)}`);
+    await expect(page.getByTestId("objective")).toHaveText(payload);
+    expect(dialogs).toBe(0);
+  });
+
+  test("caps the objective length", async ({ page }) => {
+    await page.goto(`/builder?intent=${"a".repeat(2000)}`);
+    expect((await page.getByTestId("objective").textContent())!.length).toBe(500);
+  });
+});

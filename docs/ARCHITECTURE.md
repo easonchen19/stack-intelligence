@@ -100,6 +100,8 @@ ranking. The LLM never invents tools, and unknown measurements stay unknown.
 
 ```
 app/                    Routes. Root layout = skip link + SiteHeader + <main id="main"> + SiteFooter
+  page.tsx              Homepage (static)   builder/  interim Stack Builder (objective handoff)
+  opengraph-image.tsx   Social image, prerendered with Geist fonts and registry figures
   dev/components/       Internal component preview (gated, noindex, fictional fixtures only)
 components/
   ui/                   Primitives (Button, Badge, Card, form controls, Tabs, Dialog/Drawer, Tooltip, Table)
@@ -107,7 +109,10 @@ components/
   catalog/ evidence/    Domain: provider identity, tool/stack cards, evidence and data-class badges
   data/ states/ code/   Metrics (Metric contract), empty/error/unavailable/loading states, code + copy
   charts/               ChartFrame + Recharts islands + zero-JS HTML charts
-lib/                    features (availability registry), theme, internal-routes gate, cn
+content/                Typed page content + registry snapshot (JSON validated at import)
+  components/home/      Homepage sections (intent form, figures, flow diagram, pilot study, ...)
+lib/                    features (availability registry), theme, internal-routes gate, site URL, format, cn
+../scripts/             registry-snapshot.ts in apps/web/scripts (Official MCP Registry aggregate read)
 proxy.ts                Gates /dev/* (404 unless development, Vercel preview, or SI_INTERNAL_ROUTES=1)
 styles/tokens.test.ts   WCAG contrast guard over globals.css tokens
 ```

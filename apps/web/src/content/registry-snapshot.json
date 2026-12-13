@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "kind": "official_mcp_registry",
+    "name": "Official MCP Registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+  },
+  "observedAt": "2026-12-13T03:41:10.629Z",
+  "pagesFetched": 909,
+  "totals": {
+    "latestEntries": 90833,
+    "active": 89500,
+    "deprecated": 1333,
+    "withRemote": 63394,
+    "packageOnly": 25561,
+    "remoteAndPackage": 6041,
+    "remoteDeclaresRequiredHeaders": 10625,
+    "namespaces": 55061
+  },
+  "packagesByRegistry": {
+    "npm": 22088,
+    "pypi": 6223,
+    "mcpb": 2290,
+    "oci": 2716,
+    "cargo": 208,
+    "nuget": 209
+  },
+  "tracked": [
+    {
+      "name": "io.github.tavily-ai/tavily-mcp",
+      "provider": "Tavily",
+      "found": true,
+      "version": "0.2.15",
+      "status": "active",
+      "remotes": 0,
+      "packages": 1,
+      "repositoryUrl": "https://github.com/tavily-ai/tavily-mcp",
+      "publishedAt": "2026-01-26T21:26:43.076Z"
+    },
+    {
+      "name": "ai.exa/exa",
+      "provider": "Exa",
+      "found": true,
+      "version": "3.5.1",
+      "status": "active",
+      "remotes": 1,
+      "packages": 0,
+      "repositoryUrl": "https://github.com/exa-labs/exa-mcp-server",
+      "publishedAt": "2026-11-19T20:45:09.888185Z"
+    },
+    {
+      "name": "io.github.firecrawl/firecrawl-mcp-server",
+      "provider": "Firecrawl",
+      "found": true,
+      "version": "3.43.1",
+      "status": "active",
+      "remotes": 1,
+      "packages": 1,
+      "repositoryUrl": "https://github.com/firecrawl/firecrawl-mcp-server.git",
+      "publishedAt": "2026-12-10T19:32:48.305469Z"
+    },
+    {
+      "name": "io.github.brave/brave-search-mcp-server",
+      "provider": "Brave Search",
+      "found": true,
+      "version": "2.2.0",
+      "status": "active",
+      "remotes": 0,
+      "packages": 1,
+      "repositoryUrl": "https://github.com/brave/brave-search-mcp-server",
+      "publishedAt": "2026-11-19T17:18:49.035213Z"
+    }
+  ]
+}

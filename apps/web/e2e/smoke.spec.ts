@@ -38,3 +38,15 @@ test("navigation shows only live destinations", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Primary" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Open menu" })).toHaveCount(0);
 });
+
+for (const path of ["/", "/builder?example=deep-research", "/dev/components"]) {
+  test(`no duplicate element ids on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const duplicates = await page.evaluate(() => {
+      const seen = new Map<string, number>();
+      for (const el of document.querySelectorAll("[id]")) seen.set(el.id, (seen.get(el.id) ?? 0) + 1);
+      return [...seen].filter(([, n]) => n > 1).map(([id]) => id);
+    });
+    expect(duplicates).toEqual([]);
+  });
+}

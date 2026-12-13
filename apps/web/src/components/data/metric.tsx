@@ -13,7 +13,10 @@ export const UNKNOWN_REASON_LABEL: Record<UnknownReason, string> = {
   not_applicable: "Not applicable here.",
 };
 
-/** Renders a Metric. Unknown is shown as "Unknown" with its reason, never as 0. */
+/**
+ * Renders a Metric. A missing value is never shown as 0: it reads "Not measured"
+ * when we have not run the measurement yet, otherwise "Unknown", with its reason.
+ */
 export function MetricValue({
   metric,
   showInterval,
@@ -33,7 +36,7 @@ export function MetricValue({
             className,
           )}
         >
-          Unknown
+          {metric.reason === "not_measured" ? "Not measured" : "Unknown"}
           <span className="sr-only">: {UNKNOWN_REASON_LABEL[metric.reason]}</span>
         </span>
       </Tooltip>

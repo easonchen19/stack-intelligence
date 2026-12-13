@@ -137,6 +137,24 @@ containing `prompt`, `objective`, `query`, `arguments`, `email`, `token`,
 - `PublisherInquiry`: company, email, serverUrl (HTTPS), capabilities[1..10],
   objective, message?.
 
+## 10. Registry snapshot (web content, `apps/web/src/content/registry-snapshot-schema.ts`)
+
+Aggregate figures shown on public pages before full ingestion exists.
+
+- Produced by `pnpm --filter web registry:snapshot`. That reads the Official
+  MCP Registry (`/v0/servers?version=latest`, all pages) from one fixed host,
+  sequentially, with backoff and validation, and refuses to write a partial
+  snapshot.
+- Fields: `source` (kind `official_mcp_registry`, HTTPS URL), `observedAt`,
+  `pagesFetched`, `totals` (latest entries, active, deprecated, with remote,
+  package-only, remote+package, remotes declaring required headers,
+  namespaces), `packagesByRegistry`, and `tracked` (the official servers of the
+  pilot providers: version, status, remote and package counts, repository).
+- The committed JSON is parsed with zod at import, so an invalid snapshot fails
+  the build. Unit tests check internal consistency.
+- Data class: `registry_metadata`. Every figure on a page is shown with its
+  source and observation date.
+
 ## Change policy
 
 1. Change the zod schema and add or adjust tests.
