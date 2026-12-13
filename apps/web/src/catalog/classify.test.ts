@@ -51,3 +51,14 @@ describe("article handling", () => {
     );
   });
 });
+
+describe("curated mappings", () => {
+  it("reference known capabilities", async () => {
+    const { CURATED_TOOL_CAPABILITIES } = await import("./curated");
+    const slugs = new Set(CAPABILITIES.map((c) => c.slug));
+    for (const [key, rows] of Object.entries(CURATED_TOOL_CAPABILITIES)) {
+      expect(key).toMatch(/^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+\/[A-Za-z0-9_.\-/]+$/);
+      for (const row of rows) expect(slugs.has(row.capability), `${key} → ${row.capability}`).toBe(true);
+    }
+  });
+});

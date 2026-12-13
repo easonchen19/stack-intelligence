@@ -49,7 +49,7 @@ longer block the public launch.
 | Social / SEO basics | ✅ Built | `metadataBase`, canonical, Open Graph + Twitter card, generated OG image (prerendered) |
 | Catalog ingestion | ✅ Built (local) | `pnpm --filter web catalog sync --full/--incremental`: paginated, retried, rate-limited, validated, deduplicated, provenance + content hash per record, every run recorded in `ingestion_runs`. Full sync: 914 pages, 91,395 entries, 91,383 written, 12 rejected (fixed since: empty env-var names) |
 | Capability taxonomy | ✅ Built | 23 capabilities, keyword classification with evidence terms (labelled "Keyword match" in the UI), curated overrides, editorial complement rules |
-| Tool discovery (`tools/list`) | 🟡 Built, not run live | Approved-endpoint allowlist (only `ai.exa/exa`), SSRF guard (DNS + private-range checks, no redirects, size/time caps, credentials stripped), MCP SDK v2 (protocol 2026-07-28 with negotiation). Tested against an in-process MCP server. Live run needs `mcp.exa.ai` network access |
+| Tool discovery (`tools/list`) | ✅ Built, run live (local DB) | Approved-endpoint allowlist (only `ai.exa/exa`), SSRF guard (DNS + private-range checks, no redirects, size/time caps, credentials stripped), MCP SDK v2. **Live run 13 Dec 2026:** `https://mcp.exa.ai/mcp` returned 2 tools (`web_search_exa`, `web_fetch_exa`), server 3.7.0, negotiated protocol 2025-11-25; both mapped by review (curated) |
 | Explorer | ✅ Built (local) | `/explore` (servers/tools views, search, filters, sort, pagination, URL state), `/explore/<registry name>`, `/tools/<server>/<tool>`, `/capabilities`, `/capabilities/<slug>`. Not in navigation until production has data (`explore` stays `planned`) |
 | Database | ✅ Built (local) | Postgres 16, plain-SQL migrations with checksums (`db/migrations`), `scripts/dev-db.sh` for a local server. Production: Neon (not yet connected to the Vercel project) |
 | Research / Publishers / Forms | ❌ Not started | |
@@ -64,7 +64,7 @@ longer block the public launch.
 | --- | --- | --- |
 | GitHub repository (remote) | CI, persistence of work | ✅ `easonchen19/stack-intelligence` |
 | Managed PostgreSQL | Step 4+ in production | Neon integration installed on the Vercel team (Free plan) but **not connected to the `stack-intelligence` project** (no `DATABASE_URL`). Local dev: `scripts/dev-db.sh` |
-| Network access to `mcp.exa.ai` | Live tool discovery | Not yet allowed in the dev environment |
+| Network access to `mcp.exa.ai` | Live tool discovery | ✅ Allowed in the `stack-intelligence` dev environment |
 | Email / persistence for signups | Step 6 | Not chosen |
 | LLM API key (intent decomposition) | Step 5 (optional; deterministic fallback exists) | Not provided |
 | Vendor API keys (Exa, Tavily, Firecrawl, Brave) | Step 8 | Not provided |
@@ -81,6 +81,10 @@ longer block the public launch.
   `io.github.brave/brave-search-mcp-server` list **packages only**. Stack Lab
   does not execute local packages, so Stacks A and C need verified official
   hosted endpoints (or a revised configuration) before the pilot can run.
+- **Protocol versions in the wild (Step 4).** Exa's hosted server negotiated
+  `2025-11-25`, not the 2026-07-28 spec our client prefers. The gateway (Step
+  10) must keep version negotiation and test each upstream, not assume the
+  latest spec.
 - **Registry quality (Step 4).** Keyword classification is useful but noisy;
   the UI labels it as such. Third-party and impersonating servers exist (e.g. a
   `firecrawl-mcp-server` published under an unrelated GitHub account), so the
@@ -270,5 +274,10 @@ Screenshots: `docs/screenshots/design-refresh/hero-galaxy-{light,dark}.png`.
   with an active server under its own verified namespace, re-checked by
   `pnpm --filter web logos:verify`; no-affiliation note in the hero) and
   scroll-linked reveals (CSS only, off under reduced motion).
+- **Live discovery:** Exa returned 2 real tools; keyword classification
+  mis-tagged `web_fetch_exa` as web search (its description names the search
+  tool), fixed with reviewed mappings.
+- **Production deploy (93efccf):** READY; homepage logos and note present, no
+  error digests, catalog pages show "isn't connected here", no runtime errors.
 - **Not done / blocked:** production data (Neon not connected to the project),
-  live `tools/list` discovery (network access), `explore` not yet in navigation.
+  so `explore` is not yet in navigation.

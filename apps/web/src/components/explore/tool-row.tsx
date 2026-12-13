@@ -27,7 +27,7 @@ export function ToolRow({ tool, note }: { tool: ToolSummary; note?: string }) {
         </Link>
       </div>
       {tool.description && (
-        <p className="line-clamp-2 text-sm leading-relaxed whitespace-pre-line text-text-muted">{tool.description}</p>
+        <p className="line-clamp-2 text-sm leading-relaxed text-text-muted">{summary(tool.description)}</p>
       )}
       <div className="relative z-10 flex flex-wrap items-center gap-1.5">
         {tool.readOnlyHint === true && <Badge tone="outline">Read-only hint</Badge>}
@@ -44,4 +44,9 @@ export function ToolRow({ tool, note }: { tool: ToolSummary; note?: string }) {
       </div>
     </article>
   );
+}
+
+/** First paragraph, whitespace collapsed: list rows show a summary, the tool page shows everything. */
+export function summary(description: string): string {
+  return (description.trim().split(/\n\s*\n/)[0] ?? "").replace(/\s+/g, " ");
 }
