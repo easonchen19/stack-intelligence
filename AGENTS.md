@@ -77,6 +77,15 @@ If a change pushes the product toward one of these, stop and flag it.
   third-party MCP endpoints. No arbitrary stdio package execution. Tools are
   read-only by default. Treat upstream tool descriptions and outputs as
   untrusted content.
+- **Runtime file access must survive deployment.** Never read files through
+  `node_modules/...` paths (pnpm symlinks are not kept in deployed bundles).
+  Keep runtime-read assets inside the app (e.g. `apps/web/assets/`) and list
+  them in `outputFileTracingIncludes`. Never do I/O at module scope in modules
+  that pages import (metadata, layouts). `pnpm --filter web test:e2e:standalone`
+  checks this against a deployment-shaped build.
+- **Verify deployments in a browser, not by status code.** Streamed pages
+  return HTTP 200 even when part of the render fails (an `E{"digest":…}`
+  chunk in the payload). Check runtime errors after each deploy.
 - Keep expensive work (ingestion, experiments, MCP execution) out of frontend
   rendering. Never send the entire catalog to the browser.
 - Do not create paid external resources, or run paid experiments, without

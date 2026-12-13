@@ -131,6 +131,9 @@ Conventions:
   chart's data table is server-rendered.
 - **Container queries** (`@container`) for components that live in
   variable-width contexts (header, chart frames).
+- Runtime-read assets live in `apps/web/assets/` and are listed in
+  `outputFileTracingIncludes` (OG image fonts). A standalone e2e run
+  (`NEXT_STANDALONE=1`) verifies the deployed bundle contains everything.
 - `tslib` is a direct dependency of `apps/web`. pnpm had marked it "skipped"
   (it first appears as a dependency of an optional wasm package), which broke
   Radix Dialog's `use-sidecar` import. The direct dependency keeps it installed.

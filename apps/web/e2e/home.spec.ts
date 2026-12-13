@@ -40,6 +40,21 @@ test.describe("homepage", () => {
     await expect(page.getByRole("heading", { name: "Capability blueprint for the example you picked" })).toBeVisible();
   });
 
+  test("every capability blueprint card opens the builder with its objective", async ({ page }) => {
+    await page.goto("/");
+    const cards = page.locator("#blueprints a[data-stretched]");
+    const count = await cards.count();
+    expect(count).toBe(5);
+    for (let i = 0; i < count; i++) {
+      await page.goto("/#blueprints");
+      const title = (await cards.nth(i).textContent())!.trim();
+      await cards.nth(i).click();
+      await expect(page).toHaveURL(/\/builder\?example=/);
+      await expect(page.getByTestId("objective"), `card "${title}"`).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Something went wrong" })).toHaveCount(0);
+    }
+  });
+
   test("in-page CTAs point at real sections", async ({ page }) => {
     await page.goto("/");
     for (const id of ["intent", "benchmarks", "blueprints"]) await expect(page.locator(`#${id}`)).toHaveCount(1);

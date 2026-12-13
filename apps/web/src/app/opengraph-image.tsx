@@ -9,15 +9,29 @@ export const alt = `${site.name}: Better agents start with better tools.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const fonts = join(process.cwd(), "node_modules/geist/dist/fonts");
-// Read at module scope so the image is prerendered at build time (no request-time I/O).
-const [sans, mono] = await Promise.all([
-  readFile(join(fonts, "geist-sans/Geist-SemiBold.ttf")),
-  readFile(join(fonts, "geist-mono/GeistMono-Regular.ttf")),
-]);
+/**
+ * Fonts ship inside the app (assets/og, SIL OFL 1.1) and are listed in
+ * `outputFileTracingIncludes`, so they exist wherever the server runs.
+ *
+ * Two rules learned the hard way (see docs/RELEASE_CHECKLIST.md, Step 3 hotfix):
+ * - Never read files through `node_modules/...` paths: with pnpm those are
+ *   symlinks, and deployed function bundles keep only the real store path.
+ * - Never do I/O at module scope here: every page's metadata imports this
+ *   module, including pages rendered on demand (e.g. /builder).
+ */
+const FONT_DIR = join(process.cwd(), "assets/og");
+let fontsPromise: Promise<[Buffer, Buffer]> | undefined;
+function loadFonts() {
+  fontsPromise ??= Promise.all([
+    readFile(join(FONT_DIR, "Geist-SemiBold.ttf")),
+    readFile(join(FONT_DIR, "GeistMono-Regular.ttf")),
+  ]);
+  return fontsPromise;
+}
 
-/** Social preview. Built at build time; figures come from the attributed registry snapshot. */
+/** Social preview; figures come from the attributed registry snapshot. */
 export default async function OpengraphImage() {
+  const [sans, mono] = await loadFonts();
   const t = registrySnapshot.totals;
   const figures = [
     [formatInt(t.active), "active MCP servers listed"],

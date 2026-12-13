@@ -166,3 +166,35 @@ preview; the OG image initially rendered per-request (fonts now read at build).
 Screenshots: [`docs/screenshots/step-3/`](screenshots/step-3/), with the home
 page at 1440 (dark, light) and 360, the benchmark section at 1440 and 360, the
 builder, and the OG image.
+
+### Step 3 hotfix: `/builder` crashed in production (2026-12-13)
+
+**Symptom.** On the deployed site, the homepage example chips and capability
+blueprint cards led to "Something went wrong" (or the navigation did nothing).
+Opening `/builder` directly failed too. The homepage itself was fine.
+
+**Root cause.**
+1. Every page inherits the root `opengraph-image.tsx`, so building a page's
+   `<meta og:image>` imports that module.
+2. `/builder` is rendered on demand (it reads the query string), so that import
+   happens at request time on Vercel. The homepage is static, so it happened at
+   build time instead.
+3. The module read its fonts **at module scope** from
+   `process.cwd()/node_modules/geist/...`. With pnpm that path is a symlink.
+   Vercel's function bundle keeps the font only at its real store path
+   (`node_modules/.pnpm/geist@…/…`), so the read failed with `ENOENT` and the
+   streamed render errored (`E{"digest":"4292035892"}`).
+
+**Why tests missed it.** Local and CI servers run on a full `node_modules`
+where the symlink exists. The post-deploy check looked at HTTP status (200 for
+streamed pages) and page text, not the browser outcome.
+
+**Fix.** The OG fonts ship inside the app (`apps/web/assets/og`, SIL OFL 1.1
+licence included) and are loaded lazily inside the image function. They are
+listed in `outputFileTracingIncludes`.
+
+**Guards added.** `pnpm --filter web test:e2e:standalone` runs the journeys
+against a standalone build (traced files only). It **fails on the original
+code** (5 of 48) and passes on the fix (48/48), and is now in CI. A new test
+clicks every blueprint card. AGENTS.md now has rules for runtime file access
+and post-deploy verification.

@@ -33,6 +33,10 @@ jobs:
       - name: Install Playwright browser
         run: pnpm --filter web exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+      # Deployment-shaped check: a standalone server holds only traced files,
+      # like a deployed function, and catches files that exist only locally.
+      - run: pnpm --filter web build:standalone
+      - run: pnpm --filter web test:e2e:standalone
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
