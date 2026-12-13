@@ -27,7 +27,9 @@ const Entry = z.object({
     .object({
       name: z.string(),
       version: z.string(),
-      remotes: z.array(z.object({ type: z.string(), headers: z.array(z.record(z.string(), z.unknown())).optional() })).optional(),
+      remotes: z
+        .array(z.object({ type: z.string(), headers: z.array(z.record(z.string(), z.unknown())).optional() }))
+        .optional(),
       packages: z.array(z.object({ registryType: z.string().optional() }).passthrough()).optional(),
       repository: z.object({ url: z.string().optional() }).passthrough().optional(),
     })
@@ -108,7 +110,8 @@ async function main() {
     totals: {
       latestEntries: all.length,
       active: active.length,
-      deprecated: all.filter((e) => e._meta["io.modelcontextprotocol.registry/official"].status === "deprecated").length,
+      deprecated: all.filter((e) => e._meta["io.modelcontextprotocol.registry/official"].status === "deprecated")
+        .length,
       withRemote: active.filter(hasRemote).length,
       packageOnly: active.filter((e) => hasPackage(e) && !hasRemote(e)).length,
       remoteAndPackage: active.filter((e) => hasPackage(e) && hasRemote(e)).length,

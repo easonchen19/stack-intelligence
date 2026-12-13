@@ -102,7 +102,9 @@ packages/contracts/    Shared zod contracts and generated JSON Schema
 docs/                  Product, architecture, design system, contracts, release checklist
 services/gateway/      (planned) Python FastAPI MCP gateway
 services/lab/          (planned) Python Stack Lab experiment runner
-data/                  (planned) Source snapshots and fixtures, kept strictly separate
+db/migrations/         Plain-SQL Postgres migrations (applied by `catalog migrate`)
+data/fixtures/         Synthetic test fixtures (local databases only), never research data
+apps/web/scripts/      Catalog ingestion, tool discovery, registry snapshot, logo verification
 ```
 
 ## Commands
@@ -117,6 +119,10 @@ pnpm build            # contracts JSON Schema export + Next.js production build
 pnpm test:e2e         # Playwright incl. axe a11y scans (run after pnpm build)
 pnpm format           # prettier (CI runs format:check)
 pnpm --filter web registry:snapshot  # refresh homepage registry figures (~5 min; NODE_USE_ENV_PROXY=1 behind a proxy)
+pnpm --filter web logos:verify       # re-check homepage provider logos against the registry
+scripts/dev-db.sh start              # local Postgres 16 on 127.0.0.1:54329 (prints DATABASE_URL)
+pnpm --filter web catalog migrate|sync --full|sync --incremental|discover|stats   # catalog (needs DATABASE_URL)
+E2E_DATABASE_URL=postgres://postgres@127.0.0.1:54329/stack_intel_test pnpm test:e2e  # include catalog browser tests
 pnpm check            # format:check + lint + typecheck + test + build
 ```
 

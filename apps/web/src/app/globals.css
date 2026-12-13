@@ -261,6 +261,64 @@
 }
 
 /* ── Motion: honour reduced-motion preferences everywhere ─────────────── */
+/*
+ * Scroll-linked reveals (homepage). CSS scroll-driven animations only: no
+ * JavaScript, no effect where unsupported, none under reduced motion. Each
+ * animates only from a hidden/collapsed state to the element's normal state,
+ * so the resting page is identical with or without them.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      /* Children inside clipped panels (overflow: hidden) can't use view()
+         directly, so they follow this wrapper's named timeline instead. */
+      view-timeline-name: --si-reveal;
+      animation: si-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .grow-x {
+      transform-origin: left center;
+      animation: si-grow-x linear both;
+      animation-timeline: --si-reveal;
+      animation-range: entry calc(45% + var(--i, 0) * 6%) cover calc(40% + var(--i, 0) * 4%);
+    }
+    .grow-y {
+      transform-origin: top center;
+      animation: si-grow-y linear both;
+      animation-timeline: --si-reveal;
+      animation-range: entry calc(50% + var(--i, 0) * 10%) cover calc(35% + var(--i, 0) * 4%);
+    }
+    .pop-in {
+      animation: si-pop linear both;
+      animation-timeline: --si-reveal;
+      animation-range: entry calc(50% + var(--i, 0) * 10%) entry calc(75% + var(--i, 0) * 8%);
+    }
+  }
+}
+
+@keyframes si-reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+@keyframes si-grow-x {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes si-grow-y {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes si-pop {
+  from {
+    scale: 0.4;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

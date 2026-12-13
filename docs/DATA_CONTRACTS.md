@@ -155,6 +155,23 @@ Aggregate figures shown on public pages before full ingestion exists.
 - Data class: `registry_metadata`. Every figure on a page is shown with its
   source and observation date.
 
+## 11. Catalog database (`db/migrations/0001_catalog.sql`)
+
+The database mirrors the catalog contracts with provenance on every row.
+
+| Table | Purpose |
+| --- | --- |
+| `catalog_sources` | Where records come from, each with its `data_class` (`registry_metadata`, `observed_public_config`, `synthetic_demo` for fixtures) |
+| `ingestion_runs` | One row per sync/discovery/fixture run: mode, status, counts, error, parameters |
+| `publishers` | Registry namespace and how it was verified (`domain` or `github`) |
+| `servers` | Latest registry version per server: identity, remotes, packages, transports, declared credentials, completeness (0–5), status, registry timestamps, first/last observed, source URL, content hash |
+| `tools` | Tools observed via `tools/list`: verbatim name, schemas, annotations (untrusted hints), server version, negotiated protocol version, endpoint, discovery time, content hash |
+| `capabilities`, `server_capabilities`, `tool_capabilities` | Normalized roles and mappings, each with `method` (`keyword`/`curated`) and evidence |
+
+Rules: registry metadata and observed tools are separate sources; synthetic
+fixtures load only into local databases; values that weren't observed are
+`null`, never zero.
+
 ## Change policy
 
 1. Change the zod schema and add or adjust tests.

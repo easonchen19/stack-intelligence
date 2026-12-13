@@ -1,6 +1,6 @@
 # Release Checklist and Implementation Status
 
-Last updated: 2026-12-13 (Step 3).
+Last updated: 2026-12-13 (Step 4).
 
 ## Build plan
 
@@ -13,7 +13,7 @@ a live gateway.
 | 1 | 00 | Foundation: monorepo, contracts, agent context, docs, test pipeline | 01 | ✅ Done |
 | 2 | 01 | Design system, app shell, component preview route | 01 | ✅ Done |
 | 3 | 02 | Production homepage | 01 | ✅ Done |
-| 4 | 03 | Real catalog ingestion (Official MCP Registry) + MCP/tool explorer; Postgres | 01 | ⏳ Next |
+| 4 | 03 | Real catalog ingestion (Official MCP Registry) + MCP/tool explorer; Postgres | 01 | 🟡 Built and tested locally; production database not connected |
 | 5 | 06 | Stack Builder: deterministic, catalog-grounded recommendations | 01 | Planned |
 | 6 | 09 + 05 (public shell) | Research center, methodology, publishers, early access, analytics, SEO, benchmark pages in "research in progress" state | 01 | Planned |
 | 7 | 10 + 11 (public scope) | QA, security review, `PUBLIC_RESEARCH_READY` gate, deploy | 01 | Planned |
@@ -45,10 +45,13 @@ longer block the public launch.
 | Component preview route | ✅ Built | `/dev/components`, gated by `SI_INTERNAL_ROUTES=1` (404 otherwise), noindex |
 | Homepage | ✅ Built | Intent-first hero, real registry figures, 9 sections; research section hidden until publications exist |
 | Registry snapshot | ✅ Built | `pnpm --filter web registry:snapshot`: aggregate stats + tracked pilot servers from the Official MCP Registry, validated, committed with provenance |
-| Stack Builder | 🟡 Interim page | `/builder` preserves the objective and states that recommendations are not live; not in navigation (`builder` stays `planned`) |
+| Stack Builder | 🟡 Interim page | `/builder` preserves the objective (and a starting tool from a tool page, `?add=`) and states that recommendations are not live; not in navigation (`builder` stays `planned`) |
 | Social / SEO basics | ✅ Built | `metadataBase`, canonical, Open Graph + Twitter card, generated OG image (prerendered) |
-| Catalog / Explorer | ❌ Not started | Registry API verified; full paginated read takes ~5 min (909 pages, 90,833 latest entries) |
-| Database | ❌ Not started | Step 4 |
+| Catalog ingestion | ✅ Built (local) | `pnpm --filter web catalog sync --full/--incremental`: paginated, retried, rate-limited, validated, deduplicated, provenance + content hash per record, every run recorded in `ingestion_runs`. Full sync: 914 pages, 91,395 entries, 91,383 written, 12 rejected (fixed since: empty env-var names) |
+| Capability taxonomy | ✅ Built | 23 capabilities, keyword classification with evidence terms (labelled "Keyword match" in the UI), curated overrides, editorial complement rules |
+| Tool discovery (`tools/list`) | 🟡 Built, not run live | Approved-endpoint allowlist (only `ai.exa/exa`), SSRF guard (DNS + private-range checks, no redirects, size/time caps, credentials stripped), MCP SDK v2 (protocol 2026-07-28 with negotiation). Tested against an in-process MCP server. Live run needs `mcp.exa.ai` network access |
+| Explorer | ✅ Built (local) | `/explore` (servers/tools views, search, filters, sort, pagination, URL state), `/explore/<registry name>`, `/tools/<server>/<tool>`, `/capabilities`, `/capabilities/<slug>`. Not in navigation until production has data (`explore` stays `planned`) |
+| Database | ✅ Built (local) | Postgres 16, plain-SQL migrations with checksums (`db/migrations`), `scripts/dev-db.sh` for a local server. Production: Neon (not yet connected to the Vercel project) |
 | Research / Publishers / Forms | ❌ Not started | |
 | Benchmarks | ❌ Not started | No experimental data exists yet |
 | Stack Lab | ❌ Not started | |
@@ -60,7 +63,8 @@ longer block the public launch.
 | Dependency | Needed by | Status |
 | --- | --- | --- |
 | GitHub repository (remote) | CI, persistence of work | ✅ `easonchen19/stack-intelligence` |
-| Managed PostgreSQL | Step 4+ in production | Not provisioned (local Postgres/Docker for dev) |
+| Managed PostgreSQL | Step 4+ in production | Neon integration installed on the Vercel team (Free plan) but **not connected to the `stack-intelligence` project** (no `DATABASE_URL`). Local dev: `scripts/dev-db.sh` |
+| Network access to `mcp.exa.ai` | Live tool discovery | Not yet allowed in the dev environment |
 | Email / persistence for signups | Step 6 | Not chosen |
 | LLM API key (intent decomposition) | Step 5 (optional; deterministic fallback exists) | Not provided |
 | Vendor API keys (Exa, Tavily, Firecrawl, Brave) | Step 8 | Not provided |
@@ -77,6 +81,11 @@ longer block the public launch.
   `io.github.brave/brave-search-mcp-server` list **packages only**. Stack Lab
   does not execute local packages, so Stacks A and C need verified official
   hosted endpoints (or a revised configuration) before the pilot can run.
+- **Registry quality (Step 4).** Keyword classification is useful but noisy;
+  the UI labels it as such. Third-party and impersonating servers exist (e.g. a
+  `firecrawl-mcp-server` published under an unrelated GitHub account), so the
+  explorer always shows the verified namespace and never implies a server is
+  official because of its name.
 - **Registry scale.** 89,500 active servers from 55,061 namespaces, 71% with a
   remote endpoint. Step 4 ingestion must be incremental (cursor + `updated_since`),
   rate-limited, and must not load everything into the browser.
@@ -241,3 +250,25 @@ DESIGN_SYSTEM.md.
 | Frame rate (headless Chromium) | 61 fps, no console errors |
 
 Screenshots: `docs/screenshots/design-refresh/hero-galaxy-{light,dark}.png`.
+
+### Step 4: Catalog and explorer (2026-12-13)
+
+- **Data:** full sync of the Official MCP Registry into local Postgres (91,383
+  servers; 90,046 active; 155 MB, inside Neon's free 0.5 GB). Incremental sync
+  verified (1 page, 47 updates).
+- **Unit tests:** 177 passed (registry parsing/normalization, classification,
+  discovery policy + SSRF guard, MCP client against an in-process v2 server,
+  URL state, provider-logo verification).
+- **Browser tests:** 178 passed, 2 skipped (phone-only), incl. catalog journeys
+  against a synthetic fixture (`data/fixtures/catalog-fixture.json`, loaded only
+  into local databases) and axe WCAG 2.1 AA scans of 4 catalog pages in both
+  themes. Standalone (deployment-shaped) build: 92 passed, incl. the catalog.
+- **Manual review:** explorer pages at 1440/768/360 against the real catalog,
+  no horizontal overflow; fixed a wrong "not on the approved list" message for
+  approved-but-not-yet-discovered servers.
+- **Homepage (user request):** provider logos in the galaxy (8 providers, each
+  with an active server under its own verified namespace, re-checked by
+  `pnpm --filter web logos:verify`; no-affiliation note in the hero) and
+  scroll-linked reveals (CSS only, off under reduced motion).
+- **Not done / blocked:** production data (Neon not connected to the project),
+  live `tools/list` discovery (network access), `explore` not yet in navigation.

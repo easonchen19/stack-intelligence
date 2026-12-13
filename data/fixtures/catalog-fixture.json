@@ -1,0 +1,260 @@
+{
+  "_comment": "SYNTHETIC TEST FIXTURE. Not real registry data; never load into a production database (the loader refuses non-local URLs). Domains are IANA-reserved example domains.",
+  "observedAt": "2026-12-01T12:00:00Z",
+  "servers": [
+    {
+      "server": {
+        "name": "com.example/search",
+        "version": "1.0.0",
+        "description": "Synthetic fixture: web search over a test index, returning ranked results with URLs and snippets. Also fetches pages as markdown.",
+        "title": "Example Search",
+        "websiteUrl": "https://example.com/search",
+        "repository": {
+          "url": "https://github.com/example/search",
+          "source": "github"
+        },
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://mcp.example.com/search"
+          }
+        ]
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "status": "active",
+          "isLatest": true,
+          "publishedAt": "2026-11-01T00:00:00Z",
+          "updatedAt": "2026-12-01T00:00:00Z"
+        }
+      }
+    },
+    {
+      "server": {
+        "name": "com.example/notes-db",
+        "version": "1.0.0",
+        "description": "Synthetic fixture: query and store rows in a Postgres database of research notes.",
+        "title": "Example Notes Database",
+        "websiteUrl": "https://example.com/notes",
+        "repository": {
+          "url": "https://github.com/example/notes-db",
+          "source": "github"
+        },
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://mcp.example.com/notes",
+            "headers": [
+              {
+                "name": "Authorization",
+                "isRequired": true,
+                "isSecret": true,
+                "description": "Bearer token"
+              }
+            ]
+          }
+        ]
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "status": "active",
+          "isLatest": true,
+          "publishedAt": "2026-11-01T00:00:00Z",
+          "updatedAt": "2026-12-01T00:00:00Z"
+        }
+      }
+    },
+    {
+      "server": {
+        "name": "io.github.example-user/local-files",
+        "version": "1.0.0",
+        "description": "Synthetic fixture: read and write files on local storage, distributed as a package.",
+        "title": "Example Local Files",
+        "repository": {
+          "url": "https://github.com/example/local-files",
+          "source": "github"
+        },
+        "packages": [
+          {
+            "registryType": "npm",
+            "identifier": "@example/local-files-mcp",
+            "version": "0.3.0",
+            "transport": {
+              "type": "stdio"
+            },
+            "environmentVariables": [
+              {
+                "name": "ROOT_DIR",
+                "isRequired": true
+              }
+            ]
+          }
+        ]
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "status": "active",
+          "isLatest": true,
+          "publishedAt": "2026-11-01T00:00:00Z",
+          "updatedAt": "2026-12-01T00:00:00Z"
+        }
+      }
+    },
+    {
+      "server": {
+        "name": "org.example/legacy-crawler",
+        "version": "1.0.0",
+        "description": "Synthetic fixture: deprecated crawler that scrapes web pages.",
+        "title": "Example Legacy Crawler",
+        "repository": {
+          "url": "https://github.com/example/legacy-crawler",
+          "source": "github"
+        },
+        "remotes": [
+          {
+            "type": "sse",
+            "url": "https://mcp.example.org/sse"
+          }
+        ]
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "status": "deprecated",
+          "isLatest": true,
+          "publishedAt": "2026-11-01T00:00:00Z",
+          "updatedAt": "2026-12-01T00:00:00Z"
+        }
+      }
+    },
+    {
+      "server": {
+        "name": "org.example/research-papers",
+        "version": "1.0.0",
+        "description": "Synthetic fixture: search academic papers and citations.",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://mcp.example.org/papers"
+          }
+        ]
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "status": "active",
+          "isLatest": true,
+          "publishedAt": "2026-11-01T00:00:00Z",
+          "updatedAt": "2026-12-01T00:00:00Z"
+        }
+      }
+    }
+  ],
+  "tools": {
+    "com.example/search": {
+      "protocolVersion": "2026-07-28",
+      "endpoint": "https://mcp.example.com/search",
+      "tools": [
+        {
+          "name": "web_search",
+          "title": "Web search",
+          "description": "Search the web and return ranked results with URLs and snippets.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Search query"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "Maximum results"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "fetch_page",
+          "description": "Fetch a web page and extract its main content as markdown.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "url"
+            ]
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "markdown": {
+                "type": "string"
+              }
+            }
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        }
+      ]
+    },
+    "com.example/notes-db": {
+      "protocolVersion": "2025-11-25",
+      "endpoint": "https://mcp.example.com/notes",
+      "tools": [
+        {
+          "name": "query_rows",
+          "description": "Run a read-only SQL query against the database.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "sql": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sql"
+            ]
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "insert_note",
+          "description": "Store a research note in the database.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "body"
+            ]
+          },
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": false
+          }
+        }
+      ]
+    }
+  }
+}

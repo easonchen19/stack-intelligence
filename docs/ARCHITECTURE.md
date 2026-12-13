@@ -74,10 +74,18 @@ end" in code, not just in review.
 
 The catalog, provenance, stacks, signups, inquiries, traces, and outcomes live
 in PostgreSQL. pgvector is added when semantic retrieval is implemented.
-Catalog queries run server-side with indexes. The browser never receives the
-whole catalog. Local development uses Docker (`pgvector/pgvector` image) or a
-local Postgres. Production uses a managed Postgres that the user provisions and
-approves.
+Catalog queries run server-side with indexes (GIN full-text over title, name
+and description; trigram on names). The browser never receives the whole
+catalog: pages are 24 rows, and filters live in the URL.
+
+- **Schema:** plain SQL migrations in `db/migrations/`, applied in order by a
+  runner that records a checksum and refuses edited migrations.
+- **Local:** `scripts/dev-db.sh start` runs Postgres 16 on 127.0.0.1:54329
+  (`stack_intel` for real data, `stack_intel_test` for fixtures).
+- **Production:** Neon via the Vercel integration (`DATABASE_URL` or
+  `POSTGRES_URL`). The app uses a small `pg` pool attached with
+  `attachDatabasePool` on Vercel, and every page that reads the database calls
+  `connection()` first, so nothing is queried at build time.
 
 ### ADR-005: The gateway is a separate, persistent backend (introduced in Step 10)
 
@@ -95,6 +103,26 @@ Recommendations come from a deterministic pipeline: intent decomposition (LLM,
 validated, with a labeled deterministic fallback), catalog retrieval, hard
 eligibility filters, weighted set-cover composition, and evidence-aware
 ranking. The LLM never invents tools, and unknown measurements stay unknown.
+
+### ADR-007: Catalog ingestion and tool discovery (introduced in Step 4)
+
+- **Registry sync** (`apps/web/scripts/catalog.ts sync`) reads the Official MCP
+  Registry page by page (100 per page, 200 ms apart, retries with backoff on
+  429/5xx, redirects refused), validates every entry with zod, strips control
+  and bidi characters, keeps https URLs only, and upserts with a content hash.
+  Full runs mark servers that disappeared as `deleted`; incremental runs use
+  `updated_since`. Every run, including failures, is recorded in
+  `ingestion_runs`.
+- **Classification** maps servers and tools to 23 capabilities by keyword, and
+  stores the matched terms as evidence. Curated mappings override keywords.
+- **Tool discovery** calls `tools/list` only on endpoints in
+  `APPROVED_ENDPOINTS` (exact origin and path), with no credentials, through a
+  guarded fetch: DNS resolution with private/reserved-range blocking, no
+  redirects, 4 MB response cap, 20 s timeout, GET answered locally with 405.
+  Tool names, schemas and descriptions are validated and size-capped, and are
+  treated as untrusted text. Failures are recorded; nothing is substituted.
+- **Never executed:** local packages (npm, PyPI, OCI, …). Their tools are
+  reported as "not observed".
 
 ## Frontend structure (`apps/web/src`)
 

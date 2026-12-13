@@ -7,6 +7,11 @@ const PORT = Number(process.env.E2E_PORT ?? 3100);
  * It catches "works locally, missing in production" bugs.
  */
 const STANDALONE = process.env.E2E_STANDALONE === "1";
+/**
+ * E2E_DATABASE_URL (a local Postgres) enables the catalog tests: global setup
+ * loads data/fixtures/catalog-fixture.json and the server reads from it.
+ */
+const DATABASE_URL = process.env.E2E_DATABASE_URL;
 
 /**
  * Browser tests run against a production build. Run `pnpm build` first
@@ -16,6 +21,7 @@ const STANDALONE = process.env.E2E_STANDALONE === "1";
  */
 export default defineConfig({
   testDir: "./e2e",
+  globalSetup: "./e2e/global-setup.ts",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
@@ -35,7 +41,12 @@ export default defineConfig({
       : `pnpm exec next start --port ${PORT} --hostname 127.0.0.1`,
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: !process.env.CI,
-    env: { SI_INTERNAL_ROUTES: "1", PORT: String(PORT), HOSTNAME: "127.0.0.1" },
+    env: {
+      SI_INTERNAL_ROUTES: "1",
+      PORT: String(PORT),
+      HOSTNAME: "127.0.0.1",
+      ...(DATABASE_URL ? { DATABASE_URL } : {}),
+    },
     timeout: 60_000,
   },
 });

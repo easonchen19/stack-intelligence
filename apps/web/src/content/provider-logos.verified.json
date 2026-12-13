@@ -1,0 +1,57 @@
+{
+  "source": {
+    "kind": "official_mcp_registry",
+    "url": "https://registry.modelcontextprotocol.io"
+  },
+  "observedAt": "2026-12-13T19:46:05.230Z",
+  "servers": [
+    {
+      "name": "com.supabase/mcp",
+      "found": true,
+      "version": "0.21.0",
+      "status": "active"
+    },
+    {
+      "name": "io.github.github/github-mcp-server",
+      "found": true,
+      "version": "2.3.0",
+      "status": "active"
+    },
+    {
+      "name": "com.gitlab/mcp",
+      "found": true,
+      "version": "0.0.1",
+      "status": "active"
+    },
+    {
+      "name": "com.airtable/mcp",
+      "found": true,
+      "version": "0.1.0",
+      "status": "active"
+    },
+    {
+      "name": "app.linear/linear",
+      "found": true,
+      "version": "1.0.2",
+      "status": "active"
+    },
+    {
+      "name": "io.github.getsentry/sentry-mcp",
+      "found": true,
+      "version": "4.8.0",
+      "status": "active"
+    },
+    {
+      "name": "com.notion/mcp",
+      "found": true,
+      "version": "1.2.0",
+      "status": "active"
+    },
+    {
+      "name": "com.stripe/mcp",
+      "found": true,
+      "version": "0.2.4",
+      "status": "active"
+    }
+  ]
+}

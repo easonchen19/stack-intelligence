@@ -42,7 +42,7 @@ export function FeatureRow({ id, kicker, title, body, link, extra, panel, revers
             </Link>
           )}
         </div>
-        <div className={cn("min-w-0", reverse && "lg:order-1")}>{panel}</div>
+        <div className={cn("reveal min-w-0", reverse && "lg:order-1")}>{panel}</div>
       </div>
     </section>
   );

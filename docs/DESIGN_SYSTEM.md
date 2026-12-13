@@ -198,6 +198,31 @@ with our own meaning:
   determinism). E2E checks that the hero animates, stays still under reduced
   motion, and is hidden from assistive tech.
 
+### Provider logos
+
+Logos appear only where they identify a real provider that publishes its own
+server in the Official MCP Registry under a namespace the registry verified
+(their domain or GitHub organization). The list lives in
+`src/content/provider-logos.ts`; `pnpm --filter web logos:verify` re-checks the
+registry and a unit test fails if a server is missing, inactive, under someone
+else's namespace, or the check is older than 120 days. Any page that shows
+logos says they are examples, with no affiliation or endorsement. Glyphs come
+from Simple Icons (CC0 SVG data); marks stay their owners' trademarks.
+Near-black brand colours render in the text colour so they stay visible in
+dark mode. Never use logos as customers, partners, or rankings.
+
+### Scroll reveals
+
+Homepage panels fade up as they enter the viewport; registry bars grow,
+builder checks pop in and run-timeline connectors draw, staggered by `--i`.
+They are CSS scroll-driven animations (`.reveal`, `.grow-x`, `.grow-y`,
+`.pop-in` in `globals.css`): no JavaScript, no effect in browsers without
+`animation-timeline`, and none under `prefers-reduced-motion`. Each animates
+from hidden to the element's normal state, so the resting page is the same
+without them. Children of clipped panels (`overflow: hidden`) follow the
+wrapper's named timeline `--si-reveal`, because a clipped ancestor would
+otherwise become their scroller and freeze the animation.
+
 ## Accessibility baseline
 
 - Responsive from 360px; **no horizontal overflow** (e2e-tested at 1440, 768,

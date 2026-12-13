@@ -36,7 +36,7 @@ export function RegistryPanel({ snapshot }: { snapshot: RegistrySnapshot }) {
           <dt className="text-sm text-text-muted">Active servers listed</dt>
           <dd className="text-2xl font-bold tracking-tight">{formatInt(t.active)}</dd>
         </div>
-        {bars.map((b) => (
+        {bars.map((b, i) => (
           // dt/dd must be direct children of the row wrapper; the bar lives in the dd.
           <div key={b.label} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-3 text-sm">
             <dt className="text-text-muted">{b.label}</dt>
@@ -44,7 +44,10 @@ export function RegistryPanel({ snapshot }: { snapshot: RegistrySnapshot }) {
               {formatInt(b.value)} <span className="text-text-subtle">({share(b.value)}%)</span>
             </dd>
             <dd aria-hidden className="col-span-2 mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2">
-              <div className={cn("h-full rounded-full", b.tone)} style={{ width: `${share(b.value)}%` }} />
+              <div
+                className={cn("grow-x h-full rounded-full", b.tone)}
+                style={{ width: `${share(b.value)}%`, ["--i" as string]: i }}
+              />
             </dd>
           </div>
         ))}
@@ -129,10 +132,13 @@ export function BuilderPanel({ example, blueprint }: { example: ExampleTask; blu
         {example.intent}
       </p>
       <ul className="mt-4 flex flex-col gap-2.5 text-sm">
-        {blueprint.required.map((c) => (
+        {blueprint.required.map((c, i) => (
           <li key={c} className="flex items-center justify-between gap-3">
             <span className="flex items-center gap-2">
-              <span className="flex size-5 items-center justify-center rounded-full bg-accent text-accent-fg">
+              <span
+                style={{ ["--i" as string]: i }}
+                className="pop-in flex size-5 items-center justify-center rounded-full bg-accent text-accent-fg"
+              >
                 <Check aria-hidden className="size-3" />
               </span>
               {c}
@@ -209,7 +215,11 @@ export function RunPanel() {
         {RUN_STEPS.map(([label, detail], i) => (
           <li key={label} className="relative grid grid-cols-[1.75rem_1fr] gap-3 pb-4 last:pb-1">
             {i < RUN_STEPS.length - 1 && (
-              <span aria-hidden className="absolute bottom-0 left-[0.875rem] top-7 w-px bg-border" />
+              <span
+                aria-hidden
+                style={{ ["--i" as string]: i }}
+                className="grow-y absolute bottom-0 left-[0.875rem] top-7 w-px bg-accent/40"
+              />
             )}
             <span className="flex size-7 items-center justify-center rounded-full border border-border bg-canvas-2 font-mono text-2xs text-accent-text">
               {i + 1}

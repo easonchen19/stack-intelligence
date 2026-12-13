@@ -39,3 +39,6 @@ __pycache__/
 npm-debug.log*
 pnpm-debug.log*
 *.log
+
+# local development database (scripts/dev-db.sh)
+.pgdata/

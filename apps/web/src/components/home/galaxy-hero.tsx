@@ -1,23 +1,8 @@
 "use client";
 
-import {
-  Activity,
-  BookOpen,
-  Boxes,
-  Calendar,
-  Code2,
-  Database,
-  FileText,
-  Folder,
-  GitBranch,
-  Globe,
-  MessageSquare,
-  Search,
-  Table2,
-  Waypoints,
-  type LucideIcon,
-} from "lucide-react";
+import { BookOpen, Boxes, FileText, Globe, Search, Waypoints, type LucideIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { PROVIDER_LOGOS, type ProviderLogo, type ProviderLogoKey } from "@/content/provider-logos";
 import { cn } from "@/lib/cn";
 import {
   angleAt,
@@ -36,31 +21,63 @@ import {
 /**
  * Animated hero background: capabilities orbiting a stack, with particle
  * bursts, drifting haze, and violet "packets" flowing from the three selected
- * capabilities into the stack. Decorative only (aria-hidden): no providers,
- * no logos, no numbers.
+ * capabilities into the stack. Decorative (aria-hidden). Some capabilities
+ * show an example provider's logo; only providers with a verified, active
+ * Official MCP Registry server qualify (see src/content/provider-logos.ts),
+ * and the hero carries a no-affiliation note.
  *
  * Canvas draws rings, haze, particles and packets; nodes are HTML moved with
  * GPU transforms so icons stay crisp. Pauses off-screen and in hidden tabs;
  * renders one still frame under prefers-reduced-motion.
  */
-type GalaxyNode = { label: string; icon: LucideIcon; ring: number; angle: number; burst: number; selected?: boolean };
+type GalaxyNode = {
+  label: string;
+  icon: LucideIcon | ProviderLogoKey;
+  ring: number;
+  angle: number;
+  burst: number;
+  selected?: boolean;
+};
 
 const NODES: GalaxyNode[] = [
   { label: "Web search", icon: Search, ring: 1, angle: 200, burst: 54, selected: true },
   { label: "Extraction", icon: FileText, ring: 2, angle: 320, burst: 48, selected: true },
-  { label: "Storage", icon: Database, ring: 3, angle: 60, burst: 42, selected: true },
-  { label: "Code", icon: Code2, ring: 0, angle: 150, burst: 38 },
-  { label: "Git", icon: GitBranch, ring: 0, angle: 30, burst: 29 },
+  { label: "Storage", icon: "storage", ring: 3, angle: 60, burst: 42, selected: true },
+  { label: "Code", icon: "code", ring: 0, angle: 150, burst: 38 },
+  { label: "Git", icon: "git", ring: 0, angle: 30, burst: 29 },
   { label: "Browser", icon: Globe, ring: 0, angle: 262, burst: 38 },
   { label: "Crawling", icon: Waypoints, ring: 0, angle: 338, burst: 32 },
   { label: "Academic", icon: BookOpen, ring: 1, angle: 80, burst: 26 },
-  { label: "Data", icon: Table2, ring: 1, angle: 330, burst: 35 },
+  { label: "Data", icon: "data", ring: 1, angle: 330, burst: 35 },
   { label: "Vector search", icon: Boxes, ring: 1, angle: 268, burst: 29 },
-  { label: "Messaging", icon: MessageSquare, ring: 2, angle: 140, burst: 26 },
-  { label: "Monitoring", icon: Activity, ring: 2, angle: 228, burst: 22 },
-  { label: "Files", icon: Folder, ring: 3, angle: 200, burst: 19 },
-  { label: "Calendar", icon: Calendar, ring: 3, angle: 292, burst: 16 },
+  { label: "Projects", icon: "projects", ring: 2, angle: 140, burst: 26 },
+  { label: "Monitoring", icon: "monitoring", ring: 2, angle: 228, burst: 22 },
+  { label: "Docs", icon: "docs", ring: 3, angle: 200, burst: 19 },
+  { label: "Payments", icon: "payments", ring: 3, angle: 292, burst: 16 },
 ];
+
+/** Near-black brand colours would vanish on dark surfaces: draw those in the text colour. */
+function logoFill(logo: ProviderLogo): string {
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(logo.hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luminance < 0.06 ? "currentColor" : `#${logo.hex}`;
+}
+
+function NodeGlyph({ icon }: { icon: GalaxyNode["icon"] }) {
+  if (typeof icon === "string") {
+    const logo = PROVIDER_LOGOS[icon];
+    return (
+      <svg viewBox="0 0 24 24" className="size-3.5 lg:size-[18px]" fill={logoFill(logo)} data-provider={logo.provider}>
+        <path d={logo.path} />
+      </svg>
+    );
+  }
+  const Icon = icon;
+  return <Icon className="size-3.5 lg:size-4" />;
+}
 
 type Particle = { a: number; d: number; size: number; alpha: number; spoke: boolean; phase: number; violet: boolean };
 
@@ -349,7 +366,6 @@ export function GalaxyHero({ className }: { className?: string }) {
     <div ref={wrapRef} aria-hidden data-testid="galaxy" className={cn("relative overflow-hidden", className)}>
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
       {NODES.map((node, i) => {
-        const Icon = node.icon;
         return (
           <div
             key={node.label}
@@ -366,7 +382,7 @@ export function GalaxyHero({ className }: { className?: string }) {
                 node.selected ? "border-accent text-accent-text" : "border-border text-text-muted",
               )}
             >
-              <Icon className="size-3.5 lg:size-4" />
+              <NodeGlyph icon={node.icon} />
             </span>
             <span
               className={cn(

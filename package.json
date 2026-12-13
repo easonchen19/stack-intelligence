@@ -14,8 +14,8 @@
     "test": "pnpm -r test",
     "test:e2e": "pnpm --filter web test:e2e",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
-    "format": "prettier --write \"apps/web/{src,e2e}/**/*.{ts,tsx}\" \"packages/contracts/{src,scripts}/**/*.ts\"",
-    "format:check": "prettier --check \"apps/web/{src,e2e}/**/*.{ts,tsx}\" \"packages/contracts/{src,scripts}/**/*.ts\""
+    "format": "prettier --write \"apps/web/{src,e2e,scripts}/**/*.{ts,tsx}\" \"packages/contracts/{src,scripts}/**/*.ts\"",
+    "format:check": "prettier --check \"apps/web/{src,e2e,scripts}/**/*.{ts,tsx}\" \"packages/contracts/{src,scripts}/**/*.ts\""
   },
   "devDependencies": {
     "prettier": "^3.10.2"

@@ -81,6 +81,10 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <p className="container-page relative z-10 pb-6 text-[11px] leading-snug text-text-subtle lg:-mt-12 lg:text-right">
+          Logos show example providers that publish their own server in the Official MCP Registry. No affiliation or
+          endorsement.
+        </p>
       </section>
 
       <RegistryStrip snapshot={snap} />
@@ -183,7 +187,9 @@ export default function Home() {
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {BLUEPRINTS.map((b) => (
-              <BlueprintCard key={b.exampleId} blueprint={b} example={findExample(b.exampleId)!} />
+              <div key={b.exampleId} className="reveal">
+                <BlueprintCard blueprint={b} example={findExample(b.exampleId)!} />
+              </div>
             ))}
           </div>
         </div>
