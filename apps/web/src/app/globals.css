@@ -1,34 +1,256 @@
 @import "tailwindcss";
 
 /*
- * Foundation tokens only. The full design system (light theme, component
- * tokens, motion) is implemented in Step 2 and documented in
- * docs/DESIGN_SYSTEM.md.
+ * Stack Intelligence design tokens.
+ * Documented in docs/DESIGN_SYSTEM.md. Contrast is enforced by
+ * src/styles/tokens.test.ts; chart series are validated with the dataviz
+ * palette validator against --chart-surface in both themes.
+ *
+ * Themes are selected by [data-theme] on <html>. Dark is the default.
  */
-:root {
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── Dark theme (default) ─────────────────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
   --canvas: #0b1014;
   --canvas-2: #111920;
   --surface: #141e25;
+  --surface-2: #1a262f;
   --border: #28343d;
+  --border-strong: #687882;
+
   --text: #f1f4f2;
   --text-muted: #9ba9b3;
+  --text-subtle: #7f8e98;
+
   --accent: #a5ed83;
-  color-scheme: dark;
+  --accent-hover: #b9f39e;
+  --accent-fg: #0b1014;
+  --accent-text: #a5ed83;
+  --accent-soft: rgb(165 237 131 / 0.12);
+  --accent-border: transparent;
+  --focus: #a5ed83;
+
+  --positive: #74d48e;
+  --warning: #f0c25a;
+  --danger: #f58c87;
+  --info: #82b9f2;
+
+  --overlay: rgb(3 6 8 / 0.72);
+  --shadow-color: 0 0% 0%;
+
+  /* Charts: categorical slots (fixed order), validated on #141e25 */
+  --chart-surface: #141e25;
+  --chart-grid: #222e37;
+  --chart-axis: #3a4852;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  /* Label ink inside each series fill: whichever of white / near-black meets 4.5:1 */
+  --on-series-1: #0b1014;
+  --on-series-2: #0b1014;
+  --on-series-3: #0b1014;
+  --on-series-4: #0b1014;
+  --on-series-5: #0b1014;
+  --on-series-6: #0b1014;
+  --on-series-7: #0b1014;
+  --on-series-8: #0b1014;
+}
+
+/* ── Light theme ──────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --canvas: #f6f7f5;
+  --canvas-2: #eef1ee;
+  --surface: #ffffff;
+  --surface-2: #f2f5f2;
+  --border: #dce2de;
+  --border-strong: #7a878f;
+
+  --text: #0e1519;
+  --text-muted: #4a5862;
+  --text-subtle: #5f6d76;
+
+  --accent: #a5ed83;
+  --accent-hover: #93e26d;
+  --accent-fg: #0b1014;
+  --accent-text: #2b7414;
+  --accent-soft: rgb(43 116 20 / 0.1);
+  --accent-border: #6cbf47;
+  --focus: #2b7414;
+
+  --positive: #1b7030;
+  --warning: #8a5a00;
+  --danger: #b42f2b;
+  --info: #1f5fae;
+
+  --overlay: rgb(14 21 25 / 0.4);
+  --shadow-color: 210 20% 20%;
+
+  --chart-surface: #ffffff;
+  --chart-grid: #e8ece9;
+  --chart-axis: #c4ccc7;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --on-series-1: #0b1014;
+  --on-series-2: #0b1014;
+  --on-series-3: #0b1014;
+  --on-series-4: #0b1014;
+  --on-series-5: #0b1014;
+  --on-series-6: #ffffff;
+  --on-series-7: #ffffff;
+  --on-series-8: #0b1014;
 }
 
 @theme inline {
   --color-canvas: var(--canvas);
   --color-canvas-2: var(--canvas-2);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-focus: var(--focus);
+  --color-positive: var(--positive);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-overlay: var(--overlay);
+
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
-body {
-  background: var(--canvas);
-  color: var(--text);
+@theme {
+  /* Medium corner radii: 6 / 8 / 12px */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Restrained depth: borders and surface contrast do most of the work */
+  --shadow-sm: 0 1px 2px hsl(var(--shadow-color) / 0.18);
+  --shadow-md: 0 4px 12px -2px hsl(var(--shadow-color) / 0.22), 0 1px 2px hsl(var(--shadow-color) / 0.12);
+  --shadow-lg: 0 16px 40px -8px hsl(var(--shadow-color) / 0.35), 0 2px 6px hsl(var(--shadow-color) / 0.14);
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-slide-in-right: slide-in-right 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-slide-in-up: slide-in-up 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(16px);
+      opacity: 0;
+    }
+  }
+  @keyframes slide-in-up {
+    from {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+  }
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background: var(--canvas);
+    color: var(--text);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--canvas);
+    color: var(--text);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  hr {
+    border-color: var(--border);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+/* ── Utilities ────────────────────────────────────────────────────────── */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* ── Motion: honour reduced-motion preferences everywhere ─────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

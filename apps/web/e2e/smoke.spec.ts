@@ -16,7 +16,25 @@ test("home renders without errors or horizontal overflow", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("foundation build exposes no nonfunctional links or buttons", async ({ page }) => {
+test("every link on the home page resolves and every button is named", async ({ page, request }) => {
   await page.goto("/");
-  await expect(page.locator("a, button")).toHaveCount(0);
+  const hrefs = await page
+    .locator("a[href]")
+    .evaluateAll((links) =>
+      links.map((a) => (a as HTMLAnchorElement).getAttribute("href")!).filter((h) => h.startsWith("/")),
+    );
+  for (const href of new Set(hrefs)) {
+    const res = await request.get(href.split("#")[0] || "/");
+    expect(res.status(), `link ${href}`).toBe(200);
+  }
+  for (const button of await page.getByRole("button").all()) {
+    expect((await button.getAttribute("aria-label")) ?? (await button.textContent())?.trim()).toBeTruthy();
+  }
+});
+
+test("navigation shows only live destinations", async ({ page }) => {
+  await page.goto("/");
+  // Nothing beyond the home page is live yet, so no primary nav or menu is rendered.
+  await expect(page.getByRole("navigation", { name: "Primary" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Open menu" })).toHaveCount(0);
 });

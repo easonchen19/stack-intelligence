@@ -1,65 +1,169 @@
 # Design System
 
-> Status: **foundation tokens only.** The full system (light theme, components,
-> preview route, motion, chart styles) is implemented in Step 2. This document
-> is then expanded into the component reference.
+> Status: **implemented (Step 2).** Live reference: `/dev/components`, an
+> internal route that is noindex and gated (see [Preview route](#preview-route)).
+> Source: `apps/web/src/app/globals.css` (tokens) and
+> `apps/web/src/components/**` (components).
 
 ## Direction
 
 A premium developer infrastructure product that feels like an independent
-technical research institution. It is technical, intelligent, independent,
+technical research institution: technical, intelligent, independent,
 scientific, and trustworthy. Hierarchy, whitespace, typography, and information
-density do the work instead of decorative effects.
+density do the work, not decoration. **Our charts, tool graphs, and benchmark
+evidence are the visual identity.**
 
-**Our charts, tool graphs, and benchmark evidence are the visual identity.**
+**Avoid:** excessive gradients, glassmorphism, generic AI illustrations,
+glowing orbs, fake customer logos, marketing buzzwords, and long runs of
+identical feature-card grids.
 
-## Avoid
+## Tokens
 
-Excessive gradients, glassmorphism, generic AI illustrations, glowing orbs,
-fake customer logos, marketing buzzwords, and long runs of identical
-feature-card grids.
+Themes are selected by `data-theme` on `<html>`. Dark is the default. A
+saved preference (`localStorage["si-theme"]`) is applied by an inline `<head>`
+script before first paint, so there's no flash (verified by an e2e test).
 
-## Tokens: dark theme (default)
+| Token | Dark | Light | Use |
+| --- | --- | --- | --- |
+| `--canvas` | `#0B1014` | `#F6F7F5` | Page background |
+| `--canvas-2` | `#111920` | `#EEF1EE` | Alternating sections, table headers, footer |
+| `--surface` | `#141E25` | `#FFFFFF` | Cards, panels, inputs |
+| `--surface-2` | `#1A262F` | `#F2F5F2` | Hover, raised elements, chips |
+| `--border` | `#28343D` | `#DCE2DE` | Hairline dividers (decorative) |
+| `--border-strong` | `#687882` | `#7A878F` | Input boundaries (≥ 3:1) |
+| `--text` | `#F1F4F2` | `#0E1519` | Primary text |
+| `--text-muted` | `#9BA9B3` | `#4A5862` | Secondary text |
+| `--text-subtle` | `#7F8E98` | `#5F6D76` | Tertiary text and metadata (still ≥ 4.5:1) |
+| `--accent` | `#A5ED83` | `#A5ED83` | Primary action fill |
+| `--accent-fg` | `#0B1014` | `#0B1014` | Text on the accent fill |
+| `--accent-text` | `#A5ED83` | `#2B7414` | Accent used as text (eyebrows, active states) |
+| `--focus` | `#A5ED83` | `#2B7414` | Focus ring (≥ 3:1) |
+| `--positive` / `--warning` / `--danger` / `--info` | `#74D48E` / `#F0C25A` / `#F58C87` / `#82B9F2` | `#1B7030` / `#8A5A00` / `#B42F2B` / `#1F5FAE` | Status text and badges |
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--canvas` | `#0B1014` | Main background |
-| `--canvas-2` | `#111920` | Secondary background, alternating sections |
-| `--surface` | `#141E25` | Cards, panels, inputs |
-| `--border` | `#28343D` | Thin 1px borders, dividers |
-| `--text` | `#F1F4F2` | Primary text |
-| `--text-muted` | `#9BA9B3` | Secondary text, labels |
-| `--accent` | `#A5ED83` | Primary actions, focus, key data highlights |
+**Guarded by tests.** `src/styles/tokens.test.ts` parses `globals.css` and
+asserts WCAG 2.x contrast for every text token on every background (≥ 4.5:1),
+input boundaries and focus rings (≥ 3:1), text on the accent fill, status-badge
+text on its own tint, and label ink inside each chart fill. Changing a token
+that breaks AA fails CI.
 
-A complementary light theme is defined in Step 2. Both themes must meet WCAG
-AA contrast for text.
+### Shape, depth, motion
 
-## Typography
-
-- **Interface:** Geist Sans (self-hosted via the `geist` package), with Inter
-  as a fallback option.
-- **Technical:** Geist Mono for metrics, commands, schemas, tool names, and
-  metadata (for example `tools/list`).
-- Eyebrows: mono, uppercase, letter-spaced, small.
-
-## Shape and depth
-
-| Element | Direction |
+| | Value |
 | --- | --- |
-| Corners | Moderate 6–12px radius |
-| Borders | Thin (1px), low contrast |
-| Shadows | Restrained; prefer borders and surface contrast |
-| Layout | Editorial research aesthetic for public pages; data-dense product views |
-| Charts | Clean, analytical, consistent scales, units, legends, and sample sizes |
-| Graphics | Tool graphs, execution timelines, composition diagrams |
-| Motion | Restrained, meaningful, and fully disabled under `prefers-reduced-motion` |
+| Radii | `rounded-sm` 6px · `rounded-md` 8px · `rounded-lg` 12px |
+| Shadows | `shadow-sm/md/lg`: restrained, theme-aware; borders and surface contrast do most of the work |
+| Spacing | Tailwind 4px scale; sections `py-14 md:py-20`; page gutter `container-page` (max 80rem, 20px → 32px) |
+| Motion | `animate-fade-in`, `animate-slide-in-right/up` (160–200ms). All motion is disabled under `prefers-reduced-motion`. |
 
-## UX requirements (apply to every page)
+### Typography
 
-- Responsive from 360px to wide desktop, with no horizontal overflow.
-- Keyboard accessible, with visible focus indicators.
-- Sufficient contrast in both themes.
-- Reduced-motion support.
-- No unnecessary client-side JavaScript. Server Components by default.
-- No nonfunctional buttons. Unavailable features use an explicit "unavailable"
-  state, or are hidden.
+- **Geist Sans** for interface text, self-hosted through the `geist` package
+  (no network at build time).
+- **Geist Mono** for metrics, tool names, ids, commands, schemas, and the
+  `eyebrow` utility (uppercase, 0.14em tracking).
+- Scale: hero `text-5xl` · page title `text-3xl/4xl` · section title
+  `text-2xl/3xl` · card title `text-base` · body `text-base` / `text-sm` ·
+  meta `text-xs` / `text-2xs` (11px).
+- Use `tabular` (tabular-nums) only in table columns and axis ticks. Standalone
+  figures use proportional digits.
+
+## Components
+
+All components are Server Components unless marked **(client)**, and client
+islands are kept small.
+
+### Primitives (`components/ui`)
+
+| Component | Notes |
+| --- | --- |
+| `Button`, `buttonStyles()` | `primary` / `secondary` / `ghost` / `link`; `sm` / `md` / `lg` / `icon`. Use `asChild` with `<Link>` for navigation. **Every button must do something.** |
+| `Badge` | `neutral` / `accent` / `positive` / `warning` / `danger` / `info` / `outline`. Long labels wrap. |
+| `Card` family | `interactive` adds hover and stretched-link focus styling. |
+| `Input`, `Textarea`, `Select`, `Checkbox`, `Label`, `Field` | Native controls. `Field` wires `id`, `aria-describedby`, `aria-invalid` and the error `role="alert"` automatically. |
+| `SearchInput` | Native `type="search"`; works inside a plain GET form. |
+| `FilterChip` | A **link** to the URL with the filter toggled: shareable, works without JS, `aria-current` when selected. |
+| `Tabs` **(client)** | Radix Tabs with an underline style. |
+| `Dialog`, `DrawerContent` **(client)** | Radix Dialog with focus trap; Escape closes and focus returns to the trigger. Drawer is a right or bottom sheet. |
+| `Tooltip` **(client)** | Radix Tooltip. **Never the only path to information.** |
+| `Table`, `THead`, `TBody`, `TR`, `TH`, `TD`, `SortableTH` | Scrolls inside its own focusable region; `caption` is required. Sorting is URL state via links with `aria-sort`. |
+| `Skeleton` | Used by `LoadingState`. |
+
+### Shell (`components/layout`, `components/brand`)
+
+| Component | Notes |
+| --- | --- |
+| `SiteHeader` | Reads the feature registry and renders **live destinations only**. Uses container queries (`@5xl` primary nav, `@6xl` secondary, menu below that), so it adapts to the width it's given. |
+| `MobileNav` **(client)** | Drawer menu. Rendered only when at least one destination is live. Closes on navigation. |
+| `ThemeToggle` **(client)** | `useSyncExternalStore` on the `data-theme` attribute, persisted to localStorage. |
+| `NavLinks` **(client)** | `aria-current="page"` from the pathname. |
+| `SiteFooter` | Link groups from the registry (empty groups hidden); independence statement. |
+| `PageHeader`, `Breadcrumbs`, `Section` | Eyebrow, title, description, actions, meta row. The last breadcrumb is never a link. |
+| `Logo`, `LogoMark` | Three stacked bars of decreasing length (tools composing into a stack). Also the favicon. |
+| Root layout | Skip link → `#main`, sticky header, footer, `not-found.tsx`, `error.tsx`. |
+
+### Domain components
+
+| Component | Rule it enforces |
+| --- | --- |
+| `EvidenceBadge`, `EvidenceLegend` | Four evidence levels as **icon + label + 4-step meter**, never color alone. Definitions are always available in the legend. |
+| `DataClassBadge` | Every data display states its data class. `synthetic_demo` renders as a warning badge reading "Illustrative data, not measured". |
+| `MetricValue`, `StatTile`, `SampleSize` | Take the `Metric` contract. **Unknown renders as "Unknown" with its reason, never 0.** Measured values show `n`. |
+| `ProviderIdentity` | Neutral monogram plus name and registry namespace. **No fetched third-party logos.** |
+| `ToolCard`, `StackCard` | Exact tool names in mono; MCP annotations shown as "Declares read-only" (a publisher hint, not verified); coverage `3/3` and provider count. |
+| `EmptyState`, `ErrorState`, `UnavailableState`, `LoadingState`, `Notice` | Unavailable features say why and link to something that works. Errors never substitute mock data. |
+| `CodeBlock`, `CommandLine`, `CopyButton` **(client: copy only)** | Server-rendered code; copy reports success or failure through `aria-live`. |
+
+### Charts (`components/charts`)
+
+Built on the dataviz method: the form fits the job, color comes last, the
+palette is validated, and every chart is accessible.
+
+| Component | Form | Rendering |
+| --- | --- | --- |
+| `ChartFrame` | Title, subtitle with units, data-class badge, footnote, **"View data table" twin** (server-rendered) | Server |
+| `RankedBarChart` | Horizontal bars for one ratio metric, with 95% CI whiskers and the value past the whisker. Unknown rows are labelled "Unknown" at the baseline. | Recharts **(client)** |
+| `ScatterPlot` | Cost against quality, **≤ 3 series** (all-pairs color cap), 8px dots with a 2px surface ring and 24px hit targets, nice rounded ticks | Recharts **(client)** |
+| `LatencyDistribution` | Box P25–P75, median tick, whisker to P95, values printed per row | Pure HTML/CSS, **zero JS** |
+| `SegmentedBars` | Part-to-whole (≤ 6 parts), e.g. tool selection by model | Pure HTML/CSS, **zero JS** |
+| `ChartLegend`, `ChartTooltip` | Text uses text tokens; series identity comes from swatches and line keys | |
+
+**Chart rules**
+
+- Categorical slots `--series-1…8` are assigned in a fixed order and follow the
+  entity, never its rank (`seriesColorMap`). There is no 9th color: the code
+  throws instead.
+- The palette was validated with the dataviz validator against our actual chart
+  surfaces. Dark: all checks pass. Light: slots 2–5 are below 3:1 against the
+  surface, so the relief rule applies (every chart has a table view and
+  selective direct labels).
+- Label ink inside fills uses `--on-series-N`, whichever of near-black or white
+  meets WCAG 4.5:1 on that fill.
+- Status colors are never used as series colors. Text never takes the series
+  color.
+- One axis only (no dual-axis charts). Bars are ≤ 24px with a 4px rounded data
+  end. Gridlines are solid hairlines.
+- Recharts charts render after mount (`DeferUntilMounted`), because Recharts
+  uses `Math.random()` during render, which Next 16 forbids in prerendering. A
+  fixed-height placeholder prevents layout shift, and the server-rendered table
+  keeps values accessible.
+
+## Accessibility baseline
+
+- Responsive from 360px; **no horizontal overflow** (e2e-tested at 1440, 768,
+  and 360 on the home and preview pages).
+- **axe-core WCAG 2.1 A/AA scans pass** on `/` and `/dev/components` in both
+  themes at all three widths.
+- Keyboard: skip link, visible focus ring, focusable scroll regions, focus trap
+  and focus return in dialogs, and every button named (all e2e-tested).
+- Reduced motion is respected globally.
+
+## Preview route
+
+`/dev/components` shows every component in both themes, using clearly
+fictional fixture data (`app/dev/components/fixtures.ts`, data class
+`synthetic_demo`, generic names like "Stack A" and "Example Search Co").
+
+- Available when `NODE_ENV=development` or `SI_INTERNAL_ROUTES=1`. Otherwise
+  `proxy.ts` rewrites it to the 404 page (verified against a production server).
+- `robots: noindex, nofollow`. Never linked from the product.
+- Fixtures must never be imported by product routes.

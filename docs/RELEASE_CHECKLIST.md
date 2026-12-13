@@ -1,6 +1,6 @@
 # Release Checklist and Implementation Status
 
-Last updated: 2026-12-13 (Step 1).
+Last updated: 2026-12-13 (Step 2).
 
 ## Build plan
 
@@ -11,8 +11,8 @@ a live gateway.
 | Step | Playbook prompt | Scope | Release | Status |
 | --- | --- | --- | --- | --- |
 | 1 | 00 | Foundation: monorepo, contracts, agent context, docs, test pipeline | 01 | ✅ Done |
-| 2 | 01 | Design system, app shell, component preview route | 01 | ⏳ Next |
-| 3 | 02 | Production homepage | 01 | Planned |
+| 2 | 01 | Design system, app shell, component preview route | 01 | ✅ Done |
+| 3 | 02 | Production homepage | 01 | ⏳ Next |
 | 4 | 03 | Real catalog ingestion (Official MCP Registry) + MCP/tool explorer; Postgres | 01 | Planned |
 | 5 | 06 | Stack Builder: deterministic, catalog-grounded recommendations | 01 | Planned |
 | 6 | 09 + 05 (public shell) | Research center, methodology, publishers, early access, analytics, SEO, benchmark pages in "research in progress" state | 01 | Planned |
@@ -37,11 +37,12 @@ longer block the public launch.
 | Data contracts (zod + JSON Schema) | ✅ Built | 16 schemas exported; 15 rule tests |
 | Feature availability registry | ✅ Built | Only `home` is live |
 | Agent context (AGENTS.md, CLAUDE.md, docs/) | ✅ Built | |
-| Unit tests (Vitest) | ✅ Built | contracts + web |
-| Browser tests (Playwright) | ✅ Built | desktop 1440 / tablet 768 / mobile 360 |
-| CI workflow (GitHub Actions) | ✅ Written, not yet run | Needs a GitHub remote |
-| Design system & shell | ❌ Not started | Step 2 |
-| Homepage | 🟡 Placeholder only | Static foundation page, no links; Step 3 |
+| Unit tests (Vitest) | ✅ Built | contracts + web, incl. WCAG token-contrast guard |
+| Browser tests (Playwright) | ✅ Built | desktop 1440 / tablet 768 / mobile 360, incl. axe-core WCAG 2.1 AA scans |
+| CI workflow (GitHub Actions) | 🟡 Pushed, result not observed | Runs on push to `main`; status not visible from the dev container (no `gh` auth) |
+| Design system & shell | ✅ Built | Tokens (dark + light), primitives, shell, domain components, charts. See DESIGN_SYSTEM.md |
+| Component preview route | ✅ Built | `/dev/components`, gated by `SI_INTERNAL_ROUTES=1` (404 otherwise), noindex |
+| Homepage | 🟡 Placeholder only | Static placeholder inside the real shell; Step 3 |
 | Catalog / Explorer | ❌ Not started | Registry API verified reachable (HTTP 200) on 2026-12-13 |
 | Database | ❌ Not started | Step 4 |
 | Stack Builder | ❌ Not started | |
@@ -55,7 +56,7 @@ longer block the public launch.
 
 | Dependency | Needed by | Status |
 | --- | --- | --- |
-| GitHub repository (remote) | CI, persistence of work | **Not configured.** The dev container is ephemeral. |
+| GitHub repository (remote) | CI, persistence of work | ✅ `easonchen19/stack-intelligence` |
 | Managed PostgreSQL | Step 4+ in production | Not provisioned (local Postgres/Docker for dev) |
 | Email / persistence for signups | Step 6 | Not chosen |
 | LLM API key (intent decomposition) | Step 5 (optional; deterministic fallback exists) | Not provided |
@@ -76,7 +77,7 @@ longer block the public launch.
 - [ ] Early-access and publisher forms persist to a real destination
 - [ ] Security review (headers, validation, rate limits, SSRF, secrets)
 - [ ] SEO: metadata, canonical URLs, OG images, sitemap, robots
-- [ ] Accessibility checks and keyboard testing
+- [ ] Accessibility checks and keyboard testing (automated baseline in place: axe AA + keyboard e2e; full audit pending)
 - [ ] Production frontend build verified, and deployment verified at a public URL
 
 ### `LIVE_GATEWAY_READY`: ❌ Not passed
@@ -103,3 +104,24 @@ longer block the public launch.
 | Build | `pnpm build` | ✅ JSON Schema export (16) + Next.js production build |
 | Schema drift | `pnpm --filter @stack-intel/contracts schemas:check` | ✅ up to date |
 | E2E | `pnpm test:e2e` | ✅ 6 passed (3 viewports × 2 tests) |
+
+### Step 2: Design system and shell (2026-12-13)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Format | `pnpm format:check` | ✅ all files formatted |
+| Lint | `pnpm lint` | ✅ pass |
+| Typecheck | `pnpm typecheck` | ✅ pass |
+| Unit tests | `pnpm test` | ✅ 136 passed (contracts 15, web 121; web includes 100+ token-contrast assertions) |
+| Build | `pnpm build` | ✅ `/` static, `/dev/components` partial prerender, proxy built |
+| E2E | `pnpm test:e2e` | ✅ 55 passed, 2 skipped (mobile-only menu test on desktop/tablet) |
+| Accessibility | axe-core WCAG 2.1 A/AA, `/` and `/dev/components`, dark + light, 3 viewports | ✅ 0 violations |
+| Overflow | 1440 / 768 / 360 | ✅ none |
+| Internal route gate | production server without `SI_INTERNAL_ROUTES` | ✅ `/dev/components` → 404 |
+
+Issues found and fixed during visual QA: chart value labels overlapping CI
+whiskers; unknown bar values not labelled; uneven scatter ticks; an
+absolutely-positioned screen-reader label escaping its table and causing
+horizontal overflow at 360px; chart-fill label contrast below AA; light-mode
+positive badge contrast (4.38:1); a horizontally scrollable command that wasn't
+keyboard-focusable; header items wrapping in narrow containers.

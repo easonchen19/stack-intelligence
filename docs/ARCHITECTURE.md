@@ -6,7 +6,7 @@ Status legend: **[built]** exists and is tested · **[planned]** designed, not y
 
 ```
                  ┌──────────────────────────────────────────────┐
-  Browser ──────▶│ apps/web — Next.js (App Router, RSC)         │ [built: shell only]
+  Browser ──────▶│ apps/web — Next.js (App Router, RSC)         │ [built: design system + shell]
                  │  Public pages · Explore · Builder · Research │
                  │  Route handlers: /api/recommendations, ...   │ [planned]
                  └───────────────┬──────────────────────────────┘
@@ -37,7 +37,7 @@ Status legend: **[built]** exists and is tested · **[planned]** designed, not y
 
 | Path | Language | Purpose | Status |
 | --- | --- | --- | --- |
-| `apps/web` | TypeScript | Next.js public site and authenticated app | built (foundation) |
+| `apps/web` | TypeScript | Next.js public site and authenticated app | built (design system + shell) |
 | `packages/contracts` | TypeScript | zod data contracts; exports JSON Schema to `json-schema/` | built |
 | `services/gateway` | Python | FastAPI + official MCP Python SDK gateway | planned (Step 10) |
 | `services/lab` | Python | Stack Lab experiment runner and evaluator | planned (Step 8) |
@@ -95,6 +95,40 @@ Recommendations come from a deterministic pipeline: intent decomposition (LLM,
 validated, with a labeled deterministic fallback), catalog retrieval, hard
 eligibility filters, weighted set-cover composition, and evidence-aware
 ranking. The LLM never invents tools, and unknown measurements stay unknown.
+
+## Frontend structure (`apps/web/src`)
+
+```
+app/                    Routes. Root layout = skip link + SiteHeader + <main id="main"> + SiteFooter
+  dev/components/       Internal component preview (gated, noindex, fictional fixtures only)
+components/
+  ui/                   Primitives (Button, Badge, Card, form controls, Tabs, Dialog/Drawer, Tooltip, Table)
+  layout/ brand/        Shell: header, mobile nav, theme toggle, footer, page header, breadcrumbs, logo
+  catalog/ evidence/    Domain: provider identity, tool/stack cards, evidence and data-class badges
+  data/ states/ code/   Metrics (Metric contract), empty/error/unavailable/loading states, code + copy
+  charts/               ChartFrame + Recharts islands + zero-JS HTML charts
+lib/                    features (availability registry), theme, internal-routes gate, cn
+proxy.ts                Gates /dev/* (404 unless NODE_ENV=development or SI_INTERNAL_ROUTES=1)
+styles/tokens.test.ts   WCAG contrast guard over globals.css tokens
+```
+
+Conventions:
+
+- **Server Components by default.** Client islands: theme toggle, nav links
+  (active state), mobile nav, Radix overlays, copy button, Recharts charts.
+- **Never import runtime code from `@stack-intel/contracts` into client
+  components** (it would ship zod to the browser). Use `import type` there and
+  validate on the server.
+- **Filters and sorting are URL state** (links), so they work without
+  JavaScript and are shareable.
+- **Recharts renders after mount** (`DeferUntilMounted`). It calls
+  `Math.random()` during render, which Next 16 rejects in prerendering. Every
+  chart's data table is server-rendered.
+- **Container queries** (`@container`) for components that live in
+  variable-width contexts (header, chart frames).
+- `tslib` is a direct dependency of `apps/web`. pnpm had marked it "skipped"
+  (it first appears as a dependency of an optional wasm package), which broke
+  Radix Dialog's `use-sidecar` import. The direct dependency keeps it installed.
 
 ## Next.js specifics (v16.5)
 

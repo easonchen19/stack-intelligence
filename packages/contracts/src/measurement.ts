@@ -32,28 +32,21 @@ export const UnknownMetric = z.object({
  * A metric is either measured (with a unit and sample size) or explicitly
  * unknown. Missing data is NEVER represented as zero.
  */
-export const Metric = z
-  .discriminatedUnion("status", [MeasuredMetric, UnknownMetric])
-  .superRefine((metric, ctx) => {
-    if (metric.status !== "measured") return;
-    if (metric.unit === "ratio" && (metric.value < 0 || metric.value > 1)) {
-      ctx.addIssue({ code: "custom", message: "Ratios must be between 0 and 1", path: ["value"] });
-    }
-    if (["ms", "usd", "tokens", "count", "bytes"].includes(metric.unit) && metric.value < 0) {
-      ctx.addIssue({ code: "custom", message: `${metric.unit} cannot be negative`, path: ["value"] });
-    }
-    if (metric.ci95 && !(metric.ci95[0] <= metric.value && metric.value <= metric.ci95[1])) {
-      ctx.addIssue({ code: "custom", message: "Value must lie inside its confidence interval", path: ["ci95"] });
-    }
-  });
+export const Metric = z.discriminatedUnion("status", [MeasuredMetric, UnknownMetric]).superRefine((metric, ctx) => {
+  if (metric.status !== "measured") return;
+  if (metric.unit === "ratio" && (metric.value < 0 || metric.value > 1)) {
+    ctx.addIssue({ code: "custom", message: "Ratios must be between 0 and 1", path: ["value"] });
+  }
+  if (["ms", "usd", "tokens", "count", "bytes"].includes(metric.unit) && metric.value < 0) {
+    ctx.addIssue({ code: "custom", message: `${metric.unit} cannot be negative`, path: ["value"] });
+  }
+  if (metric.ci95 && !(metric.ci95[0] <= metric.value && metric.value <= metric.ci95[1])) {
+    ctx.addIssue({ code: "custom", message: "Value must lie inside its confidence interval", path: ["ci95"] });
+  }
+});
 export type Metric = z.infer<typeof Metric>;
 
-export function measured(
-  value: number,
-  unit: MetricUnit,
-  sampleSize: number,
-  ci95?: [number, number],
-): Metric {
+export function measured(value: number, unit: MetricUnit, sampleSize: number, ci95?: [number, number]): Metric {
   return Metric.parse({ status: "measured", value, unit, sampleSize, ...(ci95 ? { ci95 } : {}) });
 }
 

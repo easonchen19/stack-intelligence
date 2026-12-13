@@ -70,7 +70,11 @@ export const RunRecord = z
       ctx.addIssue({ code: "custom", path: ["exclusionReason"], message: "Excluded runs must state why" });
     }
     if (run.dataClass === "controlled_experiment" && run.origin !== "internal_benchmark") {
-      ctx.addIssue({ code: "custom", path: ["origin"], message: "Controlled experiments originate from internal_benchmark" });
+      ctx.addIssue({
+        code: "custom",
+        path: ["origin"],
+        message: "Controlled experiments originate from internal_benchmark",
+      });
     }
   });
 export type RunRecord = z.infer<typeof RunRecord>;

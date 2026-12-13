@@ -1,0 +1,15 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+for (const theme of ["dark", "light"] as const) {
+  for (const path of ["/", "/dev/components"]) {
+    test(`no WCAG A/AA violations on ${path} (${theme})`, async ({ page }) => {
+      await page.addInitScript((t) => localStorage.setItem("si-theme", t), theme);
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+      const summary = results.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.length} node(s) — ${v.help}`);
+      expect(summary).toEqual([]);
+    });
+  }
+}

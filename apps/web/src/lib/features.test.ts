@@ -20,3 +20,13 @@ describe("feature registry", () => {
     expect(isLive("gateway")).toBe(false);
   });
 });
+
+describe("footer groups", () => {
+  it("contain only live features and omit empty groups", async () => {
+    const { footerGroups } = await import("./features");
+    for (const group of footerGroups()) {
+      expect(group.items.length).toBeGreaterThan(0);
+      for (const item of group.items) expect(item.availability).toBe("live");
+    }
+  });
+});

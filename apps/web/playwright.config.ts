@@ -26,6 +26,7 @@ export default defineConfig({
     command: `pnpm exec next start --port ${PORT} --hostname 127.0.0.1`,
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: !process.env.CI,
+    env: { SI_INTERNAL_ROUTES: "1" },
     timeout: 60_000,
   },
 });

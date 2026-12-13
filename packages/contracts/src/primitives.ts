@@ -15,6 +15,4 @@ export const Slug = z
 
 /** Opaque, prefixed identifier, e.g. `srv_ab12cd34`. */
 export const prefixedId = (prefix: string) =>
-  z
-    .string()
-    .regex(new RegExp(`^${prefix}_[a-z0-9]{8,40}$`), `Expected an id like ${prefix}_xxxxxxxx`);
+  z.string().regex(new RegExp(`^${prefix}_[a-z0-9]{8,40}$`), `Expected an id like ${prefix}_xxxxxxxx`);

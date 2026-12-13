@@ -87,6 +87,8 @@ If a change pushes the product toward one of these, stop and flag it.
 
 ```
 apps/web/              Next.js public site and app (TypeScript)
+  src/components/      Design system: reuse these; don't restyle ad hoc (docs/DESIGN_SYSTEM.md)
+  src/app/dev/         Internal component preview at /dev/components (gated, noindex)
 packages/contracts/    Shared zod contracts and generated JSON Schema
 docs/                  Product, architecture, design system, contracts, release checklist
 services/gateway/      (planned) Python FastAPI MCP gateway
@@ -103,9 +105,16 @@ pnpm lint             # eslint, all packages
 pnpm typecheck        # tsc, all packages
 pnpm test             # vitest unit tests, all packages
 pnpm build            # contracts JSON Schema export + Next.js production build
-pnpm test:e2e         # Playwright (run after pnpm build)
-pnpm check            # lint + typecheck + test + build
+pnpm test:e2e         # Playwright incl. axe a11y scans (run after pnpm build)
+pnpm format           # prettier (CI runs format:check)
+pnpm check            # format:check + lint + typecheck + test + build
 ```
+
+UI work: build with components from `apps/web/src/components`, review them on
+`/dev/components` in both themes, and keep `src/styles/tokens.test.ts` and the
+axe e2e scans green. Data shown in UI must carry its data class
+(`DataClassBadge`) and use `MetricValue` for metrics, so unknown is never shown
+as zero.
 
 ## Definition of done: after every implementation
 

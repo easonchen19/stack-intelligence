@@ -48,7 +48,11 @@ export const StackManifest = z
       }
       seen.add(server.serverId);
       if (new Set(server.selectedTools).size !== server.selectedTools.length) {
-        ctx.addIssue({ code: "custom", path: ["servers", index, "selectedTools"], message: "Duplicate tool selection" });
+        ctx.addIssue({
+          code: "custom",
+          path: ["servers", index, "selectedTools"],
+          message: "Duplicate tool selection",
+        });
       }
     });
     if (containsSecretLikeValue(manifest)) {

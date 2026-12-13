@@ -160,9 +160,7 @@ describe("experiments", () => {
     };
     expect(RunRecord.safeParse(run).success).toBe(false);
     expect(RunRecord.safeParse({ ...run, exclusionReason: "Provider outage" }).success).toBe(true);
-    expect(
-      RunRecord.safeParse({ ...run, exclusionReason: "x", origin: "customer_production" }).success,
-    ).toBe(false);
+    expect(RunRecord.safeParse({ ...run, exclusionReason: "x", origin: "customer_production" }).success).toBe(false);
   });
 
   it("gates publication and ranking on data class and sample size", () => {
@@ -220,7 +218,9 @@ describe("analytics", () => {
     expect(GrowthEvent.safeParse({ ...event, props: { user_email: "a@b.co" } }).success).toBe(false);
     expect(GrowthEvent.safeParse({ ...event, path: "/builder?q=secret" }).success).toBe(false);
     expect(GrowthEvent.safeParse({ ...event, extra: 1 }).success).toBe(false);
-    expect(GrowthEvent.safeParse({ ...event, props: { label: "ghp_abcdefghijklmnopqrstuvwxyz12" } }).success).toBe(false);
+    expect(GrowthEvent.safeParse({ ...event, props: { label: "ghp_abcdefghijklmnopqrstuvwxyz12" } }).success).toBe(
+      false,
+    );
   });
 });
 
