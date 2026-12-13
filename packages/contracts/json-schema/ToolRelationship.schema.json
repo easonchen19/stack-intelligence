@@ -1,0 +1,41 @@
+{
+  "$id": "stack-intelligence/ToolRelationship",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "fromToolId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "toToolId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "alternative",
+        "complementary"
+      ]
+    },
+    "basis": {
+      "type": "string",
+      "enum": [
+        "capability_overlap",
+        "observed_composition",
+        "controlled_experiment"
+      ]
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "fromToolId",
+    "toToolId",
+    "kind",
+    "basis"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/*
+ * Foundation tokens only. The full design system (light theme, component
+ * tokens, motion) is implemented in Step 2 and documented in
+ * docs/DESIGN_SYSTEM.md.
+ */
+:root {
+  --canvas: #0b1014;
+  --canvas-2: #111920;
+  --surface: #141e25;
+  --border: #28343d;
+  --text: #f1f4f2;
+  --text-muted: #9ba9b3;
+  --accent: #a5ed83;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-canvas-2: var(--canvas-2);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--text);
+}

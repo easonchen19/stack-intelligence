@@ -1,0 +1,55 @@
+{
+  "$id": "stack-intelligence/PublisherInquiry",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "email": {
+      "type": "string",
+      "maxLength": 254,
+      "format": "email",
+      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+    },
+    "serverUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "capabilities": {
+      "minItems": 1,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60
+      }
+    },
+    "objective": {
+      "type": "string",
+      "enum": [
+        "independent_evaluation",
+        "capability_intelligence",
+        "adoption_insights",
+        "developer_distribution",
+        "private_evaluation",
+        "other"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  },
+  "required": [
+    "company",
+    "email",
+    "serverUrl",
+    "capabilities",
+    "objective"
+  ],
+  "additionalProperties": false
+}

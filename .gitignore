@@ -1,0 +1,41 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# build output
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# testing
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# env files: never commit real secrets. .env.example files are allowed.
+.env
+.env.*
+!.env.example
+
+# platform
+.vercel
+.DS_Store
+*.pem
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+*.log

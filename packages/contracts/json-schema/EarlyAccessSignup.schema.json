@@ -1,0 +1,45 @@
+{
+  "$id": "stack-intelligence/EarlyAccessSignup",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "maxLength": 254,
+      "format": "email",
+      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "agent_builder",
+        "ai_engineer",
+        "founder",
+        "mcp_publisher",
+        "devrel",
+        "other"
+      ]
+    },
+    "useCase": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "interests": {
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "research_updates",
+          "benchmarks",
+          "gateway_beta"
+        ]
+      }
+    }
+  },
+  "required": [
+    "email",
+    "interests"
+  ],
+  "additionalProperties": false
+}

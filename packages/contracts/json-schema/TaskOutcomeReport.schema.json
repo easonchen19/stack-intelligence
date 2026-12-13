@@ -1,0 +1,82 @@
+{
+  "$id": "stack-intelligence/TaskOutcomeReport",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 200
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "traceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "taskType": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "successful",
+        "partial",
+        "failed",
+        "unknown"
+      ]
+    },
+    "evaluationSource": {
+      "type": "string",
+      "enum": [
+        "customer_reported",
+        "automated_check",
+        "human_review",
+        "llm_evaluator"
+      ]
+    },
+    "qualityScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "evaluatorVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "feedback": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "internal_benchmark",
+        "external_test",
+        "customer_production"
+      ]
+    },
+    "reportedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    }
+  },
+  "required": [
+    "idempotencyKey",
+    "taskId",
+    "traceId",
+    "outcome",
+    "evaluationSource",
+    "origin",
+    "reportedAt"
+  ],
+  "additionalProperties": false
+}
