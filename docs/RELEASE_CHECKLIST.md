@@ -226,3 +226,18 @@ the dark block, so dark mode had been checked against light tokens (fixed, and
 now guarded); invalid `<dl>` nesting in the registry panel (axe); a hard edge
 on the hero haze; orbit labels colliding with dots and the centre tile.
 Screenshots: [`docs/screenshots/design-refresh/`](screenshots/design-refresh/).
+
+### Hero galaxy animation (2026-12-13)
+
+The static orbit was replaced by an animated "galaxy" modelled on OpenRouter's
+hero motion: a canvas plus transformed HTML nodes. See the motion spec in
+DESIGN_SYSTEM.md.
+
+| Check | Result |
+| --- | --- |
+| Unit tests | ✅ 153 (contracts 15, web 138, incl. 6 geometry) |
+| E2E | ✅ 127 passed, 2 skipped (incl. animates, reduced-motion still, aria-hidden) |
+| Standalone e2e | ✅ 58 passed |
+| Frame rate (headless Chromium) | 61 fps, no console errors |
+
+Screenshots: `docs/screenshots/design-refresh/hero-galaxy-{light,dark}.png`.

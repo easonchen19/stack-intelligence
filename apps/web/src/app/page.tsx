@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { EvidenceLegend } from "@/components/evidence/evidence-badge";
 import { Announcement } from "@/components/home/announcement";
 import { BlueprintCard } from "@/components/home/blueprint-card";
-import { CapabilityOrbit } from "@/components/home/capability-orbit";
+import { GalaxyHero } from "@/components/home/galaxy-hero";
 import { FeatureRow, UiPanel } from "@/components/home/feature-row";
 import { HeroStats } from "@/components/home/hero-stats";
 import { IntentForm } from "@/components/home/intent-form";
@@ -58,11 +58,11 @@ export default function Home() {
         Pilot study in preparation: {pilotRuns()} controlled runs across competing web-research stacks.
       </Announcement>
 
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
+      {/* ── Hero: animated galaxy behind (wide) or above (narrow) the copy ── */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden">
-        <div className="container-page grid items-center gap-6 pb-14 pt-4 md:pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 lg:pt-10">
-          <CapabilityOrbit className="-mx-5 h-52 sm:h-72 lg:order-2 lg:mx-0 lg:h-[520px]" />
-          <div id="intent" className="scroll-mt-24 lg:order-1">
+        <GalaxyHero className="h-56 sm:h-72 lg:absolute lg:inset-0 lg:h-auto" />
+        <div className="container-page relative z-10 pb-14 md:pb-20 lg:flex lg:min-h-[720px] lg:items-center lg:py-16">
+          <div id="intent" className="scroll-mt-24 lg:max-w-[560px]">
             <h1 id="hero-title" className="display-1 text-[2.75rem] text-balance sm:text-6xl lg:text-7xl">
               Better agents start with better tools.
             </h1>

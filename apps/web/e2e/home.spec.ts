@@ -145,3 +145,32 @@ test.describe("stack builder (interim)", () => {
     expect((await page.getByTestId("objective").textContent())!.length).toBe(500);
   });
 });
+
+test.describe("hero galaxy", () => {
+  const transformOf = (page: import("@playwright/test").Page) =>
+    page
+      .locator("[data-galaxy-node]")
+      .first()
+      .evaluate((el) => (el as HTMLElement).style.transform);
+
+  test("is decorative and keeps orbiting", async ({ page }) => {
+    await page.goto("/");
+    const galaxy = page.getByTestId("galaxy");
+    await expect(galaxy).toHaveAttribute("aria-hidden", "true");
+    await expect(galaxy).toHaveAttribute("data-ready", "true");
+    const before = await transformOf(page);
+    await page.waitForTimeout(800);
+    expect(await transformOf(page)).not.toBe(before);
+  });
+
+  test.describe("with reduced motion", () => {
+    test.use({ reducedMotion: "reduce" });
+    test("renders a still frame", async ({ page }) => {
+      await page.goto("/");
+      await expect(page.getByTestId("galaxy")).toHaveAttribute("data-ready", "true");
+      const before = await transformOf(page);
+      await page.waitForTimeout(800);
+      expect(await transformOf(page)).toBe(before);
+    });
+  });
+});

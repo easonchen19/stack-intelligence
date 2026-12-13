@@ -44,7 +44,7 @@
 
   --overlay: rgb(6 8 12 / 0.36);
   --shadow-color: 240 10% 20%;
-  --haze: rgb(6 8 12 / 0.06);
+  --haze: rgb(6 8 12 / 0.085);
 
   /* Charts: categorical slots (fixed order), validated on #ffffff */
   --chart-surface: #ffffff;
@@ -99,7 +99,7 @@
 
   --overlay: rgb(0 0 0 / 0.64);
   --shadow-color: 0 0% 0%;
-  --haze: rgb(255 255 255 / 0.05);
+  --haze: rgb(255 255 255 / 0.06);
 
   /* Charts: validated on #10151c */
   --chart-surface: #10151c;
@@ -269,15 +269,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* ── Hero orbit: dashed links flow toward the stack ───────────────────── */
-.si-orbit-link {
-  animation: si-dash 1.6s linear infinite;
-}
-@keyframes si-dash {
-  to {
-    stroke-dashoffset: -18;
   }
 }

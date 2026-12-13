@@ -166,10 +166,37 @@ palette is validated, and every chart is accessible.
 | Pattern | Component | Notes |
 | --- | --- | --- |
 | Announcement bar | `home/announcement.tsx` | One line in an accent-soft tint, linking to a real section |
-| Hero | `page.tsx` + `home/capability-orbit.tsx` + `home/hero-stats.tsx` | Left: headline, sub, intent form, secondary CTA, real stat row with source. Right (a band above the text on phones): decorative capability orbit (`aria-hidden`, no logos, no numbers, deterministic dots) |
+| Hero | `page.tsx` + `home/galaxy-hero.tsx` + `home/galaxy-geometry.ts` + `home/hero-stats.tsx` | Copy on the left over an **animated galaxy** (full-width canvas behind the hero; a band above the copy on phones). Details below the table. |
 | Ecosystem strip | `home/registry-strip.tsx` | Typographic counts per package registry, from the snapshot (no customer logos) |
 | Feature row | `home/feature-row.tsx` (`FeatureRow`, `UiPanel`) | Kicker, H2, body, optional link next to a product-UI panel, alternating sides |
 | Panels | `home/panels.tsx` | Registry breakdown (real), pilot study (design only, "Not measured"), builder preview (our blueprint), gateway policy (labelled placeholders), run anatomy; `PreviewSwitch` is a visual switch with `role="img"`, not a control |
+
+### Hero galaxy (motion spec)
+
+Modelled on the motion of OpenRouter's hero (studied from timed frames), told
+with our own meaning:
+
+- **Orbits:** 14 capability nodes ride 4 tilted rings, with 3 extra decorative
+  rings that sweep past the edges. Rotation is anticlockwise as seen from above
+  (the back drifts right, the front drifts left), with periods of 180–320 s,
+  about 7 px/s.
+- **Depth:** back nodes are smaller and dimmer and pass behind the stack tile;
+  front nodes pass in front.
+- **Bursts:** each node has a seeded "dandelion" of particles and spokes that
+  slowly rotates and breathes.
+- **Story:** violet packets flow from the three selected capabilities (web
+  search, extraction, storage) into the stack, with pings as they leave.
+- **Atmosphere:** horizontal cloud haze (`--haze`) drifts slowly.
+- **Readability:** on wide screens, nodes and particles fade out behind the
+  headline (`textFade`).
+- **Behaviour:** canvas for rings, haze, particles and packets; HTML nodes
+  moved with GPU transforms (crisp icons). It pauses off-screen and in hidden
+  tabs, draws a single still frame under `prefers-reduced-motion`, is
+  theme-aware (re-reads tokens on theme change), caps DPR at 2 and is
+  `aria-hidden`. The stack tile is placed by CSS, so it shows on first paint.
+- **Tests:** geometry is unit-tested (direction, period, depth, fade,
+  determinism). E2E checks that the hero animates, stays still under reduced
+  motion, and is hidden from assistive tech.
 
 ## Accessibility baseline
 
