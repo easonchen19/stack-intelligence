@@ -41,6 +41,7 @@ longer block the public launch.
 | Browser tests (Playwright) | ✅ Built | desktop 1440 / tablet 768 / mobile 360, incl. axe-core WCAG 2.1 AA scans |
 | CI workflow (GitHub Actions) | 🟡 Pushed, result not observed | Runs on push to `main`; status not visible from the dev container (no `gh` auth) |
 | Design system & shell | ✅ Built | Tokens (dark + light), primitives, shell, domain components, charts. See DESIGN_SYSTEM.md |
+| Vercel deployments | ✅ Live (protected) | Every push to `main` deploys; viewable only when logged in to Vercel |
 | Component preview route | ✅ Built | `/dev/components`, gated by `SI_INTERNAL_ROUTES=1` (404 otherwise), noindex |
 | Homepage | 🟡 Placeholder only | Static placeholder inside the real shell; Step 3 |
 | Catalog / Explorer | ❌ Not started | Registry API verified reachable (HTTP 200) on 2026-12-13 |
@@ -62,7 +63,7 @@ longer block the public launch.
 | LLM API key (intent decomposition) | Step 5 (optional; deterministic fallback exists) | Not provided |
 | Vendor API keys (Exa, Tavily, Firecrawl, Brave) | Step 8 | Not provided |
 | Model API keys for Stack Lab | Step 8 | Not provided |
-| Frontend hosting (e.g. Vercel) | Step 7 | Not provisioned |
+| Frontend hosting (Vercel) | Previews now; launch at Step 7 | ✅ Project `stack-intelligence` (team "eason-9892's projects"), Git-linked to `main`, root `apps/web`, Node 22.x. **All `*.vercel.app` deployments require Vercel login** (`all_except_custom_domains`). |
 | Gateway hosting (Railway / Render / Fly.io) | Step 10 | Not provisioned |
 | Domain | Step 7 | Not registered |
 
@@ -79,6 +80,8 @@ longer block the public launch.
 - [ ] SEO: metadata, canonical URLs, OG images, sitemap, robots
 - [ ] Accessibility checks and keyboard testing (automated baseline in place: axe AA + keyboard e2e; full audit pending)
 - [ ] Production frontend build verified, and deployment verified at a public URL
+- [ ] Remove the pre-launch `SI_INTERNAL_ROUTES=1` Vercel env var (production target) so `/dev/*` returns 404 publicly
+- [ ] Decide deployment protection for launch (custom domain public; `*.vercel.app` stays protected)
 
 ### `LIVE_GATEWAY_READY`: ❌ Not passed
 
