@@ -108,7 +108,7 @@ components/
   data/ states/ code/   Metrics (Metric contract), empty/error/unavailable/loading states, code + copy
   charts/               ChartFrame + Recharts islands + zero-JS HTML charts
 lib/                    features (availability registry), theme, internal-routes gate, cn
-proxy.ts                Gates /dev/* (404 unless NODE_ENV=development or SI_INTERNAL_ROUTES=1)
+proxy.ts                Gates /dev/* (404 unless development, Vercel preview, or SI_INTERNAL_ROUTES=1)
 styles/tokens.test.ts   WCAG contrast guard over globals.css tokens
 ```
 

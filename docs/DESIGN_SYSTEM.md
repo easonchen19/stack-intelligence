@@ -163,7 +163,8 @@ palette is validated, and every chart is accessible.
 fictional fixture data (`app/dev/components/fixtures.ts`, data class
 `synthetic_demo`, generic names like "Stack A" and "Example Search Co").
 
-- Available when `NODE_ENV=development` or `SI_INTERNAL_ROUTES=1`. Otherwise
+- Available in development, on Vercel **preview** deployments (`VERCEL_ENV=preview`,
+  login-protected), or with `SI_INTERNAL_ROUTES=1`. Otherwise
   `proxy.ts` rewrites it to the 404 page (verified against a production server).
 - `robots: noindex, nofollow`. Never linked from the product.
 - Fixtures must never be imported by product routes.
