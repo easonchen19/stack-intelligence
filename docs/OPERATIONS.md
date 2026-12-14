@@ -121,8 +121,11 @@ can't be matched to a person.
 The site is built and verified, but it stays private until these are done, in
 this order:
 
-1. **Contact address.** Set `NEXT_PUBLIC_CONTACT_EMAIL` (Production) to a
-   monitored mailbox. The privacy notice and publisher pages show it.
+1. **Contact address and operator.** Set `NEXT_PUBLIC_CONTACT_EMAIL`
+   (Production) to a monitored mailbox. The privacy notice and publisher pages
+   show it. The privacy notice does not yet say who operates the site (a person
+   or a company); privacy law in many places expects that, so the owner decides
+   what to state. Never invent entity details.
 2. **Domain (optional but recommended).** Vercel → Project → **Settings** →
    **Domains** → add the domain and create the DNS records Vercel shows. Vercel
    issues the HTTPS certificate. Then set `NEXT_PUBLIC_SITE_URL` to
@@ -134,7 +137,8 @@ this order:
 5. **Make it public:** Vercel → **Settings** → **Deployment Protection**. Either
    keep protection on `*.vercel.app` and serve the public site on the custom
    domain (the current setting already exempts custom domains), or turn
-   protection off.
+   protection off. Prefer the domain: with protection off, every preview
+   deployment is public too, and previews write to the production database.
 6. **Redeploy** production (robots, sitemap and headers are read at build
    time).
 7. **Smoke test from a logged-out browser:** the five pages in *Checking a
@@ -152,3 +156,6 @@ this order:
 | LLM API key | Optional AI reading of objectives in the builder | Not provided; rules-only mode is used and labelled |
 | Vendor and model API keys, experiment budget | Stack Lab (Step 8) | Not provided |
 | Gateway hosting | Gateway (Step 10) | Not provisioned |
+| Vercel plan | Launch | Hobby. Vercel limits Hobby to non-commercial personal use; a company site belongs on Pro |
+| Neon plan | Launch traffic | Free: 1 GB storage, 100 compute-hours a month. Steady traffic can use the hours up, and the database then pauses until the month resets (catalog, builder and forms stop). Watch usage in Neon |
+| Runtime log retention | Debugging after launch | Hobby keeps runtime logs for about an hour; error monitoring or Pro closes the gap |
