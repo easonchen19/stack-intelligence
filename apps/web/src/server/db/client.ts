@@ -21,7 +21,26 @@ let pool: Pool | undefined;
 let poolUrl: string | undefined;
 
 export function databaseUrl(): string | undefined {
-  return process.env.DATABASE_URL || process.env.POSTGRES_URL || undefined;
+  const url = process.env.DATABASE_URL || process.env.POSTGRES_URL || undefined;
+  return url && withVerifiedTls(url);
+}
+
+/**
+ * pg currently treats sslmode=require/prefer/verify-ca as verify-full (full
+ * certificate and hostname checks) and warns on every cold start that pg v9
+ * will weaken them to libpq semantics. Pin verify-full explicitly: the same
+ * security today, no weakening on upgrade, and no warning in the error logs.
+ */
+export function withVerifiedTls(url: string): string {
+  try {
+    const parsed = new URL(url);
+    const mode = parsed.searchParams.get("sslmode");
+    if (mode !== "require" && mode !== "prefer" && mode !== "verify-ca") return url;
+    parsed.searchParams.set("sslmode", "verify-full");
+    return parsed.toString();
+  } catch {
+    return url;
+  }
 }
 
 export function isDatabaseConfigured(): boolean {
