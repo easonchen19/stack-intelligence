@@ -116,41 +116,50 @@ delete from publisher_inquiries where email = lower('person@example.org');
 Usage events hold no email or address (a daily-rotating hash only), so they
 can't be matched to a person.
 
-## Going live (owner actions)
+## Going live (done 2026-12-14)
 
-The site is built and verified, but it stays private until these are done, in
-this order:
+The site is public at **https://optivio.dev**. What was set, for reference
+and for any future environment:
 
-1. **Contact address and operator.** Set `NEXT_PUBLIC_CONTACT_EMAIL`
-   (Production) to a monitored mailbox. The privacy notice and publisher pages
-   show it. The privacy notice does not yet say who operates the site (a person
-   or a company); privacy law in many places expects that, so the owner decides
-   what to state. Never invent entity details.
-2. **Domain: `optivio.dev`** (registered at Vercel, DNS on Vercel). Vercel →
-   Project → **Settings** → **Domains** → add `optivio.dev` (and `www` as a
-   redirect). No external DNS step; Vercel issues the HTTPS certificate. Then set `NEXT_PUBLIC_SITE_URL` to
-   `https://<domain>` (Production) so canonical URLs, the sitemap and share
-   links use it.
-3. **Remove `SI_INTERNAL_ROUTES`** from Production and Preview, so `/dev/*`
-   returns 404.
-4. **Allow indexing:** set `SI_ALLOW_INDEXING=1` (Production only).
-5. **Make it public:** Vercel → **Settings** → **Deployment Protection**. Either
-   keep protection on `*.vercel.app` and serve the public site on the custom
-   domain (the current setting already exempts custom domains), or turn
-   protection off. Prefer the domain: with protection off, every preview
-   deployment is public too, and previews write to the production database.
-6. **Redeploy** production (robots, sitemap and headers are read at build
-   time).
-7. **Smoke test from a logged-out browser:** the five pages in *Checking a
-   deploy*, plus one early-access signup and one publisher inquiry (then delete
-   them with the SQL above), `robots.txt` and `sitemap.xml`.
+| Setting | Value | Where |
+|---|---|---|
+| Domain | `optivio.dev`; `www.optivio.dev` redirects to it (308) | Vercel → Project → Domains (DNS on Vercel) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | `eason@jaguarai.ai` (owner-approved) | Production + Preview |
+| Operator line | "Optivio is operated by Jaguar AI" (`site.operator` in `src/lib/site.ts`) | privacy notice and footer |
+| `NEXT_PUBLIC_SITE_URL` | `https://optivio.dev` | Production |
+| `SI_ALLOW_INDEXING` | `1` | Production |
+| `SI_INTERNAL_ROUTES` | `0` (no delete tool was available; the gate opens only on `1`) | Production + Preview |
+| Deployment protection | unchanged: `*.vercel.app` needs a Vercel login, the custom domain is public | Vercel → Deployment Protection |
+
+`NEXT_PUBLIC_*` values, robots and the sitemap are fixed at build time:
+redeploy after changing them. Preview deployments still open `/dev/*`
+(`VERCEL_ENV=preview`), behind Vercel login.
+
+Still to do by hand: submit one early-access signup and one publisher inquiry
+from a logged-out browser on optivio.dev, then delete them with the SQL above.
+
+### Request bursts and the database
+
+A new public domain gets scanned within minutes. On launch day a scanner sent
+~200 requests to `/explore` in two minutes and ran the Neon Free compute out
+of memory (see the release checklist log). Defences now in place:
+
+- Parallel query is off for the app role (migration `0005`).
+- Identical public catalog queries share one in-flight call and are reused for
+  60 s per server instance (`CATALOG_QUERY_CACHE_MS`; `src/server/db/catalog-query.ts`).
+  Catalog changes therefore show up within a minute of a sync.
+- Each server instance opens at most 3 connections (`DATABASE_POOL_MAX`).
+
+If bursts still cause errors: raise the Neon compute size (minimum CU) in the
+Neon console, or add a Vercel Firewall rate-limit rule for `/explore` (both
+can cost money; owner decision).
 
 ## Setup checklist: services you own
 
 | Service | Needed for | Status |
 | --- | --- | --- |
 | Contact mailbox | Launch (privacy notice) | Not provided |
-| Domain | Launch | ✅ `optivio.dev`, registered at Vercel (DNS on Vercel); not yet attached to the project |
+| Domain | Launch | ✅ `optivio.dev`, registered at Vercel (DNS on Vercel); attached, `www` redirects to it |
 | Email sending (e.g. Resend, Postmark) | Signup confirmations, research updates | Not chosen; forms confirm on screen only |
 | Error monitoring (e.g. Sentry) | Alerts on runtime errors | Not set up; use Vercel logs |
 | LLM API key | Optional AI reading of objectives in the builder | Not provided; rules-only mode is used and labelled |

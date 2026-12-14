@@ -1,6 +1,6 @@
 # Release Checklist and Implementation Status
 
-Last updated: 2026-12-14 (rebrand to Optivio; Step 7: QA, security, performance, launch preparation).
+Last updated: 2026-12-14 (public launch on optivio.dev; burst fix for the catalog database).
 
 ## Build plan
 
@@ -16,7 +16,7 @@ a live gateway.
 | 4 | 03 | Real catalog ingestion (Official MCP Registry) + MCP/tool explorer; Postgres | 01 | ✅ Done: live in production with the full registry |
 | 5 | 06 | Stack Builder: deterministic, catalog-grounded recommendations | 01 | ✅ Done: live in production |
 | 6 | 09 + 05 (public shell) | Research center, methodology, publishers, early access, analytics, SEO, benchmark pages in "research in progress" state | 01 | ✅ Done |
-| 7 | 10 + 11 (public scope) | QA, security review, `PUBLIC_RESEARCH_READY` gate, deploy | 01 | ✅ Done: verified; go-live waits on owner actions ([QA_REPORT.md](QA_REPORT.md)) |
+| 7 | 10 + 11 (public scope) | QA, security review, `PUBLIC_RESEARCH_READY` gate, deploy | 01 | ✅ Done: **public at https://optivio.dev since 2026-12-14** ([QA_REPORT.md](QA_REPORT.md)) |
 | 8 | 04 | Stack Lab v0.1 (Python): needs model and vendor API keys, budget approval | 02 | Planned |
 | 9 | 05 | Benchmark platform on real Stack Lab results | 02 | Planned |
 | 10 | 07 | MCP gateway (Python) + integration flow, private beta | 03 | Planned |
@@ -59,7 +59,7 @@ longer block the public launch.
 | Forms (early access, research updates, publisher inquiry) | ✅ Built | Server actions; contract validation with field errors that keep the input; a honeypot; rate limits (5 signups and 3 inquiries per hour per client); stored in Postgres (migration 0004). Repeat signups merge interests. URLs are stored, never fetched. **No emails are sent** (no email service) |
 | Funnel analytics | ✅ Built | First-party `/api/events`: same-origin, no cookies, DNT/GPC honoured, daily-rotating salted id, paths only, 2 KB limit, 120/min. Events: `research_viewed`, `intent_submitted`, `recommendation_generated`, `stack_customized`, `signup_submitted`, `publisher_inquiry_submitted` (`benchmark_compared` waits for real comparisons). Weekly funnel view `growth_funnel_weekly`. No dashboard yet: query the view |
 | Docs | ✅ Built | `/docs`: public API (beta) reference for recommendations, capabilities and stacks; manifest JSON Schema at `/schemas/stack-manifest.json` |
-| Privacy notice | ✅ Built | `/privacy` describes what the code does: forms, saved stacks, analytics, local storage, processors, retention, choices. **The contact address is a launch blocker** (see gate) |
+| Privacy notice | ✅ Built | `/privacy` describes what the code does: forms, saved stacks, analytics, local storage, processors, retention, choices. Names the operator ("Optivio is operated by Jaguar AI") and the contact address |
 | Security headers | ✅ Built | CSP, nosniff, referrer policy, frame denial, COOP, permissions policy on every route (`src/lib/security-headers.ts`); HSTS from Vercel. `script-src` keeps `'unsafe-inline'` (streamed inline scripts) |
 | Operations endpoints | ✅ Built | `GET /api/health` (database + last catalog sync). Daily Vercel cron `GET /api/cron/maintenance` (07:23 UTC, `CRON_SECRET`): retention pruning + incremental catalog sync under the build's advisory lock. See OPERATIONS.md |
 | Environment documentation | ✅ Built | `apps/web/.env.example` lists every variable, defaults and how to generate secrets |
@@ -77,7 +77,7 @@ longer block the public launch.
 | Network access to `mcp.exa.ai` | Live tool discovery | ✅ Allowed in the `stack-intelligence` dev environment |
 | Persistence for signups and inquiries | Step 6 | ✅ Neon (same database): tables `signups`, `publisher_inquiries`, `growth_events` |
 | Email service (confirmations, research updates) | After launch | Not chosen. Forms confirm on screen only; nobody is emailed automatically |
-| Public contact address (`NEXT_PUBLIC_CONTACT_EMAIL`) | Step 7 (launch blocker) | **Not provided.** Shown on the privacy notice; until set, the notice says it will be published before launch |
+| Public contact address (`NEXT_PUBLIC_CONTACT_EMAIL`) | Step 7 | ✅ `eason@jaguarai.ai` (owner-approved), shown on the privacy notice |
 | `SI_ALLOW_INDEXING=1` (production only) | Launch | Not set (intentional until go-live) |
 | LLM API key (intent decomposition) | Step 5 (optional; rule-based reader is the default) | Not provided. Implemented and tested with a mocked client; enable with `SI_INTENT_LLM=anthropic` + `ANTHROPIC_API_KEY` (server-side fallbacks on refusal enabled) |
 | `SI_HASH_SALT` (Vercel, sensitive) | Step 5 rate limits | ✅ Set for production and preview (random, never displayed); hashes client addresses for rate limiting. Since Step 7, deployments without it refuse writes |
@@ -86,7 +86,7 @@ longer block the public launch.
 | Model API keys for Stack Lab | Step 8 | Not provided |
 | Frontend hosting (Vercel) | Previews now; launch at Step 7 | ✅ Project `stack-intelligence` (team "eason-9892's projects"), Git-linked to `main`, root `apps/web`, Node 22.x. **All `*.vercel.app` deployments require Vercel login** (`all_except_custom_domains`). |
 | Gateway hosting (Railway / Render / Fly.io) | Step 10 | Not provisioned |
-| Domain | Launch | ✅ `optivio.dev` bought by the owner at Vercel (DNS on Vercel). Not attached yet: attaching makes the site public on it (protection exempts custom domains). Steps in OPERATIONS.md |
+| Domain | Launch | ✅ `optivio.dev` (Vercel DNS), attached; `www` redirects to it |
 | Error monitoring (e.g. Sentry) | After launch | Not set up; Vercel logs only |
 
 ## Research findings to carry forward
@@ -143,10 +143,10 @@ longer block the public launch.
 
 ## Release gates
 
-### `PUBLIC_RESEARCH_READY`: 🟡 Go, pending owner actions
+### `PUBLIC_RESEARCH_READY`: ✅ Passed: launched 2026-12-14 on https://optivio.dev
 
 Everything the code controls passed in Step 7 ([QA_REPORT.md](QA_REPORT.md)). The
-unchecked items below are owner decisions or need a logged-out browser.
+one open item needs a logged-out browser (the owner).
 
 - [x] Public routes implemented and responsive (Step 7: 22 routes × 5 widths, no overflow, CLS ≤ 0.054)
 - [x] Real, source-attributed catalog data (no fabricated records; Step 7 data-integrity audit)
@@ -155,13 +155,13 @@ unchecked items below are owner decisions or need a logged-out browser.
 - [ ] Early-access and publisher forms persist to a real destination (Step 6: verified against Postgres in the browser and standalone tests; **a submission on the production deployment still needs checking**. My fetch tool can't post forms)
 - [x] Security review (Step 7: headers added, fail-closed salt, cron auth, retention job, no CORS, no secrets in the repo, `pnpm audit` clean)
 - [x] SEO: metadata, canonical URLs, OG images, sitemap, robots (Step 6; indexing stays off until `SI_ALLOW_INDEXING=1` is set at launch)
-- [ ] Public contact address provided by the owner and set as `NEXT_PUBLIC_CONTACT_EMAIL` (privacy notice, publisher page)
+- [x] Public contact address provided by the owner and set as `NEXT_PUBLIC_CONTACT_EMAIL`; operator named on the privacy notice and footer
 - [x] Scheduled cleanup so retention holds without traffic (Step 7: daily job prunes usage events > 395 days, rate limits > 1 day, publisher inquiries > 24 months)
 - [x] Accessibility checks and keyboard testing (Step 7: 88 axe scans, 0 violations; Lighthouse a11y 100 on six key pages; keyboard e2e)
 - [x] Production frontend build verified (Step 7 deploy, browser-checked behind Vercel login)
-- [ ] Deployment verified at a public URL from a logged-out browser (after protection is lifted)
-- [ ] Remove the pre-launch `SI_INTERNAL_ROUTES=1` Vercel env var (production target) so `/dev/*` returns 404 publicly
-- [ ] Decide deployment protection for launch (custom domain public; `*.vercel.app` stays protected)
+- [x] Deployment verified at the public URL (optivio.dev: pages, robots, sitemap, health, `/dev` 404, `www` redirect; checked through Vercel's fetch, which carries a share token, since this container can't reach the domain directly)
+- [x] `SI_INTERNAL_ROUTES` set to `0` in Production and Preview; `/dev/components` returns 404 on optivio.dev
+- [x] Deployment protection: custom domain public, `*.vercel.app` stays behind Vercel login
 - [x] Scheduled catalog refresh between deploys (Step 7: daily cron, `CRON_SECRET` set)
 - [x] Confirmed: preview deployments use the **production** database (same `DATABASE_URL`). Preview builds never write; a form submitted on a preview would. Only `main` is deployed; fix before using branches (OPERATIONS.md)
 
@@ -505,6 +505,51 @@ Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
   `@stack-intel/*` package names, the `SI_*` environment variables, and applied
   migration `0001` (its checksum must not change).
 - The logo mark (three stacked bars) is unchanged and still fits the product.
-- `optivio.dev` is not attached to the project yet: attaching it makes the site
-  public there, so it waits for the go-live steps in OPERATIONS.md.
+- `optivio.dev` was attached afterwards (see the launch entry below).
 
+
+### Public launch on optivio.dev (2026-12-14)
+
+- Owner decisions: contact `eason@jaguarai.ai`; operator line "Optivio is
+  operated by Jaguar AI" (privacy notice section "Who runs this site" and the
+  footer, from `site.operator`). Commit `9ef2ef1`, with a browser test.
+- Vercel settings: `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_SITE_URL=https://optivio.dev`,
+  `SI_ALLOW_INDEXING=1`, `SI_INTERNAL_ROUTES=0`; `www.optivio.dev` added as a
+  308 redirect. `optivio.dev` itself had been attached at about 18:17 UTC,
+  during the purchase, so it was public from then on the previous build
+  (indexing still off).
+- Verified on optivio.dev (deploy `dpl_G3vBwYiadbK6TJpnLh7wKxkmWi7T`, `9ef2ef1`):
+  `/`, `/privacy` (operator, `mailto:eason@jaguarai.ai`, canonical
+  `https://optivio.dev/privacy`), `/explore?q=github`, `/builder?example=company-intelligence`
+  (noindex, as intended), the registry report: all 200, no `digest` markers,
+  no error screens, old name absent. `robots.txt` allows crawling except
+  `/api/ /dev/ /stacks/ /builder` and points at `https://optivio.dev/sitemap.xml`;
+  the sitemap lists 37 optivio.dev URLs; `/api/health` ok; `/dev/components` 404;
+  `www.optivio.dev/research` → 308 → `optivio.dev/research`.
+
+### Incident: scanner burst exhausted the database (2026-12-14)
+
+- **What happened.** At 18:27 UTC, about ten minutes after the domain went
+  public, a single client sent ~200 requests to `/explore` (with variants such
+  as `/explore%5C`) within two minutes. Runtime log: 21 error groups in 3 s,
+  "out of memory" (HashBatchContext, MemoizeHashTable), "could not resize
+  shared memory segment … No space left on device", "lost connection to
+  parallel worker", plus one on `/stacks` and one on a server page. Affected
+  requests rendered the catalog error state; nothing crashed.
+- **Cause.** Each `/explore` render runs up to five catalog queries at once;
+  Postgres gave them parallel workers (extra processes with their own memory
+  and dynamic shared memory), multiplied across server instances, on the
+  smallest Neon compute.
+- **Fix (`894ac1a`).** Migration `0005` turns parallel query off for the app
+  role; `catalogQuery` shares identical in-flight catalog queries and reuses
+  results for 60 s per instance (failures never cached, rows deep-frozen);
+  default pool 5 → 3.
+- **Measured locally** (full catalog, 91,868 servers): default list query
+  1,243 ms with parallel workers vs 197 ms without (cold). Replaying 200
+  concurrent `/explore` requests against a production build: before, 114
+  error pages (pool-wait timeouts; the database itself stayed at 3 active
+  queries); after, 0 errors, 9.4 s → 4.9 s for the whole burst.
+- **Not reproducible here:** the Neon memory limit itself (local Postgres has
+  more memory). Production is watched through the runtime error log.
+- Tests: unit 15 + 294 (8 new for the cache), browser 400 passed / 8 skipped,
+  deployment-shaped 205 passed / 3 skipped; lint, typecheck, format, build clean.
