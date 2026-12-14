@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { PublisherForm } from "@/components/forms/publisher-form";
 import { PageHeader } from "@/components/layout/page-header";
 import { CAPABILITIES } from "@/catalog/taxonomy";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Publisher inquiry",
-  description:
-    "Tell Stack Intelligence about your MCP server and what you'd like to explore: evaluation, feedback or collaboration.",
+  description: `Tell ${site.name} about your MCP server and what you'd like to explore: evaluation, feedback or collaboration.`,
   alternates: { canonical: "/publishers/submit" },
 };
 

@@ -3,12 +3,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Notice } from "@/components/states/states";
-import { contactEmail } from "@/lib/site";
+import { contactEmail, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description:
-    "What Stack Intelligence collects, why, where it is stored, how long we keep it and how to ask us to delete it.",
+  description: `What ${site.name} collects, why, where it is stored, how long we keep it and how to ask us to delete it.`,
   alternates: { canonical: "/privacy" },
 };
 

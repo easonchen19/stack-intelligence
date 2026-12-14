@@ -156,7 +156,7 @@ export async function discoverTools(
   guard: GuardOptions,
 ): Promise<DiscoveryResult> {
   const client = new Client(
-    { name: "stack-intelligence-catalog", version: "0.1.0" },
+    { name: "optivio-catalog", version: "0.1.0" },
     { versionNegotiation: { mode: "auto" }, listMaxPages: 10 },
   );
   const transport = new StreamableHTTPClientTransport(new URL(endpoint.url), {

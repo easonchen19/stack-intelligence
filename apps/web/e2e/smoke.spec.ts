@@ -8,7 +8,7 @@ test("home renders without errors or horizontal overflow", async ({ page }) => {
   });
 
   await page.goto("/");
-  await expect(page).toHaveTitle(/Stack Intelligence/);
+  await expect(page).toHaveTitle(/Optivio/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Better agents start with better tools.");
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

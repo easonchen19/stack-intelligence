@@ -68,7 +68,7 @@ export function getPool(): Pool {
     connectionTimeoutMillis: 8_000,
     // Bound every statement; public pages must never hang on the database.
     statement_timeout: Number(process.env.DATABASE_STATEMENT_TIMEOUT_MS ?? 10_000),
-    application_name: "stack-intelligence-web",
+    application_name: "optivio-web",
   });
   poolUrl = url;
   if (process.env.VERCEL) {

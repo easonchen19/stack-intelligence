@@ -5,12 +5,11 @@ import { CodeBlock } from "@/components/code/code-block";
 import { StatusTag } from "@/components/home/status-tag";
 import { PageHeader } from "@/components/layout/page-header";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
-import { siteUrl } from "@/lib/site";
+import { site, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Documentation",
-  description:
-    "Developer documentation for the Stack Intelligence public API (beta): recommendations, capabilities, saved stacks and the stack manifest format.",
+  description: `Developer documentation for the ${site.name} public API (beta): recommendations, capabilities, saved stacks and the stack manifest format.`,
   alternates: { canonical: "/docs" },
 };
 

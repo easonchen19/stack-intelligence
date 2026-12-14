@@ -5,7 +5,7 @@ import { z } from "zod";
 export function GET() {
   const schema = z.toJSONSchema(StackManifest, { target: "draft-2020-12", unrepresentable: "any" });
   return Response.json(
-    { $id: "stack-intelligence/StackManifest", ...schema },
+    { $id: "optivio/StackManifest", ...schema },
     { headers: { "cache-control": "public, max-age=3600" } },
   );
 }

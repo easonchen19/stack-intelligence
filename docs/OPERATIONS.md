@@ -1,6 +1,6 @@
 # Operations
 
-How to run, deploy, check, roll back and launch Stack Intelligence (Release 01,
+How to run, deploy, check, roll back and launch Optivio (Release 01,
 the public research site). Nothing here creates paid resources.
 
 ## Environments
@@ -126,9 +126,9 @@ this order:
    show it. The privacy notice does not yet say who operates the site (a person
    or a company); privacy law in many places expects that, so the owner decides
    what to state. Never invent entity details.
-2. **Domain (optional but recommended).** Vercel → Project → **Settings** →
-   **Domains** → add the domain and create the DNS records Vercel shows. Vercel
-   issues the HTTPS certificate. Then set `NEXT_PUBLIC_SITE_URL` to
+2. **Domain: `optivio.dev`** (registered at Vercel, DNS on Vercel). Vercel →
+   Project → **Settings** → **Domains** → add `optivio.dev` (and `www` as a
+   redirect). No external DNS step; Vercel issues the HTTPS certificate. Then set `NEXT_PUBLIC_SITE_URL` to
    `https://<domain>` (Production) so canonical URLs, the sitemap and share
    links use it.
 3. **Remove `SI_INTERNAL_ROUTES`** from Production and Preview, so `/dev/*`
@@ -150,7 +150,7 @@ this order:
 | Service | Needed for | Status |
 | --- | --- | --- |
 | Contact mailbox | Launch (privacy notice) | Not provided |
-| Domain | Launch (recommended) | Not registered |
+| Domain | Launch | ✅ `optivio.dev`, registered at Vercel (DNS on Vercel); not yet attached to the project |
 | Email sending (e.g. Resend, Postmark) | Signup confirmations, research updates | Not chosen; forms confirm on screen only |
 | Error monitoring (e.g. Sentry) | Alerts on runtime errors | Not set up; use Vercel logs |
 | LLM API key | Optional AI reading of objectives in the builder | Not provided; rules-only mode is used and labelled |

@@ -1,5 +1,5 @@
 {
-  "$id": "stack-intelligence/Capability",
+  "$id": "optivio/Capability",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {

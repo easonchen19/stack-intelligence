@@ -1,4 +1,4 @@
-# AGENTS.md — Stack Intelligence
+# AGENTS.md — Optivio
 
 Persistent instructions for every coding agent working in this repository
 (Claude Code, Cursor, Codex, and others). Read this file, then the relevant
@@ -6,8 +6,8 @@ documents in `docs/`, before changing anything.
 
 ## The business in one paragraph
 
-Stack Intelligence is an **independent intelligence and execution platform for
-AI agent tools**. We help AI agents select, compose, and execute the right
+Optivio (optivio.dev; working name "Stack Intelligence") is an **independent
+intelligence and execution platform for AI agent tools**. We help AI agents select, compose, and execute the right
 external capabilities. Our internal research agents (Stack Lab) run real tasks
 against competing MCP tools and stacks, we measure the results, and we publish
 independent research. External agent builders bring their own models and
@@ -57,6 +57,10 @@ If a change pushes the product toward one of these, stop and flag it.
 
 ## Engineering rules
 
+- **Brand name comes from `site.name`** (`apps/web/src/lib/site.ts`). Don't
+  hard-code "Optivio" in UI copy or metadata, so a rename stays a one-line
+  change. Internal identifiers (repo, Vercel project, `@stack-intel/*` packages,
+  applied migrations) keep the old working name on purpose.
 - Inspect the existing code before changing it. Preserve working components and
   research artifacts. Do not rewrite working infrastructure without cause.
 - **Shared, typed, runtime-validated interfaces.** `packages/contracts` (zod)

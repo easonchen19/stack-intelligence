@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
+import { site } from "@/lib/site";
 import { signupAction } from "@/server/growth/actions";
 import { IDLE, type FormState } from "@/server/growth/form-state";
 import { FormFeedback, Honeypot, PrivacyNote } from "./form-feedback";
@@ -154,8 +155,7 @@ export function SignupForm({
         </>
       )}
       <PrivacyNote>
-        We use your email only to write to you about Stack Intelligence, and you can ask us to delete it at any time.
-        See our{" "}
+        We use your email only to write to you about {site.name}, and you can ask us to delete it at any time. See our{" "}
         <Link href="/privacy" className="underline underline-offset-2 hover:text-text">
           privacy notice
         </Link>

@@ -122,7 +122,7 @@ export default function ComponentPreviewPage({ searchParams }: PageProps<"/dev/c
       <PageHeader
         eyebrow="Internal · visual QA"
         title="Component preview"
-        description="Every Stack Intelligence component in one place, for design and accessibility review in both themes. This page is not linked from the product and is not indexed."
+        description="Every Optivio component in one place, for design and accessibility review in both themes. This page is not linked from the product and is not indexed."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Internal" }, { label: "Component preview" }]}
       />
       <div className="container-page grid gap-10 py-10 lg:grid-cols-[12rem_minmax(0,1fr)]">

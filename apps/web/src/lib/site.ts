@@ -1,7 +1,7 @@
-/** Static site identity. "Stack Intelligence" is a working brand name. */
+/** Static site identity. Brand: Optivio (optivio.dev); "Stack Intelligence" was the working name. */
 export const site = {
-  name: "Stack Intelligence",
-  shortName: "Stack Intelligence",
+  name: "Optivio",
+  shortName: "Optivio",
   tagline: "Independent intelligence for AI agents",
   description:
     "Discover, compare, and compose AI tool stacks using real execution evidence. Connect the right capabilities through one interface.",

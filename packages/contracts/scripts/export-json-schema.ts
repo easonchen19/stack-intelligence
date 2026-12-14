@@ -40,7 +40,7 @@ const stale: string[] = [];
 mkdirSync(outDir, { recursive: true });
 for (const [name, schema] of Object.entries(EXPORTED)) {
   const json = z.toJSONSchema(schema, { target: "draft-2020-12", unrepresentable: "any" });
-  const body = `${JSON.stringify({ $id: `stack-intelligence/${name}`, ...json }, null, 2)}\n`;
+  const body = `${JSON.stringify({ $id: `optivio/${name}`, ...json }, null, 2)}\n`;
   const file = join(outDir, `${name}.schema.json`);
   if (check) {
     if (!existsSync(file) || readFileSync(file, "utf8") !== body) stale.push(name);

@@ -2,6 +2,7 @@ import type { DataClass } from "@stack-intel/contracts";
 import { formatDate, formatInt } from "@/lib/format";
 import { pct, share } from "./registry-report-schema";
 import { registryData } from "./registry-report";
+import { site } from "@/lib/site";
 
 /**
  * Published research. Only real, reproducible work belongs here: every entry
@@ -38,7 +39,7 @@ export const PUBLICATIONS: readonly Publication[] = [
       `offered (hosted or local, transports, package ecosystems), who publishes them, how brand names relate to provenance, ` +
       `where hosted servers run and how quickly entries change. The analysis uses registry metadata only: it reports what ` +
       `publishers declare, not whether their servers work.`,
-    author: "Stack Intelligence Research",
+    author: `${site.name} Research`,
     publishedAt: "2026-12-14T12:00:00.000Z",
     updatedAt: "2026-12-14T12:00:00.000Z",
     category: "Ecosystem analysis",

@@ -8,7 +8,7 @@ import { REGISTRY_ORIGIN, RegistryPage } from "../../catalog/registry";
  *   429/5xx and network errors, a per-request timeout, and no redirects.
  */
 
-export const USER_AGENT = "StackIntelligenceCatalog/0.1";
+export const USER_AGENT = "OptivioCatalog/0.1";
 const PAGE_LIMIT = 100;
 
 export interface ListOptions {

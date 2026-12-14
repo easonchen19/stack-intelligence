@@ -27,6 +27,7 @@ import { formatDate } from "@/lib/format";
 import { getServer } from "@/server/catalog/queries";
 import type { ServerDetail } from "@/server/catalog/types";
 import { isDatabaseConfigured } from "@/server/db/client";
+import { site } from "@/lib/site";
 
 function nameFrom(segments: string[]): string | null {
   const name = segments.map((s) => decodeURIComponent(s)).join("/");
@@ -205,11 +206,7 @@ function CapabilitiesSection({ server }: { server: ServerDetail }) {
                 {getCapability(c.capability)?.name ?? c.capability}
               </Link>
               <span className="text-xs text-text-subtle">
-                {c.method === "curated" ? (
-                  "Reviewed by Stack Intelligence"
-                ) : (
-                  <>Keyword match: &ldquo;{c.evidence}&rdquo;</>
-                )}
+                {c.method === "curated" ? `Reviewed by ${site.name}` : <>Keyword match: &ldquo;{c.evidence}&rdquo;</>}
               </span>
             </li>
           ))}

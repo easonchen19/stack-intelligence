@@ -1,9 +1,10 @@
-# Stack Intelligence
+# Optivio
 
 Independent intelligence and execution platform for AI agent tools.
 **Compare → Compose → Connect.**
 
-> "Stack Intelligence" is a working brand name.
+> Brand: **Optivio** ([optivio.dev](https://optivio.dev)). "Stack Intelligence" was the
+> working name; the repository, Vercel project and package names keep it.
 
 ## Quick start
 

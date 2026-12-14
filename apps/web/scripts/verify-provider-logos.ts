@@ -16,7 +16,7 @@ const OFFICIAL = "io.modelcontextprotocol.registry/official";
 
 async function check(server: string) {
   const res = await fetch(registryVersionUrl(server, "latest"), {
-    headers: { "user-agent": "StackIntelligenceCatalog/0.1", accept: "application/json" },
+    headers: { "user-agent": "OptivioCatalog/0.1", accept: "application/json" },
     redirect: "error",
     signal: AbortSignal.timeout(20_000),
   });

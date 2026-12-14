@@ -1,6 +1,6 @@
 # Product
 
-> Working brand: **Stack Intelligence**. Promise: *Every agent deserves the right tools.*
+> Brand: **Optivio** (optivio.dev; working name was Stack Intelligence). Promise: *Every agent deserves the right tools.*
 > Independent intelligence. Evidence-backed stacks. Seamless execution.
 
 ## Mission
@@ -69,9 +69,9 @@ workspace actions appear only once that functionality is live.
 
 | Release | Name | Contents | Goal |
 | --- | --- | --- | --- |
-| 01 | **Stack Intelligence Research** | Public catalog, tool explorer, research reports, methodology, capability-based recommendations, publisher collaboration, early access | Establish credibility and acquire qualified builders |
-| 02 | **Stack Intelligence Benchmarks** | Live experimental evidence, comparative performance, task-specific rankings, benchmark-backed recommendations | Influence real tool-selection decisions |
-| 03 | **Stack Intelligence Gateway** | Customized virtual MCP servers, authenticated execution, client integrations, outcome analytics | Convert intelligence into recurring infrastructure usage |
+| 01 | **Optivio Research** | Public catalog, tool explorer, research reports, methodology, capability-based recommendations, publisher collaboration, early access | Establish credibility and acquire qualified builders |
+| 02 | **Optivio Benchmarks** | Live experimental evidence, comparative performance, task-specific rankings, benchmark-backed recommendations | Influence real tool-selection decisions |
+| 03 | **Optivio Gateway** | Customized virtual MCP servers, authenticated execution, client integrations, outcome analytics | Convert intelligence into recurring infrastructure usage |
 
 ### Launch scope matrix
 

@@ -1,6 +1,6 @@
 # Release Checklist and Implementation Status
 
-Last updated: 2026-12-14 (Step 7: QA, security, performance, launch preparation).
+Last updated: 2026-12-14 (rebrand to Optivio; Step 7: QA, security, performance, launch preparation).
 
 ## Build plan
 
@@ -86,7 +86,7 @@ longer block the public launch.
 | Model API keys for Stack Lab | Step 8 | Not provided |
 | Frontend hosting (Vercel) | Previews now; launch at Step 7 | ✅ Project `stack-intelligence` (team "eason-9892's projects"), Git-linked to `main`, root `apps/web`, Node 22.x. **All `*.vercel.app` deployments require Vercel login** (`all_except_custom_domains`). |
 | Gateway hosting (Railway / Render / Fly.io) | Step 10 | Not provisioned |
-| Domain | Launch (recommended) | Not registered. Steps in OPERATIONS.md |
+| Domain | Launch | ✅ `optivio.dev` bought by the owner at Vercel (DNS on Vercel). Not attached yet: attaching makes the site public on it (protection exempts custom domains). Steps in OPERATIONS.md |
 | Error monitoring (e.g. Sentry) | After launch | Not set up; Vercel logs only |
 
 ## Research findings to carry forward
@@ -490,4 +490,21 @@ Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
   runtime errors and warnings for the deployment: none. Not checked from here:
   logged-out access (blocked by Vercel login until go-live) and a real form
   submission in production (the fetch tool is GET-only).
+
+### Rebrand: Stack Intelligence → Optivio (2026-12-14)
+
+- The owner bought `optivio.dev` (at Vercel, DNS on Vercel) and chose **Optivio**
+  as the product name.
+- Every visitor-facing mention now comes from `site.name`: page titles and
+  descriptions, the header wordmark and its label, the footer, share images,
+  the privacy note on the signup form, the report author ("Optivio Research"),
+  the "Reviewed by" label and the JSON Schema ids (`optivio/...`). Names sent to
+  other services changed too: registry user agent `OptivioCatalog/0.1`, MCP
+  client name `optivio-catalog`, database `application_name` `optivio-web`.
+- Kept on purpose: the repository, Vercel project and `*.vercel.app` URLs, the
+  `@stack-intel/*` package names, the `SI_*` environment variables, and applied
+  migration `0001` (its checksum must not change).
+- The logo mark (three stacked bars) is unchanged and still fits the product.
+- `optivio.dev` is not attached to the project yet: attaching it makes the site
+  public there, so it waits for the go-live steps in OPERATIONS.md.
 

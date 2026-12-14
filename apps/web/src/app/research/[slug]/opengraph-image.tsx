@@ -36,7 +36,7 @@ export default async function ResearchOgImage({ params }: { params: Promise<{ sl
           <div style={{ width: 25, height: 7, borderRadius: 3, background: "#6A3CF0", opacity: 0.72 }} />
           <div style={{ width: 15, height: 7, borderRadius: 3, background: "#6A3CF0", opacity: 0.46 }} />
         </div>
-        <div style={{ fontSize: 30, letterSpacing: -0.5 }}>stack intelligence</div>
+        <div style={{ fontSize: 30, letterSpacing: -0.5 }}>{site.name.toLowerCase()}</div>
         <div style={{ fontFamily: "Geist Mono", fontSize: 20, color: "#5A2DE0", letterSpacing: 3, marginLeft: 16 }}>
           RESEARCH
         </div>

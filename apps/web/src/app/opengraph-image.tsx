@@ -59,7 +59,7 @@ export default async function OpengraphImage() {
           <div style={{ width: 25, height: 7, borderRadius: 3, background: "#6A3CF0", opacity: 0.72 }} />
           <div style={{ width: 15, height: 7, borderRadius: 3, background: "#6A3CF0", opacity: 0.46 }} />
         </div>
-        <div style={{ fontSize: 30, letterSpacing: -0.5 }}>stack intelligence</div>
+        <div style={{ fontSize: 30, letterSpacing: -0.5 }}>{site.name.toLowerCase()}</div>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>

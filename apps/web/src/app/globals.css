@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Stack Intelligence design tokens.
+ * Optivio design tokens.
  * Documented in docs/DESIGN_SYSTEM.md. Contrast is enforced by
  * src/styles/tokens.test.ts; chart series are validated with the dataviz
  * palette validator against --chart-surface in both themes.

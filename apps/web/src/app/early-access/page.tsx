@@ -3,11 +3,11 @@ import Link from "next/link";
 import { SignupForm } from "@/components/forms/signup-form";
 import { StatusTag, type ProductStatus } from "@/components/home/status-tag";
 import { PageHeader } from "@/components/layout/page-header";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Get early access",
-  description:
-    "Join the early-access list for the Stack Intelligence gateway private beta, benchmark results and research updates.",
+  description: `Join the early-access list for the ${site.name} gateway private beta, benchmark results and research updates.`,
   alternates: { canonical: "/early-access" },
 };
 

@@ -14,13 +14,13 @@ import { PageHeader } from "@/components/layout/page-header";
 import { LoadingState, Notice } from "@/components/states/states";
 import { Badge } from "@/components/ui/badge";
 import { buttonStyles } from "@/components/ui/button";
-import { siteUrl } from "@/lib/site";
+import { site, siteUrl } from "@/lib/site";
 import { editCookieName, getStack, serverTitles } from "@/server/builder/stacks";
 import { isDatabaseConfigured } from "@/server/db/client";
 
 export const metadata: Metadata = {
   title: "Saved stack",
-  description: "A saved Stack Intelligence stack manifest.",
+  description: `A saved ${site.name} stack manifest.`,
   // User-created pages: reachable by link, never indexed.
   robots: { index: false, follow: false },
 };

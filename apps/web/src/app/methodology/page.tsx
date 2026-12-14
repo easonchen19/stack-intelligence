@@ -6,11 +6,11 @@ import { EvidenceLegend } from "@/components/evidence/evidence-badge";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/layout/page-header";
 import { PILOT_STUDY, pilotRuns } from "@/content/home";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Methodology",
-  description:
-    "How Stack Intelligence sources catalog data, labels evidence, builds recommendations and will run controlled benchmarks, and the rules that keep the research independent.",
+  description: `How ${site.name} sources catalog data, labels evidence, builds recommendations and will run controlled benchmarks, and the rules that keep the research independent.`,
   alternates: { canonical: "/methodology" },
 };
 

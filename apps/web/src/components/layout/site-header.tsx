@@ -3,6 +3,7 @@ import { buttonStyles } from "@/components/ui/button";
 import { Logo } from "@/components/brand/logo";
 import { getFeature, navItems } from "@/lib/features";
 import { cn } from "@/lib/cn";
+import { site } from "@/lib/site";
 import { MobileNav } from "./mobile-nav";
 import { NavLinks, type NavItem } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
@@ -38,7 +39,7 @@ export function SiteHeader({ primary, secondary, cta, sticky = true }: SiteHeade
     // width it is actually given, e.g. inside previews or narrower layouts.
     <header className={cn("@container z-40 border-b border-border bg-canvas", sticky && "sticky top-0")}>
       <div className="container-page flex h-14 items-center gap-6">
-        <Link href="/" className="-mx-1 shrink-0 rounded-sm px-1" aria-label="Stack Intelligence home">
+        <Link href="/" className="-mx-1 shrink-0 rounded-sm px-1" aria-label={`${site.name} home`}>
           <Logo />
         </Link>
         {p.length > 0 && (

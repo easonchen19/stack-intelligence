@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import { site } from "@/lib/site";
 
 /** Three stacked bars of decreasing length: tools composing into one stack. */
 export function LogoMark({ className }: { className?: string }) {
@@ -16,7 +17,7 @@ export function Logo({ className }: { className?: string }) {
     <span className={cn("inline-flex items-center gap-2", className)}>
       <LogoMark />
       <span className="whitespace-nowrap text-[0.95rem] font-semibold lowercase tracking-tight text-text">
-        stack intelligence
+        {site.name.toLowerCase()}
       </span>
     </span>
   );
