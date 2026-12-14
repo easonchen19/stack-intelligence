@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "./src/lib/security-headers";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders(process.env) }];
+  },
   // NEXT_STANDALONE=1 builds a self-contained server holding only traced files,
   // the same way serverless platforms package functions. CI uses it to catch
   // files that exist locally but are missing once deployed.

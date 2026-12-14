@@ -2,7 +2,7 @@ import { lookup } from "node:dns/promises";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { cleanText, sha256, stableStringify } from "../../src/catalog/registry";
 import { checkEndpoint, isPrivateAddress, type ApprovedEndpoint } from "../../src/catalog/discovery-policy";
-import { USER_AGENT } from "./registry-client";
+import { USER_AGENT } from "../../src/server/catalog/registry-client";
 
 /**
  * tools/list discovery against approved endpoints only (see discovery-policy).

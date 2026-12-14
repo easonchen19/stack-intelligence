@@ -16,26 +16,18 @@
 import { readFileSync } from "node:fs";
 import { closePool, databaseUrl, getPool, isLocalDatabaseUrl, query } from "../src/server/db/client";
 import { migrate } from "../src/server/db/migrate";
-import {
-  dedupeLatest,
-  normalizeEntry,
-  parseEntry,
-  REGISTRY_SOURCE_ID,
-  type RegistryEntry,
-} from "../src/catalog/registry";
+import { dedupeLatest, normalizeEntry, parseEntry, REGISTRY_SOURCE_ID } from "../src/catalog/registry";
 import { APPROVED_ENDPOINTS } from "../src/catalog/discovery-policy";
-import { listPages } from "./catalog/registry-client";
 import { discoverTools } from "./catalog/discover";
 import {
   ensureReferenceData,
   finishRun,
   lastSuccessfulRun,
-  applyCuratedServerMappings,
-  markUnlisted,
   startRun,
   upsertServers,
   type RunCounts,
-} from "./catalog/writer";
+} from "../src/server/catalog/writer";
+import { curate as curateMappings, syncRegistry } from "../src/server/catalog/sync";
 import { replaceServerTools, resetLocalCatalog } from "./catalog/tools-writer";
 import { buildSyncGate, CATALOG_SYNC_LOCK } from "./catalog/build-sync";
 
@@ -60,62 +52,12 @@ async function syncCommand() {
 }
 
 async function sync(mode: "full" | "incremental", maxPages?: number) {
-  const incremental = mode === "incremental";
   await prepare();
-
-  let updatedSince: Date | undefined;
-  if (incremental) {
-    const last = await lastSuccessfulRun(REGISTRY_SOURCE_ID, ["full", "incremental"]);
-    if (!last) throw new Error("No previous complete sync; run with --full first");
-    updatedSince = new Date(last.getTime() - 15 * 60_000);
-  }
-
-  const observedAt = new Date();
-  const partial = maxPages !== undefined;
-  const runId = await startRun(REGISTRY_SOURCE_ID, mode, {
-    updatedSince: updatedSince?.toISOString() ?? null,
-    ...(partial ? { maxPages, partial: true } : {}),
-  });
-  const counts: RunCounts = { pages: 0, seen: 0, written: 0, rejected: 0 };
-  const rejections: string[] = [];
-  try {
-    for await (const page of listPages({ updatedSince })) {
-      counts.pages++;
-      counts.seen += page.servers.length;
-      const entries: RegistryEntry[] = [];
-      for (const raw of page.servers) {
-        const parsed = parseEntry(raw);
-        if (parsed.ok) entries.push(parsed.entry);
-        else {
-          counts.rejected++;
-          if (rejections.length < 20) rejections.push(`${parsed.name ?? "(unnamed)"}: ${parsed.reason}`);
-        }
-      }
-      counts.written += await upsertServers(dedupeLatest(entries).map(normalizeEntry), REGISTRY_SOURCE_ID, observedAt);
-      if (counts.pages % 50 === 0) console.log(`  ${counts.pages} pages, ${counts.written} servers written`);
-      if (partial && counts.pages >= maxPages!) break;
-    }
-    if (mode === "full" && !partial) {
-      const unlisted = await markUnlisted(REGISTRY_SOURCE_ID, observedAt);
-      if (unlisted) console.log(`Marked ${unlisted} servers no longer listed by the registry as deleted`);
-    }
-    await finishRun(runId, "succeeded", counts);
-    await curate();
-    console.log(
-      `Sync ${mode}${partial ? " (partial)" : ""} succeeded: ${counts.pages} pages, ${counts.seen} entries, ` +
-        `${counts.written} written, ${counts.rejected} rejected`,
-    );
-    if (rejections.length) console.log(`First rejections:\n  ${rejections.join("\n  ")}`);
-  } catch (err) {
-    await finishRun(runId, "failed", counts, String(err));
-    throw err;
-  }
+  await syncRegistry(mode, { maxPages, log: (line) => console.log(line) });
 }
 
 async function curate() {
-  const { applied, missing } = await applyCuratedServerMappings();
-  console.log(`Reviewed server mappings: ${applied} applied`);
-  if (missing.length) console.warn(`Reviewed servers not in the catalog (skipped): ${missing.join(", ")}`);
+  await curateMappings((line) => console.log(line));
 }
 
 async function discoverCommand() {

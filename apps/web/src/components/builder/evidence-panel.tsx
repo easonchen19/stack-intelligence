@@ -55,7 +55,7 @@ export function EvidencePanel({ state, rec }: { state: BuilderState; rec: Recomm
                           <Link
                             href={builderHref(state, transitions.replaceServer(state, c.coveredBy, a.server.name))}
                             scroll={false}
-                            className="shrink-0 text-xs text-accent-text underline-offset-4 hover:underline"
+                            className="inline-flex min-h-6 shrink-0 items-center text-xs text-accent-text underline-offset-4 hover:underline"
                           >
                             Use instead
                             <span className="sr-only">
@@ -119,7 +119,7 @@ export function EvidencePanel({ state, rec }: { state: BuilderState; rec: Recomm
                       <Link
                         href={builderHref(state, transitions.removeServer(state, a.without))}
                         scroll={false}
-                        className="text-accent-text underline-offset-4 hover:underline"
+                        className="text-accent-text underline underline-offset-4 hover:decoration-2"
                       >
                         Open<span className="sr-only"> the stack without {titleOf(a.without)}</span>
                       </Link>

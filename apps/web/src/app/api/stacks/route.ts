@@ -1,8 +1,7 @@
 import { connection } from "next/server";
 import { BuilderInput, problem, readJson, stateFromInput } from "@/server/builder/api";
 import { createStack } from "@/server/builder/stacks";
-import { checkRateLimit, clientKey, LIMITS } from "@/server/rate-limit";
-import { isDatabaseConfigured } from "@/server/db/client";
+import { checkRateLimit, clientKey, LIMITS, writesAvailable } from "@/server/rate-limit";
 
 /**
  * POST /api/stacks — save a stack. The manifest is recomputed on the server
@@ -11,7 +10,7 @@ import { isDatabaseConfigured } from "@/server/db/client";
  */
 export async function POST(request: Request) {
   await connection();
-  if (!isDatabaseConfigured()) return problem(503, "The catalog is not connected in this environment");
+  if (!writesAvailable()) return problem(503, "The catalog is not connected in this environment");
   const limit = await checkRateLimit(LIMITS.saveStack, clientKey(request.headers));
   if (!limit.ok) return problem(429, "Too many requests", { "retry-after": String(limit.retryAfter) });
   const body = await readJson(request, BuilderInput);

@@ -1,8 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
-import { isDatabaseConfigured } from "@/server/db/client";
-import { checkRateLimit, clientKey, LIMITS } from "@/server/rate-limit";
+import { checkRateLimit, clientKey, LIMITS, writesAvailable } from "@/server/rate-limit";
 import { submittedValues, type FormState } from "./form-state";
 import {
   isHoneypotFilled,
@@ -39,7 +38,7 @@ export async function signupAction(_prev: FormState, fd: FormData): Promise<Form
       : `You're subscribed. We'll write to ${parsed.value.email} when we publish new research.`,
   };
   if (isHoneypotFilled(fd)) return success;
-  if (!isDatabaseConfigured()) return UNAVAILABLE;
+  if (!writesAvailable()) return UNAVAILABLE;
   try {
     const limit = await checkRateLimit(LIMITS.signup, clientKey(await headers()));
     if (!limit.ok) return RATE_LIMITED;
@@ -65,7 +64,7 @@ export async function publisherInquiryAction(_prev: FormState, fd: FormData): Pr
     message: `Thanks, we received your inquiry. We read every submission, but we can't evaluate every server. If there's a fit, we'll reply to ${parsed.value.email}.`,
   };
   if (isHoneypotFilled(fd)) return success;
-  if (!isDatabaseConfigured())
+  if (!writesAvailable())
     return { status: "error", message: "Inquiries aren't available on this deployment yet. Nothing was saved." };
   try {
     const limit = await checkRateLimit(LIMITS.publisherInquiry, clientKey(await headers()));

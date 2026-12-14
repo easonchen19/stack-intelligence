@@ -1,6 +1,6 @@
 # Release Checklist and Implementation Status
 
-Last updated: 2026-12-14 (Step 6: research center, publishers, forms, analytics, SEO).
+Last updated: 2026-12-14 (Step 7: QA, security, performance, launch preparation).
 
 ## Build plan
 
@@ -16,7 +16,7 @@ a live gateway.
 | 4 | 03 | Real catalog ingestion (Official MCP Registry) + MCP/tool explorer; Postgres | 01 | ✅ Done: live in production with the full registry |
 | 5 | 06 | Stack Builder: deterministic, catalog-grounded recommendations | 01 | ✅ Done: live in production |
 | 6 | 09 + 05 (public shell) | Research center, methodology, publishers, early access, analytics, SEO, benchmark pages in "research in progress" state | 01 | ✅ Done |
-| 7 | 10 + 11 (public scope) | QA, security review, `PUBLIC_RESEARCH_READY` gate, deploy | 01 | Planned |
+| 7 | 10 + 11 (public scope) | QA, security review, `PUBLIC_RESEARCH_READY` gate, deploy | 01 | ✅ Done: verified; go-live waits on owner actions ([QA_REPORT.md](QA_REPORT.md)) |
 | 8 | 04 | Stack Lab v0.1 (Python): needs model and vendor API keys, budget approval | 02 | Planned |
 | 9 | 05 | Benchmark platform on real Stack Lab results | 02 | Planned |
 | 10 | 07 | MCP gateway (Python) + integration flow, private beta | 03 | Planned |
@@ -60,6 +60,9 @@ longer block the public launch.
 | Funnel analytics | ✅ Built | First-party `/api/events`: same-origin, no cookies, DNT/GPC honoured, daily-rotating salted id, paths only, 2 KB limit, 120/min. Events: `research_viewed`, `intent_submitted`, `recommendation_generated`, `stack_customized`, `signup_submitted`, `publisher_inquiry_submitted` (`benchmark_compared` waits for real comparisons). Weekly funnel view `growth_funnel_weekly`. No dashboard yet: query the view |
 | Docs | ✅ Built | `/docs`: public API (beta) reference for recommendations, capabilities and stacks; manifest JSON Schema at `/schemas/stack-manifest.json` |
 | Privacy notice | ✅ Built | `/privacy` describes what the code does: forms, saved stacks, analytics, local storage, processors, retention, choices. **The contact address is a launch blocker** (see gate) |
+| Security headers | ✅ Built | CSP, nosniff, referrer policy, frame denial, COOP, permissions policy on every route (`src/lib/security-headers.ts`); HSTS from Vercel. `script-src` keeps `'unsafe-inline'` (streamed inline scripts) |
+| Operations endpoints | ✅ Built | `GET /api/health` (database + last catalog sync). Daily Vercel cron `GET /api/cron/maintenance` (07:23 UTC, `CRON_SECRET`): retention pruning + incremental catalog sync under the build's advisory lock. See OPERATIONS.md |
+| Environment documentation | ✅ Built | `apps/web/.env.example` lists every variable, defaults and how to generate secrets |
 | Benchmarks | 🟡 In-preparation page live | `/benchmarks`: study design, metrics, publication rules and a notify-me signup. **No results exist and none are shown.** The full platform is Step 9 |
 | Stack Lab | ❌ Not started | |
 | Gateway | ❌ Not started | |
@@ -77,12 +80,14 @@ longer block the public launch.
 | Public contact address (`NEXT_PUBLIC_CONTACT_EMAIL`) | Step 7 (launch blocker) | **Not provided.** Shown on the privacy notice; until set, the notice says it will be published before launch |
 | `SI_ALLOW_INDEXING=1` (production only) | Launch | Not set (intentional until go-live) |
 | LLM API key (intent decomposition) | Step 5 (optional; rule-based reader is the default) | Not provided. Implemented and tested with a mocked client; enable with `SI_INTENT_LLM=anthropic` + `ANTHROPIC_API_KEY` (server-side fallbacks on refusal enabled) |
-| `SI_HASH_SALT` (Vercel, sensitive) | Step 5 rate limits | ✅ Set for production and preview (random, never displayed); hashes client addresses for rate limiting |
+| `SI_HASH_SALT` (Vercel, sensitive) | Step 5 rate limits | ✅ Set for production and preview (random, never displayed); hashes client addresses for rate limiting. Since Step 7, deployments without it refuse writes |
+| `CRON_SECRET` (Vercel, sensitive) | Step 7 maintenance job | ✅ Set for production (random, never displayed) |
 | Vendor API keys (Exa, Tavily, Firecrawl, Brave) | Step 8 | Not provided |
 | Model API keys for Stack Lab | Step 8 | Not provided |
 | Frontend hosting (Vercel) | Previews now; launch at Step 7 | ✅ Project `stack-intelligence` (team "eason-9892's projects"), Git-linked to `main`, root `apps/web`, Node 22.x. **All `*.vercel.app` deployments require Vercel login** (`all_except_custom_domains`). |
 | Gateway hosting (Railway / Render / Fly.io) | Step 10 | Not provisioned |
-| Domain | Step 7 | Not registered |
+| Domain | Launch (recommended) | Not registered. Steps in OPERATIONS.md |
+| Error monitoring (e.g. Sentry) | After launch | Not set up; Vercel logs only |
 
 ## Research findings to carry forward
 
@@ -138,23 +143,27 @@ longer block the public launch.
 
 ## Release gates
 
-### `PUBLIC_RESEARCH_READY`: ❌ Not passed
+### `PUBLIC_RESEARCH_READY`: 🟡 Go, pending owner actions
 
-- [ ] Public routes implemented and responsive (360 → 1440)
-- [ ] Real, source-attributed catalog data (no fabricated records)
+Everything the code controls passed in Step 7 ([QA_REPORT.md](QA_REPORT.md)). The
+unchecked items below are owner decisions or need a logged-out browser.
+
+- [x] Public routes implemented and responsive (Step 7: 22 routes × 5 widths, no overflow, CLS ≤ 0.054)
+- [x] Real, source-attributed catalog data (no fabricated records; Step 7 data-integrity audit)
 - [x] Functional stack recommendation experience (Step 5: live builder on the production catalog, saved stacks, APIs)
 - [x] Research publications and methodology are real (Step 6: one report computed from a versioned registry dataset with public downloads; methodology describes only what runs, and marks the planned protocol as planned)
 - [ ] Early-access and publisher forms persist to a real destination (Step 6: verified against Postgres in the browser and standalone tests; **a submission on the production deployment still needs checking**. My fetch tool can't post forms)
-- [ ] Security review (headers, validation, rate limits, SSRF, secrets)
+- [x] Security review (Step 7: headers added, fail-closed salt, cron auth, retention job, no CORS, no secrets in the repo, `pnpm audit` clean)
 - [x] SEO: metadata, canonical URLs, OG images, sitemap, robots (Step 6; indexing stays off until `SI_ALLOW_INDEXING=1` is set at launch)
 - [ ] Public contact address provided by the owner and set as `NEXT_PUBLIC_CONTACT_EMAIL` (privacy notice, publisher page)
-- [ ] Scheduled cleanup so retention holds without traffic: `growth_events` older than 395 days, `rate_limits` older than a day (today both are pruned opportunistically on writes)
-- [ ] Accessibility checks and keyboard testing (automated baseline in place: axe AA + keyboard e2e; full audit pending)
-- [ ] Production frontend build verified, and deployment verified at a public URL
+- [x] Scheduled cleanup so retention holds without traffic (Step 7: daily job prunes usage events > 395 days, rate limits > 1 day, publisher inquiries > 24 months)
+- [x] Accessibility checks and keyboard testing (Step 7: 88 axe scans, 0 violations; Lighthouse a11y 100 on six key pages; keyboard e2e)
+- [x] Production frontend build verified (Step 7 deploy, browser-checked behind Vercel login)
+- [ ] Deployment verified at a public URL from a logged-out browser (after protection is lifted)
 - [ ] Remove the pre-launch `SI_INTERNAL_ROUTES=1` Vercel env var (production target) so `/dev/*` returns 404 publicly
 - [ ] Decide deployment protection for launch (custom domain public; `*.vercel.app` stays protected)
-- [ ] Scheduled catalog refresh between deploys (Vercel cron + `CRON_SECRET`); today the catalog refreshes on every production deploy
-- [ ] Confirm whether preview deployments get their own Neon branch (integration setting) or read the production database; preview builds never write either way
+- [x] Scheduled catalog refresh between deploys (Step 7: daily cron, `CRON_SECRET` set)
+- [x] Confirmed: preview deployments use the **production** database (same `DATABASE_URL`). Preview builds never write; a form submitted on a preview would. Only `main` is deployed; fix before using branches (OPERATIONS.md)
 
 ### `LIVE_GATEWAY_READY`: ❌ Not passed
 
@@ -450,3 +459,23 @@ Screenshots: `docs/screenshots/design-refresh/hero-galaxy-{light,dark}.png`.
   `text/csv` with the published dataset. Runtime errors in the hour after
   deploy: none. Form submission in production is still unchecked (the fetch
   tool can't POST).
+
+### Step 7: QA, security, performance, launch preparation (2026-12-14)
+
+Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
+[OPERATIONS.md](OPERATIONS.md).
+
+- **Added:** security headers; `/api/health`; daily maintenance cron
+  (retention + incremental catalog sync, `CRON_SECRET`); fail-closed hash salt;
+  `.env.example`; journey tests A, B, C, F, G (also in the standalone suite);
+  overflow and layout-shift tests.
+- **Fixed:** header overflow at 390px; footer layout shift on streamed pages
+  (CLS 0.51 → ≤ 0.054); hero galaxy start frame (overlaps on phones, nodes over
+  the intent card); hover-only in-text links; disabled pagination contrast;
+  filter heading order; builder link target size; server pages' generic meta
+  description; publisher-inquiry retention not enforced.
+- **Refactor:** registry sync moved to `src/server/catalog/sync.ts`, shared by
+  the CLI, the build and the cron (writer and registry client moved with it).
+- **Results:** unit 301 passed; browser 397 passed, 8 skipped; standalone 203
+  passed, 3 skipped; 0 axe violations in 88 scans; `pnpm audit` clean.
+

@@ -1,4 +1,4 @@
-import { REGISTRY_ORIGIN, RegistryPage } from "../../src/catalog/registry";
+import { REGISTRY_ORIGIN, RegistryPage } from "../../catalog/registry";
 
 /**
  * Read-only client for the Official MCP Registry list endpoint.

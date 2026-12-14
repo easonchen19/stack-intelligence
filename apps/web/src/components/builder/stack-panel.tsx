@@ -81,7 +81,7 @@ function ToolList({ pick, state }: { pick: StackPick; state: BuilderState }) {
               />
               <Link
                 href={toolHref(s.name, t.name)}
-                className="truncate font-mono text-xs text-text hover:text-accent-text"
+                className="block truncate py-1 font-mono text-xs text-text hover:text-accent-text"
               >
                 {t.name}
               </Link>
@@ -91,7 +91,7 @@ function ToolList({ pick, state }: { pick: StackPick; state: BuilderState }) {
               <Link
                 href={builderHref(state, transitions.setTools(state, s.name, next))}
                 scroll={false}
-                className="shrink-0 text-xs text-accent-text underline-offset-4 hover:underline"
+                className="inline-flex min-h-6 shrink-0 items-center text-xs text-accent-text underline-offset-4 hover:underline"
               >
                 {on ? "Deselect" : "Select"}
                 <span className="sr-only"> {t.name}</span>
@@ -279,7 +279,7 @@ export function StackPanel({ state, rec, save }: { state: BuilderState; rec: Rec
               <Link
                 href={builderHref(state, transitions.restoreServer(state, name))}
                 scroll={false}
-                className="text-accent-text underline-offset-4 hover:underline"
+                className="text-accent-text underline underline-offset-4 hover:decoration-2"
               >
                 Restore<span className="sr-only"> {name}</span>
               </Link>

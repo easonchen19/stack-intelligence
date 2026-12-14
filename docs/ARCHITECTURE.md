@@ -161,7 +161,13 @@ server from that state: clients never submit manifests.
   catalog never ships as complete) or an incremental sync otherwise (failure is
   logged and the previous catalog stays), then tool discovery. Every production
   deploy therefore refreshes the catalog; preview, CI and local builds never
-  write. A scheduled refresh between deploys is a launch item.
+  write.
+- **Scheduled refresh (Step 7).** A daily Vercel cron calls
+  `/api/cron/maintenance` (bearer `CRON_SECRET`), which runs an incremental
+  sync under the same advisory lock (skipped while a build holds it, or before
+  the first full sync) and prunes data past its retention. The sync code lives
+  in `src/server/catalog/sync.ts` and is shared by the CLI, the build and the
+  cron. Tool discovery stays build-only.
 
 ## Frontend structure (`apps/web/src`)
 
@@ -173,7 +179,8 @@ app/                    Routes. Root layout = skip link + SiteHeader + <main id=
   builder/ stacks/      Stack Builder and saved stacks (Step 5)
   research/ methodology/ benchmarks/   Research center, report pages + per-report OG image (Step 6)
   publishers/ early-access/ docs/ privacy/   Publisher program, signup, API docs, privacy notice (Step 6)
-  api/                  recommendations, capabilities, stacks, events (funnel beacons)
+  api/                  recommendations, capabilities, stacks, events (funnel beacons),
+                        health (database + last sync), cron/maintenance (daily, CRON_SECRET)
   robots.ts sitemap.ts  Indexing gate (SI_ALLOW_INDEXING=1) and indexable pages only
   dev/components/       Internal component preview (gated, noindex, fictional fixtures only)
 components/
@@ -245,3 +252,10 @@ Conventions:
 - Funnel analytics are first-party only (`/api/events`): same-origin, no
   cookies, DNT/GPC honoured, a daily-rotating salted id, paths without query
   strings.
+- HTTP security headers on every route (`src/lib/security-headers.ts`, wired in
+  `next.config.ts`): CSP with `default-src 'self'` and no framing, nosniff,
+  strict referrer policy, COOP, permissions policy. `script-src` allows
+  `'unsafe-inline'` because the prerendered shell streams inline scripts.
+- Fail closed: a deployment without `SI_HASH_SALT` refuses writes; the cron
+  endpoint refuses requests when `CRON_SECRET` is unset or short. No CORS
+  headers are sent.

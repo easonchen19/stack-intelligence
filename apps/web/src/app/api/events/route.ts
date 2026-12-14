@@ -1,6 +1,5 @@
-import { isDatabaseConfigured } from "@/server/db/client";
 import { ClientEventBody, optedOut, saveGrowthEvent, toGrowthEvent } from "@/server/growth/events";
-import { checkRateLimit, clientKey, LIMITS } from "@/server/rate-limit";
+import { checkRateLimit, clientKey, LIMITS, writesAvailable } from "@/server/rate-limit";
 
 const MAX_BYTES = 2048;
 const noContent = () => new Response(null, { status: 204 });
@@ -23,7 +22,7 @@ function sameOrigin(request: Request): boolean {
  */
 export async function POST(request: Request): Promise<Response> {
   if (!sameOrigin(request)) return Response.json({ error: "cross_origin" }, { status: 403 });
-  if (optedOut(request.headers) || !isDatabaseConfigured()) return noContent();
+  if (optedOut(request.headers) || !writesAvailable()) return noContent();
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BYTES) {
     return Response.json({ error: "too_large" }, { status: 413 });
   }

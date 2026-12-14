@@ -2,7 +2,7 @@ import { query, withTransaction } from "../../src/server/db/client";
 import { classifyText, toolClassificationText } from "../../src/catalog/classify";
 import { CURATED_TOOL_CAPABILITIES } from "../../src/catalog/curated";
 import type { DiscoveryResult } from "./discover";
-import type { SourceId } from "./writer";
+import type { SourceId } from "../../src/server/catalog/writer";
 
 /**
  * Replaces the observed tool list of one server atomically: tools no longer

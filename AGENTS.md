@@ -127,7 +127,13 @@ pnpm --filter web catalog migrate|sync --full|sync --incremental|discover|curate
 # gated by VERCEL_ENV=production + SI_CATALOG_ON_BUILD=1). Never point local commands at production.
 E2E_DATABASE_URL=postgres://postgres@127.0.0.1:54329/stack_intel_test pnpm test:e2e  # include catalog browser tests
 pnpm check            # format:check + lint + typecheck + test + build
+curl localhost:3000/api/health       # database + last catalog sync
 ```
+
+Environment variables: every variable the app reads is documented in
+`apps/web/.env.example`. Add new ones there in the same change. Operations
+(deploy checks, rollback, the daily maintenance cron, going live):
+[`docs/OPERATIONS.md`](docs/OPERATIONS.md).
 
 UI work: build with components from `apps/web/src/components`, review them on
 `/dev/components` in both themes, and keep `src/styles/tokens.test.ts` and the

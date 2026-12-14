@@ -86,6 +86,16 @@ export default function BenchmarksPage() {
               verified. Two candidate providers currently list no hosted endpoint in the Official MCP Registry, and we
               don&apos;t execute local packages, so their stacks wait on a verified endpoint or a revised configuration.
             </p>
+            <p className="leading-relaxed text-text-muted">
+              Until results exist,{" "}
+              <Link
+                href="/builder?example=deep-research"
+                className="font-medium text-accent-text underline underline-offset-4 hover:decoration-2"
+              >
+                compose a web research stack from the catalog
+              </Link>
+              . Its picks are labelled as untested candidates.
+            </p>
           </div>
           <PilotPanel study={PILOT_STUDY} runs={pilotRuns()} snapshot={registrySnapshot} />
         </section>

@@ -1,4 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "pnpm run catalog deploy-sync && pnpm run build"
+  "buildCommand": "pnpm run catalog deploy-sync && pnpm run build",
+  "crons": [{ "path": "/api/cron/maintenance", "schedule": "23 7 * * *" }]
 }

@@ -12,7 +12,7 @@
     "test:e2e": "playwright test",
     "registry:snapshot": "tsx scripts/registry-snapshot.ts",
     "build:standalone": "NEXT_STANDALONE=1 next build && node scripts/copy-standalone-assets.mjs",
-    "test:e2e:standalone": "E2E_STANDALONE=1 playwright test e2e/home.spec.ts e2e/smoke.spec.ts e2e/shell.spec.ts e2e/explore.spec.ts e2e/builder.spec.ts e2e/growth.spec.ts --project=desktop --project=mobile",
+    "test:e2e:standalone": "E2E_STANDALONE=1 playwright test e2e/home.spec.ts e2e/smoke.spec.ts e2e/shell.spec.ts e2e/explore.spec.ts e2e/builder.spec.ts e2e/growth.spec.ts e2e/ops.spec.ts e2e/journeys.spec.ts --project=desktop --project=mobile",
     "catalog": "tsx scripts/catalog.ts",
     "logos:verify": "tsx scripts/verify-provider-logos.ts",
     "research:registry": "tsx scripts/research-registry.ts"

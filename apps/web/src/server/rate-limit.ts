@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { query } from "@/server/db/client";
+import { isDatabaseConfigured, query } from "@/server/db/client";
+import { hashSalt, requireHashSalt } from "@/server/salt";
 
 /**
  * Fixed-window rate limits stored in Postgres (works across serverless
@@ -20,9 +21,17 @@ export const LIMITS = {
   events: { bucket: "events", max: 120, windowSeconds: 60 },
 } satisfies Record<string, Limit>;
 
+/**
+ * True when writes that need a client key can run here: a database and the
+ * address-hashing salt are both configured. Callers refuse to write otherwise.
+ */
+export function writesAvailable(): boolean {
+  return isDatabaseConfigured() && hashSalt() !== null;
+}
+
 export function clientKey(headers: Headers): string {
   const ip = headers.get("x-forwarded-for")?.split(",")[0]?.trim() || headers.get("x-real-ip")?.trim() || "unknown";
-  const salt = process.env.SI_HASH_SALT ?? "stack-intelligence-dev-salt";
+  const salt = requireHashSalt();
   return createHash("sha256").update(`${salt}:${ip}`).digest("hex");
 }
 

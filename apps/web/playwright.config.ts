@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { E2E_CRON_SECRET } from "./e2e/constants";
 
 const PORT = Number(process.env.E2E_PORT ?? 3100);
 /**
@@ -43,6 +44,8 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     env: {
       SI_INTERNAL_ROUTES: "1",
+      // Test-only secret for the maintenance endpoint (e2e/ops.spec.ts).
+      CRON_SECRET: E2E_CRON_SECRET,
       PORT: String(PORT),
       HOSTNAME: "127.0.0.1",
       ...(DATABASE_URL ? { DATABASE_URL } : {}),

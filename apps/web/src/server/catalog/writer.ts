@@ -1,9 +1,9 @@
 import type { PoolClient } from "pg";
-import { query, withTransaction } from "../../src/server/db/client";
-import { classifyText, serverClassificationText } from "../../src/catalog/classify";
-import { CURATED_SERVER_CAPABILITIES } from "../../src/catalog/curated";
-import { publisherFor, type ServerRow } from "../../src/catalog/registry";
-import { CAPABILITIES } from "../../src/catalog/taxonomy";
+import { query, withTransaction } from "../db/client";
+import { classifyText, serverClassificationText } from "../../catalog/classify";
+import { CURATED_SERVER_CAPABILITIES } from "../../catalog/curated";
+import { publisherFor, type ServerRow } from "../../catalog/registry";
+import { CAPABILITIES } from "../../catalog/taxonomy";
 
 /** Catalog writes. Every statement is parameterized; batches are transactional. */
 

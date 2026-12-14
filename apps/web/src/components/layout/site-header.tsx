@@ -53,7 +53,7 @@ export function SiteHeader({ primary, secondary, cta, sticky = true }: SiteHeade
             </nav>
           )}
           {c && (
-            <Link href={c.href} className={buttonStyles({ size: "sm", className: "hidden @sm:inline-flex" })}>
+            <Link href={c.href} className={buttonStyles({ size: "sm", className: "hidden @md:inline-flex" })}>
               {c.label}
             </Link>
           )}

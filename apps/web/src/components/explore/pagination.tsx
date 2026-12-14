@@ -20,7 +20,8 @@ export function Pagination({
   if (pages <= 1) return null;
   const prev = page > 1 ? hrefFor(page - 1) : null;
   const next = page < pages ? hrefFor(page + 1) : null;
-  const disabled = "pointer-events-none opacity-40";
+  // The first and last pages keep a hidden placeholder so the layout stays put.
+  const disabled = "invisible";
   return (
     <nav aria-label="Pagination" className="flex items-center justify-between gap-3 pt-6">
       {prev ? (

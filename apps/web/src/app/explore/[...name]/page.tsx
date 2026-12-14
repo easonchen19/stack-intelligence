@@ -38,6 +38,9 @@ export async function generateMetadata({ params }: PageProps<"/explore/[...name]
   // Thin registry-only pages stay out of search indexes until we add observed evidence.
   return {
     title: name ? `${name} · Explore` : "Server not found",
+    description: name
+      ? `${name}: transport, authentication, tools and provenance for this MCP server, from the Official MCP Registry.`
+      : undefined,
     robots: { index: false, follow: true },
   };
 }
@@ -241,7 +244,7 @@ function EvidenceSection({ server }: { server: ServerDetail }) {
                 </span>
               ))}{" "}
               in our planned pilot study, which hasn&apos;t run.{" "}
-              <Link href="/benchmarks" className="text-accent-text underline-offset-4 hover:underline">
+              <Link href="/benchmarks" className="text-accent-text underline underline-offset-4 hover:decoration-2">
                 See the study design
               </Link>
             </p>

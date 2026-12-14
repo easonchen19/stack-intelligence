@@ -6,6 +6,7 @@ import { PROVIDER_LOGOS, type ProviderLogo, type ProviderLogoKey } from "@/conte
 import { cn } from "@/lib/cn";
 import {
   angleAt,
+  composedStart,
   computeLayout,
   depthStyle,
   orbitPosition,
@@ -16,6 +17,7 @@ import {
   textFade,
   TILT_RAD,
   type Layout,
+  type NodeSpec,
 } from "./galaxy-geometry";
 
 /**
@@ -37,24 +39,41 @@ type GalaxyNode = {
   angle: number;
   burst: number;
   selected?: boolean;
+  /** Hidden below lg: phones can't fit every node without collisions. */
+  wideOnly?: boolean;
 };
 
-const NODES: GalaxyNode[] = [
+export const NODES: GalaxyNode[] = [
   { label: "Web search", icon: Search, ring: 1, angle: 200, burst: 54, selected: true },
   { label: "Extraction", icon: FileText, ring: 2, angle: 320, burst: 48, selected: true },
   { label: "Storage", icon: "storage", ring: 3, angle: 60, burst: 42, selected: true },
   { label: "Code", icon: "code", ring: 0, angle: 150, burst: 38 },
   { label: "Git", icon: "git", ring: 0, angle: 30, burst: 29 },
-  { label: "Browser", icon: Globe, ring: 0, angle: 262, burst: 38 },
-  { label: "Crawling", icon: Waypoints, ring: 0, angle: 338, burst: 32 },
-  { label: "Academic", icon: BookOpen, ring: 1, angle: 80, burst: 26 },
+  { label: "Browser", icon: Globe, ring: 0, angle: 262, burst: 38, wideOnly: true },
+  { label: "Crawling", icon: Waypoints, ring: 0, angle: 338, burst: 32, wideOnly: true },
+  { label: "Academic", icon: BookOpen, ring: 1, angle: 80, burst: 26, wideOnly: true },
   { label: "Data", icon: "data", ring: 1, angle: 330, burst: 35 },
-  { label: "Vector search", icon: Boxes, ring: 1, angle: 268, burst: 29 },
+  { label: "Vector search", icon: Boxes, ring: 1, angle: 268, burst: 29, wideOnly: true },
   { label: "Projects", icon: "projects", ring: 2, angle: 140, burst: 26 },
   { label: "Monitoring", icon: "monitoring", ring: 2, angle: 228, burst: 22 },
   { label: "Docs", icon: "docs", ring: 3, angle: 200, burst: 19 },
   { label: "Payments", icon: "payments", ring: 3, angle: 292, burst: 16 },
 ];
+
+/** Centre tile size in CSS px; keep in step with the tile's classes below. */
+export const TILE_SIZE = { narrow: 56, wide: 124 } as const;
+
+/**
+ * The nodes shown at a given width, as the HTML below renders them: wide-only
+ * nodes appear from lg (1024px); unselected labels only from xl (1280px).
+ */
+export function nodeSpecs(width: number): (NodeSpec & { selected?: boolean })[] {
+  const wide = width >= 1024;
+  return NODES.filter((n) => wide || !n.wideOnly).map((n) => ({
+    ...n,
+    labelVisible: Boolean(n.selected) || width >= 1280,
+  }));
+}
 
 /** Near-black brand colours would vanish on dark surfaces: draw those in the text colour. */
 function logoFill(logo: ProviderLogo): string {
@@ -132,7 +151,14 @@ export function GalaxyHero({ className }: { className?: string }) {
     const wideQuery = window.matchMedia("(min-width: 1024px)");
     let colors = readColors();
     let layout: Layout = computeLayout(1, 1);
-    let elapsed = 18; // start mid-orbit so the first frame is already composed
+    // Start at a moment where nothing overlaps; it is also the still frame under reduced motion.
+    let elapsed = 0;
+    let composed = false;
+    const compose = () => {
+      const wide = wideQuery.matches;
+      elapsed = composedStart(layout, nodeSpecs(layout.width), wide ? TILE_SIZE.wide : TILE_SIZE.narrow);
+      composed = true;
+    };
     let last = 0;
     let raf = 0;
     let onScreen = true;
@@ -152,9 +178,12 @@ export function GalaxyHero({ className }: { className?: string }) {
       canvas.height = Math.max(1, Math.round(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       layout = computeLayout(width, height, wideQuery.matches);
+      if (!composed || reduceQuery.matches) compose();
       draw();
     };
 
+    /** Wide-only nodes are hidden below lg, so the canvas skips their bursts and pings too. */
+    const shown = (i: number) => wideQuery.matches || !NODES[i]!.wideOnly;
     const positions = () => NODES.map((n) => orbitPosition(layout, n.ring, angleAt(n.angle, n.ring, elapsed)));
 
     function draw() {
@@ -223,6 +252,7 @@ export function GalaxyHero({ className }: { className?: string }) {
 
       // 4. Particle bursts
       NODES.forEach((node, i) => {
+        if (!shown(i)) return;
         const p = pos[i]!;
         const ds = depthStyle(p.depth);
         const fade = textFade(L, p.x) * ds.opacity;
@@ -305,7 +335,8 @@ export function GalaxyHero({ className }: { className?: string }) {
         nextPacket = t + 0.9 + rand() * 0.5;
       }
       if (t >= nextPing) {
-        pings.push({ node: others[Math.floor(rand() * others.length)]!, born: t, strong: false });
+        const pool = others.filter(shown);
+        pings.push({ node: pool[Math.floor(rand() * pool.length)]!, born: t, strong: false });
         nextPing = t + 0.7 + rand() * 0.8;
       }
       packets = packets.filter((p) => t - p.born < 1.8);
@@ -343,6 +374,7 @@ export function GalaxyHero({ className }: { className?: string }) {
       stop();
       packets = [];
       pings = [];
+      if (reduceQuery.matches) compose();
       draw();
       start();
     };
@@ -363,7 +395,7 @@ export function GalaxyHero({ className }: { className?: string }) {
   }, []);
 
   return (
-    <div ref={wrapRef} aria-hidden data-testid="galaxy" className={cn("relative overflow-hidden", className)}>
+    <div ref={wrapRef} aria-hidden data-testid="galaxy" className={cn("relative isolate overflow-hidden", className)}>
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
       {NODES.map((node, i) => {
         return (
@@ -373,7 +405,10 @@ export function GalaxyHero({ className }: { className?: string }) {
               nodeRefs.current[i] = el;
             }}
             data-galaxy-node
-            className="pointer-events-none absolute left-0 top-0 transition-opacity duration-700 will-change-transform"
+            className={cn(
+              "pointer-events-none absolute left-0 top-0 transition-opacity duration-700 will-change-transform",
+              node.wideOnly && "hidden lg:block",
+            )}
             style={{ opacity: 0 }}
           >
             <span
@@ -387,7 +422,7 @@ export function GalaxyHero({ className }: { className?: string }) {
             <span
               className={cn(
                 "absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap text-[10px] lg:text-[11px]",
-                node.selected ? "font-semibold text-text" : "hidden text-text-subtle lg:block",
+                node.selected ? "font-semibold text-text" : "hidden text-text-subtle xl:block",
               )}
             >
               {node.label}
@@ -396,8 +431,8 @@ export function GalaxyHero({ className }: { className?: string }) {
         );
       })}
       {/* The stack: positioned by CSS so it shows on first paint, even before JS. */}
-      <div className="absolute left-1/2 top-[52%] z-20 flex size-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[18px] border border-border bg-surface shadow-[0_12px_32px_-8px_rgb(6_8_12/0.18)] lg:left-[70%] lg:top-1/2 lg:size-[124px] lg:rounded-[28px]">
-        <svg viewBox="0 0 20 20" className="size-9 text-accent lg:size-16" fill="currentColor" aria-hidden>
+      <div className="absolute left-1/2 top-[52%] z-20 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[14px] border border-border bg-surface shadow-[0_12px_32px_-8px_rgb(6_8_12/0.18)] lg:left-[70%] lg:top-1/2 lg:size-[124px] lg:rounded-[28px]">
+        <svg viewBox="0 0 20 20" className="size-7 text-accent lg:size-16" fill="currentColor" aria-hidden>
           <rect x="2" y="3" width="16" height="3.5" rx="1.25" />
           <rect x="2" y="8.25" width="11.5" height="3.5" rx="1.25" opacity=".72" />
           <rect x="2" y="13.5" width="7" height="3.5" rx="1.25" opacity=".46" />

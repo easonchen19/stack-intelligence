@@ -42,7 +42,7 @@ function Option({
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <h3 className="eyebrow px-2.5 text-text-subtle">{title}</h3>
+      <h2 className="eyebrow px-2.5 text-text-subtle">{title}</h2>
       <ul className="flex flex-col gap-0.5">{children}</ul>
     </div>
   );

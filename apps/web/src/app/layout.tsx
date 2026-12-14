@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" tabIndex={-1} className="flex flex-1 flex-col focus:outline-none">
+        <main id="main" tabIndex={-1} className="flex min-h-svh flex-1 flex-col focus:outline-none">
           {children}
         </main>
         <SiteFooter />

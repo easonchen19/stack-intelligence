@@ -4,8 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { parseBuilderState } from "@/builder/state";
 import { createStack, editCookieName, STACK_ID_RE, updateStack } from "@/server/builder/stacks";
-import { checkRateLimit, clientKey, LIMITS } from "@/server/rate-limit";
-import { isDatabaseConfigured } from "@/server/db/client";
+import { checkRateLimit, clientKey, LIMITS, writesAvailable } from "@/server/rate-limit";
 
 /**
  * Save the builder's current state as a stack (or a new revision of a stack
@@ -15,7 +14,7 @@ import { isDatabaseConfigured } from "@/server/db/client";
 export async function saveStackAction(formData: FormData): Promise<void> {
   const raw = String(formData.get("query") ?? "").slice(0, 4000);
   const back = (notice: string) => redirect(`/builder?${raw ? `${raw}&` : ""}notice=${notice}`);
-  if (!isDatabaseConfigured()) back("save-unavailable");
+  if (!writesAvailable()) back("save-unavailable");
 
   const limit = await checkRateLimit(LIMITS.saveStack, clientKey(await headers()));
   if (!limit.ok) back("rate-limited");

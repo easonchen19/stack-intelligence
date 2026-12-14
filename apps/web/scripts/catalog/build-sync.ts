@@ -23,5 +23,5 @@ export function buildSyncGate(env: Record<string, string | undefined>): BuildSyn
   return { run: true, databaseUrl };
 }
 
-/** Arbitrary constant shared by every catalog writer, so two builds never sync at once. */
-export const CATALOG_SYNC_LOCK = 7_302_114;
+// Shared with the daily maintenance job, so a build and the job never sync at once.
+export { CATALOG_SYNC_LOCK } from "../../src/server/catalog/sync";

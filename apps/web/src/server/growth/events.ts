@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { GrowthEvent, GrowthEventName } from "@stack-intel/contracts";
 import { z } from "zod";
 import { query } from "@/server/db/client";
+import { requireHashSalt } from "@/server/salt";
 
 /**
  * Privacy-aware funnel events (docs/DATA_CONTRACTS.md, "Growth events").
@@ -54,7 +55,7 @@ export function optedOut(headers: Headers): boolean {
 export function anonymousId(headers: Headers, now = new Date()): string {
   const ip = headers.get("x-forwarded-for")?.split(",")[0]?.trim() || headers.get("x-real-ip")?.trim() || "unknown";
   const ua = (headers.get("user-agent") ?? "").slice(0, 300);
-  const salt = process.env.SI_HASH_SALT ?? "stack-intelligence-dev-salt";
+  const salt = requireHashSalt();
   const day = now.toISOString().slice(0, 10);
   return `anon_${createHash("sha256").update(`${salt}:events:${day}:${ip}:${ua}`).digest("hex").slice(0, 20)}`;
 }
