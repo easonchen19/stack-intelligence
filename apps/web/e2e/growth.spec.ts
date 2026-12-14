@@ -302,3 +302,11 @@ test("new public pages render without errors or horizontal overflow", async ({ p
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
 });
+
+test("the privacy notice and footer name the operator", async ({ page }) => {
+  await page.goto("/privacy");
+  const who = page.getByRole("region", { name: "Who runs this site" });
+  await expect(who).toContainText("Optivio is operated by Jaguar AI");
+  await expect(who.getByRole("link", { name: "Jaguar AI" })).toHaveAttribute("href", "https://www.jaguarai.ai");
+  await expect(page.getByRole("contentinfo")).toContainText("Optivio is operated by Jaguar AI");
+});

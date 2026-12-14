@@ -37,6 +37,16 @@ export default function PrivacyPage() {
         meta={<span>Last updated {UPDATED}</span>}
       />
       <div className="container-page flex max-w-3xl flex-col gap-10 py-12">
+        <Block id="operator" title="Who runs this site">
+          <p>
+            {site.name} is operated by{" "}
+            <a href={site.operator.url} className={a} rel="noopener">
+              {site.operator.name}
+            </a>
+            . This notice covers {site.name} only; {site.operator.name}&apos;s other products have their own notices.
+          </p>
+        </Block>
+
         <Block id="short" title="The short version">
           <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-text-subtle">
             <li>No advertising, no third-party analytics and no tracking cookies.</li>

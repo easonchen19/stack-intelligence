@@ -5,6 +5,8 @@ export const site = {
   tagline: "Independent intelligence for AI agents",
   description:
     "Discover, compare, and compose AI tool stacks using real execution evidence. Connect the right capabilities through one interface.",
+  /** Who runs the site, as the owner asked it to be stated. Not a legal entity name. */
+  operator: { name: "Jaguar AI", url: "https://www.jaguarai.ai" },
 } as const;
 
 /**

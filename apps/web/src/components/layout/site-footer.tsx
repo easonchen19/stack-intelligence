@@ -28,8 +28,15 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-t border-border">
-        <div className="container-page py-5 text-xs text-text-subtle">
+        <div className="container-page flex flex-col gap-2 py-5 text-xs text-text-subtle sm:flex-row sm:justify-between">
           <p>Independent research. Rankings and recommendations are never sold.</p>
+          <p>
+            {site.name} is operated by{" "}
+            <a href={site.operator.url} className="underline underline-offset-2 hover:text-text" rel="noopener">
+              {site.operator.name}
+            </a>
+            .
+          </p>
         </div>
       </div>
     </footer>
