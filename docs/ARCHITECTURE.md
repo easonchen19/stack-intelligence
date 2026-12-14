@@ -18,7 +18,7 @@ Status legend: **[built]** exists and is tested · **[planned]** designed, not y
                  └───────▲───────────────────────▲──────────────┘
                          │                       │
      ┌───────────────────┴───────┐   ┌───────────┴──────────────────┐
-     │ Ingestion jobs (TS)       │   │ services/lab — Stack Lab (Py) │ [planned]
+     │ Ingestion jobs (TS)       │   │ services/lab — Optivio Lab (Py) │ [planned]
      │ Official MCP Registry,    │   │ agent runner · evaluation ·   │
      │ approved tools/list       │   │ JSONL events · aggregates     │
      └───────────────────────────┘   └───────────┬──────────────────┘
@@ -40,14 +40,14 @@ Status legend: **[built]** exists and is tested · **[planned]** designed, not y
 | `apps/web` | TypeScript | Next.js public site and authenticated app | built (design system + shell) |
 | `packages/contracts` | TypeScript | zod data contracts; exports JSON Schema to `json-schema/` | built |
 | `services/gateway` | Python | FastAPI + official MCP Python SDK gateway | planned (Step 10) |
-| `services/lab` | Python | Stack Lab experiment runner and evaluator | planned (Step 8) |
+| `services/lab` | Python | Optivio Lab experiment runner and evaluator | planned (Step 8) |
 | `data/` | — | Versioned source snapshots (real) and fixtures (synthetic), kept separate | planned (Step 4) |
 
 ## Decisions
 
 ### ADR-001: pnpm monorepo with a TypeScript frontend and Python services
 
-The public product and app are Next.js + TypeScript. The gateway and Stack Lab
+The public product and app are Next.js + TypeScript. The gateway and Optivio Lab
 are Python, because the official MCP Python SDK, FastAPI, and the
 research/evaluation ecosystem fit them best, and existing FastAPI gateway code
 can be reused. There is no Kubernetes, no graph database, and no microservice

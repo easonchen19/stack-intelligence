@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getCapability } from "@/catalog/taxonomy";
 import { INELIGIBLE_LABELS, PRIORITIES, RANK_SIGNAL_LABELS, type Recommendation } from "@/builder/types";
 import { MAX_INTENT, parseBuilderState, type BuilderState } from "@/builder/state";
+import { site } from "@/lib/site";
 
 /** Request body for /api/recommendations, /api/stacks and PATCH /api/stacks/:id. */
 export const BuilderInput = z
@@ -113,7 +114,7 @@ export function serializeRecommendation(rec: Recommendation) {
       selectedTools: p.server.tools.length > 0 ? p.selectedTools : [],
       signals: p.signals.map((s) => ({ id: s, label: RANK_SIGNAL_LABELS[s] })),
       tiedWith: p.tiedWith,
-      benchmark: { status: "not_tested", note: "Stack Lab has not run experiments for this server yet." },
+      benchmark: { status: "not_tested", note: `${site.name} Lab has not run experiments for this server yet.` },
       evidence: p.claims,
     })),
     coverage: rec.coverage,

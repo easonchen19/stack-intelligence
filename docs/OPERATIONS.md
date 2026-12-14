@@ -163,7 +163,7 @@ can cost money; owner decision).
 | Email sending (e.g. Resend, Postmark) | Signup confirmations, research updates | Not chosen; forms confirm on screen only |
 | Error monitoring (e.g. Sentry) | Alerts on runtime errors | Not set up; use Vercel logs |
 | LLM API key | Optional AI reading of objectives in the builder | Not provided; rules-only mode is used and labelled |
-| Vendor and model API keys, experiment budget | Stack Lab (Step 8) | Not provided |
+| Vendor and model API keys, experiment budget | Optivio Lab (Step 8) | Not provided |
 | Gateway hosting | Gateway (Step 10) | Not provisioned |
 | Vercel plan | Launch | ✅ Pro (owner confirmed, 2026-12-14) |
 | Neon plan | Launch traffic | Free: 1 GB storage, 100 compute-hours a month. Steady traffic can use the hours up, and the database then pauses until the month resets (catalog, builder and forms stop). Watch usage in Neon |

@@ -128,7 +128,7 @@ async function StackDetail({ params, searchParams }: PageProps<"/stacks/[id]">) 
               ))}
             </ul>
             <p className="mt-3 text-xs text-text-subtle">
-              Every claim is capability-based. None of these servers has been benchmark-tested by Stack Lab yet.
+              Every claim is capability-based. None of these servers has been benchmark-tested by {site.name} Lab yet.
             </p>
           </section>
         </div>

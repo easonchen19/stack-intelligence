@@ -66,7 +66,7 @@ export function UiPanel({
     <div className={cn("overflow-hidden rounded-lg border border-border bg-surface", className)}>
       <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3.5 text-sm">
         <span className="font-medium text-text">{title}</span>
-        {meta && <span className="text-text-subtle">{meta}</span>}
+        {meta && <span className="shrink-0 whitespace-nowrap text-text-subtle">{meta}</span>}
       </div>
       <div className="px-5 py-4">{children}</div>
       {footer && (

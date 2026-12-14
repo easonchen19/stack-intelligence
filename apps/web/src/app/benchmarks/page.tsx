@@ -97,7 +97,7 @@ export default function BenchmarksPage() {
               . Its picks are labelled as untested candidates.
             </p>
           </div>
-          <PilotPanel study={PILOT_STUDY} runs={pilotRuns()} snapshot={registrySnapshot} />
+          <PilotPanel study={PILOT_STUDY} runs={pilotRuns()} snapshot={registrySnapshot} showReadiness />
         </section>
 
         <section aria-labelledby="metrics">

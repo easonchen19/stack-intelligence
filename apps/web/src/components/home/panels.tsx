@@ -1,11 +1,12 @@
-import { Check, CircleAlert, CircleCheck, CircleDashed, ExternalLink } from "lucide-react";
-import { MetricValue } from "@/components/data/metric";
+import { Check, CircleCheck, CircleDashed, ExternalLink } from "lucide-react";
+import { ProviderIdentity } from "@/components/catalog/provider-identity";
 import type { Blueprint, ExampleTask, PILOT_STUDY as PilotStudyType } from "@/content/home";
 import type { RegistrySnapshot } from "@/content/registry-snapshot-schema";
 import { cn } from "@/lib/cn";
 import { formatDate, formatInt, percent } from "@/lib/format";
 import { PreviewSwitch, UiPanel } from "./feature-row";
 import { StatusTag } from "./status-tag";
+import { site } from "@/lib/site";
 
 /* ── Registry breakdown (real data) ─────────────────────────────────── */
 export function RegistryPanel({ snapshot }: { snapshot: RegistrySnapshot }) {
@@ -69,51 +70,94 @@ export function PilotPanel({
   study,
   runs,
   snapshot,
+  showReadiness = false,
 }: {
   study: typeof PilotStudyType;
   runs: number;
   snapshot: RegistrySnapshot;
+  /** Show each provider's hosted-endpoint status from the registry (study-design pages). */
+  showReadiness?: boolean;
 }) {
   const byProvider = new Map(snapshot.tracked.map((s) => [s.provider, s]));
   const d = study.design;
+  const design: [number, string][] = [
+    [d.tasks, "tasks"],
+    [d.stacks, "stacks"],
+    [d.models, "models"],
+    [runs, "runs"],
+  ];
   return (
     <UiPanel
       title={`Pilot study · ${study.title}`}
       meta={<StatusTag status="research_in_progress" />}
-      footer={`${d.tasks} tasks × ${d.stacks} stacks × ${d.models} models × ${d.trials} trial = ${runs} runs. No runs have been executed yet. Registry entries observed ${formatDate(snapshot.observedAt)}.`}
+      footer={
+        showReadiness
+          ? `Study design v${study.version}. No runs have been executed yet. Hosted endpoints checked against the Official MCP Registry on ${formatDate(snapshot.observedAt)}.`
+          : "Study design only: no runs yet. Results will be published with sample sizes, uncertainty and every failed run."
+      }
     >
-      <ul className="flex flex-col divide-y divide-border">
+      <dl className="grid grid-cols-4 divide-x divide-border overflow-hidden rounded-md border border-border bg-canvas-2">
+        {design.map(([value, label]) => (
+          <div key={label} className="flex flex-col-reverse items-center gap-0.5 px-2 py-3">
+            <dt className="text-2xs text-text-subtle">{label}</dt>
+            <dd className="font-mono text-xl font-semibold tracking-tight tabular">{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <ul className="mt-4 flex flex-col divide-y divide-border" aria-label="Candidate stacks">
         {study.stacks.map((stack) => (
-          <li key={stack.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <p className="text-sm font-medium">Stack {stack.id}</p>
-              <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                {stack.providers.map((p) => {
-                  const entry = byProvider.get(p);
-                  const remote = Boolean(entry?.found && entry.remotes > 0);
-                  return (
-                    <li key={p} className="flex items-center gap-1.5 text-xs">
-                      {remote ? (
-                        <CircleCheck aria-hidden className="size-3.5 text-positive" />
-                      ) : (
-                        <CircleAlert aria-hidden className="size-3.5 text-warning" />
-                      )}
-                      <span className="text-text">{p}</span>
-                      <span className={remote ? "text-text-subtle" : "text-warning"}>
-                        {remote ? "remote listed" : "no remote endpoint listed"}
+          <li
+            key={stack.id}
+            className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 py-3 sm:grid-cols-[4rem_1fr_auto]"
+          >
+            <span className="text-sm font-medium">Stack {stack.id}</span>
+            <span className="justify-self-end rounded-full border border-border px-2 py-0.5 text-2xs whitespace-nowrap text-text-muted sm:order-last">
+              Planned
+            </span>
+            <ul
+              className={cn(
+                "col-span-2 flex min-w-0 sm:col-span-1",
+                showReadiness ? "flex-col gap-2" : "flex-wrap items-center gap-x-2 gap-y-2",
+              )}
+            >
+              {stack.providers.map((p, i) => {
+                const entry = byProvider.get(p);
+                const remote = Boolean(entry?.found && entry.remotes > 0);
+                return (
+                  <li key={p} className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    {i > 0 && !showReadiness && (
+                      <span aria-hidden className="text-text-subtle">
+                        +
                       </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-            <div className="shrink-0 text-xs">
-              <span className="text-text-subtle">Task success </span>
-              <MetricValue metric={{ status: "unknown", reason: "not_measured" }} />
-            </div>
+                    )}
+                    <ProviderIdentity name={p} size="sm" />
+                    {showReadiness && (
+                      <span className="flex items-center gap-1 text-2xs whitespace-nowrap text-text-subtle">
+                        {remote ? (
+                          <CircleCheck aria-hidden className="size-3 text-positive" />
+                        ) : (
+                          <CircleDashed aria-hidden className="size-3" />
+                        )}
+                        {remote ? "Hosted endpoint listed" : "Endpoint to verify"}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </li>
         ))}
       </ul>
+
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 text-2xs text-text-subtle">Measured per run</span>
+        {study.measureTags.map((m) => (
+          <span key={m} className="rounded-sm bg-surface-2 px-1.5 py-0.5 font-mono text-2xs text-text-muted">
+            {m}
+          </span>
+        ))}
+      </div>
     </UiPanel>
   );
 }
@@ -210,7 +254,7 @@ const RUN_STEPS = [
 
 export function RunPanel() {
   return (
-    <UiPanel title="Anatomy of a Stack Lab run" meta="Every run">
+    <UiPanel title={`Anatomy of an ${site.name} Lab run`} meta="Every run">
       <ol className="flex flex-col">
         {RUN_STEPS.map(([label, detail], i) => (
           <li key={label} className="relative grid grid-cols-[1.75rem_1fr] gap-3 pb-4 last:pb-1">

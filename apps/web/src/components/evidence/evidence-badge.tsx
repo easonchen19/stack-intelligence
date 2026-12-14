@@ -3,6 +3,7 @@ import { EVIDENCE_LEVEL_RANK } from "@stack-intel/contracts";
 import { CircleDashed, FlaskConical, ShieldCheck, Users, type LucideIcon } from "lucide-react";
 import { Tooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/cn";
+import { site } from "@/lib/site";
 
 export const EVIDENCE_META: Record<EvidenceLevel, { label: string; icon: LucideIcon; description: string }> = {
   candidate: {
@@ -18,7 +19,7 @@ export const EVIDENCE_META: Record<EvidenceLevel, { label: string; icon: LucideI
   benchmark_tested: {
     label: "Benchmark-tested",
     icon: FlaskConical,
-    description: "Supported by Stack Lab controlled experiments on relevant tasks.",
+    description: `Supported by ${site.name} Lab controlled experiments on relevant tasks.`,
   },
   production_validated: {
     label: "Production-validated",

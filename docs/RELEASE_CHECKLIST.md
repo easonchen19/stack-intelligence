@@ -17,16 +17,16 @@ a live gateway.
 | 5 | 06 | Stack Builder: deterministic, catalog-grounded recommendations | 01 | ✅ Done: live in production |
 | 6 | 09 + 05 (public shell) | Research center, methodology, publishers, early access, analytics, SEO, benchmark pages in "research in progress" state | 01 | ✅ Done |
 | 7 | 10 + 11 (public scope) | QA, security review, `PUBLIC_RESEARCH_READY` gate, deploy | 01 | ✅ Done: **public at https://optivio.dev since 2026-12-14** ([QA_REPORT.md](QA_REPORT.md)) |
-| 8 | 04 | Stack Lab v0.1 (Python): needs model and vendor API keys, budget approval | 02 | Planned |
-| 9 | 05 | Benchmark platform on real Stack Lab results | 02 | Planned |
+| 8 | 04 | Optivio Lab v0.1 (Python): needs model and vendor API keys, budget approval | 02 | Planned |
+| 9 | 05 | Benchmark platform on real Optivio Lab results | 02 | Planned |
 | 10 | 07 | MCP gateway (Python) + integration flow, private beta | 03 | Planned |
 | 11 | 08 | Workspace, execution analytics, outcome API | 03 | Planned |
 | 12 | 10 + 11 (full) | Full QA, `LIVE_GATEWAY_READY` gate, production launch | 03 | Planned |
 
 **Why this order:** the playbook's own launch strategy ships Research before
 Benchmarks and the Gateway. The homepage's primary CTA ("Find my stack") needs
-a working Stack Builder at launch, so the builder moves ahead of Stack Lab.
-Stack Lab and the gateway depend on paid credentials and approvals, so they no
+a working Stack Builder at launch, so the builder moves ahead of Optivio Lab.
+Optivio Lab and the gateway depend on paid credentials and approvals, so they no
 longer block the public launch.
 
 ## Implementation status
@@ -64,7 +64,7 @@ longer block the public launch.
 | Operations endpoints | ✅ Built | `GET /api/health` (database + last catalog sync). Daily Vercel cron `GET /api/cron/maintenance` (07:23 UTC, `CRON_SECRET`): retention pruning + incremental catalog sync under the build's advisory lock. See OPERATIONS.md |
 | Environment documentation | ✅ Built | `apps/web/.env.example` lists every variable, defaults and how to generate secrets |
 | Benchmarks | 🟡 In-preparation page live | `/benchmarks`: study design, metrics, publication rules and a notify-me signup. **No results exist and none are shown.** The full platform is Step 9 |
-| Stack Lab | ❌ Not started | |
+| Optivio Lab | ❌ Not started | |
 | Gateway | ❌ Not started | |
 | Workspace / analytics | ❌ Not started | |
 
@@ -83,7 +83,7 @@ longer block the public launch.
 | `SI_HASH_SALT` (Vercel, sensitive) | Step 5 rate limits | ✅ Set for production and preview (random, never displayed); hashes client addresses for rate limiting. Since Step 7, deployments without it refuse writes |
 | `CRON_SECRET` (Vercel, sensitive) | Step 7 maintenance job | ✅ Set for production (random, never displayed) |
 | Vendor API keys (Exa, Tavily, Firecrawl, Brave) | Step 8 | Not provided |
-| Model API keys for Stack Lab | Step 8 | Not provided |
+| Model API keys for Optivio Lab | Step 8 | Not provided |
 | Frontend hosting (Vercel) | Previews now; launch at Step 7 | ✅ Project `stack-intelligence` (team "eason-9892's projects"), Git-linked to `main`, root `apps/web`, Node 22.x. **All `*.vercel.app` deployments require Vercel login** (`all_except_custom_domains`). |
 | Gateway hosting (Railway / Render / Fly.io) | Step 10 | Not provisioned |
 | Domain | Launch | ✅ `optivio.dev` (Vercel DNS), attached; `www` redirects to it |
@@ -94,7 +94,7 @@ longer block the public launch.
 - **Pilot provider endpoints (observed 13 Dec 2026).** In the Official MCP
   Registry, `ai.exa/exa` and `io.github.firecrawl/firecrawl-mcp-server` list
   remote endpoints. `io.github.tavily-ai/tavily-mcp` and
-  `io.github.brave/brave-search-mcp-server` list **packages only**. Stack Lab
+  `io.github.brave/brave-search-mcp-server` list **packages only**. Optivio Lab
   does not execute local packages, so Stacks A and C need verified official
   hosted endpoints (or a revised configuration) before the pilot can run.
 - **Protocol versions in the wild (Step 4).** Exa's hosted server negotiated
@@ -119,7 +119,7 @@ longer block the public launch.
   (e.g. `ai.adge/nexus` for "competitor"), and equally evidenced servers tie
   (GitHub vs GitLab, Atlassian vs Microsoft Learn for documentation). Ties are
   disclosed and broken by name, never by an invented score. Better evidence
-  (Stack Lab results, more reviewed mappings, observed tools) is what will
+  (Optivio Lab results, more reviewed mappings, observed tools) is what will
   separate them.
 - **No-JavaScript limits (Step 5).** Streamed (Suspense) content is revealed
   by a small inline script, so catalog pages and the builder need JavaScript to
@@ -526,6 +526,20 @@ Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
   `/api/ /dev/ /stacks/ /builder` and points at `https://optivio.dev/sitemap.xml`;
   the sitemap lists 37 optivio.dev URLs; `/api/health` ok; `/dev/components` 404;
   `www.optivio.dev/research` → 308 → `optivio.dev/research`.
+
+### Homepage polish after launch (2026-12-14)
+
+- **Pilot study panel** (homepage and `/benchmarks`): the amber "no remote
+  endpoint listed" warnings and three "Not measured" cells read like a broken
+  product. The panel now shows the study design (10 tasks, 3 stacks, 2 models,
+  60 runs), each stack as **Planned**, and the measures. Nothing is presented
+  as a result. `/benchmarks` keeps the registry readiness per provider in
+  neutral wording ("Hosted endpoint listed" / "Endpoint to verify").
+- **Naming:** visitor-facing copy says "Optivio Lab" (from `site.name`) instead
+  of "Stack Lab". Internal identifiers (`services/lab`, source id `stack_lab`)
+  keep the working name.
+- Tests: unit 309 passed; browser 400 passed, 8 skipped (home test updated,
+  new `/benchmarks` readiness test); standalone 207 passed, 3 skipped.
 
 ### Incident: scanner burst exhausted the database (2026-12-14)
 

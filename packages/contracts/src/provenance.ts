@@ -10,7 +10,7 @@ export const DataClass = z.enum([
   "registry_metadata",
   /** Observed public configurations, provider docs, authorized tools/list discovery. */
   "observed_public_config",
-  /** Results produced by Stack Lab controlled experiments. */
+  /** Results produced by Optivio Lab controlled experiments. */
   "controlled_experiment",
   /** Telemetry from qualified external gateway workloads. */
   "external_production_telemetry",

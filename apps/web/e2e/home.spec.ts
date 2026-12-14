@@ -100,9 +100,17 @@ test.describe("homepage", () => {
   test("the pilot study shows no measured results", async ({ page }) => {
     await page.goto("/");
     const section = page.locator("#benchmarks");
-    await expect(section).toContainText("No runs have been executed yet");
-    await expect(section.getByText("Not measured").filter({ visible: true }).first()).toBeVisible();
+    await expect(section).toContainText("Study design only: no runs yet");
+    // Every candidate stack is labelled as planned; nothing reads as a result.
+    await expect(section.getByText("Planned", { exact: true })).toHaveCount(3);
     await expect(section).not.toContainText("%");
+  });
+
+  test("the benchmarks page shows which pilot endpoints still need verifying", async ({ page }) => {
+    await page.goto("/benchmarks");
+    const stacks = page.getByRole("list", { name: "Candidate stacks" });
+    await expect(stacks.getByText("Endpoint to verify")).toHaveCount(2);
+    await expect(stacks.getByText("Hosted endpoint listed")).toHaveCount(3);
   });
 
   test("latest research lists the real publications and links to them", async ({ page }) => {

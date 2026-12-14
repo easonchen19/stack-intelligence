@@ -59,7 +59,7 @@ function Section({
 const DATA_CLASS_USE: Record<keyof typeof DATA_CLASS_META, { text: string; status: "in_use" | "planned" }> = {
   registry_metadata: { text: "Catalog records, the registry report, homepage figures.", status: "in_use" },
   observed_public_config: { text: "Tools observed through approved tools/list discovery.", status: "in_use" },
-  controlled_experiment: { text: "Stack Lab benchmark results. None published yet.", status: "planned" },
+  controlled_experiment: { text: `${site.name} Lab benchmark results. None published yet.`, status: "planned" },
   external_production_telemetry: {
     text: "Aggregated, anonymized gateway workloads, once the gateway is live and customers opt in.",
     status: "planned",
@@ -193,8 +193,8 @@ export default function MethodologyPage() {
 
           <Section id="experiments" title="Controlled experiments" status="planned">
             <p>
-              Stack Lab, our internal research runner, will execute identical tasks against competing stacks. The first
-              study,{" "}
+              {site.name} Lab, our internal research runner, will execute identical tasks against competing stacks. The
+              first study,{" "}
               <Link href="/benchmarks" className={a}>
                 {PILOT_STUDY.title.toLowerCase()}
               </Link>

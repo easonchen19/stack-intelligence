@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * Official MCP Registry servers published by the providers in our first
- * planned benchmark (Stack Lab pilot). Identified by registry search and
+ * planned benchmark (Optivio Lab pilot). Identified by registry search and
  * selected because each is published under the provider's own namespace.
  */
 export const TRACKED_SERVERS = [

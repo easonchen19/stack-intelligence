@@ -11,7 +11,7 @@ export const EvidenceLevel = z.enum([
   "candidate",
   /** Seen in public configurations. */
   "community_observed",
-  /** Supported by relevant Stack Lab controlled experiments. */
+  /** Supported by relevant Optivio Lab controlled experiments. */
   "benchmark_tested",
   /** Supported by qualified external production workload evidence. */
   "production_validated",

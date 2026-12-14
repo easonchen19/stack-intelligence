@@ -22,7 +22,7 @@ distinguish:
 | --- | --- | --- | --- |
 | `registry_metadata` | Public registry metadata | `official_mcp_registry`, `automatelab_catalog` | Yes, with attribution |
 | `observed_public_config` | Public configs, provider docs, authorized `tools/list` | `public_configuration`, `provider_documentation`, `tools_list_discovery` | Yes, with attribution |
-| `controlled_experiment` | Stack Lab results | `stack_lab` | Yes, subject to sample-size gates |
+| `controlled_experiment` | Optivio Lab results | `stack_lab` | Yes, subject to sample-size gates |
 | `external_production_telemetry` | Customer gateway telemetry | `gateway_telemetry` | Only aggregated and anonymized, never per-customer |
 | `synthetic_demo` | Demo and test data | `test_fixture` | **Never** |
 
@@ -115,7 +115,7 @@ Publication gates (`publicationStatus`):
 | fewer than `MIN_RUNS_FOR_RANKING` (30) included runs | `publishable_without_ranking` (show results with uncertainty; no ranking language) |
 | otherwise | `publishable` |
 
-These thresholds are initial and get revisited when Stack Lab produces real
+These thresholds are initial and get revisited when Optivio Lab produces real
 variance data.
 
 ## 7. Outcomes (`outcome.ts`)

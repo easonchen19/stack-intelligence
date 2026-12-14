@@ -8,7 +8,7 @@ documents in `docs/`, before changing anything.
 
 Optivio (optivio.dev; working name "Stack Intelligence") is an **independent
 intelligence and execution platform for AI agent tools**. We help AI agents select, compose, and execute the right
-external capabilities. Our internal research agents (Stack Lab) run real tasks
+external capabilities. Our internal research agents (Optivio Lab) run real tasks
 against competing MCP tools and stacks, we measure the results, and we publish
 independent research. External agent builders bring their own models and
 agents, and connect to our gateway to use the tools we recommend.
@@ -70,7 +70,7 @@ If a change pushes the product toward one of these, stop and flag it.
 - Stack: Next.js App Router (Cache Components on), TypeScript strict, Tailwind
   CSS v4, Radix/shadcn-style accessible primitives, Lucide icons, Recharts,
   PostgreSQL (+pgvector when semantic retrieval is needed), Playwright, and
-  Vitest. Gateway and Stack Lab are Python (FastAPI plus the official MCP SDK)
+  Vitest. Gateway and Optivio Lab are Python (FastAPI plus the official MCP SDK)
   and deploy separately from the frontend.
 - **This Next.js version has breaking changes from older releases.** Read
   `apps/web/AGENTS.md` and the bundled docs in
@@ -93,7 +93,7 @@ If a change pushes the product toward one of these, stop and flag it.
 - Keep expensive work (ingestion, experiments, MCP execution) out of frontend
   rendering. Never send the entire catalog to the browser.
 - Do not create paid external resources, or run paid experiments, without
-  explicit user approval. Stack Lab uses dry-run mode and budget approval
+  explicit user approval. Optivio Lab uses dry-run mode and budget approval
   before live runs.
 
 ## Repository map
@@ -105,7 +105,7 @@ apps/web/              Next.js public site and app (TypeScript)
 packages/contracts/    Shared zod contracts and generated JSON Schema
 docs/                  Product, architecture, design system, contracts, release checklist
 services/gateway/      (planned) Python FastAPI MCP gateway
-services/lab/          (planned) Python Stack Lab experiment runner
+services/lab/          (planned) Python Optivio Lab experiment runner
 db/migrations/         Plain-SQL Postgres migrations (applied by `catalog migrate`)
 data/fixtures/         Synthetic test fixtures (local databases only), never research data
 apps/web/scripts/      Catalog ingestion, tool discovery, registry snapshot, logo verification

@@ -19,7 +19,7 @@ general-purpose agent builder, or a standalone observability platform.
 
 ## How the business evolves
 
-1. **Independent research and benchmarking.** Stack Lab runs real tasks against
+1. **Independent research and benchmarking.** Optivio Lab runs real tasks against
    competing MCP tools and stacks and publishes the results.
 2. **Evidence-backed recommendations.** Tool and stack recommendations are
    grounded in catalog data and measured evidence.

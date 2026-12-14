@@ -1,6 +1,6 @@
 /**
  * Exports zod contracts as JSON Schema (draft 2020-12) for non-TypeScript
- * services (FastAPI gateway, Stack Lab). zod is the single source of truth.
+ * services (FastAPI gateway, Optivio Lab). zod is the single source of truth.
  *
  * Refinements (cross-field rules) cannot be expressed in JSON Schema; Python
  * services must re-implement them and are covered by their own tests.

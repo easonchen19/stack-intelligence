@@ -100,7 +100,7 @@ export const BLUEPRINTS: readonly Blueprint[] = [
   },
 ];
 
-/** Our first planned Stack Lab study. Design only: no runs have been executed. */
+/** Our first planned Optivio Lab study. Design only: no runs have been executed. */
 export const PILOT_STUDY = {
   id: "web-research-pilot",
   version: "0.1",
@@ -119,6 +119,8 @@ export const PILOT_STUDY = {
     "Cost per successful task",
     "Tool-call errors, timeouts and retries",
   ],
+  /** Short labels for compact panels; same measures as above. */
+  measureTags: ["Completion", "Quality", "P50/P95 latency", "Cost per success", "Errors & retries"],
 };
 
 export function pilotRuns(design = PILOT_STUDY.design): number {
