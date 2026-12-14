@@ -440,3 +440,13 @@ Screenshots: `docs/screenshots/design-refresh/hero-galaxy-{light,dark}.png`.
 - **Manual review** against the real local catalog (90,525 servers) at
   1440/768/360: no console errors, no overflow.
   Screenshots: `docs/screenshots/step-6/`.
+- **Production deploy (`dpl_12Xc…`, 3025887):** READY. The build applied
+  migration `0004_growth.sql` on Neon, then ran an incremental sync (216
+  entries, 0 rejected). Fetched through Vercel's authenticated fetch:
+  `/`, `/research`, the report, `/benchmarks`, `/methodology`, `/publishers`,
+  `/early-access`, `/docs` and `/privacy` render with the expected h1 and no
+  error digests; robots.txt is `Disallow: /`; the sitemap lists the 12 public
+  pages, 23 capabilities and the report; the CSV download returns
+  `text/csv` with the published dataset. Runtime errors in the hour after
+  deploy: none. Form submission in production is still unchecked (the fetch
+  tool can't POST).
