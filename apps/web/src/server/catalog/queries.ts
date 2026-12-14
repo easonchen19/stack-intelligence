@@ -429,3 +429,67 @@ export async function catalogStatus(): Promise<CatalogStatus> {
     toolServers: counts[0]?.tool_servers ?? 0,
   };
 }
+
+export interface PublisherProfile {
+  namespace: string;
+  verification: "github" | "domain";
+  displayName: string;
+  firstObservedAt: string;
+  lastObservedAt: string;
+  active: number;
+  deprecated: number;
+  hosted: number;
+  withTools: number;
+  servers: ServerListItem[];
+}
+
+/** A registry namespace with counts and its best-documented active servers (first page). */
+export async function getPublisherProfile(namespace: string, limit = 12): Promise<PublisherProfile | null> {
+  const [pub] = await query<{
+    namespace: string;
+    verification: "github" | "domain";
+    display_name: string;
+    first_observed_at: Date;
+    last_observed_at: Date;
+    active: number;
+    deprecated: number;
+    hosted: number;
+    with_tools: number;
+  }>(
+    `select p.namespace, p.verification, p.display_name, p.first_observed_at, p.last_observed_at,
+       count(s.name) filter (where s.status = 'active')::int as active,
+       count(s.name) filter (where s.status = 'deprecated')::int as deprecated,
+       count(s.name) filter (where s.status = 'active' and s.has_remote)::int as hosted,
+       count(s.name) filter (where s.status = 'active' and exists (select 1 from tools t where t.server_name = s.name))::int as with_tools
+     from publishers p left join servers s on s.namespace = p.namespace
+     where p.namespace = $1
+     group by p.namespace`,
+    [namespace],
+  );
+  if (!pub) return null;
+  const servers = await searchServers({
+    view: "servers",
+    q: "",
+    cap: null,
+    conn: null,
+    creds: null,
+    pub: null,
+    ns: namespace,
+    observed: false,
+    deprecated: false,
+    sort: "documented",
+    page: 1,
+  });
+  return {
+    namespace: pub.namespace,
+    verification: pub.verification,
+    displayName: pub.display_name,
+    firstObservedAt: iso(pub.first_observed_at)!,
+    lastObservedAt: iso(pub.last_observed_at)!,
+    active: pub.active,
+    deprecated: pub.deprecated,
+    hosted: pub.hosted,
+    withTools: pub.with_tools,
+    servers: servers.rows.slice(0, limit),
+  };
+}

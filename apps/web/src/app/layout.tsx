@@ -3,7 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { site, siteUrl } from "@/lib/site";
+import { indexingAllowed, site, siteUrl } from "@/lib/site";
 import { DEFAULT_THEME, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -20,6 +20,9 @@ export const metadata: Metadata = {
     description: site.description,
   },
   twitter: { card: "summary_large_image" },
+  // Until launch (SI_ALLOW_INDEXING=1), nothing is indexed. Pages that are
+  // never indexed (builder, stacks, server pages) set their own robots too.
+  ...(indexingAllowed() ? {} : { robots: { index: false, follow: false } }),
 };
 
 export const viewport: Viewport = {

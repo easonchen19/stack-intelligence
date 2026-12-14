@@ -16,8 +16,16 @@ describe("homepage content", () => {
     expect(PILOT_STUDY.status).toBe("in_preparation");
   });
 
-  it("has no fabricated publications", () => {
-    expect(PUBLICATIONS).toEqual([]);
+  it("lists only publications backed by a published dataset", async () => {
+    const { existsSync } = await import("node:fs");
+    expect(PUBLICATIONS.length).toBeGreaterThan(0);
+    for (const p of PUBLICATIONS) {
+      expect(p.dataClass).not.toBe("synthetic_demo");
+      for (const file of [p.dataset.json, p.dataset.csv]) {
+        expect(existsSync(new URL(`../../public${file}`, import.meta.url)), file).toBe(true);
+      }
+      expect(Date.parse(p.publishedAt)).toBeGreaterThanOrEqual(Date.parse(p.dataset.observedAt));
+    }
   });
 });
 

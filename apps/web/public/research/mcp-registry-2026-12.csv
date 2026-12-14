@@ -1,0 +1,148 @@
+section,key,label,metric,value
+totals,active,active,count,90525
+totals,deprecated,deprecated,count,1339
+totals,deleted,deleted,count,4
+totals,namespaces,namespaces,count,55825
+access,remote,remote,servers,64258
+access,packages,packages,servers,31800
+access,remoteAndPackages,remoteAndPackages,servers,6088
+access,remoteOnly,remoteOnly,servers,58170
+access,packagesOnly,packagesOnly,servers,25712
+access,neither,neither,servers,555
+access,credentialsDeclared,credentialsDeclared,servers,21489
+remote_transport,streamable_http,Streamable HTTP,servers,63518
+remote_transport,sse,HTTP+SSE (legacy),servers,1146
+package_ecosystem,npm,npm,servers,22187
+package_ecosystem,pypi,PyPI,servers,6293
+package_ecosystem,oci,OCI (containers),servers,2733
+package_ecosystem,mcpb,MCP bundles (mcpb),servers,2315
+package_ecosystem,cargo,Cargo,servers,209
+package_ecosystem,nuget,NuGet,servers,209
+namespace_verification,domain,domain,namespaces,34146
+namespace_verification,domain,domain,servers,43918
+namespace_verification,github,github,namespaces,21679
+namespace_verification,github,github,servers,46607
+namespace_size,1,1 server,namespaces,50863
+namespace_size,1,1 server,servers,50863
+namespace_size,2-9,2–9 servers,namespaces,4541
+namespace_size,2-9,2–9 servers,servers,12938
+namespace_size,10-99,10–99 servers,namespaces,392
+namespace_size,10-99,10–99 servers,servers,8907
+namespace_size,100+,100 or more,namespaces,29
+namespace_size,100+,100 or more,servers,17817
+namespace_concentration,largest,Largest namespace,servers,4383
+namespace_concentration,top10,Ten largest namespaces,servers,15105
+provider_name_use,io.github.github,GitHub,own_namespace_servers,1
+provider_name_use,io.github.github,GitHub,third_party_servers,106
+provider_name_use,com.stripe,Stripe,own_namespace_servers,1
+provider_name_use,com.stripe,Stripe,third_party_servers,52
+provider_name_use,com.atlassian,Atlassian,own_namespace_servers,1
+provider_name_use,com.atlassian,Atlassian,third_party_servers,20
+provider_name_use,com.notion,Notion,own_namespace_servers,1
+provider_name_use,com.notion,Notion,third_party_servers,19
+provider_name_use,com.gitlab,GitLab,own_namespace_servers,1
+provider_name_use,com.gitlab,GitLab,third_party_servers,18
+provider_name_use,com.supabase,Supabase,own_namespace_servers,1
+provider_name_use,com.supabase,Supabase,third_party_servers,15
+provider_name_use,ai.perplexity,Perplexity,own_namespace_servers,1
+provider_name_use,ai.perplexity,Perplexity,third_party_servers,13
+provider_name_use,io.github.getsentry,Sentry,own_namespace_servers,1
+provider_name_use,io.github.getsentry,Sentry,third_party_servers,9
+provider_name_use,com.airtable,Airtable,own_namespace_servers,1
+provider_name_use,com.airtable,Airtable,third_party_servers,9
+provider_name_use,com.vercel,Vercel,own_namespace_servers,1
+provider_name_use,com.vercel,Vercel,third_party_servers,8
+provider_name_use,io.github.firecrawl,Firecrawl,own_namespace_servers,1
+provider_name_use,io.github.firecrawl,Firecrawl,third_party_servers,6
+provider_name_use,io.github.mongodb-js,MongoDB,own_namespace_servers,1
+provider_name_use,io.github.mongodb-js,MongoDB,third_party_servers,6
+provider_name_use,com.posthog,PostHog,own_namespace_servers,1
+provider_name_use,com.posthog,PostHog,third_party_servers,6
+provider_name_use,io.github.browserbase,Browserbase,own_namespace_servers,1
+provider_name_use,io.github.browserbase,Browserbase,third_party_servers,5
+provider_name_use,io.github.tavily-ai,Tavily,own_namespace_servers,1
+provider_name_use,io.github.tavily-ai,Tavily,third_party_servers,2
+provider_name_use,io.github.upstash,Upstash,own_namespace_servers,4
+provider_name_use,io.github.upstash,Upstash,third_party_servers,1
+hosting_platform,workers.dev,Cloudflare Workers,servers,4781
+hosting_platform,apify.com apify.actor,Apify,servers,2637
+hosting_platform,vercel.app,Vercel,servers,562
+hosting_platform,onrender.com,Render,servers,418
+hosting_platform,railway.app,Railway,servers,363
+hosting_platform,smithery.ai,Smithery,servers,217
+hosting_platform,supabase.co,Supabase,servers,199
+hosting_platform,run.app,Google Cloud Run,servers,163
+hosting_platform,fly.dev,Fly.io,servers,144
+hosting_platform,netlify.app,Netlify,servers,39
+hosting_platform,azurewebsites.net azurecontainerapps.io,Azure,servers,37
+hosting_platform,ngrok.app ngrok-free.app ngrok.io ngrok-free.dev,ngrok tunnels,servers,18
+hosting_platform,amazonaws.com on.aws,AWS,servers,15
+hosting_platform,herokuapp.com,Heroku,servers,4
+hosting_platform,deno.dev deno.net,Deno Deploy,servers,3
+hosting_platform,any,Any listed platform,servers,9591
+version_recency,last30,Listed version published in last 30 days,servers,38214
+version_recency,last90,Listed version published in last 90 days,servers,68805
+version_month,2025-09,2025-09,servers,324
+version_month,2025-10,2025-10,servers,204
+version_month,2025-11,2025-11,servers,129
+version_month,2025-12,2025-12,servers,180
+version_month,2026-01,2026-01,servers,256
+version_month,2026-02,2026-02,servers,717
+version_month,2026-03,2026-03,servers,1348
+version_month,2026-04,2026-04,servers,1443
+version_month,2026-05,2026-05,servers,1872
+version_month,2026-06,2026-06,servers,2127
+version_month,2026-07,2026-07,servers,3239
+version_month,2026-08,2026-08,servers,5264
+version_month,2026-09,2026-09,servers,8982
+version_month,2026-10,2026-10,servers,14904
+version_month,2026-11,2026-11,servers,28240
+version_month,2026-12,2026-12,servers,21296
+capability,payments,Payments & billing,servers_matched,2936
+capability,payments,Payments & billing,servers_reviewed,1
+capability,email,Email,servers_matched,2496
+capability,email,Email,servers_reviewed,1
+capability,finance-data,Financial market data,servers_matched,1328
+capability,finance-data,Financial market data,servers_reviewed,0
+capability,database,Databases,servers_matched,1326
+capability,database,Databases,servers_reviewed,6
+capability,web-extraction,Content extraction,servers_matched,1177
+capability,web-extraction,Content extraction,servers_reviewed,3
+capability,analytics,Product & web analytics,servers_matched,1154
+capability,analytics,Product & web analytics,servers_reviewed,2
+capability,calendar,Calendar & scheduling,servers_matched,1040
+capability,calendar,Calendar & scheduling,servers_reviewed,0
+capability,messaging,Messaging,servers_matched,1011
+capability,messaging,Messaging,servers_reviewed,0
+capability,company-intelligence,Company intelligence,servers_matched,995
+capability,company-intelligence,Company intelligence,servers_reviewed,0
+capability,observability,Monitoring & observability,servers_matched,874
+capability,observability,Monitoring & observability,servers_reviewed,2
+capability,academic-research,Academic research,servers_matched,865
+capability,academic-research,Academic research,servers_reviewed,0
+capability,cloud-infrastructure,Cloud infrastructure,servers_matched,801
+capability,cloud-infrastructure,Cloud infrastructure,servers_reviewed,1
+capability,documentation,Documentation & knowledge,servers_matched,784
+capability,documentation,Documentation & knowledge,servers_reviewed,4
+capability,crm-sales,CRM & sales,servers_matched,741
+capability,crm-sales,CRM & sales,servers_reviewed,0
+capability,code-hosting,Code repositories,servers_matched,666
+capability,code-hosting,Code repositories,servers_reviewed,2
+capability,web-search,Web search,servers_matched,587
+capability,web-search,Web search,servers_reviewed,5
+capability,media-generation,"Image, audio & video",servers_matched,573
+capability,media-generation,"Image, audio & video",servers_reviewed,0
+capability,vector-search,Vector search & retrieval,servers_matched,527
+capability,vector-search,Vector search & retrieval,servers_reviewed,1
+capability,maps-location,Maps & location,servers_matched,349
+capability,maps-location,Maps & location,servers_reviewed,0
+capability,project-management,Project & issue tracking,servers_matched,231
+capability,project-management,Project & issue tracking,servers_reviewed,4
+capability,design,Design,servers_matched,193
+capability,design,Design,servers_reviewed,0
+capability,browser-automation,Browser automation,servers_matched,183
+capability,browser-automation,Browser automation,servers_reviewed,3
+capability,file-storage,Files & storage,servers_matched,180
+capability,file-storage,Files & storage,servers_reviewed,0
+tools,observed,Servers with observed tools,servers,1
+tools,observed,Tools observed,tools,2

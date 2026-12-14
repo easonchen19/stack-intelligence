@@ -241,7 +241,7 @@ function EvidenceSection({ server }: { server: ServerDetail }) {
                 </span>
               ))}{" "}
               in our planned pilot study, which hasn&apos;t run.{" "}
-              <Link href="/#benchmarks" className="text-accent-text underline-offset-4 hover:underline">
+              <Link href="/benchmarks" className="text-accent-text underline-offset-4 hover:underline">
                 See the study design
               </Link>
             </p>
@@ -373,6 +373,12 @@ async function ServerContent({ params }: { params: PageProps<"/explore/[...name]
               className="mt-3 inline-block text-sm text-accent-text underline-offset-4 hover:underline"
             >
               All servers in this namespace
+            </Link>
+            <Link
+              href={`/publishers/${encodeURIComponent(server.publisher.namespace)}`}
+              className="mt-1 block text-sm text-accent-text underline-offset-4 hover:underline"
+            >
+              Publisher profile
             </Link>
           </SidePanel>
           {server.tools.length > 0 && (

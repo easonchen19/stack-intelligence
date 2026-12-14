@@ -15,6 +15,9 @@ export interface Limit {
 export const LIMITS = {
   recommend: { bucket: "recommend", max: 30, windowSeconds: 60 },
   saveStack: { bucket: "save-stack", max: 20, windowSeconds: 3600 },
+  signup: { bucket: "signup", max: 5, windowSeconds: 3600 },
+  publisherInquiry: { bucket: "publisher-inquiry", max: 3, windowSeconds: 3600 },
+  events: { bucket: "events", max: 120, windowSeconds: 60 },
 } satisfies Record<string, Limit>;
 
 export function clientKey(headers: Headers): string {

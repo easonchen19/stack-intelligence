@@ -1,0 +1,163 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { PageHeader } from "@/components/layout/page-header";
+import { Notice } from "@/components/states/states";
+import { contactEmail } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Privacy",
+  description:
+    "What Stack Intelligence collects, why, where it is stored, how long we keep it and how to ask us to delete it.",
+  alternates: { canonical: "/privacy" },
+};
+
+const UPDATED = "14 December 2026";
+
+function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-3">
+      <h2 id={id} className="text-xl font-semibold tracking-tight">
+        {title}
+      </h2>
+      <div className="flex flex-col gap-3 leading-relaxed text-text-muted">{children}</div>
+    </section>
+  );
+}
+
+const a = "font-medium text-accent-text underline underline-offset-2 hover:text-text";
+
+export default function PrivacyPage() {
+  const email = contactEmail();
+  return (
+    <>
+      <PageHeader
+        eyebrow="Privacy"
+        title="What we collect, and why"
+        description="This notice describes what this website actually does today. We'll update it, with a new date, whenever that changes."
+        meta={<span>Last updated {UPDATED}</span>}
+      />
+      <div className="container-page flex max-w-3xl flex-col gap-10 py-12">
+        <Block id="short" title="The short version">
+          <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-text-subtle">
+            <li>No advertising, no third-party analytics and no tracking cookies.</li>
+            <li>
+              We store what you choose to send us through our forms, and use it only to reply or keep you updated.
+            </li>
+            <li>
+              We count page events without cookies, using an identifier that changes every day, and we record nothing if
+              your browser sends Do Not Track or Global Privacy Control.
+            </li>
+            <li>You can ask us to delete what we hold about you.</li>
+          </ul>
+        </Block>
+
+        <Block id="forms" title="Forms">
+          <p>
+            <strong className="text-text">Early access and research updates:</strong> your email address, and if you
+            give them, your role, a short description of what you&apos;re building and the updates you chose; plus the
+            page you signed up from, the time, and the version of the notice shown next to the form. We use them to
+            email you about early access and new research, and to understand who the product is for.
+          </p>
+          <p>
+            <strong className="text-text">Publisher inquiries:</strong> your company or project name, contact email, the
+            URL you give us, the capabilities and topic you chose, and your message. We use them to reply and to review
+            your server. Nothing visits that URL automatically.
+          </p>
+          <p>
+            Form fields are never sent to our analytics. To limit abuse, each form also checks a salted hash of your
+            network address against a per-hour limit; the hash is deleted within about a day.
+          </p>
+        </Block>
+
+        <Block id="stacks" title="Saved stacks">
+          <p>
+            When you save a stack in the{" "}
+            <Link href="/builder" className={a}>
+              Stack Builder
+            </Link>
+            , we store its configuration, including the objective you typed, and give it a link.{" "}
+            <strong className="text-text">Anyone with the link can view the stack and its objective</strong>, so
+            don&apos;t put confidential details in it. Your browser keeps a cookie that lets it, and only it, save new
+            revisions; the cookie contains a random token, is not readable by scripts and expires after a year.
+          </p>
+          <p>
+            Objectives you type without saving are used to make a recommendation and are not stored in our database.
+            They are part of the builder&apos;s page address, so they can appear in our hosting provider&apos;s
+            short-lived request logs.
+          </p>
+        </Block>
+
+        <Block id="analytics" title="Usage analytics">
+          <p>
+            To learn which parts of the site help people, pages send a small event to our own server when, for example,
+            a report is opened, a recommendation is shown or a form is submitted. An event contains its name, the page
+            path (without query strings), the referring site&apos;s hostname, campaign tags (utm_source, utm_medium,
+            utm_campaign) if the link you followed had them, and a few non-personal details such as which report was
+            opened or how many servers a recommendation contained.
+          </p>
+          <p>
+            Events carry an anonymous identifier computed on our server from a secret value, the date, your network
+            address and your browser&apos;s user-agent string. It changes every day, so it can&apos;t follow you across
+            days, and your network address itself is not stored. Campaign tags are kept in your browser&apos;s session
+            storage for the current tab only. No cookies are used. If your browser sends Do Not Track or Global Privacy
+            Control, no events are recorded at all.
+          </p>
+        </Block>
+
+        <Block id="local" title="Stored in your browser">
+          <p>
+            Your light or dark theme choice is kept in your browser&apos;s local storage and never sent to us. Campaign
+            tags, as above, live in session storage.
+          </p>
+        </Block>
+
+        <Block id="processors" title="Where data is stored">
+          <p>
+            The site runs on Vercel and its database on Neon, both in the United States. They process data on our
+            behalf; Vercel also keeps short-lived request logs (including network addresses) to operate the service,
+            which we use only for debugging. We don&apos;t sell or share personal data with anyone else.
+          </p>
+          <p>
+            Share buttons are plain links to LinkedIn and X: nothing is sent to them unless you click one. Fonts are
+            served from our own domain.
+          </p>
+        </Block>
+
+        <Block id="retention" title="How long we keep it">
+          <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-text-subtle">
+            <li>Signups: until you unsubscribe or ask us to delete them.</li>
+            <li>Publisher inquiries: up to 24 months after our last exchange.</li>
+            <li>Usage events: 395 days, then deleted automatically.</li>
+            <li>Rate-limit hashes: about a day.</li>
+            <li>Saved stacks: until you ask us to delete one.</li>
+          </ul>
+        </Block>
+
+        <Block id="choices" title="Your choices">
+          <p>
+            You can ask us what we hold about you, to correct it or to delete it, and you can unsubscribe from any email
+            we send.
+          </p>
+          {email ? (
+            <p>
+              Write to{" "}
+              <a href={`mailto:${email}`} className={a}>
+                {email}
+              </a>
+              .
+            </p>
+          ) : (
+            <Notice title="Contact address">
+              A contact email address will be published here before public launch. Until then, use the{" "}
+              <Link href="/publishers/submit" className={a}>
+                inquiry form
+              </Link>{" "}
+              and say what you&apos;d like us to do.
+            </Notice>
+          )}
+        </Block>
+      </div>
+    </>
+  );
+}

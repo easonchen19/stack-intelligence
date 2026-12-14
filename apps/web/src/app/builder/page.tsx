@@ -3,7 +3,9 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { builderEvents } from "@/builder/analytics";
 import { parseBuilderState } from "@/builder/state";
+import { TrackEvent } from "@/components/analytics/track-event";
 import { EvidencePanel } from "@/components/builder/evidence-panel";
 import { ObjectiveForm, RequirementsPanel } from "@/components/builder/requirements-panel";
 import { SaveStack } from "@/components/builder/save-stack";
@@ -61,6 +63,9 @@ async function Workspace({ searchParams }: { searchParams: PageProps<"/builder">
 
   return (
     <div className="flex flex-col gap-6">
+      {builderEvents(state, rec).map((e) => (
+        <TrackEvent key={e.name} name={e.name} props={e.props} />
+      ))}
       {notice && (
         <Notice tone={notice.tone} className="max-w-3xl">
           <span data-testid="builder-notice">{notice.text}</span>

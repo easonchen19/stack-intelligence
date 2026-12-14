@@ -54,7 +54,7 @@ export default function Home() {
 
   return (
     <>
-      <Announcement href="#benchmarks" cta="See the study design">
+      <Announcement href="/benchmarks" cta="See the study design">
         Pilot study in preparation: {pilotRuns()} controlled runs across competing web-research stacks.
       </Announcement>
 
@@ -71,7 +71,7 @@ export default function Home() {
               <IntentForm examples={examples} />
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <Link href="#benchmarks" className={buttonStyles({ variant: "secondary" })}>
+              <Link href="/benchmarks" className={buttonStyles({ variant: "secondary" })}>
                 Explore benchmarks
               </Link>
               <span className="text-sm text-text-subtle">
@@ -119,7 +119,7 @@ export default function Home() {
         kicker="Compare"
         title="Measured, not claimed."
         body="Our research agents run identical real-world tasks against competing tool stacks, with the same model, prompt and budget, and publish what happens, including failures. The first study is being prepared; no results exist yet."
-        link={{ label: "How we measure", href: "#method" }}
+        link={{ label: "See the study design", href: "/benchmarks" }}
         panel={<PilotPanel study={PILOT_STUDY} runs={pilotRuns()} snapshot={snap} />}
       />
 
@@ -154,6 +154,7 @@ export default function Home() {
         title="Every number has a run behind it."
         body="Each result traces back to versioned tasks, pinned models and recorded tool calls. These are the rules we hold ourselves to:"
         extra={<CheckList items={PRINCIPLES} />}
+        link={{ label: "Read the methodology", href: "/methodology" }}
         panel={<RunPanel />}
       />
 
@@ -182,8 +183,8 @@ export default function Home() {
                 Start from a use case
               </h2>
               <p className="mt-3 max-w-2xl text-lg text-text-muted">
-                What an agent needs for common jobs, before any vendor is chosen. Matching tools appear once the catalog
-                launches.
+                What an agent needs for common jobs, before any vendor is chosen. Each opens in the Stack Builder with
+                matching servers from the live catalog.
               </p>
             </div>
           </div>
@@ -203,9 +204,10 @@ export default function Home() {
         reverse
         kicker="For MCP publishers"
         title="Understand how AI agents discover, select, and use your tools."
-        body="The publisher program opens with our research launch. Participation never buys a ranking: independent evaluations and commercial collaboration stay separate."
+        body="See how your servers appear in the registry, and tell us about the tools you publish. Participation never buys a ranking: independent evaluations and commercial collaboration stay separate."
+        link={{ label: "For publishers", href: "/publishers" }}
         panel={
-          <UiPanel title="Publisher program" meta="Opens with research launch">
+          <UiPanel title="Publisher program" meta="Inquiries open">
             <CheckList items={PUBLISHER_OFFERINGS} columns={1} />
           </UiPanel>
         }
@@ -215,15 +217,27 @@ export default function Home() {
       {PUBLICATIONS.length > 0 && (
         <section id="research" aria-labelledby="research-heading" className="py-20">
           <div className="container-page">
-            <h2 id="research-heading" className="display-2 text-3xl">
-              Latest research
-            </h2>
+            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <h2 id="research-heading" className="display-2 text-3xl">
+                Latest research
+              </h2>
+              <Link href="/research" className="inline-flex items-center gap-1 text-sm font-medium text-accent-text">
+                All research <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </div>
             <ul className="mt-8 grid gap-4 md:grid-cols-3">
               {PUBLICATIONS.map((p) => (
-                <li key={p.slug} className="rounded-lg border border-border bg-surface p-5">
-                  <p className="font-mono text-xs text-text-subtle">{formatDate(p.publishedAt)}</p>
-                  <p className="mt-2 font-semibold">{p.title}</p>
-                  <p className="mt-2 text-sm text-text-muted">{p.summary}</p>
+                <li key={p.slug}>
+                  <Link
+                    href={`/research/${p.slug}`}
+                    className="block h-full rounded-lg border border-border bg-surface p-5 transition-colors hover:border-border-strong"
+                  >
+                    <p className="font-mono text-xs text-text-subtle">
+                      {p.category} · {formatDate(p.publishedAt)}
+                    </p>
+                    <p className="mt-2 font-semibold">{p.title}</p>
+                    <p className="mt-2 text-sm text-text-muted">{p.summary}</p>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -242,8 +256,11 @@ export default function Home() {
             <Link href="#intent" className={buttonStyles({ size: "lg" })}>
               Find my stack <ArrowRight aria-hidden />
             </Link>
-            <Link href="#benchmarks" className={buttonStyles({ variant: "secondary", size: "lg" })}>
-              Explore benchmarks
+            <Link href="/research" className={buttonStyles({ variant: "secondary", size: "lg" })}>
+              Read the research
+            </Link>
+            <Link href="/early-access" className={buttonStyles({ variant: "ghost", size: "lg" })}>
+              Get early access
             </Link>
           </div>
         </div>

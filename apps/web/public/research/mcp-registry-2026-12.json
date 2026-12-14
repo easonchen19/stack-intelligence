@@ -1,0 +1,562 @@
+{
+  "id": "mcp-registry-2026-12",
+  "generatedAt": "2026-12-14T04:15:55.401Z",
+  "snapshot": {
+    "observedAt": "2026-12-14T03:56:49.459Z",
+    "source": {
+      "name": "Official MCP Registry",
+      "url": "https://registry.modelcontextprotocol.io"
+    },
+    "runs": [
+      {
+        "id": 2,
+        "mode": "full",
+        "finishedAt": "2026-12-13T19:34:15.117Z",
+        "records": 91395
+      },
+      {
+        "id": 3,
+        "mode": "incremental",
+        "finishedAt": "2026-12-13T19:34:58.258Z",
+        "records": 47
+      },
+      {
+        "id": 6,
+        "mode": "incremental",
+        "finishedAt": "2026-12-14T03:56:49.459Z",
+        "records": 1064
+      }
+    ]
+  },
+  "totals": {
+    "active": 90525,
+    "deprecated": 1339,
+    "deleted": 4,
+    "namespaces": 55825
+  },
+  "access": {
+    "remote": 64258,
+    "packages": 31800,
+    "remoteAndPackages": 6088,
+    "remoteOnly": 58170,
+    "packagesOnly": 25712,
+    "neither": 555,
+    "credentialsDeclared": 21489
+  },
+  "transports": [
+    {
+      "id": "streamable_http",
+      "label": "Streamable HTTP",
+      "servers": 63518
+    },
+    {
+      "id": "sse",
+      "label": "HTTP+SSE (legacy)",
+      "servers": 1146
+    }
+  ],
+  "ecosystems": [
+    {
+      "id": "npm",
+      "label": "npm",
+      "servers": 22187
+    },
+    {
+      "id": "pypi",
+      "label": "PyPI",
+      "servers": 6293
+    },
+    {
+      "id": "oci",
+      "label": "OCI (containers)",
+      "servers": 2733
+    },
+    {
+      "id": "mcpb",
+      "label": "MCP bundles (mcpb)",
+      "servers": 2315
+    },
+    {
+      "id": "cargo",
+      "label": "Cargo",
+      "servers": 209
+    },
+    {
+      "id": "nuget",
+      "label": "NuGet",
+      "servers": 209
+    }
+  ],
+  "namespaces": {
+    "verification": [
+      {
+        "method": "domain",
+        "namespaces": 34146,
+        "servers": 43918
+      },
+      {
+        "method": "github",
+        "namespaces": 21679,
+        "servers": 46607
+      }
+    ],
+    "sizes": [
+      {
+        "bucket": "1",
+        "label": "1 server",
+        "namespaces": 50863,
+        "servers": 50863
+      },
+      {
+        "bucket": "2-9",
+        "label": "2–9 servers",
+        "namespaces": 4541,
+        "servers": 12938
+      },
+      {
+        "bucket": "10-99",
+        "label": "10–99 servers",
+        "namespaces": 392,
+        "servers": 8907
+      },
+      {
+        "bucket": "100+",
+        "label": "100 or more",
+        "namespaces": 29,
+        "servers": 17817
+      }
+    ],
+    "largest": 4383,
+    "top10Servers": 15105
+  },
+  "providers": [
+    {
+      "provider": "GitHub",
+      "namespace": "io.github.github",
+      "own": 1,
+      "thirdParty": 106
+    },
+    {
+      "provider": "Stripe",
+      "namespace": "com.stripe",
+      "own": 1,
+      "thirdParty": 52
+    },
+    {
+      "provider": "Atlassian",
+      "namespace": "com.atlassian",
+      "own": 1,
+      "thirdParty": 20
+    },
+    {
+      "provider": "Notion",
+      "namespace": "com.notion",
+      "own": 1,
+      "thirdParty": 19
+    },
+    {
+      "provider": "GitLab",
+      "namespace": "com.gitlab",
+      "own": 1,
+      "thirdParty": 18
+    },
+    {
+      "provider": "Supabase",
+      "namespace": "com.supabase",
+      "own": 1,
+      "thirdParty": 15
+    },
+    {
+      "provider": "Perplexity",
+      "namespace": "ai.perplexity",
+      "own": 1,
+      "thirdParty": 13
+    },
+    {
+      "provider": "Sentry",
+      "namespace": "io.github.getsentry",
+      "own": 1,
+      "thirdParty": 9
+    },
+    {
+      "provider": "Airtable",
+      "namespace": "com.airtable",
+      "own": 1,
+      "thirdParty": 9
+    },
+    {
+      "provider": "Vercel",
+      "namespace": "com.vercel",
+      "own": 1,
+      "thirdParty": 8
+    },
+    {
+      "provider": "Firecrawl",
+      "namespace": "io.github.firecrawl",
+      "own": 1,
+      "thirdParty": 6
+    },
+    {
+      "provider": "MongoDB",
+      "namespace": "io.github.mongodb-js",
+      "own": 1,
+      "thirdParty": 6
+    },
+    {
+      "provider": "PostHog",
+      "namespace": "com.posthog",
+      "own": 1,
+      "thirdParty": 6
+    },
+    {
+      "provider": "Browserbase",
+      "namespace": "io.github.browserbase",
+      "own": 1,
+      "thirdParty": 5
+    },
+    {
+      "provider": "Tavily",
+      "namespace": "io.github.tavily-ai",
+      "own": 1,
+      "thirdParty": 2
+    },
+    {
+      "provider": "Upstash",
+      "namespace": "io.github.upstash",
+      "own": 4,
+      "thirdParty": 1
+    }
+  ],
+  "hosting": {
+    "platforms": [
+      {
+        "platform": "Cloudflare Workers",
+        "suffixes": [
+          "workers.dev"
+        ],
+        "servers": 4781
+      },
+      {
+        "platform": "Apify",
+        "suffixes": [
+          "apify.com",
+          "apify.actor"
+        ],
+        "servers": 2637
+      },
+      {
+        "platform": "Vercel",
+        "suffixes": [
+          "vercel.app"
+        ],
+        "servers": 562
+      },
+      {
+        "platform": "Render",
+        "suffixes": [
+          "onrender.com"
+        ],
+        "servers": 418
+      },
+      {
+        "platform": "Railway",
+        "suffixes": [
+          "railway.app"
+        ],
+        "servers": 363
+      },
+      {
+        "platform": "Smithery",
+        "suffixes": [
+          "smithery.ai"
+        ],
+        "servers": 217
+      },
+      {
+        "platform": "Supabase",
+        "suffixes": [
+          "supabase.co"
+        ],
+        "servers": 199
+      },
+      {
+        "platform": "Google Cloud Run",
+        "suffixes": [
+          "run.app"
+        ],
+        "servers": 163
+      },
+      {
+        "platform": "Fly.io",
+        "suffixes": [
+          "fly.dev"
+        ],
+        "servers": 144
+      },
+      {
+        "platform": "Netlify",
+        "suffixes": [
+          "netlify.app"
+        ],
+        "servers": 39
+      },
+      {
+        "platform": "Azure",
+        "suffixes": [
+          "azurewebsites.net",
+          "azurecontainerapps.io"
+        ],
+        "servers": 37
+      },
+      {
+        "platform": "ngrok tunnels",
+        "suffixes": [
+          "ngrok.app",
+          "ngrok-free.app",
+          "ngrok.io",
+          "ngrok-free.dev"
+        ],
+        "servers": 18
+      },
+      {
+        "platform": "AWS",
+        "suffixes": [
+          "amazonaws.com",
+          "on.aws"
+        ],
+        "servers": 15
+      },
+      {
+        "platform": "Heroku",
+        "suffixes": [
+          "herokuapp.com"
+        ],
+        "servers": 4
+      },
+      {
+        "platform": "Deno Deploy",
+        "suffixes": [
+          "deno.dev",
+          "deno.net"
+        ],
+        "servers": 3
+      }
+    ],
+    "anyListed": 9591
+  },
+  "recency": {
+    "last30Days": 38214,
+    "last90Days": 68805,
+    "earliest": "2025-09-09T00:16:49.107Z",
+    "byMonth": [
+      {
+        "month": "2025-09",
+        "servers": 324
+      },
+      {
+        "month": "2025-10",
+        "servers": 204
+      },
+      {
+        "month": "2025-11",
+        "servers": 129
+      },
+      {
+        "month": "2025-12",
+        "servers": 180
+      },
+      {
+        "month": "2026-01",
+        "servers": 256
+      },
+      {
+        "month": "2026-02",
+        "servers": 717
+      },
+      {
+        "month": "2026-03",
+        "servers": 1348
+      },
+      {
+        "month": "2026-04",
+        "servers": 1443
+      },
+      {
+        "month": "2026-05",
+        "servers": 1872
+      },
+      {
+        "month": "2026-06",
+        "servers": 2127
+      },
+      {
+        "month": "2026-07",
+        "servers": 3239
+      },
+      {
+        "month": "2026-08",
+        "servers": 5264
+      },
+      {
+        "month": "2026-09",
+        "servers": 8982
+      },
+      {
+        "month": "2026-10",
+        "servers": 14904
+      },
+      {
+        "month": "2026-11",
+        "servers": 28240
+      },
+      {
+        "month": "2026-12",
+        "servers": 21296
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "slug": "payments",
+      "name": "Payments & billing",
+      "servers": 2936,
+      "reviewed": 1
+    },
+    {
+      "slug": "email",
+      "name": "Email",
+      "servers": 2496,
+      "reviewed": 1
+    },
+    {
+      "slug": "finance-data",
+      "name": "Financial market data",
+      "servers": 1328,
+      "reviewed": 0
+    },
+    {
+      "slug": "database",
+      "name": "Databases",
+      "servers": 1326,
+      "reviewed": 6
+    },
+    {
+      "slug": "web-extraction",
+      "name": "Content extraction",
+      "servers": 1177,
+      "reviewed": 3
+    },
+    {
+      "slug": "analytics",
+      "name": "Product & web analytics",
+      "servers": 1154,
+      "reviewed": 2
+    },
+    {
+      "slug": "calendar",
+      "name": "Calendar & scheduling",
+      "servers": 1040,
+      "reviewed": 0
+    },
+    {
+      "slug": "messaging",
+      "name": "Messaging",
+      "servers": 1011,
+      "reviewed": 0
+    },
+    {
+      "slug": "company-intelligence",
+      "name": "Company intelligence",
+      "servers": 995,
+      "reviewed": 0
+    },
+    {
+      "slug": "observability",
+      "name": "Monitoring & observability",
+      "servers": 874,
+      "reviewed": 2
+    },
+    {
+      "slug": "academic-research",
+      "name": "Academic research",
+      "servers": 865,
+      "reviewed": 0
+    },
+    {
+      "slug": "cloud-infrastructure",
+      "name": "Cloud infrastructure",
+      "servers": 801,
+      "reviewed": 1
+    },
+    {
+      "slug": "documentation",
+      "name": "Documentation & knowledge",
+      "servers": 784,
+      "reviewed": 4
+    },
+    {
+      "slug": "crm-sales",
+      "name": "CRM & sales",
+      "servers": 741,
+      "reviewed": 0
+    },
+    {
+      "slug": "code-hosting",
+      "name": "Code repositories",
+      "servers": 666,
+      "reviewed": 2
+    },
+    {
+      "slug": "web-search",
+      "name": "Web search",
+      "servers": 587,
+      "reviewed": 5
+    },
+    {
+      "slug": "media-generation",
+      "name": "Image, audio & video",
+      "servers": 573,
+      "reviewed": 0
+    },
+    {
+      "slug": "vector-search",
+      "name": "Vector search & retrieval",
+      "servers": 527,
+      "reviewed": 1
+    },
+    {
+      "slug": "maps-location",
+      "name": "Maps & location",
+      "servers": 349,
+      "reviewed": 0
+    },
+    {
+      "slug": "project-management",
+      "name": "Project & issue tracking",
+      "servers": 231,
+      "reviewed": 4
+    },
+    {
+      "slug": "design",
+      "name": "Design",
+      "servers": 193,
+      "reviewed": 0
+    },
+    {
+      "slug": "browser-automation",
+      "name": "Browser automation",
+      "servers": 183,
+      "reviewed": 3
+    },
+    {
+      "slug": "file-storage",
+      "name": "Files & storage",
+      "servers": 180,
+      "reviewed": 0
+    }
+  ],
+  "tools": {
+    "serversWithObservedTools": 1,
+    "toolsObserved": 2
+  }
+}

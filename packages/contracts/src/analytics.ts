@@ -15,6 +15,8 @@ export const GrowthEventName = z.enum([
   "workspace_returned",
   "outcome_reported",
   "publisher_inquiry_submitted",
+  /** Early-access or research-update signup (Release 01 addition). */
+  "signup_submitted",
 ]);
 export type GrowthEventName = z.infer<typeof GrowthEventName>;
 

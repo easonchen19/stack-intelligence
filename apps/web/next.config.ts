@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   // Files read with fs at runtime are not always detected by tracing; list them.
   outputFileTracingIncludes: {
     "/opengraph-image": ["./assets/og/*.ttf"],
+    "/research/[slug]/opengraph-image": ["./assets/og/*.ttf"],
   },
   transpilePackages: ["@stack-intel/contracts"],
   turbopack: {

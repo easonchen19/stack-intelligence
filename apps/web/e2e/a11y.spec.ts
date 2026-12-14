@@ -2,7 +2,20 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 for (const theme of ["dark", "light"] as const) {
-  for (const path of ["/", "/builder?example=company-intelligence", "/dev/components"]) {
+  for (const path of [
+    "/",
+    "/builder?example=company-intelligence",
+    "/dev/components",
+    "/research",
+    "/research/state-of-the-mcp-registry-december-2026",
+    "/benchmarks",
+    "/methodology",
+    "/publishers",
+    "/publishers/submit",
+    "/early-access",
+    "/docs",
+    "/privacy",
+  ]) {
     test(`no WCAG A/AA violations on ${path} (${theme})`, async ({ page }) => {
       await page.addInitScript((t) => localStorage.setItem("si-theme", t), theme);
       await page.goto(path);

@@ -6,13 +6,13 @@ Status legend: **[built]** exists and is tested · **[planned]** designed, not y
 
 ```
                  ┌──────────────────────────────────────────────┐
-  Browser ──────▶│ apps/web — Next.js (App Router, RSC)         │ [built: design system + shell]
+  Browser ──────▶│ apps/web — Next.js (App Router, RSC)         │ [built]
                  │  Public pages · Explore · Builder · Research │
-                 │  Route handlers: /api/recommendations, ...   │ [planned]
+                 │  Route handlers: /api/recommendations, ...   │ [built]
                  └───────────────┬──────────────────────────────┘
                                  │ server-side queries only
                  ┌───────────────▼──────────────────────────────┐
-                 │ PostgreSQL (+pgvector)                       │ [planned, Step 4]
+                 │ PostgreSQL (Neon in production)              │ [built]
                  │ servers · tools · capabilities · provenance  │
                  │ stacks · signups · traces · outcomes         │
                  └───────▲───────────────────────▲──────────────┘
@@ -167,8 +167,14 @@ server from that state: clients never submit manifests.
 
 ```
 app/                    Routes. Root layout = skip link + SiteHeader + <main id="main"> + SiteFooter
-  page.tsx              Homepage (static)   builder/  interim Stack Builder (objective handoff)
-  opengraph-image.tsx   Social image, prerendered with Geist fonts and registry figures
+  page.tsx              Homepage (static)
+  opengraph-image.tsx   Social image, rendered on request with Geist fonts and registry figures
+  explore/ tools/ capabilities/   Catalog explorer (Step 4)
+  builder/ stacks/      Stack Builder and saved stacks (Step 5)
+  research/ methodology/ benchmarks/   Research center, report pages + per-report OG image (Step 6)
+  publishers/ early-access/ docs/ privacy/   Publisher program, signup, API docs, privacy notice (Step 6)
+  api/                  recommendations, capabilities, stacks, events (funnel beacons)
+  robots.ts sitemap.ts  Indexing gate (SI_ALLOW_INDEXING=1) and indexable pages only
   dev/components/       Internal component preview (gated, noindex, fictional fixtures only)
 components/
   ui/                   Primitives (Button, Badge, Card, form controls, Tabs, Dialog/Drawer, Tooltip, Table)
@@ -177,9 +183,11 @@ components/
   data/ states/ code/   Metrics (Metric contract), empty/error/unavailable/loading states, code + copy
   charts/               ChartFrame + Recharts islands + zero-JS HTML charts
 content/                Typed page content + registry snapshot (JSON validated at import)
+  research/             Publications + their datasets (generated JSON, zod-validated, served as downloads)
+server/                 Server-only: db client, catalog queries, builder engine, growth (forms + events), rate limits
   components/home/      Homepage sections (intent form, figures, flow diagram, pilot study, ...)
 lib/                    features (availability registry), theme, internal-routes gate, site URL, format, cn
-../scripts/             registry-snapshot.ts in apps/web/scripts (Official MCP Registry aggregate read)
+../scripts/             apps/web/scripts: registry snapshot, catalog CLI, research-registry (report dataset from the local catalog)
 proxy.ts                Gates /dev/* (404 unless development, Vercel preview, or SI_INTERNAL_ROUTES=1)
 styles/tokens.test.ts   WCAG contrast guard over globals.css tokens
 ```
@@ -231,3 +239,9 @@ Conventions:
 - A customer's gateway token is never forwarded upstream. Audience, scope, and
   workspace ownership are verified on every request.
 - Upstream tool descriptions and outputs are untrusted content.
+- Public forms (Step 6) are server actions: contract validation, a honeypot,
+  per-client rate limits in Postgres, and messages that never echo input into
+  logs. Submitted URLs are stored and never fetched.
+- Funnel analytics are first-party only (`/api/events`): same-origin, no
+  cookies, DNT/GPC honoured, a daily-rotating salted id, paths without query
+  strings.

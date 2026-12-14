@@ -130,12 +130,35 @@ calls alone never imply task success.
 Allowed events: `research_viewed`, `benchmark_compared`, `intent_submitted`,
 `recommendation_generated`, `stack_customized`, `integration_started`,
 `integration_verified`, `first_execution_completed`, `workspace_returned`,
-`outcome_reported`, `publisher_inquiry_submitted`.
+`outcome_reported`, `publisher_inquiry_submitted`, `signup_submitted` (added in
+Step 6 for the early-access and research-update forms).
 
 The event shape is strict: name, occurredAt, `anon_…` id, path (no query or
 fragment), optional UTM campaign, and flat primitive props. **(R)** prop keys
 containing `prompt`, `objective`, `query`, `arguments`, `email`, `token`,
 `secret`, and similar words are rejected, as are secret-like values anywhere.
+
+**Collection (web, Step 6).** The browser sends events to our own
+`POST /api/events` (`apps/web/src/server/growth/events.ts`); no cookies and no
+third parties.
+
+- Only seven events may come from a browser: `research_viewed`,
+  `benchmark_compared`, `intent_submitted`, `recommendation_generated`,
+  `stack_customized`, `publisher_inquiry_submitted`, `signup_submitted`. The
+  gateway and workspace events are server-side only (Steps 10–11).
+- The request body is strict. The server builds the `GrowthEvent`, so it is
+  validated by the contract above.
+- The anonymous id is `anon_` + a salted SHA-256 of (UTC day, address, user
+  agent), so it rotates daily. Addresses are never stored.
+- Same-origin requests only. Do Not Track and Global Privacy Control mean
+  nothing is stored (204).
+- Bodies are limited to 2 KB, with 120 events per minute per client.
+- Paths are stored without query strings, referrers as host only, and campaign
+  values only as `utm_source`/`utm_medium`/`utm_campaign` (≤100 chars, never
+  email-like).
+- Builder props are counts and flags only (`source`, `servers`,
+  `required_total`, `required_covered`, `changes`, `engine`), never objective
+  text or server names.
 
 ## 9. Lead capture (`leads.ts`)
 
@@ -143,6 +166,17 @@ containing `prompt`, `objective`, `query`, `arguments`, `email`, `token`,
   analytics), interests[].
 - `PublisherInquiry`: company, email, serverUrl (HTTPS), capabilities[1..10],
   objective, message?.
+
+Stored by server actions (`apps/web/src/server/growth/`).
+
+- Parsed with these contracts. Publisher capabilities must be taxonomy slugs,
+  and URLs are at most 500 characters. **Submitted URLs are stored, never
+  fetched.**
+- A hidden honeypot field drops bot submissions silently.
+- Rate limits: 5 signups and 3 inquiries per hour per client.
+- A repeat signup merges interests into the existing row and never reveals
+  whether the address was known.
+- Each row records the `consent_version` of the notice shown with the form.
 
 ## 10. Registry snapshot (web content, `apps/web/src/content/registry-snapshot-schema.ts`)
 
@@ -162,11 +196,29 @@ Aggregate figures shown on public pages before full ingestion exists.
 - Data class: `registry_metadata`. Every figure on a page is shown with its
   source and observation date.
 
-## 11. Catalog database (`db/migrations/`)
+## 11. Research datasets (`apps/web/src/content/research/`)
+
+Each publication is backed by a versioned dataset; the report's text, charts
+and downloads are all computed from it.
+
+- `mcp-registry-2026-12` (schema `registry-report-schema.ts`):
+  - Produced by `pnpm --filter web research:registry` from a **local** copy of
+    the catalog. The script refuses non-local databases.
+  - Contents: aggregates only (totals, access, transports, ecosystems,
+    namespace verification and sizes, brand-name use inside and outside the
+    provider's namespace, hosting platforms by hostname suffix, version
+    recency, capability keyword counts, observed tools) and the ingestion runs
+    it covers.
+  - zod invariants make the build fail if the tables don't add up.
+  - The same bytes are served at `/research/<id>.json`, with a flat CSV at
+    `/research/<id>.csv`. Unit tests check both match.
+  - Data class: `registry_metadata`.
+
+## 12. Catalog database (`db/migrations/`)
 
 The database mirrors the catalog contracts with provenance on every row.
 Migrations are forward-only and checksummed (`0001_catalog.sql`,
-`0002_search_ignores_namespace_scheme.sql`, `0003_stacks.sql`); production
+`0002_search_ignores_namespace_scheme.sql`, `0003_stacks.sql`, `0004_growth.sql`); production
 applies them during the production build (`catalog deploy-sync`).
 
 | Table | Purpose |
@@ -179,6 +231,9 @@ applies them during the production build (`catalog deploy-sync`).
 | `capabilities`, `server_capabilities`, `tool_capabilities` | Normalized roles and mappings, each with `method` (`keyword`/`curated`) and evidence. Reviewed server mappings (`CURATED_SERVER_CAPABILITIES`) replace keyword rows for those servers on every sync (`catalog curate`) |
 | `stacks`, `stack_revisions` | Saved stacks: the validated manifest (jsonb), the builder query that produced it, the SHA-256 of the edit token (never the token), and every revision |
 | `rate_limits` | Fixed-window counters per bucket and hashed client key (`SI_HASH_SALT`); no addresses stored; rows older than a day are pruned |
+| `signups` | Early-access and research-update signups: email (unique, lowercase), role, use case (≤500), interests, source path, consent version |
+| `publisher_inquiries` | Publisher submissions: company, email, HTTPS server/docs URL (stored, never fetched), 1–10 capabilities, objective, message, `status` (`new` until triaged), consent version |
+| `growth_events` | Funnel events as above. Rows older than 395 days are pruned. `growth_funnel_weekly` (view) gives events and visitor-days per event per week |
 
 Rules: registry metadata and observed tools are separate sources; synthetic
 fixtures load only into local databases; values that weren't observed are

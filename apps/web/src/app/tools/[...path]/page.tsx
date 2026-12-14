@@ -37,6 +37,8 @@ export async function generateMetadata({ params }: PageProps<"/tools/[...path]">
   return {
     title: parsed ? `${parsed.tool} · ${parsed.server}` : "Tool not found",
     description: parsed ? `Input schema, capabilities and provenance for the ${parsed.tool} MCP tool.` : undefined,
+    // Registry records we add little to yet: kept out of search, like server pages.
+    robots: { index: false, follow: true },
   };
 }
 

@@ -57,15 +57,24 @@ test.describe("homepage", () => {
     }
   });
 
-  test("in-page CTAs point at real sections", async ({ page }) => {
+  test("CTAs point at real sections and pages", async ({ page }) => {
     await page.goto("/");
     for (const id of ["intent", "benchmarks", "blueprints"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
     await page
       .getByRole("link", { name: /Explore benchmarks/ })
       .first()
       .click();
-    await expect(page).toHaveURL(/#benchmarks$/);
-    await expect(page.getByRole("heading", { name: "Measured, not claimed." })).toBeInViewport();
+    await expect(page).toHaveURL(/\/benchmarks$/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("benchmarks");
+  });
+
+  test("every internal link on the homepage resolves", async ({ page }) => {
+    await page.goto("/");
+    const hrefs = await page
+      .locator('a[href^="/"]')
+      .evaluateAll((els) => [...new Set(els.map((a) => a.getAttribute("href")!.split("#")[0]))]);
+    expect(hrefs.length).toBeGreaterThan(10);
+    for (const href of hrefs) expect((await page.request.get(href)).status(), href).toBe(200);
   });
 
   test("registry figures match the attributed snapshot", async ({ page }) => {
@@ -96,9 +105,13 @@ test.describe("homepage", () => {
     await expect(section).not.toContainText("%");
   });
 
-  test("no research section is rendered without real publications", async ({ page }) => {
+  test("latest research lists the real publications and links to them", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#research")).toHaveCount(0);
+    const reports = page.locator('#research a[href^="/research/"]');
+    expect(await reports.count()).toBeGreaterThan(0);
+    for (const href of await reports.evaluateAll((els) => els.map((a) => a.getAttribute("href")!))) {
+      expect((await page.request.get(href)).status(), href).toBe(200);
+    }
   });
 
   test("social metadata and image are served", async ({ page, request }) => {

@@ -16,7 +16,8 @@
         "first_execution_completed",
         "workspace_returned",
         "outcome_reported",
-        "publisher_inquiry_submitted"
+        "publisher_inquiry_submitted",
+        "signup_submitted"
       ]
     },
     "occurredAt": {

@@ -1,6 +1,6 @@
 # Release Checklist and Implementation Status
 
-Last updated: 2026-12-14 (Step 4: production catalog live).
+Last updated: 2026-12-14 (Step 6: research center, publishers, forms, analytics, SEO).
 
 ## Build plan
 
@@ -15,7 +15,7 @@ a live gateway.
 | 3 | 02 | Production homepage | 01 | ✅ Done |
 | 4 | 03 | Real catalog ingestion (Official MCP Registry) + MCP/tool explorer; Postgres | 01 | ✅ Done: live in production with the full registry |
 | 5 | 06 | Stack Builder: deterministic, catalog-grounded recommendations | 01 | ✅ Done: live in production |
-| 6 | 09 + 05 (public shell) | Research center, methodology, publishers, early access, analytics, SEO, benchmark pages in "research in progress" state | 01 | Planned |
+| 6 | 09 + 05 (public shell) | Research center, methodology, publishers, early access, analytics, SEO, benchmark pages in "research in progress" state | 01 | ✅ Done |
 | 7 | 10 + 11 (public scope) | QA, security review, `PUBLIC_RESEARCH_READY` gate, deploy | 01 | Planned |
 | 8 | 04 | Stack Lab v0.1 (Python): needs model and vendor API keys, budget approval | 02 | Planned |
 | 9 | 05 | Benchmark platform on real Stack Lab results | 02 | Planned |
@@ -35,7 +35,7 @@ longer block the public launch.
 | --- | --- | --- |
 | Monorepo (pnpm workspaces) | ✅ Built | `apps/web`, `packages/contracts` |
 | Data contracts (zod + JSON Schema) | ✅ Built | 16 schemas exported; 15 rule tests |
-| Feature availability registry | ✅ Built | Live: `home`, `explore`, `builder` |
+| Feature availability registry | ✅ Built | Live: `home`, `explore`, `builder`, `benchmarks` (in-preparation page), `research`, `methodology`, `publishers`, `docs`, `early_access`, `privacy`. Planned: `signin`, `workspace`, `gateway` |
 | Agent context (AGENTS.md, CLAUDE.md, docs/) | ✅ Built | |
 | Unit tests (Vitest) | ✅ Built | contracts + web, incl. WCAG token-contrast guard |
 | Browser tests (Playwright) | ✅ Built | desktop 1440 / tablet 768 / mobile 360, incl. axe-core WCAG 2.1 AA scans |
@@ -47,14 +47,20 @@ longer block the public launch.
 | Registry snapshot | ✅ Built | `pnpm --filter web registry:snapshot`: aggregate stats + tracked pilot servers from the Official MCP Registry, validated, committed with provenance |
 | Stack Builder | ✅ Live | `/builder`: objective → capabilities (keyword rules, each tied to the user's words; optional LLM reader, off) → candidates from the catalog → eligibility filters (active, hosted endpoint) → greedy set cover → evidence-ordered ties (disclosed). Edit capabilities, priority, servers (remove/replace/restore), individual tools; state in the URL. `/stacks` starter stacks + stacks saved in this browser; `/stacks/<id>` share page with manifest download. In navigation. ADR-006 |
 | Stack persistence + APIs | ✅ Live | Migration 0003 (`stacks`, `stack_revisions`, `rate_limits`). `POST /api/recommendations`, `GET /api/capabilities`, `POST /api/stacks`, `GET`/`PATCH /api/stacks/:id` (PATCH needs the edit token), `GET /api/stacks/:id/manifest`. Manifests are recomputed on the server from the builder state, never accepted from clients. Edit tokens: 24 random bytes, stored as SHA-256, compared in constant time, held in an httpOnly cookie by the browser that saved. Rate limits in Postgres: 30 recommendations/min, 20 saves/hour per client (hashed address). 16 KB body limit, strict schemas, errors never echo input |
-| Social / SEO basics | ✅ Built | `metadataBase`, canonical, Open Graph + Twitter card, generated OG image (prerendered) |
+| Social / SEO | ✅ Built | `metadataBase`, canonical URLs, Open Graph + Twitter cards, generated OG images (site + per report), JSON-LD (`Report` + `Dataset`), LinkedIn/X share links. `robots.txt` + `sitemap.xml` (indexable pages only). Builder, saved stacks and server, tool and publisher pages are noindex (thin or user input). **Indexing is off until launch:** without `SI_ALLOW_INDEXING=1`, robots.txt disallows everything and every page carries `noindex`. These are read at build time, so changing the variable needs a redeploy |
 | Catalog ingestion | ✅ Live | Production: loaded by the Vercel production build (`catalog deploy-sync`, ADR-007). **First production load 14 Dec 2026:** 916 pages, 91,560 entries, 0 rejected, ~4 min 15 s, 157 MB in Neon; later production builds run an incremental sync. CLI: `pnpm --filter web catalog sync --full/--incremental`: paginated, retried, rate-limited, validated, deduplicated, provenance + content hash per record, every run recorded in `ingestion_runs`. Full sync: 914 pages, 91,395 entries, 91,383 written, 12 rejected (fixed since: empty env-var names) |
 | Capability taxonomy | ✅ Built | 23 capabilities, keyword classification with evidence terms (labelled "Keyword match" in the UI), curated overrides, editorial complement rules |
 | Tool discovery (`tools/list`) | ✅ Live (also runs in each production build) | Approved-endpoint allowlist (only `ai.exa/exa`), SSRF guard (DNS + private-range checks, no redirects, size/time caps, credentials stripped), MCP SDK v2. **Live run 13 Dec 2026:** `https://mcp.exa.ai/mcp` returned 2 tools (`web_search_exa`, `web_fetch_exa`), server 3.7.0, negotiated protocol 2025-11-25; both mapped by review (curated) |
 | Explorer | ✅ Live | `/explore` (servers/tools views, search, filters, sort, pagination, URL state), `/explore/<registry name>`, `/tools/<server>/<tool>`, `/capabilities`, `/capabilities/<slug>`. In navigation (`explore` is `live`). Server pages are `noindex` until they carry observed evidence (SEO policy, Step 6). Search ignores the `io.github.` namespace scheme (migration 0002) |
 | Database | ✅ Live | Postgres 16, plain-SQL migrations with checksums (`db/migrations`), `scripts/dev-db.sh` for a local server. Production: Neon, migrations applied by the production build |
-| Research / Publishers / Forms | ❌ Not started | |
-| Benchmarks | ❌ Not started | No experimental data exists yet |
+| Research center | ✅ Built | `/research`, `/research/<slug>`. One real publication: **"The state of the Official MCP Registry, December 2026"**, computed entirely from a versioned dataset (`research:registry`, local catalog only) with zod invariants. Findings text is generated from the data. Downloadable CSV/JSON (unit-tested to equal the page's data), methodology, limitations, reproduction, sources |
+| Methodology | ✅ Built | `/methodology`: principles, the five data classes (in use / planned), catalog, evidence levels, how recommendations are built, the planned experiment protocol, independence, corrections |
+| Publishers | ✅ Built | `/publishers` (offers with honest status tags, namespace lookup, independence FAQ), `/publishers/<namespace>` (registry profile, noindex), `/publishers/submit` |
+| Forms (early access, research updates, publisher inquiry) | ✅ Built | Server actions; contract validation with field errors that keep the input; a honeypot; rate limits (5 signups and 3 inquiries per hour per client); stored in Postgres (migration 0004). Repeat signups merge interests. URLs are stored, never fetched. **No emails are sent** (no email service) |
+| Funnel analytics | ✅ Built | First-party `/api/events`: same-origin, no cookies, DNT/GPC honoured, daily-rotating salted id, paths only, 2 KB limit, 120/min. Events: `research_viewed`, `intent_submitted`, `recommendation_generated`, `stack_customized`, `signup_submitted`, `publisher_inquiry_submitted` (`benchmark_compared` waits for real comparisons). Weekly funnel view `growth_funnel_weekly`. No dashboard yet: query the view |
+| Docs | ✅ Built | `/docs`: public API (beta) reference for recommendations, capabilities and stacks; manifest JSON Schema at `/schemas/stack-manifest.json` |
+| Privacy notice | ✅ Built | `/privacy` describes what the code does: forms, saved stacks, analytics, local storage, processors, retention, choices. **The contact address is a launch blocker** (see gate) |
+| Benchmarks | 🟡 In-preparation page live | `/benchmarks`: study design, metrics, publication rules and a notify-me signup. **No results exist and none are shown.** The full platform is Step 9 |
 | Stack Lab | ❌ Not started | |
 | Gateway | ❌ Not started | |
 | Workspace / analytics | ❌ Not started | |
@@ -66,7 +72,10 @@ longer block the public launch.
 | GitHub repository (remote) | CI, persistence of work | ✅ `easonchen19/stack-intelligence` |
 | Managed PostgreSQL | Step 4+ in production | ✅ Neon `neon-camel-saddle` (Free plan: 1 GB storage, 100 CU-hours/month; region iad1, same as the functions) connected to the project for preview and production. Connection strings are sensitive Vercel variables, readable only by builds and functions. `SI_CATALOG_ON_BUILD=1` (production) turns on the build-time load. Local dev: `scripts/dev-db.sh` |
 | Network access to `mcp.exa.ai` | Live tool discovery | ✅ Allowed in the `stack-intelligence` dev environment |
-| Email / persistence for signups | Step 6 | Not chosen |
+| Persistence for signups and inquiries | Step 6 | ✅ Neon (same database): tables `signups`, `publisher_inquiries`, `growth_events` |
+| Email service (confirmations, research updates) | After launch | Not chosen. Forms confirm on screen only; nobody is emailed automatically |
+| Public contact address (`NEXT_PUBLIC_CONTACT_EMAIL`) | Step 7 (launch blocker) | **Not provided.** Shown on the privacy notice; until set, the notice says it will be published before launch |
+| `SI_ALLOW_INDEXING=1` (production only) | Launch | Not set (intentional until go-live) |
 | LLM API key (intent decomposition) | Step 5 (optional; rule-based reader is the default) | Not provided. Implemented and tested with a mocked client; enable with `SI_INTENT_LLM=anthropic` + `ANTHROPIC_API_KEY` (server-side fallbacks on refusal enabled) |
 | `SI_HASH_SALT` (Vercel, sensitive) | Step 5 rate limits | ✅ Set for production and preview (random, never displayed); hashes client addresses for rate limiting |
 | Vendor API keys (Exa, Tavily, Firecrawl, Brave) | Step 8 | Not provided |
@@ -110,6 +119,19 @@ longer block the public launch.
 - **No-JavaScript limits (Step 5).** Streamed (Suspense) content is revealed
   by a small inline script, so catalog pages and the builder need JavaScript to
   display. Builder controls are still plain links and forms (no client state).
+- **Registry report (Step 6, snapshot 14 Dec 2026).** 90,525 active servers
+  from 55,825 namespaces. 71% list a hosted endpoint, and 99% of those support
+  Streamable HTTP. 91% of namespaces publish one server, and the ten largest
+  publish 17% of the registry. For 16 well-known providers, 295 third-party
+  entries use their names against 19 of their own. 42% of servers list a
+  version published in the last 30 days. Implications for later steps:
+  - the gateway can assume Streamable HTTP;
+  - provenance must stay namespace-based;
+  - the catalog must keep re-syncing.
+- **Postgres regex limit (Step 6).** Postgres regular expressions reject
+  repetition counts above 255 (`{0,299}`). The first version of the
+  `growth_events.path` check failed every insert. Lengths are now checked
+  with `char_length`. The browser tests caught it before deploy.
 - **Registry scale.** 89,500 active servers from 55,061 namespaces, 71% with a
   remote endpoint. Step 4 ingestion must be incremental (cursor + `updated_since`),
   rate-limited, and must not load everything into the browser.
@@ -121,10 +143,12 @@ longer block the public launch.
 - [ ] Public routes implemented and responsive (360 → 1440)
 - [ ] Real, source-attributed catalog data (no fabricated records)
 - [x] Functional stack recommendation experience (Step 5: live builder on the production catalog, saved stacks, APIs)
-- [ ] Research publications and methodology are real
-- [ ] Early-access and publisher forms persist to a real destination
+- [x] Research publications and methodology are real (Step 6: one report computed from a versioned registry dataset with public downloads; methodology describes only what runs, and marks the planned protocol as planned)
+- [ ] Early-access and publisher forms persist to a real destination (Step 6: verified against Postgres in the browser and standalone tests; **a submission on the production deployment still needs checking**. My fetch tool can't post forms)
 - [ ] Security review (headers, validation, rate limits, SSRF, secrets)
-- [ ] SEO: metadata, canonical URLs, OG images, sitemap, robots
+- [x] SEO: metadata, canonical URLs, OG images, sitemap, robots (Step 6; indexing stays off until `SI_ALLOW_INDEXING=1` is set at launch)
+- [ ] Public contact address provided by the owner and set as `NEXT_PUBLIC_CONTACT_EMAIL` (privacy notice, publisher page)
+- [ ] Scheduled cleanup so retention holds without traffic: `growth_events` older than 395 days, `rate_limits` older than a day (today both are pruned opportunistically on writes)
 - [ ] Accessibility checks and keyboard testing (automated baseline in place: axe AA + keyboard e2e; full audit pending)
 - [ ] Production frontend build verified, and deployment verified at a public URL
 - [ ] Remove the pre-launch `SI_INTERNAL_ROUTES=1` Vercel env var (production target) so `/dev/*` returns 404 publicly
@@ -365,3 +389,54 @@ Screenshots: `docs/screenshots/design-refresh/hero-galaxy-{light,dark}.png`.
   not exercised from here (the fetch tool can't post forms); it is covered by
   the browser and standalone tests against Postgres.
 
+### Step 6: Research center, publishers, forms, analytics, SEO (2026-12-14)
+
+- **Unit tests:** 275 passed (contracts 15, web 260). New coverage:
+  - the report dataset: the public JSON equals the page data, the CSV equals
+    `toCsv`, and inconsistent tables are rejected;
+  - findings are computed from the data and change when it changes;
+  - every publication has its dataset files;
+  - form parsing (normalisation, field errors, https-only URLs, taxonomy
+    capabilities, URL length, honeypot, source paths);
+  - analytics (DNT/GPC, a daily-rotating id with no address, paths without
+    query strings, confidential props rejected, strict bodies);
+  - builder funnel events (counts only, never objective text);
+  - the indexing gate, robots and sitemap contents, share URLs, contact
+    email validation.
+- **Browser tests (fixture catalog + Postgres):** 365 passed, 4 skipped (phone-only checks), 0 failed (3 widths). New spec
+  `e2e/growth.spec.ts`:
+  - the research list, report and findings, working CSV/JSON downloads
+    (content-type and body checked), JSON-LD, canonical, share links, the
+    report's OG image, unknown report → not found;
+  - benchmarks show no figures; methodology sections;
+  - signup stored in Postgres; a repeat signup merges interests; invalid input
+    keeps values; the honeypot stores nothing; a publisher inquiry is stored
+    with its capabilities; a non-https URL is rejected;
+  - a report view records one event with no query string; `/api/events`
+    returns 400 for confidential props and unknown events, 403 cross-origin,
+    204 under DNT, 413 for oversized bodies;
+  - robots.txt blocks crawling before launch, the sitemap lists public pages,
+    and pages carry noindex;
+  - no horizontal overflow at 360/768/1440.
+
+  Accessibility: axe WCAG 2.1 AA scans of all 9 new pages in both themes at
+  three widths, plus homepage link checks (every internal link resolves).
+  Standalone (deployment-shaped) build: 181 passed, 1 skipped, 0 failed (desktop + mobile, incl. the new spec).
+- **Found and fixed during verification:**
+  - **Every analytics insert failed.** The `growth_events.path` check used a
+    regex repetition count above Postgres's limit of 255. It now checks
+    `char_length`.
+  - The standalone build didn't include `public/`, so downloads returned 404
+    there. Vercel serves `public/` from its CDN, so production was unaffected.
+    The copy script now includes it.
+  - The download test had passed on desktop only because an unknown path
+    under `/research` streams a not-found page with HTTP 200. The test now
+    checks content type and body.
+  - The compact signup squeezed its email field in the narrow research
+    sidebar; it now stacks using a container query.
+  - The benchmark metrics grid left an empty cell.
+  - The report's reproduction notes assumed access to our code. They now
+    point to the public registry API first.
+- **Manual review** against the real local catalog (90,525 servers) at
+  1440/768/360: no console errors, no overflow.
+  Screenshots: `docs/screenshots/step-6/`.

@@ -119,6 +119,7 @@ pnpm build            # contracts JSON Schema export + Next.js production build
 pnpm test:e2e         # Playwright incl. axe a11y scans (run after pnpm build)
 pnpm format           # prettier (CI runs format:check)
 pnpm --filter web registry:snapshot  # refresh homepage registry figures (~5 min; NODE_USE_ENV_PROXY=1 behind a proxy)
+pnpm --filter web research:registry  # regenerate the registry report dataset from the LOCAL catalog (refuses remote DBs)
 pnpm --filter web logos:verify       # re-check homepage provider logos against the registry
 scripts/dev-db.sh start              # local Postgres 16 on 127.0.0.1:54329 (prints DATABASE_URL)
 pnpm --filter web catalog migrate|sync --full|sync --incremental|discover|curate|stats   # catalog (needs DATABASE_URL)

@@ -125,6 +125,5 @@ export function pilotRuns(design = PILOT_STUDY.design): number {
   return design.tasks * design.stacks * design.models * design.trials;
 }
 
-/** Research publications. Empty until real studies are published; the section is hidden when empty. */
-export type Publication = { slug: string; title: string; summary: string; publishedAt: string };
-export const PUBLICATIONS: readonly Publication[] = [];
+/** Research publications live in src/content/research; the homepage shows the latest. */
+export { PUBLICATIONS, type Publication } from "./research/publications";

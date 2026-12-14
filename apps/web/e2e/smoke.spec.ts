@@ -36,15 +36,22 @@ test("navigation shows only live destinations, and each one loads", async ({ pag
   await page.goto("/");
   // Live destinations beyond the home page (features.ts).
   // Wide headers show the primary nav; narrow ones collapse it into a menu.
+  const primary = ["Explore", "Benchmarks", "Stack Builder", "Research", "For Publishers"];
+  const primaryHrefs = ["/explore", "/benchmarks", "/builder", "/research", "/publishers"];
   const menu = page.getByRole("button", { name: "Open menu" });
   let links = page.getByRole("navigation", { name: "Primary" }).getByRole("link");
+  let expected = primary;
+  let expectedHrefs = primaryHrefs;
   if (await menu.isVisible()) {
+    // The mobile menu also carries the secondary actions.
     await menu.click();
     links = page.getByRole("navigation", { name: "Mobile" }).getByRole("link");
+    expected = [...primary, "Documentation", "Get early access"];
+    expectedHrefs = [...primaryHrefs, "/docs", "/early-access"];
   }
-  await expect(links).toHaveText(["Explore", "Stack Builder"]);
+  await expect(links).toHaveText(expected);
   const hrefs = await links.evaluateAll((els) => els.map((a) => a.getAttribute("href")));
-  expect(hrefs).toEqual(["/explore", "/builder"]);
+  expect(hrefs).toEqual(expectedHrefs);
   for (const href of hrefs) expect((await page.request.get(href!)).status(), href!).toBe(200);
 });
 
