@@ -478,4 +478,16 @@ Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
   the CLI, the build and the cron (writer and registry client moved with it).
 - **Results:** unit 301 passed; browser 397 passed, 8 skipped; standalone 203
   passed, 3 skipped; 0 axe violations in 88 scans; `pnpm audit` clean.
+- **Production check** (deploy `dpl_vpqwxWdVemxeC6h9vURvzoPeZZBL`, commit
+  `9f56f52`, through the Vercel-authenticated fetch): build ran the incremental
+  catalog sync (118 entries written, 0 rejected; Exa tools re-discovered);
+  `/api/health` → `ok`, database `ok`; security headers present (CSP, HSTS,
+  `X-Frame-Options: DENY`, `nosniff`, referrer and permissions policies);
+  `/api/cron/maintenance` without the secret → 401; `robots.txt` → `Disallow: /`
+  (pre-launch); `/`, `/builder?example=company-intelligence`,
+  `/explore?q=github`, `/explore/ai.exa/exa`, `/research`, the registry report,
+  `/benchmarks` and `/publishers/submit` → 200 with no render-error digests;
+  runtime errors and warnings for the deployment: none. Not checked from here:
+  logged-out access (blocked by Vercel login until go-live) and a real form
+  submission in production (the fetch tool is GET-only).
 
