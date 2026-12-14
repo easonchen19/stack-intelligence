@@ -1,5 +1,5 @@
 import "server-only";
-import { query } from "@/server/db/client";
+import { catalogQuery as query } from "@/server/db/catalog-query";
 import type { Candidate } from "@/builder/types";
 
 /**

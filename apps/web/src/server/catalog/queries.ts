@@ -1,5 +1,5 @@
 import "server-only";
-import { query } from "@/server/db/client";
+import { catalogQuery as query } from "@/server/db/catalog-query";
 import { PAGE_SIZE, type ExploreParams } from "@/catalog/explore-params";
 import { complementsOf } from "@/catalog/taxonomy";
 import type {

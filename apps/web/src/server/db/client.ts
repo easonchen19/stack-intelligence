@@ -63,7 +63,9 @@ export function getPool(): Pool {
   if (pool && poolUrl === url) return pool;
   pool = new Pool({
     connectionString: url,
-    max: Number(process.env.DATABASE_POOL_MAX ?? 5),
+    // Small on purpose: every server instance gets its own pool, and a burst
+    // of requests can start many instances against one small database.
+    max: Number(process.env.DATABASE_POOL_MAX ?? 3),
     idleTimeoutMillis: 10_000,
     connectionTimeoutMillis: 8_000,
     // Bound every statement; public pages must never hang on the database.

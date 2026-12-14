@@ -1,0 +1,14 @@
+-- Turn off parallel query for the application role.
+--
+-- Why: on 14 Dec 2026, minutes after optivio.dev went public, a scanner sent
+-- ~200 concurrent requests to /explore. Each page runs a few catalog queries,
+-- Postgres fanned them out to parallel workers, and the smallest Neon compute
+-- ran out of memory and dynamic shared memory ("out of memory",
+-- "could not resize shared memory segment", "lost connection to parallel
+-- worker"). Measured on the full catalog, parallel plans are no faster here
+-- (default /explore list: 197 ms serial vs 1,243 ms parallel, cold), and each
+-- worker is an extra backend process with its own memory.
+--
+-- Applies to new sessions of the role that runs migrations, which on Vercel is
+-- the same role the site uses. Ordinary roles may set their own defaults.
+alter role current_user set max_parallel_workers_per_gather = 0;

@@ -50,7 +50,7 @@ export interface ServerDetail extends Omit<ServerListItem, "capabilities"> {
   sourceId: string;
   dataClass: string;
   contentHash: string;
-  capabilities: CapabilityMapping[];
+  capabilities: readonly CapabilityMapping[];
   tools: ToolSummary[];
   toolsDiscoveredAt: string | null;
   toolsProtocolVersion: string | null;
@@ -74,7 +74,7 @@ export interface ToolDetail {
   sourceId: string;
   dataClass: string;
   server: { title: string | null; publisher: PublisherSummary; status: string };
-  capabilities: CapabilityMapping[];
+  capabilities: readonly CapabilityMapping[];
   alternatives: (ToolSummary & { sharedCapability: string })[];
   complements: (ToolSummary & { viaCapability: string })[];
 }
