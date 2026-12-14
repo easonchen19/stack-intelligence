@@ -36,6 +36,15 @@ test.describe("explore", () => {
     await expect(page.getByTestId("results-count")).toContainText("5 servers");
   });
 
+  test("the io.github. namespace scheme is not a search match", async ({ page }) => {
+    // io.github.example-user/local-files mentions GitHub only through its namespace.
+    await page.goto("/explore?q=github");
+    await expect(page.getByText("Example Local Files")).toHaveCount(0);
+    // Its own name still matches.
+    await page.goto("/explore?q=example-user");
+    await expect(page.getByText("Example Local Files").first()).toBeVisible();
+  });
+
   test("empty results explain themselves", async ({ page }) => {
     await page.goto("/explore?q=zzzz-no-such-thing");
     await expect(page.getByText(/No servers match/i)).toBeVisible();

@@ -41,7 +41,11 @@ function serverFilters(sql: Sql, p: ExploreParams, opts: { skipCap?: boolean } =
   if (p.q) {
     const q = sql.bind(p.q);
     const like = sql.bind(likePattern(p.q));
-    where.push(`(s.search @@ ${TSQUERY(q)} or s.name ilike ${like} escape '\\' or s.title ilike ${like} escape '\\')`);
+    // search_name is the registry name without the "io.github." verification
+    // scheme (migration 0002), so the scheme itself never counts as a match.
+    where.push(
+      `(s.search @@ ${TSQUERY(q)} or s.search_name ilike ${like} escape '\\' or s.title ilike ${like} escape '\\')`,
+    );
   }
   if (p.cap && !opts.skipCap) {
     where.push(

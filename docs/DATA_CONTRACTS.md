@@ -155,16 +155,19 @@ Aggregate figures shown on public pages before full ingestion exists.
 - Data class: `registry_metadata`. Every figure on a page is shown with its
   source and observation date.
 
-## 11. Catalog database (`db/migrations/0001_catalog.sql`)
+## 11. Catalog database (`db/migrations/`)
 
 The database mirrors the catalog contracts with provenance on every row.
+Migrations are forward-only and checksummed (`0001_catalog.sql`,
+`0002_search_ignores_namespace_scheme.sql`); production applies them during the
+production build (`catalog deploy-sync`).
 
 | Table | Purpose |
 | --- | --- |
 | `catalog_sources` | Where records come from, each with its `data_class` (`registry_metadata`, `observed_public_config`, `synthetic_demo` for fixtures) |
 | `ingestion_runs` | One row per sync/discovery/fixture run: mode, status, counts, error, parameters |
 | `publishers` | Registry namespace and how it was verified (`domain` or `github`) |
-| `servers` | Latest registry version per server: identity, remotes, packages, transports, declared credentials, completeness (0–5), status, registry timestamps, first/last observed, source URL, content hash |
+| `servers` | Latest registry version per server: identity, remotes, packages, transports, declared credentials, completeness (0–5), status, registry timestamps, first/last observed, source URL, content hash. Search columns (`search`, `search_name`) are derived from title, name and description, with the `io.github.` verification scheme removed from the name so it never counts as a match |
 | `tools` | Tools observed via `tools/list`: verbatim name, schemas, annotations (untrusted hints), server version, negotiated protocol version, endpoint, discovery time, content hash |
 | `capabilities`, `server_capabilities`, `tool_capabilities` | Normalized roles and mappings, each with `method` (`keyword`/`curated`) and evidence |
 

@@ -1,6 +1,6 @@
 # Release Checklist and Implementation Status
 
-Last updated: 2026-12-13 (Step 4).
+Last updated: 2026-12-14 (Step 4: production catalog live).
 
 ## Build plan
 
@@ -13,7 +13,7 @@ a live gateway.
 | 1 | 00 | Foundation: monorepo, contracts, agent context, docs, test pipeline | 01 | ✅ Done |
 | 2 | 01 | Design system, app shell, component preview route | 01 | ✅ Done |
 | 3 | 02 | Production homepage | 01 | ✅ Done |
-| 4 | 03 | Real catalog ingestion (Official MCP Registry) + MCP/tool explorer; Postgres | 01 | 🟡 Built and tested locally; production database not connected |
+| 4 | 03 | Real catalog ingestion (Official MCP Registry) + MCP/tool explorer; Postgres | 01 | ✅ Done: live in production with the full registry |
 | 5 | 06 | Stack Builder: deterministic, catalog-grounded recommendations | 01 | Planned |
 | 6 | 09 + 05 (public shell) | Research center, methodology, publishers, early access, analytics, SEO, benchmark pages in "research in progress" state | 01 | Planned |
 | 7 | 10 + 11 (public scope) | QA, security review, `PUBLIC_RESEARCH_READY` gate, deploy | 01 | Planned |
@@ -35,7 +35,7 @@ longer block the public launch.
 | --- | --- | --- |
 | Monorepo (pnpm workspaces) | ✅ Built | `apps/web`, `packages/contracts` |
 | Data contracts (zod + JSON Schema) | ✅ Built | 16 schemas exported; 15 rule tests |
-| Feature availability registry | ✅ Built | Only `home` is live |
+| Feature availability registry | ✅ Built | Live: `home`, `explore` |
 | Agent context (AGENTS.md, CLAUDE.md, docs/) | ✅ Built | |
 | Unit tests (Vitest) | ✅ Built | contracts + web, incl. WCAG token-contrast guard |
 | Browser tests (Playwright) | ✅ Built | desktop 1440 / tablet 768 / mobile 360, incl. axe-core WCAG 2.1 AA scans |
@@ -47,11 +47,11 @@ longer block the public launch.
 | Registry snapshot | ✅ Built | `pnpm --filter web registry:snapshot`: aggregate stats + tracked pilot servers from the Official MCP Registry, validated, committed with provenance |
 | Stack Builder | 🟡 Interim page | `/builder` preserves the objective (and a starting tool from a tool page, `?add=`) and states that recommendations are not live; not in navigation (`builder` stays `planned`) |
 | Social / SEO basics | ✅ Built | `metadataBase`, canonical, Open Graph + Twitter card, generated OG image (prerendered) |
-| Catalog ingestion | ✅ Built (local) | `pnpm --filter web catalog sync --full/--incremental`: paginated, retried, rate-limited, validated, deduplicated, provenance + content hash per record, every run recorded in `ingestion_runs`. Full sync: 914 pages, 91,395 entries, 91,383 written, 12 rejected (fixed since: empty env-var names) |
+| Catalog ingestion | ✅ Live | Production: loaded by the Vercel production build (`catalog deploy-sync`, ADR-007). **First production load 14 Dec 2026:** 916 pages, 91,560 entries, 0 rejected, ~4 min 15 s, 157 MB in Neon; later production builds run an incremental sync. CLI: `pnpm --filter web catalog sync --full/--incremental`: paginated, retried, rate-limited, validated, deduplicated, provenance + content hash per record, every run recorded in `ingestion_runs`. Full sync: 914 pages, 91,395 entries, 91,383 written, 12 rejected (fixed since: empty env-var names) |
 | Capability taxonomy | ✅ Built | 23 capabilities, keyword classification with evidence terms (labelled "Keyword match" in the UI), curated overrides, editorial complement rules |
-| Tool discovery (`tools/list`) | ✅ Built, run live (local DB) | Approved-endpoint allowlist (only `ai.exa/exa`), SSRF guard (DNS + private-range checks, no redirects, size/time caps, credentials stripped), MCP SDK v2. **Live run 13 Dec 2026:** `https://mcp.exa.ai/mcp` returned 2 tools (`web_search_exa`, `web_fetch_exa`), server 3.7.0, negotiated protocol 2025-11-25; both mapped by review (curated) |
-| Explorer | ✅ Built (local) | `/explore` (servers/tools views, search, filters, sort, pagination, URL state), `/explore/<registry name>`, `/tools/<server>/<tool>`, `/capabilities`, `/capabilities/<slug>`. Not in navigation until production has data (`explore` stays `planned`) |
-| Database | ✅ Built (local) | Postgres 16, plain-SQL migrations with checksums (`db/migrations`), `scripts/dev-db.sh` for a local server. Production: Neon (not yet connected to the Vercel project) |
+| Tool discovery (`tools/list`) | ✅ Live (also runs in each production build) | Approved-endpoint allowlist (only `ai.exa/exa`), SSRF guard (DNS + private-range checks, no redirects, size/time caps, credentials stripped), MCP SDK v2. **Live run 13 Dec 2026:** `https://mcp.exa.ai/mcp` returned 2 tools (`web_search_exa`, `web_fetch_exa`), server 3.7.0, negotiated protocol 2025-11-25; both mapped by review (curated) |
+| Explorer | ✅ Live | `/explore` (servers/tools views, search, filters, sort, pagination, URL state), `/explore/<registry name>`, `/tools/<server>/<tool>`, `/capabilities`, `/capabilities/<slug>`. In navigation (`explore` is `live`). Server pages are `noindex` until they carry observed evidence (SEO policy, Step 6). Search ignores the `io.github.` namespace scheme (migration 0002) |
+| Database | ✅ Live | Postgres 16, plain-SQL migrations with checksums (`db/migrations`), `scripts/dev-db.sh` for a local server. Production: Neon, migrations applied by the production build |
 | Research / Publishers / Forms | ❌ Not started | |
 | Benchmarks | ❌ Not started | No experimental data exists yet |
 | Stack Lab | ❌ Not started | |
@@ -63,7 +63,7 @@ longer block the public launch.
 | Dependency | Needed by | Status |
 | --- | --- | --- |
 | GitHub repository (remote) | CI, persistence of work | ✅ `easonchen19/stack-intelligence` |
-| Managed PostgreSQL | Step 4+ in production | Neon integration installed on the Vercel team (Free plan) but **not connected to the `stack-intelligence` project** (no `DATABASE_URL`). Local dev: `scripts/dev-db.sh` |
+| Managed PostgreSQL | Step 4+ in production | ✅ Neon `neon-camel-saddle` (Free plan: 1 GB storage, 100 CU-hours/month; region iad1, same as the functions) connected to the project for preview and production. Connection strings are sensitive Vercel variables, readable only by builds and functions. `SI_CATALOG_ON_BUILD=1` (production) turns on the build-time load. Local dev: `scripts/dev-db.sh` |
 | Network access to `mcp.exa.ai` | Live tool discovery | ✅ Allowed in the `stack-intelligence` dev environment |
 | Email / persistence for signups | Step 6 | Not chosen |
 | LLM API key (intent decomposition) | Step 5 (optional; deterministic fallback exists) | Not provided |
@@ -90,6 +90,12 @@ longer block the public launch.
   `firecrawl-mcp-server` published under an unrelated GitHub account), so the
   explorer always shows the verified namespace and never implies a server is
   official because of its name.
+- **Search and the `io.github.` scheme (Step 4, production).** About half the
+  registry (46,464 of 90,046 active servers) is published under GitHub-verified
+  `io.github.*` namespaces, so a name-based search for "github" matched 46,632
+  servers. Migration 0002 removes the scheme from search; "github" now matches
+  509, GitHub's own server first. Short substring queries are still broad
+  (e.g. "exa" also matches "example"); relevance tuning is a Step 5 input.
 - **Registry scale.** 89,500 active servers from 55,061 namespaces, 71% with a
   remote endpoint. Step 4 ingestion must be incremental (cursor + `updated_since`),
   rate-limited, and must not load everything into the browser.
@@ -109,6 +115,8 @@ longer block the public launch.
 - [ ] Production frontend build verified, and deployment verified at a public URL
 - [ ] Remove the pre-launch `SI_INTERNAL_ROUTES=1` Vercel env var (production target) so `/dev/*` returns 404 publicly
 - [ ] Decide deployment protection for launch (custom domain public; `*.vercel.app` stays protected)
+- [ ] Scheduled catalog refresh between deploys (Vercel cron + `CRON_SECRET`); today the catalog refreshes on every production deploy
+- [ ] Confirm whether preview deployments get their own Neon branch (integration setting) or read the production database; preview builds never write either way
 
 ### `LIVE_GATEWAY_READY`: ❌ Not passed
 
@@ -279,5 +287,23 @@ Screenshots: `docs/screenshots/design-refresh/hero-galaxy-{light,dark}.png`.
   tool), fixed with reviewed mappings.
 - **Production deploy (93efccf):** READY; homepage logos and note present, no
   error digests, catalog pages show "isn't connected here", no runtime errors.
-- **Not done / blocked:** production data (Neon not connected to the project),
-  so `explore` is not yet in navigation.
+- **Production data (14 Dec 2026):** the user connected Neon
+  (`neon-camel-saddle`, iad1) to the project. Its connection strings are
+  sensitive (unreadable outside Vercel), so production builds load the catalog
+  (`catalog deploy-sync`, gated by `SI_CATALOG_ON_BUILD=1`). Rehearsed first
+  against an empty local Postgres: full load 293 s, second run incremental in
+  4 s; skip paths (local, preview, flag off) and the no-database failure tested.
+  Production build `dpl_6ecwHs77…` (878f3c4): migrations applied, full sync
+  916 pages / 91,560 entries / 0 rejected in ~4 min 15 s, Exa discovery 2 tools,
+  157 MB; build READY in ~4.6 min.
+- **Production checks (via authenticated fetch):** `/explore` shows
+  "1–24 of 90,223 servers" with Explore marked current in the header;
+  `/explore/ai.exa/exa`, `/tools/ai.exa/exa/web_search_exa` and
+  `/capabilities/web-search` render their real content; no error digests on any
+  page.
+- **Found by making Explore live:** the header's active-link state called
+  `usePathname()` outside Suspense, which fails prerendering of dynamic routes
+  under Cache Components (caught by the build, never deployed). Links now render
+  statically; only the active state reads the URL. Test added.
+- **Found in production:** "github" matched 46,632 servers through the
+  `io.github.` namespace scheme; fixed by migration 0002 (see findings).
