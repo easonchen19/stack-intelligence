@@ -306,4 +306,10 @@ Screenshots: `docs/screenshots/design-refresh/hero-galaxy-{light,dark}.png`.
   under Cache Components (caught by the build, never deployed). Links now render
   statically; only the active state reads the URL. Test added.
 - **Found in production:** "github" matched 46,632 servers through the
-  `io.github.` namespace scheme; fixed by migration 0002 (see findings).
+  `io.github.` namespace scheme; fixed by migration 0002 (see findings). After
+  deploy (`dpl_J9AJ…`, 5daa1fa): migration applied on Neon in ~4 s, "github"
+  returns 510 servers in production.
+- **Runtime log noise:** `pg` logged an SSL-mode security warning on each cold
+  start, which Vercel counted as a runtime error. Connection strings now pin
+  `sslmode=verify-full` (the behaviour `require` already had; also prevents
+  the weakening planned for pg v9). After deploy (29c0893): no runtime errors.
