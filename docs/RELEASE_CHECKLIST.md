@@ -355,4 +355,13 @@ Screenshots: `docs/screenshots/design-refresh/hero-galaxy-{light,dark}.png`.
   screens, and cut generated stack names at word boundaries.
   Screenshots: `docs/screenshots/step-5/` (builder at 1440/768/360 in both themes,
   starter stacks, a saved stack).
+- **Production deploy (`dpl_3S5m…`, 60ad8ac):** build applied migration 0003 on
+  Neon, synced incrementally (274 entries), applied 35 reviewed mappings and
+  re-discovered Exa's 2 tools; READY in ~33 s. Checked via authenticated fetch:
+  `/builder?example=company-intelligence` composes 4/4 capabilities with 3
+  servers (Exa, Neon, AdgeAI) from the production catalog; `/stacks` shows all 5
+  starter stacks (2/2, 4/4, 2/2, 2/2, 1/1); `/api/capabilities` returns real
+  counts; no error digests; no runtime errors. Saving a stack in production was
+  not exercised from here (the fetch tool can't post forms); it is covered by
+  the browser and standalone tests against Postgres.
 
