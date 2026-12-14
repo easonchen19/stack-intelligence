@@ -81,8 +81,15 @@ Functional similarity (`alternative`) does not imply interchangeability.
 ## 5. Stack manifest (`stack.ts`)
 
 `StackManifest` (v1): `{ manifestVersion: 1, id (stk_…), revision, name,
-objective?, servers[{ serverId, serverVersion?, selectedTools[], credentialRef?
-}], permissions { allowWriteTools }, evidence[], createdAt, updatedAt }`.
+objective?, servers[{ serverId, serverVersion?, toolSelection, selectedTools[],
+covers[], credentialRef? }], permissions { allowWriteTools }, coverage? {
+required[], optional[], uncovered[] }, evidence[], generatedBy? { engine,
+decomposition: rules|llm }, createdAt, updatedAt }`.
+
+- `toolSelection`: `explicit` (tools were observed; **(R)** at least one
+  selected) or `pending_discovery` (tools not observed yet; **(R)** none
+  selected, and nothing is exposed until they are listed and chosen).
+- `covers`: the requested capabilities this server covers in the stack.
 
 - `credentialRef` must be an opaque `cred_…` id, never a secret.
 - **(R)** no duplicate servers or tools. The whole manifest is scanned for
@@ -159,8 +166,8 @@ Aggregate figures shown on public pages before full ingestion exists.
 
 The database mirrors the catalog contracts with provenance on every row.
 Migrations are forward-only and checksummed (`0001_catalog.sql`,
-`0002_search_ignores_namespace_scheme.sql`); production applies them during the
-production build (`catalog deploy-sync`).
+`0002_search_ignores_namespace_scheme.sql`, `0003_stacks.sql`); production
+applies them during the production build (`catalog deploy-sync`).
 
 | Table | Purpose |
 | --- | --- |
@@ -169,7 +176,9 @@ production build (`catalog deploy-sync`).
 | `publishers` | Registry namespace and how it was verified (`domain` or `github`) |
 | `servers` | Latest registry version per server: identity, remotes, packages, transports, declared credentials, completeness (0–5), status, registry timestamps, first/last observed, source URL, content hash. Search columns (`search`, `search_name`) are derived from title, name and description, with the `io.github.` verification scheme removed from the name so it never counts as a match |
 | `tools` | Tools observed via `tools/list`: verbatim name, schemas, annotations (untrusted hints), server version, negotiated protocol version, endpoint, discovery time, content hash |
-| `capabilities`, `server_capabilities`, `tool_capabilities` | Normalized roles and mappings, each with `method` (`keyword`/`curated`) and evidence |
+| `capabilities`, `server_capabilities`, `tool_capabilities` | Normalized roles and mappings, each with `method` (`keyword`/`curated`) and evidence. Reviewed server mappings (`CURATED_SERVER_CAPABILITIES`) replace keyword rows for those servers on every sync (`catalog curate`) |
+| `stacks`, `stack_revisions` | Saved stacks: the validated manifest (jsonb), the builder query that produced it, the SHA-256 of the edit token (never the token), and every revision |
+| `rate_limits` | Fixed-window counters per bucket and hashed client key (`SI_HASH_SALT`); no addresses stored; rows older than a day are pruned |
 
 Rules: registry metadata and observed tools are separate sources; synthetic
 fixtures load only into local databases; values that weren't observed are

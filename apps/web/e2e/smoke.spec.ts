@@ -34,7 +34,7 @@ test("every link on the home page resolves and every button is named", async ({ 
 
 test("navigation shows only live destinations, and each one loads", async ({ page }) => {
   await page.goto("/");
-  // Explore is the only live destination beyond the home page (features.ts).
+  // Live destinations beyond the home page (features.ts).
   // Wide headers show the primary nav; narrow ones collapse it into a menu.
   const menu = page.getByRole("button", { name: "Open menu" });
   let links = page.getByRole("navigation", { name: "Primary" }).getByRole("link");
@@ -42,11 +42,10 @@ test("navigation shows only live destinations, and each one loads", async ({ pag
     await menu.click();
     links = page.getByRole("navigation", { name: "Mobile" }).getByRole("link");
   }
-  await expect(links).toHaveText(["Explore"]);
-  const href = await links.first().getAttribute("href");
-  expect(href).toBe("/explore");
-  const response = await page.request.get(href!);
-  expect(response.status()).toBe(200);
+  await expect(links).toHaveText(["Explore", "Stack Builder"]);
+  const hrefs = await links.evaluateAll((els) => els.map((a) => a.getAttribute("href")));
+  expect(hrefs).toEqual(["/explore", "/builder"]);
+  for (const href of hrefs) expect((await page.request.get(href!)).status(), href!).toBe(200);
 });
 
 for (const path of ["/", "/builder?example=deep-research", "/dev/components"]) {

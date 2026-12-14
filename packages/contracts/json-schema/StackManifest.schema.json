@@ -33,20 +33,40 @@
         "properties": {
           "serverId": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 200
           },
           "serverVersion": {
             "type": "string",
             "minLength": 1,
             "maxLength": 100
           },
+          "toolSelection": {
+            "default": "explicit",
+            "type": "string",
+            "enum": [
+              "explicit",
+              "pending_discovery"
+            ]
+          },
           "selectedTools": {
-            "minItems": 1,
+            "default": [],
+            "maxItems": 200,
             "type": "array",
             "items": {
               "type": "string",
               "minLength": 1,
               "maxLength": 256
+            }
+          },
+          "covers": {
+            "default": [],
+            "maxItems": 32,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
             }
           },
           "credentialRef": {
@@ -56,7 +76,9 @@
         },
         "required": [
           "serverId",
-          "selectedTools"
+          "toolSelection",
+          "selectedTools",
+          "covers"
         ],
         "additionalProperties": false
       }
@@ -70,6 +92,44 @@
       },
       "required": [
         "allowWriteTools"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "maxItems": 32,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "optional": {
+          "maxItems": 32,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "uncovered": {
+          "maxItems": 32,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        }
+      },
+      "required": [
+        "required",
+        "optional",
+        "uncovered"
       ],
       "additionalProperties": false
     },
@@ -241,6 +301,28 @@
         ],
         "additionalProperties": false
       }
+    },
+    "generatedBy": {
+      "type": "object",
+      "properties": {
+        "engine": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "decomposition": {
+          "type": "string",
+          "enum": [
+            "rules",
+            "llm"
+          ]
+        }
+      },
+      "required": [
+        "engine",
+        "decomposition"
+      ],
+      "additionalProperties": false
     },
     "createdAt": {
       "type": "string",

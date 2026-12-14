@@ -60,7 +60,7 @@ export const FEATURES: readonly Feature[] = [
     id: "builder",
     label: "Stack Builder",
     href: "/builder",
-    availability: "planned",
+    availability: "live",
     nav: "primary",
     footer: "product",
     milestone: "public_research",

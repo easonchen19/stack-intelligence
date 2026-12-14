@@ -72,6 +72,7 @@ export async function replaceServerTools(
 /** Empties catalog data. Only ever called for local databases (fixture loads). */
 export async function resetLocalCatalog(): Promise<void> {
   await query(
-    "truncate tool_capabilities, tools, server_capabilities, servers, publishers, ingestion_runs restart identity",
+    // Saved stacks and rate-limit counters are reset too, so local test runs start clean.
+    "truncate tool_capabilities, tools, server_capabilities, servers, publishers, ingestion_runs, stack_revisions, stacks, rate_limits restart identity",
   );
 }

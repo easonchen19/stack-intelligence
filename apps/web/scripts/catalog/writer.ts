@@ -1,6 +1,7 @@
 import type { PoolClient } from "pg";
 import { query, withTransaction } from "../../src/server/db/client";
 import { classifyText, serverClassificationText } from "../../src/catalog/classify";
+import { CURATED_SERVER_CAPABILITIES } from "../../src/catalog/curated";
 import { publisherFor, type ServerRow } from "../../src/catalog/registry";
 import { CAPABILITIES } from "../../src/catalog/taxonomy";
 
@@ -161,18 +162,21 @@ async function upsertBatch(client: PoolClient, rows: ServerRow[], sourceId: Sour
     [JSON.stringify(rows.map(serverJson)), observedAt, sourceId],
   );
 
-  // Re-derive keyword capability mappings for these servers. Curated rows stay.
+  // Re-derive keyword capability mappings for these servers. Curated rows stay,
+  // and reviewed servers get no keyword rows at all (applyCuratedServerMappings).
   const names = rows.map((r) => r.name);
   await client.query("delete from server_capabilities where method = 'keyword' and server_name = any($1::text[])", [
     names,
   ]);
-  const mappings = rows.flatMap((r) =>
-    classifyText(serverClassificationText(r)).map((m) => ({
-      server_name: r.name,
-      capability: m.capability,
-      evidence: m.evidence,
-    })),
-  );
+  const mappings = rows
+    .filter((r) => !(r.name in CURATED_SERVER_CAPABILITIES))
+    .flatMap((r) =>
+      classifyText(serverClassificationText(r)).map((m) => ({
+        server_name: r.name,
+        capability: m.capability,
+        evidence: m.evidence,
+      })),
+    );
   if (mappings.length > 0) {
     await client.query(
       `insert into server_capabilities (server_name, capability, method, evidence)
@@ -182,6 +186,39 @@ async function upsertBatch(client: PoolClient, rows: ServerRow[], sourceId: Sour
       [JSON.stringify(mappings)],
     );
   }
+}
+
+/**
+ * Makes server_capabilities match CURATED_SERVER_CAPABILITIES: reviewed servers
+ * get exactly their reviewed mappings (keyword rows removed), and curated rows
+ * for servers dropped from the list are removed. Idempotent; servers not in the
+ * catalog are skipped and reported.
+ */
+export async function applyCuratedServerMappings(): Promise<{ applied: number; missing: string[] }> {
+  const names = Object.keys(CURATED_SERVER_CAPABILITIES);
+  const rows = Object.entries(CURATED_SERVER_CAPABILITIES).flatMap(([server_name, maps]) =>
+    maps.map((m) => ({ server_name, capability: m.capability, evidence: m.note })),
+  );
+  return withTransaction(async (client) => {
+    const present = await client.query<{ name: string }>("select name from servers where name = any($1::text[])", [
+      names,
+    ]);
+    const found = new Set(present.rows.map((r) => r.name));
+    await client.query(
+      "delete from server_capabilities where server_name = any($1::text[]) or (method = 'curated' and server_name <> all($1::text[]))",
+      [names],
+    );
+    const insert = rows.filter((r) => found.has(r.server_name));
+    if (insert.length > 0) {
+      await client.query(
+        `insert into server_capabilities (server_name, capability, method, evidence)
+         select server_name, capability, 'curated', evidence
+         from jsonb_to_recordset($1::jsonb) as x(server_name text, capability text, evidence text)`,
+        [JSON.stringify(insert)],
+      );
+    }
+    return { applied: insert.length, missing: names.filter((n) => !found.has(n)) };
+  });
 }
 
 /** Upserts servers (and their publishers and keyword mappings) in one transaction. */

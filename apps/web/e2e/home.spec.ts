@@ -19,8 +19,7 @@ test.describe("homepage", () => {
     await page.getByRole("textbox", { name: "What are you building?" }).fill(objective);
     await page.getByRole("button", { name: "Find my stack" }).click();
     await expect(page).toHaveURL(/\/builder\?intent=/);
-    await expect(page.getByTestId("objective")).toHaveText(objective);
-    await expect(page.getByRole("heading", { name: "Recommendations are not live yet" })).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "What should your agent do?" })).toHaveValue(objective);
   });
 
   test("an empty objective is not submitted", async ({ page }) => {
@@ -37,7 +36,7 @@ test.describe("homepage", () => {
     await expect(page.getByRole("textbox", { name: "What are you building?" })).toHaveValue(/researches companies/);
     await page.getByRole("button", { name: "Find my stack" }).click();
     await expect(page).toHaveURL(/example=company-intelligence/);
-    await expect(page.getByRole("heading", { name: "Capability blueprint for the example you picked" })).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "What should your agent do?" })).toHaveValue(/researches companies/);
   });
 
   test("every capability blueprint card opens the builder with its objective", async ({ page }) => {
@@ -50,7 +49,10 @@ test.describe("homepage", () => {
       const title = (await cards.nth(i).textContent())!.trim();
       await cards.nth(i).click();
       await expect(page).toHaveURL(/\/builder\?example=/);
-      await expect(page.getByTestId("objective"), `card "${title}"`).toBeVisible();
+      await expect(
+        page.getByRole("textbox", { name: "What should your agent do?" }),
+        `card "${title}"`,
+      ).not.toHaveValue("");
       await expect(page.getByRole("heading", { name: "Something went wrong" })).toHaveCount(0);
     }
   });
@@ -117,15 +119,18 @@ test.describe("homepage without JavaScript", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Deep research" }).click();
     await expect(page).toHaveURL(/example=deep-research/);
-    await expect(page.getByTestId("objective")).toContainText("cited report");
+    // The builder streams its workspace, which needs JavaScript to reveal; the
+    // homepage form itself must still deliver the example to the server.
+    await expect(page.locator("#builder-intent")).toHaveValue(/cited report/);
   });
 });
 
-test.describe("stack builder (interim)", () => {
-  test("asks for an objective when none is given", async ({ page }) => {
+// These hold with or without a catalog database: the objective editor always renders.
+test.describe("stack builder objective", () => {
+  test("starts empty when no objective is given", async ({ page }) => {
     await page.goto("/builder");
-    await expect(page.getByRole("heading", { name: "Describe what your agent should do" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Describe your agent" })).toHaveAttribute("href", "/#intent");
+    await expect(page.getByRole("textbox", { name: "What should your agent do?" })).toHaveValue("");
+    await expect(page.getByRole("heading", { name: "Something went wrong" })).toHaveCount(0);
   });
 
   test("renders the objective as text, never as markup", async ({ page }) => {
@@ -136,13 +141,13 @@ test.describe("stack builder (interim)", () => {
     });
     const payload = '<img src=x onerror="alert(1)"><script>alert(2)</script>';
     await page.goto(`/builder?intent=${encodeURIComponent(payload)}`);
-    await expect(page.getByTestId("objective")).toHaveText(payload);
+    await expect(page.getByRole("textbox", { name: "What should your agent do?" })).toHaveValue(payload);
     expect(dialogs).toBe(0);
   });
 
   test("caps the objective length", async ({ page }) => {
     await page.goto(`/builder?intent=${"a".repeat(2000)}`);
-    expect((await page.getByTestId("objective").textContent())!.length).toBe(500);
+    expect((await page.getByRole("textbox", { name: "What should your agent do?" }).inputValue()).length).toBe(500);
   });
 });
 

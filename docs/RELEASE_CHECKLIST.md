@@ -14,7 +14,7 @@ a live gateway.
 | 2 | 01 | Design system, app shell, component preview route | 01 | ✅ Done |
 | 3 | 02 | Production homepage | 01 | ✅ Done |
 | 4 | 03 | Real catalog ingestion (Official MCP Registry) + MCP/tool explorer; Postgres | 01 | ✅ Done: live in production with the full registry |
-| 5 | 06 | Stack Builder: deterministic, catalog-grounded recommendations | 01 | Planned |
+| 5 | 06 | Stack Builder: deterministic, catalog-grounded recommendations | 01 | ✅ Done: live in production |
 | 6 | 09 + 05 (public shell) | Research center, methodology, publishers, early access, analytics, SEO, benchmark pages in "research in progress" state | 01 | Planned |
 | 7 | 10 + 11 (public scope) | QA, security review, `PUBLIC_RESEARCH_READY` gate, deploy | 01 | Planned |
 | 8 | 04 | Stack Lab v0.1 (Python): needs model and vendor API keys, budget approval | 02 | Planned |
@@ -35,7 +35,7 @@ longer block the public launch.
 | --- | --- | --- |
 | Monorepo (pnpm workspaces) | ✅ Built | `apps/web`, `packages/contracts` |
 | Data contracts (zod + JSON Schema) | ✅ Built | 16 schemas exported; 15 rule tests |
-| Feature availability registry | ✅ Built | Live: `home`, `explore` |
+| Feature availability registry | ✅ Built | Live: `home`, `explore`, `builder` |
 | Agent context (AGENTS.md, CLAUDE.md, docs/) | ✅ Built | |
 | Unit tests (Vitest) | ✅ Built | contracts + web, incl. WCAG token-contrast guard |
 | Browser tests (Playwright) | ✅ Built | desktop 1440 / tablet 768 / mobile 360, incl. axe-core WCAG 2.1 AA scans |
@@ -45,7 +45,8 @@ longer block the public launch.
 | Component preview route | ✅ Built | `/dev/components`, gated by `SI_INTERNAL_ROUTES=1` (404 otherwise), noindex |
 | Homepage | ✅ Built | Intent-first hero, real registry figures, 9 sections; research section hidden until publications exist |
 | Registry snapshot | ✅ Built | `pnpm --filter web registry:snapshot`: aggregate stats + tracked pilot servers from the Official MCP Registry, validated, committed with provenance |
-| Stack Builder | 🟡 Interim page | `/builder` preserves the objective (and a starting tool from a tool page, `?add=`) and states that recommendations are not live; not in navigation (`builder` stays `planned`) |
+| Stack Builder | ✅ Live | `/builder`: objective → capabilities (keyword rules, each tied to the user's words; optional LLM reader, off) → candidates from the catalog → eligibility filters (active, hosted endpoint) → greedy set cover → evidence-ordered ties (disclosed). Edit capabilities, priority, servers (remove/replace/restore), individual tools; state in the URL. `/stacks` starter stacks + stacks saved in this browser; `/stacks/<id>` share page with manifest download. In navigation. ADR-006 |
+| Stack persistence + APIs | ✅ Live | Migration 0003 (`stacks`, `stack_revisions`, `rate_limits`). `POST /api/recommendations`, `GET /api/capabilities`, `POST /api/stacks`, `GET`/`PATCH /api/stacks/:id` (PATCH needs the edit token), `GET /api/stacks/:id/manifest`. Manifests are recomputed on the server from the builder state, never accepted from clients. Edit tokens: 24 random bytes, stored as SHA-256, compared in constant time, held in an httpOnly cookie by the browser that saved. Rate limits in Postgres: 30 recommendations/min, 20 saves/hour per client (hashed address). 16 KB body limit, strict schemas, errors never echo input |
 | Social / SEO basics | ✅ Built | `metadataBase`, canonical, Open Graph + Twitter card, generated OG image (prerendered) |
 | Catalog ingestion | ✅ Live | Production: loaded by the Vercel production build (`catalog deploy-sync`, ADR-007). **First production load 14 Dec 2026:** 916 pages, 91,560 entries, 0 rejected, ~4 min 15 s, 157 MB in Neon; later production builds run an incremental sync. CLI: `pnpm --filter web catalog sync --full/--incremental`: paginated, retried, rate-limited, validated, deduplicated, provenance + content hash per record, every run recorded in `ingestion_runs`. Full sync: 914 pages, 91,395 entries, 91,383 written, 12 rejected (fixed since: empty env-var names) |
 | Capability taxonomy | ✅ Built | 23 capabilities, keyword classification with evidence terms (labelled "Keyword match" in the UI), curated overrides, editorial complement rules |
@@ -66,7 +67,8 @@ longer block the public launch.
 | Managed PostgreSQL | Step 4+ in production | ✅ Neon `neon-camel-saddle` (Free plan: 1 GB storage, 100 CU-hours/month; region iad1, same as the functions) connected to the project for preview and production. Connection strings are sensitive Vercel variables, readable only by builds and functions. `SI_CATALOG_ON_BUILD=1` (production) turns on the build-time load. Local dev: `scripts/dev-db.sh` |
 | Network access to `mcp.exa.ai` | Live tool discovery | ✅ Allowed in the `stack-intelligence` dev environment |
 | Email / persistence for signups | Step 6 | Not chosen |
-| LLM API key (intent decomposition) | Step 5 (optional; deterministic fallback exists) | Not provided |
+| LLM API key (intent decomposition) | Step 5 (optional; rule-based reader is the default) | Not provided. Implemented and tested with a mocked client; enable with `SI_INTENT_LLM=anthropic` + `ANTHROPIC_API_KEY` (server-side fallbacks on refusal enabled) |
+| `SI_HASH_SALT` (Vercel, sensitive) | Step 5 rate limits | ✅ Set for production and preview (random, never displayed); hashes client addresses for rate limiting |
 | Vendor API keys (Exa, Tavily, Firecrawl, Brave) | Step 8 | Not provided |
 | Model API keys for Stack Lab | Step 8 | Not provided |
 | Frontend hosting (Vercel) | Previews now; launch at Step 7 | ✅ Project `stack-intelligence` (team "eason-9892's projects"), Git-linked to `main`, root `apps/web`, Node 22.x. **All `*.vercel.app` deployments require Vercel login** (`all_except_custom_domains`). |
@@ -96,6 +98,18 @@ longer block the public launch.
   servers. Migration 0002 removes the scheme from search; "github" now matches
   509, GitHub's own server first. Short substring queries are still broad
   (e.g. "exa" also matches "example"); relevance tuning is a Step 5 input.
+- **Recommendation quality (Step 5, real catalog).** Reviewed mappings now cover
+  30 well-known servers; everything else is keyword-matched from registry text
+  and labelled so. Consequences seen in the starter stacks: "company
+  intelligence" and "academic research" are covered only by keyword matches
+  (e.g. `ai.adge/nexus` for "competitor"), and equally evidenced servers tie
+  (GitHub vs GitLab, Atlassian vs Microsoft Learn for documentation). Ties are
+  disclosed and broken by name, never by an invented score. Better evidence
+  (Stack Lab results, more reviewed mappings, observed tools) is what will
+  separate them.
+- **No-JavaScript limits (Step 5).** Streamed (Suspense) content is revealed
+  by a small inline script, so catalog pages and the builder need JavaScript to
+  display. Builder controls are still plain links and forms (no client state).
 - **Registry scale.** 89,500 active servers from 55,061 namespaces, 71% with a
   remote endpoint. Step 4 ingestion must be incremental (cursor + `updated_since`),
   rate-limited, and must not load everything into the browser.
@@ -106,7 +120,7 @@ longer block the public launch.
 
 - [ ] Public routes implemented and responsive (360 → 1440)
 - [ ] Real, source-attributed catalog data (no fabricated records)
-- [ ] Functional stack recommendation experience
+- [x] Functional stack recommendation experience (Step 5: live builder on the production catalog, saved stacks, APIs)
 - [ ] Research publications and methodology are real
 - [ ] Early-access and publisher forms persist to a real destination
 - [ ] Security review (headers, validation, rate limits, SSRF, secrets)
@@ -313,3 +327,32 @@ Screenshots: `docs/screenshots/design-refresh/hero-galaxy-{light,dark}.png`.
   start, which Vercel counted as a runtime error. Connection strings now pin
   `sslmode=verify-full` (the behaviour `require` already had; also prevents
   the weakening planned for pg v9). After deploy (29c0893): no runtime errors.
+
+### Step 5: Stack Builder (2026-12-14)
+
+- **Unit tests:** 246 passed (contracts 15, web 231), incl. the rule-based
+  reader (homepage examples, whole-word matching, cited phrases), the engine
+  (fewest servers, pins, removals, local-only exclusion, ties, alternatives,
+  no scores), builder URL state (bounds, validation, round-trip), manifests
+  (contract-valid, read-only, evidence per claim), API input (415/413/400
+  without echoing input) and the optional LLM reader (mocked: grounding check,
+  refusal and invalid output fall back to rules).
+- **Browser tests:** 248 passed, 4 skipped with the fixture catalog (builder
+  journeys: recommendation, remove/restore, tool selection, add/remove
+  capabilities, priority, pinned ineligible server, save → share → manifest →
+  new revision, read-only view from another browser, starter stacks, API
+  create/read/edit-token checks, rate limiting, axe WCAG 2.1 AA on `/builder`,
+  `/stacks` and a saved stack in both themes). Without a database: 130 passed.
+  Standalone (deployment-shaped) build incl. builder: 139 passed.
+- **Found by the browser tests:** a server the user added that was ineligible
+  (e.g. local-only) was dropped silently (now reported with the reason); adding
+  back a removed capability did nothing; editing a saved stack and saving made
+  a new stack instead of a revision (the stack id is now part of builder
+  state). All fixed with tests.
+- **Manual review** against the real local catalog at 1440/768/360, both
+  themes: no horizontal overflow, no console errors. Fixed a clipped column in
+  the alternative-stacks table, added a "jump to your stack" link on small
+  screens, and cut generated stack names at word boundaries.
+  Screenshots: `docs/screenshots/step-5/` (builder at 1440/768/360 in both themes,
+  starter stacks, a saved stack).
+

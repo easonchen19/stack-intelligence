@@ -74,7 +74,9 @@ export default function Home() {
               <Link href="#benchmarks" className={buttonStyles({ variant: "secondary" })}>
                 Explore benchmarks
               </Link>
-              <span className="text-sm text-text-subtle">Recommendations are not live yet.</span>
+              <span className="text-sm text-text-subtle">
+                Recommendations use the live catalog. None is benchmark-tested yet.
+              </span>
             </div>
             <div className="mt-10">
               <HeroStats snapshot={snap} />

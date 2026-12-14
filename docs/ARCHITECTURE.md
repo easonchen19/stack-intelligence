@@ -97,12 +97,39 @@ deterministic: no LLM in the routing path. The MCP specification has evolved
 (including HTTP routing and authorization changes in 2026). Compatibility with
 each advertised client is verified, not assumed.
 
-### ADR-006: Deterministic, evidence-grounded recommendations (introduced in Step 5)
+### ADR-006: Deterministic, evidence-grounded recommendations (built in Step 5) [built]
 
-Recommendations come from a deterministic pipeline: intent decomposition (LLM,
-validated, with a labeled deterministic fallback), catalog retrieval, hard
-eligibility filters, weighted set-cover composition, and evidence-aware
-ranking. The LLM never invents tools, and unknown measurements stay unknown.
+Recommendations come from a deterministic pipeline (`src/builder/`,
+`src/server/builder/`):
+
+1. **Decompose** the objective into taxonomy capabilities. Default: keyword
+   rules (`rules-v1`), each capability citing the words that triggered it, plus
+   agent-handled work (summarizing, writing) and implied write access. Optional
+   LLM reader (`llm-v1`, Claude via the official SDK, structured output limited
+   to the taxonomy) runs only with `SI_INTENT_LLM=anthropic` and an API key;
+   every capability it returns must quote a phrase that occurs in the
+   objective, and any refusal, invalid or ungrounded output falls back to the
+   rules with a visible note. The page says which reader was used.
+2. **Retrieve** up to 8 candidates per capability from the catalog (reviewed
+   mappings, hosted endpoints, observed tools and verified publishers first),
+   plus servers the user pinned.
+3. **Filter**: inactive and local-only servers are excluded (local-only can be
+   allowed by the user), always with the reason; a pinned server that is
+   excluded is reported, never dropped silently.
+4. **Compose** (`cover-v1`): greedy set cover, pinned servers first, removed
+   servers skipped. Tools for unrequested capabilities start unselected (least
+   privilege).
+5. **Order** candidates by named evidence only: named in the objective,
+   reviewed mapping, coverage gain, observed tools, verified publisher. Cost and
+   speed priorities are accepted but can't reorder anything until measured, and
+   the UI says so. Ties that only the name breaks are disclosed.
+6. **Explain**: each covered capability carries an `EvidenceClaim` (level
+   `candidate`, referencing the mapping); alternatives per capability and
+   one-server-removed alternative stacks are shown; no numeric scores exist.
+
+State lives in the URL (validated, bounded), so the builder is shareable and
+every control is a link or GET form. Saving recomputes the manifest on the
+server from that state: clients never submit manifests.
 
 ### ADR-007: Catalog ingestion and tool discovery (introduced in Step 4)
 

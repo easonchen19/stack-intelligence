@@ -110,6 +110,12 @@ describe("stack manifest", () => {
     expect(StackManifest.safeParse(dupServer).success).toBe(false);
     const dupTool = { ...base, servers: [{ serverId: "srv_1", selectedTools: ["a", "a"] }] };
     expect(StackManifest.safeParse(dupTool).success).toBe(false);
+    const pending = { ...base, servers: [{ serverId: "com.neon/mcp", toolSelection: "pending_discovery" }] };
+    expect(StackManifest.safeParse(pending).success).toBe(true);
+    const pendingWithTools = { ...pending, servers: [{ ...pending.servers[0], selectedTools: ["run_sql"] }] };
+    expect(StackManifest.safeParse(pendingWithTools).success).toBe(false);
+    const explicitEmpty = { ...base, servers: [{ serverId: "srv_1", selectedTools: [] }] };
+    expect(StackManifest.safeParse(explicitEmpty).success).toBe(false);
   });
 });
 

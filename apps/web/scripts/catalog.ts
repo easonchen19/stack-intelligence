@@ -5,6 +5,7 @@
  *   pnpm --filter web catalog sync --full [--max-pages N]   # Official MCP Registry, all latest versions
  *   pnpm --filter web catalog sync --incremental            # only entries updated since the last run
  *   pnpm --filter web catalog discover [--server NAME]      # tools/list on approved endpoints only
+ *   pnpm --filter web catalog curate                        # apply reviewed server mappings (runs after sync)
  *   pnpm --filter web catalog load-fixture PATH             # synthetic test data, local databases only
  *   pnpm --filter web catalog stats
  *   pnpm --filter web catalog deploy-sync                   # Vercel production builds only (see build-sync.ts)
@@ -29,6 +30,7 @@ import {
   ensureReferenceData,
   finishRun,
   lastSuccessfulRun,
+  applyCuratedServerMappings,
   markUnlisted,
   startRun,
   upsertServers,
@@ -98,6 +100,7 @@ async function sync(mode: "full" | "incremental", maxPages?: number) {
       if (unlisted) console.log(`Marked ${unlisted} servers no longer listed by the registry as deleted`);
     }
     await finishRun(runId, "succeeded", counts);
+    await curate();
     console.log(
       `Sync ${mode}${partial ? " (partial)" : ""} succeeded: ${counts.pages} pages, ${counts.seen} entries, ` +
         `${counts.written} written, ${counts.rejected} rejected`,
@@ -107,6 +110,12 @@ async function sync(mode: "full" | "incremental", maxPages?: number) {
     await finishRun(runId, "failed", counts, String(err));
     throw err;
   }
+}
+
+async function curate() {
+  const { applied, missing } = await applyCuratedServerMappings();
+  console.log(`Reviewed server mappings: ${applied} applied`);
+  if (missing.length) console.warn(`Reviewed servers not in the catalog (skipped): ${missing.join(", ")}`);
 }
 
 async function discoverCommand() {
@@ -185,6 +194,8 @@ async function deploySync() {
         console.warn(`Incremental sync failed; keeping the catalog from ${complete.toISOString()}: ${String(err)}`);
       }
     }
+    // A failed incremental sync skips its own curate step; apply it regardless.
+    await curate();
     if ((await discover()) === "failed") console.warn("Tool discovery failed; previous tool lists are kept");
     await stats();
   } finally {
@@ -268,6 +279,10 @@ const commands: Record<string, () => Promise<void>> = {
   },
   sync: syncCommand,
   discover: discoverCommand,
+  curate: async () => {
+    await prepare();
+    await curate();
+  },
   "load-fixture": loadFixture,
   stats,
   "deploy-sync": deploySync,

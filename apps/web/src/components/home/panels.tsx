@@ -124,8 +124,8 @@ export function BuilderPanel({ example, blueprint }: { example: ExampleTask; blu
   return (
     <UiPanel
       title="Stack Builder"
-      meta={<StatusTag status="in_development" />}
-      footer="Capability blueprint only. Matching tools from the catalog, alternatives and evidence arrive with the builder."
+      meta={<StatusTag status="live" />}
+      footer="Blueprint preview. The builder matches it to real servers in the catalog, with alternatives and the evidence behind each pick."
     >
       <p className="text-xs text-text-subtle">Objective</p>
       <p className="mt-1 rounded-md border border-border bg-canvas-2 px-3 py-2.5 text-sm leading-relaxed">

@@ -1,131 +1,94 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import { BlueprintCard } from "@/components/home/blueprint-card";
-import { StatusTag } from "@/components/home/status-tag";
-import { PageHeader } from "@/components/layout/page-header";
-import { EmptyState, LoadingState, UnavailableState } from "@/components/states/states";
-import { buttonStyles } from "@/components/ui/button";
-import { BLUEPRINTS, findExample } from "@/content/home";
-import { capabilityHref, parseAdd, toolHref } from "@/catalog/explore-params";
-import { getCapability } from "@/catalog/taxonomy";
-import { getTool } from "@/server/catalog/queries";
-import { isDatabaseConfigured } from "@/server/db/client";
+import { cookies } from "next/headers";
 import { connection } from "next/server";
+import { Suspense } from "react";
+import { parseBuilderState } from "@/builder/state";
+import { EvidencePanel } from "@/components/builder/evidence-panel";
+import { ObjectiveForm, RequirementsPanel } from "@/components/builder/requirements-panel";
+import { SaveStack } from "@/components/builder/save-stack";
+import { StackPanel } from "@/components/builder/stack-panel";
+import { CatalogError, CatalogNotConfigured } from "@/components/explore/catalog-states";
+import { PageHeader } from "@/components/layout/page-header";
+import { LoadingState, Notice } from "@/components/states/states";
+import { Badge } from "@/components/ui/badge";
+import { recommend } from "@/server/builder/recommend";
+import { editCookieName } from "@/server/builder/stacks";
+import { isDatabaseConfigured } from "@/server/db/client";
 
 export const metadata: Metadata = {
   title: "Stack Builder",
-  description: "Turn an agent objective into a minimal, evidence-backed tool stack.",
+  description:
+    "Turn an agent objective into a minimal, explainable stack of real MCP servers, with the evidence behind every choice.",
+  // Every combination of objective and options is a distinct URL: keep them out of search results.
   robots: { index: false, follow: true },
 };
 
-const MAX_INTENT = 500;
+const NOTICES: Record<string, { tone: "info" | "warning"; text: string }> = {
+  "save-unavailable": { tone: "warning", text: "Saving isn't available here: the catalog database isn't connected." },
+  "rate-limited": { tone: "warning", text: "Too many saves from your network. Try again later." },
+  "nothing-to-save": { tone: "info", text: "There's nothing to save yet: the stack has no servers." },
+  "save-failed": { tone: "warning", text: "Saving failed. Your builder state is unchanged; try again." },
+};
 
-function first(value: string | string[] | undefined): string | undefined {
-  return Array.isArray(value) ? value[0] : value;
-}
+const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
-async function StartingTool({ add }: { add: { server: string; tool: string } }) {
+async function Workspace({ searchParams }: { searchParams: PageProps<"/builder">["searchParams"] }) {
+  const params = await searchParams;
   await connection();
-  if (!isDatabaseConfigured()) return null;
-  let tool;
-  try {
-    tool = await getTool(add.server, add.tool);
-  } catch (err) {
-    console.error("builder: tool lookup failed", err);
-    return null;
-  }
-  if (!tool) {
+  const state = parseBuilderState(params);
+  if (!isDatabaseConfigured()) {
     return (
-      <p className="rounded-lg border border-border bg-surface p-4 text-sm text-text-muted">
-        We couldn&apos;t find that tool in the catalog. It may have been removed since you opened it.
-      </p>
+      <div className="flex max-w-3xl flex-col gap-8">
+        <ObjectiveForm state={state} />
+        <CatalogNotConfigured />
+      </div>
     );
   }
+  // Offer "new revision" only to the browser holding this stack's edit token;
+  // anyone else saving from a shared link gets a new stack.
+  const jar = await cookies();
+  const stackId = state.stack && jar.get(editCookieName(state.stack)) ? state.stack : null;
+  const notice = NOTICES[first(params.notice) ?? ""];
+
+  let rec;
+  try {
+    rec = await recommend(state);
+  } catch (err) {
+    console.error("builder: recommendation failed", err);
+    return <CatalogError />;
+  }
+
   return (
-    <section
-      aria-labelledby="starting-tool-heading"
-      className="rounded-lg border border-border bg-surface p-5"
-      data-testid="starting-tool"
-    >
-      <h2 id="starting-tool-heading" className="eyebrow text-text-muted">
-        Starting tool
-      </h2>
-      <p className="mt-3 font-mono text-base text-text">
-        <Link href={toolHref(tool.serverName, tool.name)} className="hover:text-accent-text">
-          {tool.name}
-        </Link>
-      </p>
-      <p className="mt-1 text-sm text-text-muted">
-        from {tool.server.title ?? tool.serverName} · {tool.server.publisher.displayName}
-      </p>
-      {tool.capabilities.length > 0 && (
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {tool.capabilities.map((c) => (
-            <li key={c.capability}>
-              <Link
-                href={capabilityHref(c.capability)}
-                className="rounded-md border border-border px-2 py-0.5 text-xs text-text-muted hover:text-text"
-              >
-                {getCapability(c.capability)?.name ?? c.capability}
-              </Link>
-            </li>
-          ))}
-        </ul>
+    <div className="flex flex-col gap-6">
+      {notice && (
+        <Notice tone={notice.tone} className="max-w-3xl">
+          <span data-testid="builder-notice">{notice.text}</span>
+        </Notice>
       )}
-      <p className="mt-4 text-xs text-text-subtle">
-        Not saved. Composing the rest of the stack around it arrives with the Stack Builder.
-      </p>
-    </section>
-  );
-}
-
-async function Objective({ searchParams }: { searchParams: PageProps<"/builder">["searchParams"] }) {
-  const params = await searchParams;
-  const example = findExample(first(params.example));
-  const intent = (first(params.intent)?.trim() || example?.intent || "").slice(0, MAX_INTENT);
-  const blueprint = example ? BLUEPRINTS.find((b) => b.exampleId === example.id) : undefined;
-  const add = parseAdd(first(params.add));
-
-  return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
-      <div className="flex flex-col gap-6">
-        {add && <StartingTool add={add} />}
-        {intent ? (
-          <section aria-labelledby="objective-heading" className="rounded-lg border border-border bg-surface p-5">
-            <h2 id="objective-heading" className="eyebrow text-text-muted">
-              Your objective
-            </h2>
-            <p className="mt-3 text-lg leading-relaxed text-text" data-testid="objective">
-              {intent}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Link href="/#intent" className={buttonStyles({ variant: "secondary", size: "sm" })}>
-                Edit objective
-              </Link>
-            </div>
-          </section>
-        ) : add ? null : (
-          <EmptyState
-            title="Describe what your agent should do"
-            description="Start from the homepage with a sentence or two about your agent's job."
-            action={{ label: "Describe your agent", href: "/#intent" }}
+      <div className="grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)_19rem]">
+        <aside aria-label="Requirements" className="lg:sticky lg:top-20 lg:self-start">
+          {rec.picks.length > 0 && (
+            <a
+              href="#stack"
+              className="mb-5 inline-flex items-center gap-1 text-sm font-medium text-accent-text underline-offset-4 hover:underline lg:hidden"
+            >
+              Jump to your stack ({rec.picks.length} server{rec.picks.length === 1 ? "" : "s"}) ↓
+            </a>
+          )}
+          <RequirementsPanel state={state} rec={rec} />
+        </aside>
+        <div id="stack" className="min-w-0 scroll-mt-20">
+          <StackPanel
+            state={state}
+            rec={rec}
+            save={rec.picks.length > 0 && <SaveStack state={state} stackId={stackId} />}
           />
-        )}
-        {blueprint && example && (
-          <section aria-labelledby="blueprint-heading">
-            <h2 id="blueprint-heading" className="mb-3 text-sm font-medium text-text-muted">
-              Capability blueprint for the example you picked
-            </h2>
-            <BlueprintCard blueprint={blueprint} example={example} linkToBuilder={false} />
-          </section>
-        )}
+        </div>
+        <aside aria-label="Evidence and alternatives" className="min-w-0 lg:col-span-2 xl:col-span-1">
+          {rec.picks.length > 0 || rec.excluded.length > 0 ? <EvidencePanel state={state} rec={rec} /> : null}
+        </aside>
       </div>
-      <UnavailableState
-        title="Recommendations are not live yet"
-        description="The Stack Builder will match your objective to real tools from the catalog, compare alternatives and show the evidence behind each choice. It is in development, and nothing on this page is an AI-generated recommendation."
-        alternative={{ label: "Browse capability blueprints", href: "/#blueprints" }}
-      />
     </div>
   );
 }
@@ -136,13 +99,20 @@ export default function BuilderPage({ searchParams }: PageProps<"/builder">) {
       <PageHeader
         eyebrow="Stack Builder"
         title="Build your stack"
-        description="From a plain-language objective to a minimal, compatible and explainable tool stack."
+        description="From a plain-language objective to the fewest real MCP servers that cover it, with the evidence behind each choice."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Stack Builder" }]}
-        actions={<StatusTag status="in_development" />}
+        actions={
+          <div className="flex flex-wrap items-center gap-3">
+            <Badge tone="outline">Candidate recommendations · not benchmark-tested</Badge>
+            <Link href="/stacks" className="text-sm text-accent-text underline-offset-4 hover:underline">
+              Starter stacks
+            </Link>
+          </div>
+        }
       />
-      <div className="container-page py-10">
-        <Suspense fallback={<LoadingState rows={2} label="Loading your objective" />}>
-          <Objective searchParams={searchParams} />
+      <div className="container-page py-8">
+        <Suspense fallback={<LoadingState rows={4} label="Composing your stack" />}>
+          <Workspace searchParams={searchParams} />
         </Suspense>
       </div>
     </>

@@ -66,8 +66,11 @@ test.describe("explore", () => {
     await expect(page.getByRole("cell", { name: "query", exact: true })).toBeVisible();
     await page.getByRole("link", { name: "Start a stack with this tool" }).click();
     await expect(page).toHaveURL(/\/builder\?add=/);
-    await expect(page.getByTestId("starting-tool")).toContainText("web_search");
-    await expect(page.getByTestId("starting-tool")).toContainText("Not saved");
+    // The server is pinned with just that tool selected.
+    const pick = page.locator('[data-testid="stack-pick"][data-server="com.example/search"]');
+    await expect(pick).toBeVisible();
+    await expect(pick.getByRole("list", { name: "Tools on Example Search" })).toContainText("web_searchselected");
+    await expect(pick.getByRole("list", { name: "Tools on Example Search" })).toContainText("fetch_pagenot selected");
   });
 
   test("servers without observed tools say why", async ({ page }) => {
