@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T22:23:34Z",
+  "generated_utc": "2026-12-15T22:58:55Z",
   "checks": [
     {
       "check": "atlas_task_count",
@@ -86,6 +86,34 @@
       "finding": "E01"
     },
     {
+      "check": "e02_identities_observed_more_than_once",
+      "primary": 29403,
+      "independent": 29403,
+      "match": true,
+      "finding": "E02"
+    },
+    {
+      "check": "e02_fps_shared_by_2plus_identities",
+      "primary": 12791,
+      "independent": 12791,
+      "match": true,
+      "finding": "E02"
+    },
+    {
+      "check": "e02_identities_in_shared_fps",
+      "primary": 31419,
+      "independent": 31419,
+      "match": true,
+      "finding": "E02"
+    },
+    {
+      "check": "e02_h1_tokens_removed",
+      "primary": 2807172,
+      "independent": 2807172,
+      "match": true,
+      "finding": "E02"
+    },
+    {
       "check": "e07_summary_recall_max_abs_diff",
       "primary": 0.0,
       "independent": 9.992007221626409e-16,
@@ -102,7 +130,7 @@
     {
       "check": "e07_bm25_name_desc_recall@10_B_sql_reimplementation",
       "primary": 0.2552827380952381,
-      "independent": 0.25528273809523816,
+      "independent": 0.25528273809523805,
       "match": true,
       "finding": "E07 H1/H3"
     }

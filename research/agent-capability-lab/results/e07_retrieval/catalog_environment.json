@@ -1,0 +1,33 @@
+{
+  "catalog_docs": 277529,
+  "inserted_official_docs": 220,
+  "split": "eval",
+  "tasks_with_any_mapped_reference": 384,
+  "tasks_all_references_mapped": 191,
+  "mean_share_refs_mapped": 0.764735119047619,
+  "mapping_classes_used": [
+    "verified_identity",
+    "candidate_identity"
+  ],
+  "embedding_matrix_bytes": 426622464,
+  "bm25_indexes": {
+    "bm25_name": {
+      "build_seconds": 0.5432521510001607,
+      "index_bytes": 5532940
+    },
+    "bm25_desc": {
+      "build_seconds": 4.0750521259997186,
+      "index_bytes": 40284592
+    },
+    "bm25_name_desc": {
+      "build_seconds": 4.279173079999964,
+      "index_bytes": 41910820
+    },
+    "bm25_name_desc_schema": {
+      "build_seconds": 6.248986688000514,
+      "index_bytes": 61722848
+    }
+  },
+  "eval_seconds": 86.59076121399994,
+  "note": "C_natural_mapped recall is over mapped reference tools only; tasks with no mapped reference tool are excluded and counted in natural coverage."
+}

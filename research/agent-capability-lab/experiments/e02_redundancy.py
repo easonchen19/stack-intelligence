@@ -76,16 +76,21 @@ def run() -> dict:
     n_ids, tok_total = ids.height, int(ids["def_tokens"].sum())
 
     # Concept 2: identical definitions across identities
-    fp = ids.group_by("definition_fp").agg(pl.len().alias("n_identities"), pl.col("server_project_id").n_unique().alias("n_projects"),
-                                           pl.col("provider_id").n_unique().alias("n_providers"), pl.col("tool_name").first(),
-                                           pl.col("def_tokens").first())
-    dup = fp.filter(pl.col("n_identities") > 1).sort("n_identities", descending=True)
+    # Identities without a fingerprint (no usable schema) are not "identical definitions": they are
+    # excluded here and counted separately. Token counts for one fingerprint can differ by a few tokens
+    # between records (serialization detail), so the minimum is used: deterministic and conservative.
+    n_nofp = int(ids["definition_fp"].null_count())
+    fp = (ids.filter(pl.col("definition_fp").is_not_null()).sort("tool_record_id")
+          .group_by("definition_fp", maintain_order=True).agg(pl.len().alias("n_identities"), pl.col("server_project_id").n_unique().alias("n_projects"),
+                                                             pl.col("provider_id").n_unique().alias("n_providers"), pl.col("tool_name").first(),
+                                                             pl.col("def_tokens").min()))
+    dup = fp.filter(pl.col("n_identities") > 1).sort(["n_identities", "definition_fp"], descending=[True, False])
     save_table(EXP, "tool_duplication.csv", dup.select("definition_fp", "tool_name", "n_identities", "n_projects", "n_providers", "def_tokens"))
     dup_ids = int(dup["n_identities"].sum())
     removable_h1 = int(((dup["n_identities"] - 1) * dup["def_tokens"]).sum())
     top = dup.head(max(1, dup.height // 100))
-    concept2 = {"identities": n_ids, "unique_definition_fps": fp.height,
-                "fps_shared_by_2plus_identities": dup.height, "identities_in_shared_fps": dup_ids, "share_identities_in_shared_fps": dup_ids / n_ids,
+    concept2 = {"identities": n_ids, "identities_without_fingerprint": n_nofp, "unique_definition_fps": fp.height,
+                "fps_shared_by_2plus_identities": dup.height, "identities_in_shared_fps": dup_ids, "share_identities_in_shared_fps": dup_ids / (n_ids - n_nofp),
                 "fps_shared_across_2plus_providers": int((dup["n_providers"] > 1).sum()),
                 "identities_in_cross_provider_fps": int(dup.filter(pl.col("n_providers") > 1)["n_identities"].sum()),
                 "concentration_top1pct_fps_share_of_duplicate_identities": float(top["n_identities"].sum() / dup_ids) if dup_ids else None,
@@ -130,7 +135,7 @@ def run() -> dict:
         clusters = _clusters(e)
         tok = dict(zip(ids["tool_record_id"].to_list(), ids["def_tokens"].to_list()))
         prov = dict(zip(ids["tool_record_id"].to_list(), ids["provider_id"].to_list()))
-        removed = sum(sum(tok[m] for m in cl) - max(tok[m] for m in cl) for cl in clusters)
+        removed = sum(sum(tok.get(m) or 0 for m in cl) - max(tok.get(m) or 0 for m in cl) for cl in clusters)
         hyp[f"H2_same_name_desc_and_params_ge_{t}"] = {
             "rule": f"After H1, merge same-normalized-name definitions in different projects whose description and parameter-name Jaccard are both >= {t}; keep the longest.",
             "pairs": e.height, "clusters": len(clusters), "clusters_spanning_2plus_providers": sum(1 for cl in clusters if len({prov[m] for m in cl}) > 1),

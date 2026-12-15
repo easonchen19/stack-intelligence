@@ -1,7 +1,7 @@
 {
   "experiment": "e06_alignment",
-  "run_at_utc": "2026-12-15T22:13:52Z",
-  "code_commit": "b703419268e5fa96c83b961a3df73189358180ea",
+  "run_at_utc": "2026-12-15T22:54:43Z",
+  "code_commit": "69b4952d25deb8e4656bcdab013fcc89e575dd5c",
   "python": "3.13.18",
   "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
   "seed": 20261215,

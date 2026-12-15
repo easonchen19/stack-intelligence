@@ -71,6 +71,21 @@ def run() -> dict:
     rec("e01_observed_tool_records", e01["observed_tool_records"], t.height, "E01")
     rec("e01_unique_tool_identities", e01["unique_tool_identities"], t.select(pl.struct("server_project_id", "tool_name").n_unique()).item(), "E01")
     rec("e01_unique_definition_fps", e01["unique_definition_fps"], t["definition_fp"].drop_nulls().n_unique(), "E01")  # SQL count(distinct) ignores nulls (1,389 records without a definition)
+    # E02 recomputed in Polars (primary was DuckDB window functions)
+    e02p = R / "e02_redundancy" / "redundancy_summary.json"
+    if e02p.exists():
+        e02 = json.loads(e02p.read_text())
+        rec("e02_identities_observed_more_than_once", e02["concept1_repeat_observations"]["identities_observed_more_than_once"],
+            int((t.group_by("server_project_id", "tool_name").len()["len"] > 1).sum()), "E02")
+        ids = (t.with_columns(pl.col("observed_at").is_null().alias("_null"))
+               .sort(["server_project_id", "tool_name", "_null", "observed_at", "tool_record_id"], descending=[False, False, False, True, False])
+               .unique(subset=["server_project_id", "tool_name"], keep="first", maintain_order=True))
+        g = ids.filter(pl.col("definition_fp").is_not_null()).group_by("definition_fp").agg(pl.len().alias("n"), pl.col("def_tokens").min())
+        dup = g.filter(pl.col("n") > 1)
+        rec("e02_fps_shared_by_2plus_identities", e02["concept2_identical_definitions"]["fps_shared_by_2plus_identities"], dup.height, "E02")
+        rec("e02_identities_in_shared_fps", e02["concept2_identical_definitions"]["identities_in_shared_fps"], int(dup["n"].sum()), "E02")
+        rec("e02_h1_tokens_removed", e02["hypothetical_deduplication"]["H1_identical_definitions"]["tokens_removed"],
+            int(((dup["n"] - 1) * dup["def_tokens"]).sum()), "E02")
     # E07: aggregate means from observations (DuckDB) vs retrieval_summary (Polars)
     S = pl.read_csv(R / "e07_retrieval" / "retrieval_summary.csv")
     obs = str(R / "e07_retrieval" / "retrieval_observations.parquet")

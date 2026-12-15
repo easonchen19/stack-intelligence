@@ -105,3 +105,19 @@ def test_package_members_rules():
     # scraped records disagree on repositories -> rejected, authoritative kept
     keep, rej, amb, weak = package_members(["a1", "m1", "m2"], src, {"m1": {"r"}, "m2": {"s"}}, {})
     assert keep == ["a1"] and set(rej) == {"m1", "m2"} and not weak
+
+
+def test_package_excludes_restricted_and_secret_paths():
+    from evaluation.package import NEVER, RESULTS_EXCLUDE, _match
+    for rel in ["data/raw/cohere_ate/x.parquet", "data/normalized/tools.parquet", "data/cache/embeddings/catalog_000.npy",
+                ".env", "configs/.env.local", "results/e08_e10_inference/plans/e08_pilot.jsonl", "model.onnx", "a/b/api_secret.txt"]:
+        assert _match(rel, NEVER + RESULTS_EXCLUDE), rel
+    for rel in ["results/e07_retrieval/retrieval_summary.csv", "reports/dashboard.html", "run.py", ".env.example"]:
+        assert not _match(rel, NEVER + RESULTS_EXCLUDE), rel
+
+
+def test_dashboard_template_has_data_slot_and_no_remote_assets():
+    from pathlib import Path
+    t = (Path(__file__).resolve().parents[1] / "visualization" / "dashboard_template.html").read_text()
+    assert t.count("/*__DATA__*/null") == 1
+    assert "http://" not in t.replace("http://www.w3.org/2000/svg", "") and "<script src" not in t and "<link " not in t

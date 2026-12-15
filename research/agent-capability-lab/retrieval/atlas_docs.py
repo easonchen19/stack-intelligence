@@ -64,7 +64,8 @@ def catalog_doc_table() -> pl.DataFrame:
     """One document per unique observed name+description fingerprint (aligned with the embedding index)."""
     from retrieval.embeddings import catalog_index
     t = (pl.scan_parquet(NORMALIZED / "tools.parquet").filter(pl.col("observation_type").is_in(["introspected", "third_party_reported"]))
-         .group_by("name_desc_fp").agg(pl.col("tool_name").first(), pl.col("description").first(), pl.col("input_schema").first(),
+         .sort("tool_record_id")  # the representative record per fingerprint is the lowest record id: deterministic
+         .group_by("name_desc_fp", maintain_order=True).agg(pl.col("tool_name").first(), pl.col("description").first(), pl.col("input_schema").first(),
                                        pl.col("def_tokens").first(), pl.col("tool_record_id").first().alias("rep_record"))
          .sort("name_desc_fp").collect())
     caps = (pl.scan_parquet(NORMALIZED / "tool_capabilities.parquet").join(

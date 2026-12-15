@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Capability Intelligence — research dashboard</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f5;--surface:#ffffff;--border:#e3e3e0;--grid:#ececea;--text:#191919;--text2:#666666;
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--muted:#c9c9c6;--good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;--focus:#257de0}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--bg:#111111;--surface:#191919;--border:#2e2e2e;--grid:#262626;
+ --text:#efefef;--text2:#9c9c9c;--s1:#338ced;--s2:#e76624;--s3:#00a888;--muted:#5a5a5a;--focus:#338ced}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111111;--surface:#191919;--border:#2e2e2e;--grid:#262626;--text:#efefef;--text2:#9c9c9c;
+ --s1:#338ced;--s2:#e76624;--s3:#00a888;--muted:#5a5a5a;--focus:#338ced}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--s1)} code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+header.top{padding:24px 24px 8px;max-width:1280px;margin:0 auto}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em} h2{font-size:18px;margin:0} h3{font-size:14px;margin:16px 0 6px}
+.sub{color:var(--text2);margin:0} .note{color:var(--text2);font-size:12px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border)}
+@media (max-width:640px){.bar{position:static}}
+.filters{max-width:1280px;margin:0 auto;padding:10px 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.filters label{display:flex;flex-direction:column;font-size:11px;color:var(--text2);gap:2px}
+select,button{font:inherit;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px 8px;max-width:150px}
+button{cursor:pointer} :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+nav.toc{max-width:1280px;margin:0 auto;padding:8px 24px 0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+main{max-width:1280px;margin:0 auto;padding:8px 24px 64px}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+.chip{font-size:11px;border-radius:999px;padding:1px 8px;border:1px solid var(--border);color:var(--text2);white-space:nowrap}
+.chip.ok::before{content:"✓ ";color:var(--good)} .chip.pend::before{content:"◷ ";color:var(--warn)} .chip.no::before{content:"✕ ";color:var(--crit)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:12px 0}
+.tile{border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.tile .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums} .tile .l{font-size:12px;color:var(--text2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px} @media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.chart{width:100%;overflow:hidden} svg text{fill:var(--text2);font-size:11px} svg .ink{fill:var(--text)}
+p,li{overflow-wrap:anywhere} details{margin-top:8px} summary{cursor:pointer;color:var(--text2);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums} th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--text2);font-weight:500} tr.hl td{background:color-mix(in srgb,var(--s1) 10%,transparent)}
+.tw{max-height:360px;overflow:auto;border:1px solid var(--grid);border-radius:6px}
+#tip{position:fixed;pointer-events:none;z-index:20;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;
+ padding:6px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);max-width:320px;display:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text2);margin:6px 0}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.banner{border-left:3px solid var(--warn);padding:8px 12px;background:color-mix(in srgb,var(--warn) 8%,transparent);border-radius:4px;margin:10px 0;font-size:13px}
+@media (prefers-reduced-motion:no-preference){svg .mk{transition:opacity .15s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Agent Capability Intelligence</h1>
+  <p class="sub">Supply of MCP tool capabilities, demand from benchmark agent tasks, and tool discovery. Independent research dashboard.</p>
+  <p class="note">Generated __GENERATED__ · code <span class="mono" id="commit"></span> · seed <span class="mono" id="seed"></span>.
+  Every number below is read from the pipeline's result files. Benchmark reference trajectories are not production telemetry.
+  <button id="theme" type="button" aria-label="Toggle light or dark theme">Theme</button></p>
+</header>
+<div class="bar"><form class="filters" id="filters" onsubmit="return false" aria-label="Dashboard filters">
+  <label>Dataset<select id="f-stream"></select></label>
+  <label>Provider<select id="f-provider"></select></label>
+  <label>Server (MCP-Atlas)<select id="f-server"></select></label>
+  <label>Capability category<select id="f-cap"></select></label>
+  <label>Task category<select id="f-taskcat"></select></label>
+  <label>Retrieval method<select id="f-method"></select></label>
+  <label>Shortlist size K<select id="f-k"></select></label>
+  <label>Condition<select id="f-env"></select></label>
+  <button type="button" id="reset">Reset</button>
+</form></div>
+<nav class="toc" id="toc" aria-label="Sections"></nav>
+<main id="main"></main>
+<div id="tip" role="status" aria-live="polite"></div>
+<script id="data" type="application/json">/*__DATA__*/null</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const NS = "http://www.w3.org/2000/svg";
+const S = {stream:"all", provider:"all", server:"all", cap:"all", taskcat:"all", method:"all", k:10, env:"B_atlas_inventory"};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const F = {
+  int: n => n == null ? "Unknown" : Math.round(n).toLocaleString("en-US"),
+  pct: (v, d = 1) => v == null ? "Unknown" : (v * 100).toFixed(d) + "%",
+  num: (v, d = 3) => v == null ? "Unknown" : (+v).toFixed(d),
+  n: v => v == null ? "Unknown" : Number.isInteger(+v) ? Math.round(v).toLocaleString("en-US") : (+v).toFixed(1),
+  short: s => String(s ?? "").length > 34 ? String(s).slice(0, 33) + "…" : String(s ?? "")
+};
+const STREAM_SRC = {mra_probe:"mcp_research_alliance", mra_glama_reported:"mcp_research_alliance"};
+const STREAM_LABEL = {automatelab_bd2ded9d:"AutomateLab (bd2ded9d)", neuronto_ard:"Neuronto ARD", mra_probe:"MCP Research Alliance — probe",
+  mra_glama_reported:"MCP Research Alliance — Glama-reported", histor_api:"HISTOR API"};
+const METHODS = ["random","popularity_dev","keyword","bm25_name","bm25_desc","bm25_name_desc","bm25_name_desc_schema","semantic","hybrid","capability_aware"];
+const ENV_LABEL = {A_task_enabled:"A · task-enabled tools", B_atlas_inventory:"B · full MCP-Atlas inventory (220)",
+  C_natural_mapped:"C · expanded catalog, natural mapping", C_controlled_inserted:"C · expanded catalog, controlled insertion"};
+
+/* ---------- tooltip ---------- */
+const tip = document.getElementById("tip");
+function showTip(e, html){ tip.innerHTML = html; tip.style.display = "block";
+  const r = tip.getBoundingClientRect(); let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+function hideTip(){ tip.style.display = "none"; }
+function el(tag, attrs = {}, parent){ const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v); if (parent) parent.appendChild(n); return n; }
+function txt(parent, x, y, s, a = {}){ const t = el("text", {x, y, ...a}, parent); t.textContent = s; return t; }
+function host(container, label){ container.innerHTML = ""; const w = Math.max(280, container.clientWidth || 600); return {w}; }
+function bindTip(node, html){ node.addEventListener("mousemove", e => showTip(e, html)); node.addEventListener("mouseleave", hideTip);
+  node.setAttribute("tabindex", "0"); node.addEventListener("focus", () => { const b = node.getBoundingClientRect(); showTip({clientX:b.right, clientY:b.top}, html); });
+  node.addEventListener("blur", hideTip); }
+function barPath(x0, y, w, h, r = 4){ // rounded only at the data end, anchored at baseline x0
+  if (w <= 0) return ""; r = Math.min(r, w, h / 2);
+  return `M${x0},${y}H${x0 + w - r}Q${x0 + w},${y} ${x0 + w},${y + r}V${y + h - r}Q${x0 + w},${y + h} ${x0 + w - r},${y + h}H${x0}Z`; }
+function niceStep(x){ if (x <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(x))); const m = x / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+function nice(max){ const st = niceStep(max / 4); return Math.max(st, Math.ceil(max / st - 1e-9) * st); }
+function ticks(max){ const st = niceStep(max / 4); const out = []; for (let v = 0; v <= max + 1e-9; v += st) out.push(+v.toFixed(10)); return out; }
+
+/* ---------- charts ---------- */
+function hbar(container, rows, o = {}){
+  const {w} = host(container); const lw = o.labelWidth ?? Math.min(250, w * 0.38), rh = 22, top = 8, right = 70;
+  const h = top + rows.length * rh + 26; const svg = el("svg", {width: w, height: h, role: "img", "aria-label": o.aria || "bar chart"}, container);
+  const max = o.max ?? nice(Math.max(...rows.map(r => r.hi ?? r.v ?? 0), 1e-9)); const sx = v => lw + (w - lw - right) * (v / max);
+  for (const v of ticks(max)){ const x = sx(v); el("line", {x1: x, x2: x, y1: top, y2: h - 22, stroke: css("--grid")}, svg);
+    txt(svg, x, h - 8, o.tick ? o.tick(v, max) : (o.fmt || F.int)(v), {"text-anchor": "middle"}); }
+  const anyHl = rows.some(r => r.hl);
+  rows.forEach((r, i) => { const y = top + i * rh + 4, col = r.color || o.color || css("--s1");
+    const g = el("g", {class: "mk", opacity: anyHl && !r.hl ? 0.28 : 1}, svg);
+    txt(g, lw - 8, y + 11, F.short(r.label), {"text-anchor": "end", class: "ink"});
+    if (r.v == null){ txt(g, lw + 4, y + 11, "Unknown"); return; }
+    el("path", {d: barPath(lw, y, Math.max(0, sx(r.v) - lw), 14), fill: col}, g);
+    if (r.lo != null && r.hi != null){ el("line", {x1: sx(r.lo), x2: sx(r.hi), y1: y + 7, y2: y + 7, stroke: css("--text"), "stroke-width": 1.5}, g);
+      [r.lo, r.hi].forEach(v => el("line", {x1: sx(v), x2: sx(v), y1: y + 3, y2: y + 11, stroke: css("--text"), "stroke-width": 1.5}, g)); }
+    txt(g, Math.max(sx(r.hi ?? r.v), sx(r.v)) + 6, y + 11, (o.fmt || F.int)(r.v));
+    const hit = el("rect", {x: 0, y: y - 4, width: w, height: rh, fill: "transparent"}, g);
+    bindTip(hit, `<b>${esc(r.label)}</b><br>${esc((o.fmt || F.int)(r.v))}${r.lo != null ? ` (95% CI ${esc((o.fmt || F.int)(r.lo))}–${esc((o.fmt || F.int)(r.hi))})` : ""}${r.note ? "<br>" + r.note : ""}`); });
+}
+function vbars(container, bins, o = {}){
+  const {w} = host(container); const h = o.height || 200, l = 52, b = 34, t = 10, r = 10; const svg = el("svg", {width: w, height: h, role: "img", "aria-label": o.aria || "histogram"}, container);
+  const max = nice(Math.max(...bins.map(d => d.v), 1)); const bw = (w - l - r) / bins.length; const sy = v => h - b - (h - b - t) * v / max;
+  for (const v of ticks(max)){ el("line", {x1: l, x2: w - r, y1: sy(v), y2: sy(v), stroke: css("--grid")}, svg); txt(svg, l - 6, sy(v) + 4, (o.yfmt || F.int)(v), {"text-anchor": "end"}); }
+  const every = Math.ceil(bins.length / Math.max(4, Math.floor((w - l) / 56)));
+  bins.forEach((d, i) => { const x = l + i * bw + 1, y = sy(d.v);
+    const g = el("g", {class: "mk"}, svg); const hh = h - b - y;
+    if (hh > 0) el("path", {d: `M${x},${h - b}V${y + Math.min(4, hh)}Q${x},${y} ${x + Math.min(4, bw / 2)},${y}H${x + bw - 2 - Math.min(4, bw / 2)}Q${x + bw - 2},${y} ${x + bw - 2},${y + Math.min(4, hh)}V${h - b}Z`, fill: d.color || o.color || css("--s1")}, g);
+    if (i % every === 0) txt(svg, x + bw / 2, h - b + 14, d.label, {"text-anchor": "middle"});
+    bindTip(el("rect", {x: x - 1, y: t, width: bw, height: h - b - t, fill: "transparent"}, g), `<b>${esc(d.tipLabel || d.label)}</b><br>${esc((o.yfmt || F.int)(d.v))} ${esc(o.unit || "")}`); });
+  if (o.xlabel) txt(svg, l + (w - l - r) / 2, h - 4, o.xlabel, {"text-anchor": "middle"});
+  if (o.marker != null){ const i = o.marker; const x = l + i * bw + bw / 2; el("line", {x1: x, x2: x, y1: t, y2: h - b, stroke: css("--text"), "stroke-dasharray": "3 3"}, svg); txt(svg, x + 4, t + 10, o.markerLabel || "", {class: "ink"}); }
+}
+function lines(container, series, o = {}){
+  const {w} = host(container); const h = o.height || 260, l = 48, b = 34, t = 12, r = o.right ?? 130;
+  const svg = el("svg", {width: w, height: h, role: "img", "aria-label": o.aria || "line chart"}, container);
+  const xs = [...new Set(series.flatMap(s => s.pts.map(p => p[0])))].sort((a, c) => a - c);
+  const lx = o.logx ? (v => Math.log10(v)) : (v => v); const x0 = lx(xs[0]), x1 = lx(xs[xs.length - 1]);
+  const ymax = o.ymax ?? nice(Math.max(...series.flatMap(s => s.pts.map(p => p[3] ?? p[1])), 1e-9));
+  const sx = v => l + (w - l - r) * (lx(v) - x0) / ((x1 - x0) || 1), sy = v => h - b - (h - b - t) * v / ymax;
+  for (const v of ticks(ymax)){ el("line", {x1: l, x2: w - r, y1: sy(v), y2: sy(v), stroke: css("--grid")}, svg); txt(svg, l - 6, sy(v) + 4, (o.yfmt || F.pct)(v, 0), {"text-anchor": "end"}); }
+  (o.xticks || xs).forEach(v => { if (o.xticks) el("line", {x1: sx(v), x2: sx(v), y1: t, y2: h - b, stroke: css("--grid")}, svg); txt(svg, sx(v), h - b + 14, (o.xfmt || String)(v), {"text-anchor": "middle"}); });
+  if (o.xlabel) txt(svg, l + (w - l - r) / 2, h - 4, o.xlabel, {"text-anchor": "middle"});
+  if (o.diagonal) el("line", {x1: sx(xs[0]), y1: sy(0), x2: sx(xs[xs.length - 1]), y2: sy(ymax), stroke: css("--muted"), "stroke-dasharray": "4 4"}, svg);
+  const order = [...series].sort((a, c) => (a.focus ? 1 : 0) - (c.focus ? 1 : 0));
+  for (const s of order){ const d = s.pts.map((p, i) => `${i ? "L" : "M"}${sx(p[0])},${sy(p[1])}`).join("");
+    el("path", {d, fill: "none", stroke: s.color, "stroke-width": s.focus ? 2.5 : 1.5, "stroke-linejoin": "round"}, svg);
+    if (s.focus && o.dots !== false){ s.pts.forEach(p => el("circle", {cx: sx(p[0]), cy: sy(p[1]), r: 4, fill: s.color, stroke: css("--surface"), "stroke-width": 2}, svg));
+    } if (s.focus){ const last = s.pts[s.pts.length - 1]; s._ly = sy(last[1]); } }
+  const focus = order.filter(s => s.focus).sort((a, c) => a._ly - c._ly); let prev = -1e9;
+  if (o.endLabels !== false) for (const s of focus){ const y = Math.max(s._ly + 4, prev + 13); prev = y; txt(svg, w - r + 6, y, F.short(s.name), {class: "ink"}); }
+  const cross = el("line", {y1: t, y2: h - b, stroke: css("--text2"), "stroke-width": 1, opacity: 0}, svg);
+  const ov = el("rect", {x: l, y: t, width: w - l - r, height: h - b - t, fill: "transparent", tabindex: 0}, svg);
+  ov.addEventListener("mousemove", e => { const bx = svg.getBoundingClientRect(); const mx = e.clientX - bx.left;
+    let best = xs[0]; for (const v of xs) if (Math.abs(sx(v) - mx) < Math.abs(sx(best) - mx)) best = v;
+    cross.setAttribute("x1", sx(best)); cross.setAttribute("x2", sx(best)); cross.setAttribute("opacity", 1);
+    const rowsH = series.map(s => [s, s.pts.find(p => p[0] === best)]).filter(([, p]) => p).sort((a, c) => c[1][1] - a[1][1])
+      .map(([s, p]) => `<span class="sw" style="background:${s.color}"></span>${esc(s.name)}: <b>${esc((o.yfmt || F.pct)(p[1]))}</b>`).join("<br>");
+    showTip(e, `<b>${esc(o.xname || "x")} = ${esc((o.xfmt || String)(best))}</b><br>${rowsH}`); });
+  ov.addEventListener("mouseleave", () => { hideTip(); cross.setAttribute("opacity", 0); });
+}
+function scatter(container, pts, o = {}){
+  const {w} = host(container); const h = o.height || 300, l = 52, b = 36, t = 12, r = 16;
+  const svg = el("svg", {width: w, height: h, role: "img", "aria-label": o.aria || "scatter plot"}, container);
+  const xmin = Math.min(...pts.map(p => p.x)), xmax = Math.max(...pts.map(p => p.x)); const ymax = o.ymax ?? nice(Math.max(...pts.map(p => p.y), 1e-9));
+  const lx = v => Math.log10(Math.max(1, v)); const a = Math.floor(lx(xmin)), c = Math.ceil(lx(xmax));
+  const sx = v => l + (w - l - r) * (lx(v) - a) / ((c - a) || 1), sy = v => h - b - (h - b - t) * v / ymax;
+  for (const v of ticks(ymax)){ el("line", {x1: l, x2: w - r, y1: sy(v), y2: sy(v), stroke: css("--grid")}, svg); txt(svg, l - 6, sy(v) + 4, F.pct(v, 0), {"text-anchor": "end"}); }
+  for (let e = a; e <= c; e++){ const v = Math.pow(10, e); el("line", {x1: sx(v), x2: sx(v), y1: t, y2: h - b, stroke: css("--grid")}, svg); txt(svg, sx(v), h - b + 14, F.int(v), {"text-anchor": "middle"}); }
+  txt(svg, l + (w - l - r) / 2, h - 4, o.xlabel || "", {"text-anchor": "middle"});
+  if (o.frontier && o.frontier.length > 1) el("path", {d: o.frontier.map((p, i) => `${i ? "L" : "M"}${sx(p.x)},${sy(p.y)}`).join(""), fill: "none", stroke: css("--text2"), "stroke-dasharray": "4 3"}, svg);
+  const sorted = [...pts].sort((p, q) => (p.hl ? 1 : 0) - (q.hl ? 1 : 0));
+  for (const p of sorted){ const m = el("circle", {class: "mk", cx: sx(p.x), cy: sy(p.y), r: p.hl ? 6 : 4.5, fill: p.color, stroke: css("--surface"), "stroke-width": 2, opacity: p.dim ? 0.5 : 1}, svg);
+    bindTip(m, p.tip); }
+}
+function network(container, nodes, edges, o = {}){
+  const {w} = host(container); const h = o.height || 520, pad = 40; const svg = el("svg", {width: w, height: h, role: "img", "aria-label": o.aria || "network"}, container);
+  const X = x => pad + x * (w - 2 * pad), Y = y => pad + y * (h - 2 * pad); const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const eg = el("g", {}, svg); const lines_ = [];
+  for (const e of edges){ const s = byId[e.s], t = byId[e.t]; if (!s || !t) continue;
+    lines_.push([e, el("line", {x1: X(s.x), y1: Y(s.y), x2: X(t.x), y2: Y(t.y), stroke: e.color || css("--muted"), "stroke-width": e.width || 1, opacity: e.dim ? 0.12 : (e.op ?? 0.6)}, eg)]); }
+  const ng = el("g", {}, svg); const placed = [];
+  for (const n of [...nodes].sort((a, c) => ((c.hl ? 2 : 0) + (c.showLabel ? 1 : 0)) - ((a.hl ? 2 : 0) + (a.showLabel ? 1 : 0)) || c.r - a.r)){
+    const g = el("g", {class: "mk", opacity: n.dim ? 0.18 : 1}, ng);
+    const c = el("circle", {cx: X(n.x), cy: Y(n.y), r: n.r, fill: n.color, stroke: css("--surface"), "stroke-width": 2}, g);
+    if (n.showLabel){ const lab = F.short(n.label), bx = [X(n.x) + n.r + 3, Y(n.y) - 7, X(n.x) + n.r + 3 + lab.length * 6.2, Y(n.y) + 6];
+      if (!placed.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1]) && bx[2] < w){ placed.push(bx); txt(g, bx[0], Y(n.y) + 4, lab, {class: "ink"}); } }
+    bindTip(c, n.tip);
+    c.addEventListener("mouseenter", () => lines_.forEach(([e, ln]) => ln.setAttribute("opacity", e.s === n.id || e.t === n.id ? 0.95 : 0.06)));
+    c.addEventListener("mouseleave", () => lines_.forEach(([e, ln]) => ln.setAttribute("opacity", e.dim ? 0.12 : (e.op ?? 0.6)))); }
+}
+function forest(container, rows){
+  const {w} = host(container); const lw = Math.min(330, w * 0.45), rh = 30, t = 10, r = 24, h = t + rows.length * rh + 30;
+  const svg = el("svg", {width: w, height: h, role: "img", "aria-label": "forest plot of paired differences with 95% confidence intervals"}, container);
+  const m = Math.max(...rows.flatMap(d => [Math.abs(d.lo), Math.abs(d.hi)]), 0.01) * 1.15; const sx = v => lw + (w - lw - r) * (v + m) / (2 * m);
+  [-m, -m / 2, 0, m / 2, m].forEach(v => { el("line", {x1: sx(v), x2: sx(v), y1: t, y2: h - 24, stroke: v === 0 ? css("--text2") : css("--grid"), "stroke-dasharray": v === 0 ? "" : ""}, svg); txt(svg, sx(v), h - 8, (v > 0 ? "+" : "") + v.toFixed(3), {"text-anchor": "middle"}); });
+  rows.forEach((d, i) => { const y = t + i * rh + rh / 2; txt(svg, lw - 10, y + 4, d.label, {"text-anchor": "end", class: "ink"});
+    const col = d.supported ? css("--s1") : css("--text2");
+    el("line", {x1: sx(d.lo), x2: sx(d.hi), y1: y, y2: y, stroke: col, "stroke-width": 2}, svg);
+    const dot = el("circle", {cx: sx(d.v), cy: y, r: 5, fill: col, stroke: css("--surface"), "stroke-width": 2}, svg); bindTip(dot, d.tip); });
+}
+function table(container, cols, rows, o = {}){
+  const det = document.createElement("details"); if (o.open) det.open = true; det.innerHTML = `<summary>${esc(o.summary || "Table view")} (${rows.length} rows)</summary>`;
+  const wrap = document.createElement("div"); wrap.className = "tw"; const tb = document.createElement("table");
+  tb.innerHTML = `<thead><tr>${cols.map(c => `<th scope="col">${esc(c[1])}</th>`).join("")}</tr></thead><tbody>${rows.map(r =>
+    `<tr${r._hl ? ' class="hl"' : ""}>${cols.map(c => `<td>${c[2] ? c[2](r[c[0]], r) : esc(r[c[0]] ?? "Unknown")}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  wrap.appendChild(tb); det.appendChild(wrap); container.appendChild(det);
+}
+function tiles(container, items){ const d = document.createElement("div"); d.className = "tiles";
+  d.innerHTML = items.map(([v, l]) => `<div class="tile"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join(""); container.appendChild(d); }
+function legend(container, items){ const d = document.createElement("div"); d.className = "legend";
+  d.innerHTML = items.map(([c, l]) => `<span><span class="sw" style="background:${c}"></span>${esc(l)}</span>`).join(""); container.appendChild(d); }
+function div(container, cls){ const d = document.createElement("div"); if (cls) d.className = cls; container.appendChild(d); return d; }
+function p(container, html, cls = "note"){ const d = document.createElement("p"); d.className = cls; d.innerHTML = html; container.appendChild(d); return d; }
+
+/* ---------- sections ---------- */
+const SECTIONS = [];
+function section(id, title, status, render){ SECTIONS.push({id, title, status, render}); }
+const statusChip = s => s === "ok" ? `<span class="chip ok">reconciled</span>` : s === "auto" ? `<span class="chip pend">automated · human review pending</span>`
+  : s === "expl" ? `<span class="chip pend">exploratory</span>` : `<span class="chip no">not executed</span>`;
+const V = D.validation || {};
+
+section("s1", "1. Dataset coverage and provenance", "auto", c => {
+  const src = D.sources; const sel = S.stream === "all" ? null : (STREAM_SRC[S.stream] || S.stream);
+  p(c, "Every source is pinned to a revision and every file to a SHA-256. Counts are measured from the downloaded files, not taken from dataset cards.");
+  tiles(c, [[src.filter(s => s.status === "collected").length + " / " + src.length, "sources collected"],
+    [F.int(src.reduce((a, s) => a + (s.mb || 0), 0)) + " MB", "raw data downloaded (5 GB cap)"],
+    [String((V.report && V.report.passed) ?? "Unknown"), "integrity checks passed"]]);
+  hbar(div(c, "chart"), src.filter(s => s.raw_records != null || s.parsed_records != null).map(s => ({label: s.name || s.id, v: s.parsed_records ?? s.raw_records, hl: sel === s.id,
+    note: `revision ${esc(String(s.revision || "n/a").slice(0, 12))} · ${esc(s.license || "license unknown")}`})), {aria: "tool records per source"});
+  p(c, "Bars: parsed tool records per source (sources without tool records are omitted from the bars, not counted as zero). Glama was not collected: its API needs a key we do not hold.");
+  table(c, [["name", "Source"], ["tier", "Tier"], ["status", "Status"], ["revision", "Revision", v => `<span class="mono">${esc(String(v ?? "n/a").slice(0, 14))}</span>`],
+    ["license", "License"], ["redistribution", "Redistribution"], ["files", "Files"], ["mb", "MB"], ["raw_records", "Raw records", F.int], ["parsed_records", "Parsed tool records", F.int]],
+    src.map(s => ({...s, _hl: sel === s.id})), {open: true});
+});
+
+section("s2", "2. Capability ecosystem statistics (E01)", "ok", c => {
+  const st = D.e01.stats, o = st.observed;
+  tiles(c, [[F.int(o.observed_tool_records), "observed tool definition records"], [F.int(o.unique_tool_identities), "unique tool identities (project × name)"],
+    [F.int(o.unique_definition_fps), "unique definitions (exact fingerprint)"], [F.int(o.server_projects_with_observed_tools), "server projects with observed tools"],
+    [F.int(st.entity_resolution.providers_with_observed_tools), "providers with observed tools"],
+    [F.int(st.registry_coverage.reg_projects_with_observed_tools) + " / " + F.int(st.registry_coverage.reg_projects), "registry projects with any observed tool"]]);
+  p(c, "Observed = introspected by the source's own probe, or reported by a third party (Glama, via MCP Research Alliance). Documentation-extracted ATE rows and registry listings are not counted as observed tools.");
+  const rows = D.e01.streams.map(r => ({...r, _hl: S.stream === r.stream}));
+  const g = div(c, "grid2"); const left = div(g), right = div(g);
+  const h3 = document.createElement("h3"); h3.textContent = "Definition-token length (o200k_base), unique definitions per stream"; left.appendChild(h3);
+  const toks = D.e01.tokens.filter(r => S.stream === "all" || r.stream === S.stream); const agg = {};
+  toks.forEach(r => { const k = r.lo; agg[k] = agg[k] || {lo: r.lo, hi: r.hi, v: 0}; agg[k].v += r.n; });
+  const bins = Object.values(agg).sort((a, b) => a.lo - b.lo).map(b => ({label: F.int(b.lo), tipLabel: `${F.int(b.lo)}–${F.int(b.hi)} tokens`, v: b.v}));
+  vbars(div(left, "chart"), bins, {xlabel: "tokens per serialized definition (log bins)", unit: "definitions", aria: "definition token histogram"});
+  const dt = S.stream === "all" ? st.definition_tokens.per_unique_definition_all : (st.definition_tokens.by_stream || {})[S.stream];
+  p(left, dt ? `median ${F.int(dt.median)} · p90 ${F.int(dt.p90)} · p99 ${F.int(dt.p99)} tokens (n = ${F.int(dt.n)}). ${S.stream === "all" ? "Bars sum per-stream unique definitions; a definition seen in two streams is counted twice in the bars but once in the median." : ""}` : "No token data for this stream.");
+  const h3b = document.createElement("h3"); h3b.textContent = "Observed tool identities by stream"; right.appendChild(h3b);
+  hbar(div(right, "chart"), rows.map(r => ({label: STREAM_LABEL[r.stream] || r.stream, v: r.tool_identities, hl: r._hl, note: `${F.int(r.tool_records)} records · ${F.int(r.server_projects)} projects`})), {aria: "identities by stream"});
+  table(c, [["stream", "Stream", v => esc(STREAM_LABEL[v] || v)], ["tool_records", "Records", F.int], ["tool_identities", "Identities", F.int], ["definition_fps", "Definitions", F.int],
+    ["server_projects", "Projects", F.int], ["description_missing_rate", "Desc. missing", v => F.pct(v)], ["schema_missing_rate", "Schema missing", v => F.pct(v)],
+    ["first_observed", "First observed"], ["last_observed", "Last observed"]], rows);
+  table(c, [["stream", "Stream", v => esc(STREAM_LABEL[v] || v)], ["param_description_rate", "Params described", v => F.pct(v)], ["rate_with_required", "Has required[]", v => F.pct(v)],
+    ["rate_with_output_schema", "Has output schema", v => F.pct(v)]], D.e01.schema.map(r => ({...r, _hl: S.stream === r.stream})), {summary: "Schema completeness"});
+});
+
+section("s3", "3. Interactive capability galaxy", "auto", c => {
+  const G = D.galaxy; const cap = S.cap, prov = S.provider; const adj = {};
+  G.edges.forEach(e => { (adj[e.s] = adj[e.s] || new Set()).add(e.t); (adj[e.t] = adj[e.t] || new Set()).add(e.s); });
+  let focus = null;
+  if (prov !== "all"){ focus = new Set(["v:" + prov]); (adj["v:" + prov] || []).forEach(x => { focus.add(x); (adj[x] || []).forEach(y => y.startsWith("p:") && focus.add(y)); }); }
+  else if (cap !== "all"){ focus = new Set(["p:" + cap]); G.nodes.filter(n => n.kind === "leaf" && n.parent === cap).forEach(n => { focus.add(n.id); (adj[n.id] || []).forEach(x => focus.add(x)); }); }
+  const topProv = new Set(G.nodes.filter(n => n.kind === "provider").sort((a, b) => b.n - a.n).slice(0, 6).map(n => n.id));
+  const maxN = Math.max(...G.nodes.map(n => n.n));
+  const nodes = G.nodes.map(n => ({...n, r: n.kind === "parent" ? 6 + 12 * Math.sqrt(n.n / maxN) : n.kind === "leaf" ? 3 + 7 * Math.sqrt(n.n / maxN) : 3 + 5 * Math.sqrt(n.n / 3000),
+    color: n.kind === "parent" ? css("--s1") : n.kind === "leaf" ? css("--s3") : css("--s2"), dim: focus ? !focus.has(n.id) : false, hl: focus ? focus.has(n.id) : false,
+    showLabel: n.kind === "parent" || (focus && focus.has(n.id) && n.kind !== "leaf") || (!focus && topProv.has(n.id)),
+    tip: `<b>${esc(n.label)}</b><br>${n.kind === "provider" ? "provider · " + F.int(n.n) + " identities in shown capabilities" : (n.kind === "parent" ? "capability category" : "capability") + " · " + F.int(n.n) + " observed identities"}`}));
+  const edges = G.edges.map(e => ({...e, width: e.w ? Math.min(3, 0.4 + e.w / 120) : 1, dim: focus ? !(focus.has(e.s) && focus.has(e.t)) : false, op: e.w ? 0.35 : 0.6}));
+  legend(c, [[css("--s1"), "capability category"], [css("--s3"), "capability"], [css("--s2"), "provider (top 60 by observed identities)"]]);
+  network(div(c, "chart"), nodes, edges, {height: Math.min(640, Math.max(420, (c.clientWidth || 900) * 0.6)), aria: "capability galaxy network"});
+  p(c, `${esc(G.note)} Layout: spring embedding with a fixed seed; distance is not a measured quantity. Pick a provider or capability category above to focus. Classification is lexical and ${F.pct(D.e01.stats.capability ? D.e01.stats.capability.unclassified_rate : null)} of identities are unclassified, so the galaxy shows the classified part only.`);
+});
+
+section("s4", "4. Cross-dataset overlap", "ok", c => {
+  const rows = D.e01.overlap.map(r => ({...r, _hl: S.stream !== "all" && String(r.streams).split("+").includes(S.stream)}));
+  p(c, "Server projects with observed tools, grouped by the exact set of streams that observed them (exact identity keys only: registry name, package, repository, endpoint).");
+  hbar(div(c, "chart"), rows.slice(0, 14).map(r => ({label: String(r.streams).split("+").map(s => STREAM_LABEL[s] || s).join(" + "), v: r.projects, hl: r._hl})), {labelWidth: 300, aria: "project overlap by stream combination"});
+  table(c, [["streams", "Streams"], ["projects", "Projects", F.int]], rows);
+});
+
+section("s5", "5. Duplicate definitions and semantic overlap (E02)", D.e02 ? "auto" : "none", c => {
+  if (!D.e02){ p(c, "Not executed when this dashboard was built (E02 waits for the catalog embeddings).", "banner"); return; }
+  const s = D.e02.summary; const h1 = s.hypothetical_deduplication.H1_identical_definitions; const c1 = s.concept1_repeat_observations, c2 = s.concept2_identical_definitions, c3 = s.concept3_similar_candidates;
+  tiles(c, [[F.int(c1.repeat_observation_records), "repeat observations of an identity already seen (concept 1)"],
+    [F.int(c2.fps_shared_by_2plus_identities), "definitions shared by ≥2 tool identities (concept 2)"],
+    [F.int(c2.fps_shared_across_2plus_providers), "of those shared across ≥2 providers"],
+    [F.int(c3.candidate_pairs), "same-name, different-definition candidate pairs (concept 3)"],
+    [F.pct(h1.share_of_identity_tokens), "identity-level definition tokens removable by collapsing identical definitions (hypothetical H1)"]]);
+  p(c, `${F.int(c2.identities_without_fingerprint)} identities have no usable schema, so no fingerprint; they are excluded from concept 2 rather than grouped together.`);
+  p(c, "Three concepts are kept apart: (1) the same tool observed again, (2) byte-identical definitions under different tools or deployments, (3) similar but not identical definitions. Similarity is a review candidate, never proven functional equivalence.");
+  if (D.e02.bands.length){ const h = document.createElement("h3"); h.textContent = "Concept 3: candidate pairs by description-similarity band (token Jaccard)"; c.appendChild(h);
+    const agg = {}; D.e02.bands.forEach(b => { const a = agg[b.band] = agg[b.band] || {band: b.band, pairs: 0, cross: 0}; a.pairs += b.pairs; if (!b.same_provider) a.cross += b.pairs; });
+    hbar(div(c, "chart"), Object.values(agg).map(b => ({label: b.band, v: b.pairs, note: `${F.int(b.cross)} cross-provider pairs`})), {aria: "similarity bands"}); }
+  table(c, [["tool_name", "Tool name"], ["n_identities", "Identities", F.int], ["n_projects", "Projects", F.int], ["n_providers", "Providers", F.int], ["def_tokens", "Tokens", F.int]],
+    D.e02.dup_top, {summary: "Most duplicated identical definitions"});
+  const h2 = Object.entries(s.hypothetical_deduplication).filter(([k]) => k.startsWith("H2_"));
+  table(c, [["threshold", "Rule"], ["pairs", "Pairs", F.int], ["clusters", "Clusters", F.int], ["clusters_spanning_2plus_providers", "Cross-provider clusters", F.int],
+    ["additional_tokens_removed", "Extra tokens removed", F.int], ["share_of_identity_tokens", "Share", v => F.pct(v, 2)]],
+    h2.map(([k, v]) => ({threshold: k.replace("H2_same_name_desc_and_params_ge_", "Jaccard ≥ "), ...v})), {summary: "Hypothetical H2: also merge near-duplicates above a threshold (not validated)"});
+});
+
+function tasksFiltered(){ return D.e03.tasks.filter(t => (S.taskcat === "all" || t.cat === S.taskcat) && (S.cap === "all" || t.par.includes(S.cap))); }
+section("s6", "6. Task intention distribution (E03)", "ok", c => {
+  const T = tasksFiltered(); const counts = {};
+  T.forEach(t => t.par.forEach(pp => counts[pp] = (counts[pp] || 0) + 1));
+  p(c, `${F.int(T.length)} of 500 MCP-Atlas tasks match the filters. A task counts once per capability category its reference tools touch (multi-label).`);
+  hbar(div(c, "chart"), Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({label: k, v, hl: S.cap === k, note: F.pct(v / Math.max(1, T.length)) + " of filtered tasks"})), {aria: "task intentions"});
+  const cx = {}; T.forEach(t => cx[t.cx] = (cx[t.cx] || 0) + 1);
+  tiles(c, Object.entries(cx).map(([k, v]) => [F.int(v), `${k} tasks`]));
+  p(c, `ATE comparison cohort: ${F.int(D.e03.summary.ate_cohort_tasks)} O*NET task statements. ${esc(D.e03.summary.ate_comparison_note || "")}`);
+});
+
+section("s7", "7. Tool utilization distribution (E04)", "ok", c => {
+  const T = tasksFiltered().filter(t => t.u != null); const bins = Array.from({length: 20}, (_, i) => ({label: (i * 0.05).toFixed(2), tipLabel: `${(i * 5)}–${(i * 5 + 5)}%`, v: 0}));
+  T.forEach(t => bins[Math.min(19, Math.floor(t.u * 20))].v++);
+  const sorted = T.map(t => t.u).sort((a, b) => a - b); const med = sorted.length ? sorted[Math.floor((sorted.length - 1) / 2)] : null;
+  p(c, "Per task: unique reference tools invoked ÷ unique tools enabled. A reference trajectory is one valid solution, so low utilization is not evidence that the other tools were useless.");
+  vbars(div(c, "chart"), bins, {xlabel: "reference utilization", unit: "tasks", marker: med == null ? null : Math.min(19, Math.floor(med * 20)), markerLabel: med == null ? "" : `median ${F.pct(med)}`, aria: "utilization histogram"});
+  const s = D.e04.summary.utilization; tiles(c, [[F.pct(med), `median, filtered (n = ${F.int(T.length)})`], [F.pct(s.median), "median, all 500 tasks"],
+    [F.pct(s.mean) + " [" + (s.mean_ci95_bootstrap || []).map(v => F.pct(v)).join(", ") + "]", "mean, all tasks (95% bootstrap CI)"]]);
+});
+
+section("s8", "8. Pareto and concentration analysis (E04)", "ok", c => {
+  const s = D.e04.summary, cc = s.concentration_calls;
+  tiles(c, [[F.pct(cc.top_5pct_tools_share_of_calls), "of reference calls go to the top 5% of tools"], [F.pct(cc.top_10pct_tools_share_of_calls), "top 10%"],
+    [F.pct(cc.top_20pct_tools_share_of_calls), "top 20%"], [F.num(cc.gini), "Gini (calls, 220-tool universe)"],
+    [F.int(s.tools_never_invoked) + " / " + F.int(s.eligible_universe_tools), "tools never invoked"], [F.num(s.spearman_exposure_vs_calls && s.spearman_exposure_vs_calls.rho), "Spearman ρ, exposure vs calls"]]);
+  const g = div(c, "grid2"); const a = div(g), b = div(g);
+  lines(div(a, "chart"), [{name: "cumulative calls", color: css("--s1"), focus: true, pts: [{cum_share_tools: 0, cum_share_calls: 0}, ...D.e04.curve].map(r => [r.cum_share_tools, r.cum_share_calls])}],
+    {xfmt: v => F.pct(v, 0), xticks: [0, 0.25, 0.5, 0.75, 1], dots: false, endLabels: false, xname: "share of tools", xlabel: "share of tools, ranked by calls (dashed = equal use)", diagonal: true, ymax: 1, right: 20, aria: "cumulative calls curve"});
+  const tools = D.e04.tools.filter(t => (S.server === "all" || t.server_key === S.server) && (S.cap === "all" || String(t.capability_parents || "").split("|").includes(S.cap)))
+    .sort((x, y) => y.calls - x.calls);
+  const h = document.createElement("h3"); h.textContent = `Most-called tools${S.server !== "all" ? " · " + S.server : ""}`; b.appendChild(h);
+  hbar(div(b, "chart"), tools.slice(0, 15).map(t => ({label: t.tool_name, v: t.calls, note: `${esc(t.server_key)} · exposed in ${F.int(t.exposure_tasks)} tasks · called in ${F.int(t.invocation_tasks)}`})), {aria: "most called tools"});
+  table(c, [["tool_name", "Tool"], ["server_key", "Server"], ["exposure_tasks", "Exposed (tasks)", F.int], ["invocation_tasks", "Invoked (tasks)", F.int], ["calls", "Calls", F.int],
+    ["conditional_utilization", "Invoked | exposed", v => F.pct(v)]], tools);
+  p(c, "Exposure frequency (how often a tool is enabled) and invocation frequency (how often reference solutions call it) are different quantities. This is benchmark usage, not market share.");
+});
+
+section("s9", "9. Workflow complexity (E03)", "ok", c => {
+  const T = tasksFiltered(); const g = div(c, "grid2"); const a = div(g), b = div(g);
+  const hist = (key, max) => { const bins = Array.from({length: max + 1}, (_, i) => ({label: i === max ? max + "+" : String(i), v: 0})); T.forEach(t => bins[Math.min(max, t[key])].v++); return bins; };
+  let h = document.createElement("h3"); h.textContent = "Reference calls per task"; a.appendChild(h); vbars(div(a, "chart"), hist("calls", 15), {unit: "tasks", xlabel: "calls", aria: "calls per task"});
+  h = document.createElement("h3"); h.textContent = "Distinct servers per task"; b.appendChild(h); vbars(div(b, "chart"), hist("srv", 6), {unit: "tasks", xlabel: "servers", aria: "servers per task"});
+  const cross = T.filter(t => t.srv > 1).length, vf = T.filter(t => t.vf > 0).length;
+  tiles(c, [[`${F.int(cross)} / ${F.int(T.length)}`, "tasks spanning >1 server"], [`${F.int(vf)} / ${F.int(T.length)}`, "tasks with an inferred value-flow dependency"]]);
+  p(c, "Value flow is inferred when a value returned by one call appears in a later call's arguments: chronology with shared values, not proven causality.");
+});
+
+section("s10", "10. Capability composition network (E05)", "ok", c => {
+  const N = D.e05.net; const maxN = Math.max(...N.nodes.map(n => n.n));
+  const nb = new Set(); if (S.cap !== "all") N.edges.forEach(e => { if (e.a === S.cap) nb.add(e.b); if (e.b === S.cap) nb.add(e.a); });
+  const nodes = N.nodes.map(n => ({...n, label: n.id, r: 5 + 14 * Math.sqrt(n.n / maxN), color: n.id === S.cap ? css("--s2") : css("--s1"), showLabel: true,
+    dim: S.cap !== "all" && n.id !== S.cap && !nb.has(n.id), hl: n.id === S.cap, tip: `<b>${esc(n.id)}</b><br>${F.int(n.n)} tasks use it in the reference solution`}));
+  const edges = N.edges.map(e => ({s: e.a, t: e.b, width: 0.5 + 5 * e.jaccard, color: e.lift >= 1 ? css("--s1") : css("--muted"), op: 0.45, dim: S.cap !== "all" && e.a !== S.cap && e.b !== S.cap}));
+  legend(c, [[css("--s1"), "pair co-occurs more than independence predicts (lift ≥ 1)"], [css("--muted"), "lift < 1"]]);
+  network(div(c, "chart"), nodes, edges, {height: 460, aria: "capability co-occurrence network"});
+  p(c, `Edges: capability pairs with task-level support ≥ ${esc(D.e05.summary.min_task_support ?? 5)}; width ∝ Jaccard. Communities: ${esc(D.e05.summary.graph ? D.e05.summary.graph.communities : "Unknown")} in the tool graph (modularity ${F.num(D.e05.summary.graph ? D.e05.summary.graph.modularity : null)}).`);
+  const tr = D.e05.transitions.filter(r => S.cap === "all" || r.from_parent === S.cap).sort((a, b) => b.count - a.count);
+  table(c, [["from_parent", "From"], ["to_parent", "To"], ["count", "Transitions", F.int], ["p_next_given_from", "P(next | from)", v => F.pct(v)]], tr, {summary: "Capability transitions (chronological, not causal)"});
+  table(c, [["a", "Capability A"], ["b", "Capability B"], ["tasks_both", "Tasks with both", F.int], ["jaccard", "Jaccard", v => F.num(v)], ["lift", "Lift", v => F.num(v, 2)]],
+    N.edges.filter(e => S.cap === "all" || e.a === S.cap || e.b === S.cap).sort((a, b) => b.tasks_both - a.tasks_both), {summary: "Co-occurrence pairs"});
+  table(c, [["pattern_type", "Type"], ["pattern", "Pattern"], ["occurrences", "Occurrences", F.int]], D.e05.patterns.slice(0, 40), {summary: "Recurring workflow patterns"});
+});
+
+section("s11", "11. Supply–demand alignment (E06)", "auto", c => {
+  const s = D.e06.summary, m = s.mapping_referenced_tools || {};
+  tiles(c, [[F.int(m.verified_identity), "reference tools with a verified catalog identity"], [F.int(m.candidate_identity), "high-confidence candidate identity"],
+    [F.int(m.server_matched_tool_absent), "server matched, tool not observed"], [F.int(m.server_unmatched), "server not found in catalog"],
+    [F.int(s.tasks_all_reference_tools_verified) + " / 500", "tasks with every reference tool verified"]]);
+  const rows = D.e06.rows.filter(r => S.cap === "all" || r.parent_id === S.cap).sort((a, b) => b.demand_tasks - a.demand_tasks);
+  hbar(div(c, "chart"), rows.slice(0, 20).map(r => ({label: r.capability_id, v: r.demand_tasks, note: `${F.int(r.supply_providers)} providers · ${F.int(r.supply_identities)} observed identities offer this capability (lexical label, not verified substitutes)`})), {aria: "demand by capability"});
+  p(c, "Bars: tasks needing each capability. Supply counts are tools that share a capability label: potential alternatives to review, not validated substitutes. A benchmark-relative gap is not a claim about market demand.");
+  table(c, [["capability_id", "Capability"], ["parent_id", "Category"], ["demand_tasks", "Tasks", F.int], ["reference_tools", "Ref. tools", F.int], ["supply_identities", "Supply identities", F.int],
+    ["supply_providers", "Supply providers", F.int], ["reference_tools_verified_share", "Ref. tools verified", v => F.pct(v)]], rows);
+  if (s.alternatives && s.alternatives.status !== "not computed") {
+    const A = s.alternatives, bands = Object.keys(A).filter(k => k.startsWith("cos_ge_")).sort();
+    p(c, `Functional alternatives: for each of the ${F.n(A.reference_tools)} referenced tools (${F.n(A.with_capability_leaf)} with a capability label), observed catalog tools from other providers that share the label and exceed an embedding-cosine threshold. Candidates only: not judged equivalent.`);
+    table(c, [["band", "Cosine threshold"], ["any", "Ref. tools with ≥1 candidate", v => F.n(v)], ["median", "Median candidate providers", v => F.n(v)], ["p90", "p90 candidate providers", v => F.n(v)]],
+      bands.map(k => ({band: "≥ " + k.slice(7), any: A[k].tools_with_any_alternative, median: A[k].alternative_providers.median, p90: A[k].alternative_providers.p90})), {open: true, summary: "Alternatives by cosine threshold"});
+  }
+});
+
+function retrievalRows(){ return D.e07.summary.filter(r => r.environment === S.env); }
+section("s12", "12. Retrieval benchmark comparisons (E07)", "ok", c => {
+  const metric = c.dataset.metric || "recall"; const rows = retrievalRows();
+  const sel = document.createElement("label"); sel.className = "note"; sel.innerHTML = `Metric <select aria-label="Retrieval metric">${["recall", "hit", "ndcg", "complete_coverage", "precision"].map(m => `<option ${m === metric ? "selected" : ""}>${m}</option>`).join("")}</select>`;
+  sel.querySelector("select").addEventListener("change", e => { c.dataset.metric = e.target.value; renderOne("s12"); }); c.appendChild(sel);
+  if (!rows.length){ p(c, `No results for ${esc(ENV_LABEL[S.env] || S.env)} yet.`, "banner"); return; }
+  const ks = [...new Set(rows.map(r => r.k))].sort((a, b) => a - b); const k = ks.includes(+S.k) ? +S.k : ks.reduce((a, b) => Math.abs(b - S.k) < Math.abs(a - S.k) ? b : a);
+  p(c, `${esc(ENV_LABEL[S.env])} · held-out evaluation tasks (n = ${F.int(rows[0].tasks)}) · parameters frozen on 100 development tasks. Relevance = known reference tools only (incomplete judgments).`);
+  const atK = rows.filter(r => r.k === k).sort((a, b) => b[metric] - a[metric]);
+  const h = document.createElement("h3"); h.textContent = `${metric}@${k}${k !== +S.k ? ` (nearest available to K=${S.k})` : ""}`; c.appendChild(h);
+  hbar(div(c, "chart"), atK.map(r => ({label: r.method, v: r[metric], lo: r[metric + "_ci95_lo"], hi: r[metric + "_ci95_hi"], hl: S.method === r.method,
+    color: r.method === "random" || r.method === "popularity_dev" ? css("--text2") : css("--s1"), note: `median candidates ${F.int(r.candidates_median)}`})),
+    {fmt: v => F.pct(v), tick: (v, m) => F.pct(v, m < 0.1 ? 1 : 0), aria: `${metric} at K ${k} by method`});
+  p(c, "Grey bars are baselines (random; popularity prior fitted on development tasks only). Whiskers: 95% bootstrap CI over tasks.");
+  const focus = new Set(S.method !== "all" ? [S.method, "hybrid", "popularity_dev"] : ["hybrid", "bm25_name_desc_schema", "popularity_dev"]);
+  const slots = [css("--s1"), css("--s2"), css("--s3")]; let si = 0; const cmap = {};
+  [...focus].slice(0, 3).forEach(m => cmap[m] = slots[si++]);
+  const series = METHODS.filter(m => rows.some(r => r.method === m)).map(m => ({name: m, color: cmap[m] || css("--muted"), focus: !!cmap[m],
+    pts: rows.filter(r => r.method === m).sort((a, b) => a.k - b.k).map(r => [r.k, r[metric]])}));
+  const h2 = document.createElement("h3"); h2.textContent = `${metric} by shortlist size K`; c.appendChild(h2);
+  legend(c, Object.entries(cmap).map(([m, col]) => [col, m]).concat([[css("--muted"), "other methods"]]));
+  lines(div(c, "chart"), series, {logx: true, xname: "K", xlabel: "shortlist size K (log scale)", ymax: 1, right: 175, aria: `${metric} by K`});
+  table(c, [["method", "Method"], ["k", "K"], ["tasks", "Tasks"], ["hit", "Hit", v => F.pct(v)], ["recall", "Recall", v => F.pct(v)], ["precision", "Precision", v => F.pct(v)], ["ndcg", "nDCG", v => F.num(v)],
+    ["complete_coverage", "Complete set", v => F.pct(v)], ["mrr", "MRR", v => F.num(v)]], rows.filter(r => S.method === "all" || r.method === S.method).map(r => ({...r, _hl: r.k === k})));
+  if (D.e07.catalog && S.env.startsWith("C")){ const ce = D.e07.catalog;
+    p(c, `Environment C natural coverage: ${F.int(ce.tasks_with_any_mapped_reference)} of 400 eval tasks have at least one reference tool present in the observed catalog; all references present in ${F.int(ce.tasks_all_references_mapped)}. "Controlled insertion" adds the official definitions of missing reference tools and is labelled separately.`); }
+});
+
+section("s13", "13. Recall versus token footprint (Pareto frontier)", "ok", c => {
+  const rows = D.e07.tradeoffs.filter(r => r.environment === S.env); if (!rows.length){ p(c, "No trade-off rows for this condition.", "banner"); return; }
+  const slots = [css("--s1"), css("--s2"), css("--s3")]; const focus = S.method !== "all" ? [S.method] : ["hybrid", "bm25_name_desc_schema", "popularity_dev"]; const cmap = {}; focus.forEach((m, i) => cmap[m] = slots[i]);
+  const pts = rows.map(r => ({x: r.tokens, y: r.recall, color: cmap[r.method] || css("--muted"), hl: r.k === +S.k && !!cmap[r.method], dim: !cmap[r.method] && r.k !== +S.k,
+    tip: `<b>${esc(r.method)} · K=${r.k}</b><br>recall ${F.pct(r.recall)} · ${F.int(r.tokens)} definition tokens (median)<br>efficiency ${r.efficiency != null ? (r.efficiency * 1000).toFixed(3) + " recall per 1k tokens" : "Unknown"}${r.pareto_optimal ? "<br>on the Pareto frontier" : ""}`}));
+  const frontier = rows.filter(r => r.pareto_optimal).sort((a, b) => a.tokens - b.tokens).map(r => ({x: r.tokens, y: r.recall}));
+  legend(c, Object.entries(cmap).map(([m, col]) => [col, m]).concat([[css("--muted"), "other methods"], [css("--text2"), "Pareto frontier (dashed)"]]));
+  scatter(div(c, "chart"), pts, {frontier, xlabel: "serialized definition tokens exposed (median per task, o200k_base, log scale)", ymax: 1, aria: "recall versus token footprint"});
+  p(c, "Tokens are an estimate from a documented tokenizer, not provider-billed tokens. Definition efficiency = known-reference recall ÷ serialized definition tokens; report recall and tokens alongside it.");
+  table(c, [["method", "Method"], ["k", "K"], ["tokens", "Tokens", F.int], ["recall", "Recall", v => F.pct(v)], ["pareto_optimal", "Pareto", v => v ? "yes" : ""]], rows.sort((a, b) => a.tokens - b.tokens));
+});
+
+section("s14", "14. Statistical confidence (pre-registered hypotheses)", "ok", c => {
+  const H = (D.e07.stats || {}).hypotheses || {};
+  p(c, "Hypotheses and the primary metric were committed before the held-out evaluation. Paired over 400 tasks; 10,000 bootstrap resamples; Holm correction across H1–H5.");
+  const rows = Object.entries(H).filter(([, r]) => r.diff != null).map(([k, r]) => ({label: `${k}: ${r.a} − ${r.b} (${r.metric})`, v: r.diff, lo: r.ci95[0], hi: r.ci95[1], supported: r["supported_at_0.05"],
+    tip: `<b>${esc(k)}</b><br>${esc(r.a)} ${F.pct(r.mean_a)} vs ${esc(r.b)} ${F.pct(r.mean_b)}<br>difference ${(r.diff * 100).toFixed(1)} pts [${(r.ci95[0] * 100).toFixed(1)}, ${(r.ci95[1] * 100).toFixed(1)}]<br>Holm p = ${r.p_holm.toFixed(4)} · ${r["supported_at_0.05"] ? "supported" : "not supported"}`}));
+  legend(c, [[css("--s1"), "supported after Holm correction"], [css("--text2"), "not supported"]]);
+  forest(div(c, "chart"), rows);
+  table(c, [["h", "Hypothesis"], ["a", "A"], ["b", "B"], ["metric", "Metric"], ["n_tasks", "n"], ["mean_a", "Mean A", v => F.pct(v)], ["mean_b", "Mean B", v => F.pct(v)],
+    ["diff", "Diff", v => F.num(v, 4)], ["ci", "95% CI"], ["relative_change", "Relative", v => F.pct(v)], ["effect_size_dz", "dz", v => F.num(v, 3)], ["p_holm", "Holm p", v => F.num(v, 4)], ["sup", "Supported"]],
+    Object.entries(H).map(([k, r]) => ({h: k, ...r, ci: r.ci95 ? `[${r.ci95.map(v => v.toFixed(4)).join(", ")}]` : "", sup: r["supported_at_0.05"] ? "yes" : "no"})), {open: true});
+});
+
+section("s15", "15. Data quality and validation status", "auto", c => {
+  const R = V.report || {}, Q = V.reconciliation || {};
+  tiles(c, [[`${F.int(R.passed)} / ${F.int((R.passed || 0) + (R.failed || 0))}`, "integrity checks passed"], [F.int(R.pipeline_defects), "pipeline defects"],
+    [F.int(R.source_inconsistencies_preserved), "source inconsistencies preserved (not fixed)"],
+    [`${F.int((Q.checks || []).filter(x => x.match).length)} / ${F.int((Q.checks || []).length)}`, "independent DuckDB reconciliations matching"]]);
+  p(c, "Review samples (parsing, entity matching, capability taxonomy, equivalence, retrieval relevance) are prepared with editable label fields. <b>No human review has been performed yet</b>; automated checks are preliminary validation, not independent human validation.", "banner");
+  table(c, [["check", "Check"], ["passed", "Passed", v => v ? "yes" : "no"], ["failure_kind", "Failure kind"]], (R.checks || []), {summary: "Integrity checks"});
+  table(c, [["check", "Reconciliation"], ["match", "Match", v => v ? "yes" : "NO"], ["primary", "Primary"], ["independent", "Independent"]],
+    (Q.checks || []).map(x => ({...x, primary: JSON.stringify(x.primary ?? x.polars ?? "").slice(0, 60), independent: JSON.stringify(x.independent ?? x.duckdb ?? "").slice(0, 60)})), {summary: "Metric reconciliation"});
+  table(c, [["finding_id", "ID"], ["statement", "Finding"], ["value", "Value"], ["numerator", "Num."], ["denominator", "Den."], ["validation_status", "Validation"], ["output_table", "Output table", v => `<span class="mono">${esc(v)}</span>`]],
+    V.ledger || [], {summary: "Findings ledger", open: true});
+  const pl = D.e08_e10 || {};
+  const h = document.createElement("h3"); h.textContent = "Implemented but not executed: E08–E10 controlled inference"; c.appendChild(h);
+  p(c, "Provider adapters and dry-run request plans exist. No model inference was run: paid inference needs explicit budget approval and no local model server was available for a smoke test. No model results appear anywhere in this dashboard.", "banner");
+  table(c, [["k", "Plan"], ["v", "Value"]], Object.entries(pl).filter(([k]) => !["note"].includes(k)).map(([k, v]) => ({k, v: typeof v === "object" ? JSON.stringify(v).slice(0, 220) : v})), {summary: "Dry-run plan summary"});
+  if (D.e11){ const e = D.e11.summary.ecosystem || {}; const h2 = document.createElement("h3"); h2.textContent = "Appendix: capability evolution (E11, HISTOR)"; c.appendChild(h2);
+    tiles(c, [[F.pct(e.share_with_any_change), "servers observed ≥2× whose tool set changed"], [F.pct(e.share_changes_without_server_version_change), "of changes came without a server version change"]]);
+    hbar(div(c, "chart"), D.e11.kinds.map(k => ({label: k.change_kind, v: k.changes, note: `${F.pct(k.share_with_version_change)} with a version change`})), {aria: "change kinds"});
+    p(c, "A metadata change is not evidence of a functional change or a security incident."); }
+});
+
+/* ---------- controls ---------- */
+function opts(id, items, cur){ const s = document.getElementById(id); s.innerHTML = items.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(cur) ? "selected" : ""}>${esc(l)}</option>`).join(""); }
+function initControls(){
+  opts("f-stream", [["all", "All observed streams"], ...D.e01.streams.map(r => [r.stream, STREAM_LABEL[r.stream] || r.stream])], S.stream);
+  opts("f-provider", [["all", "All providers"], ...D.galaxy.nodes.filter(n => n.kind === "provider").sort((a, b) => b.n - a.n).map(n => [n.label, n.label])], S.provider);
+  opts("f-server", [["all", "All servers"], ...[...new Set(D.e04.tools.map(t => t.server_key))].sort().map(s => [s, s])], S.server);
+  opts("f-cap", [["all", "All categories"], ...D.e01.parents.map(r => [r.parent_id, r.parent_label])], S.cap);
+  opts("f-taskcat", [["all", "All task categories"], ...[...new Set(D.e03.tasks.map(t => t.cat))].sort().map(c => [c, c])], S.taskcat);
+  opts("f-method", [["all", "All methods"], ...METHODS.map(m => [m, m])], S.method);
+  opts("f-k", [1, 3, 5, 10, 20, 50, 100].map(k => [k, String(k)]), S.k);
+  const envs = [...new Set(D.e07.summary.map(r => r.environment))]; opts("f-env", envs.map(e => [e, ENV_LABEL[e] || e]), S.env);
+  const map = {"f-stream": "stream", "f-provider": "provider", "f-server": "server", "f-cap": "cap", "f-taskcat": "taskcat", "f-method": "method", "f-k": "k", "f-env": "env"};
+  for (const [id, key] of Object.entries(map)) document.getElementById(id).addEventListener("change", e => { S[key] = key === "k" ? +e.target.value : e.target.value; renderAll(); });
+  document.getElementById("reset").addEventListener("click", () => { Object.assign(S, {stream: "all", provider: "all", server: "all", cap: "all", taskcat: "all", method: "all", k: 10, env: "B_atlas_inventory"}); initControls(); renderAll(); });
+}
+function build(){
+  document.getElementById("commit").textContent = String(D.meta.commit || "").slice(0, 10); document.getElementById("seed").textContent = D.meta.seed;
+  const main = document.getElementById("main"), toc = document.getElementById("toc");
+  for (const s of SECTIONS){ const sec = document.createElement("section"); sec.className = "card"; sec.id = s.id; sec.setAttribute("aria-labelledby", s.id + "-h");
+    sec.innerHTML = `<div class="hd"><h2 id="${s.id}-h">${esc(s.title)}</h2>${statusChip(s.status)}</div><div class="body"></div>`; main.appendChild(sec);
+    const a = document.createElement("a"); a.href = "#" + s.id; a.textContent = s.title.replace(/ \(.*\)$/, ""); toc.appendChild(a); }
+}
+function renderOne(id){ const s = SECTIONS.find(x => x.id === id); const body = document.querySelector(`#${id} .body`); body.innerHTML = "";
+  try { s.render(body); } catch (err){ body.innerHTML = `<p class="banner">This section failed to render: ${esc(err.message)}</p>`; console.error(err); } }
+function renderAll(){ hideTip(); SECTIONS.forEach(s => renderOne(s.id)); }
+document.getElementById("theme").addEventListener("click", () => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme = dark ? "light" : "dark"; renderAll(); });
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderAll, 150); });
+build(); initControls(); renderAll();
+</script>
+</body>
+</html>

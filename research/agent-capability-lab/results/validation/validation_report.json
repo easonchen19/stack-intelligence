@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T22:11:05Z",
+  "generated_utc": "2026-12-15T22:58:54Z",
   "checks": [
     {
       "check": "atlas_task_ids_unique",
@@ -111,11 +111,11 @@
       "passed": true,
       "failure_kind": null,
       "status_counts": {
-        "present": 325957,
         "not_collected_by_source": 696291,
         "truncated": 154,
         "not_in_public_release": 220,
-        "missing": 1235
+        "missing": 1235,
+        "present": 325957
       }
     },
     {
@@ -162,8 +162,8 @@
       "passed": false,
       "failure_kind": "source_inconsistency_preserved",
       "non_harness_servers": {
-        "f1-mcp-server": 8,
         "balldontlie": 2,
+        "f1-mcp-server": 8,
         "rijksmuseum-server": 3,
         "anili": 12
       },
@@ -203,9 +203,17 @@
       "passed": true,
       "failure_kind": null,
       "missing": 0
+    },
+    {
+      "check": "no_task_family_spans_dev_and_eval",
+      "passed": true,
+      "failure_kind": null,
+      "families_crossing": 0,
+      "dev": 100,
+      "eval": 400
     }
   ],
-  "passed": 22,
+  "passed": 23,
   "failed": 3,
   "pipeline_defects": [],
   "source_inconsistencies_preserved": [
@@ -220,8 +228,10 @@
     "status": "pending human review; no labels have been entered",
     "files": [
       "capability_review_sample.csv",
+      "equivalence_review_sample.csv",
       "matching_review_sample.csv",
-      "parsing_review_sample.csv"
+      "parsing_review_sample.csv",
+      "retrieval_review_sample.csv"
     ]
   },
   "note": "Automated checks only. Claude-assisted review, if any, is preliminary and not independent human validation."

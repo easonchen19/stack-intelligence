@@ -104,18 +104,20 @@ def cmd_experiments(args: argparse.Namespace) -> None:
 
 
 def cmd_validate(args: argparse.Namespace) -> None:
-    from validation import data_dictionary, integrity, reconcile
+    from validation import coverage, data_dictionary, integrity, reconcile
+    print("[validate] coverage", coverage.build())
     print("[validate] integrity", integrity.run())
     print("[validate] reconciliation", reconcile.run())
     print("[validate] data dictionary", data_dictionary.build())
 
 
 def cmd_report(args: argparse.Namespace) -> None:
-    from visualization import charts, dashboard
+    from visualization import charts, dashboard, reports
     from evaluation import ledger
     print("[report] ledger", ledger.build())
     print("[report] charts", charts.build())
     print("[report] dashboard", dashboard.build())
+    print("[report] reports", reports.build())
 
 
 def cmd_package(args: argparse.Namespace) -> None:
@@ -146,7 +148,7 @@ def main() -> None:
     n.set_defaults(func=cmd_normalize)
     sub.add_parser("embed", help="local embeddings for the observed catalog").set_defaults(func=cmd_embed)
     x = sub.add_parser("experiments", help="run offline experiments")
-    x.add_argument("--only", action="append", help="e01 e02 e03 e04 e05 splits e06 e07 e11 e08_e10_plans")
+    x.add_argument("--only", nargs="+", action="extend", help="e01 e02 e03 e04 e05 splits e06 e07 e11 e08_e10_plans")
     x.set_defaults(func=cmd_experiments)
     sub.add_parser("validate", help="integrity checks, review samples, reconciliation").set_defaults(func=cmd_validate)
     sub.add_parser("report", help="findings ledger, charts, dashboard").set_defaults(func=cmd_report)

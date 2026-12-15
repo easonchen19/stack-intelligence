@@ -32,8 +32,13 @@ def findings() -> list[dict]:
     sup = ["automatelab_bd2ded9d", "neuronto_ard", "mcp_research_alliance", "histor_api", "official_registry"]
     F = []
 
+    def fmt(v):
+        if isinstance(v, float):
+            return str(int(v)) if v.is_integer() else f"{v:.4f}"
+        return v
+
     def add(fid, statement, value, num, den, metric, exp, sources, ids, cfg, script, table, status, note=""):
-        F.append({"finding_id": fid, "statement": statement, "value": value, "numerator": num, "denominator": den, "metric_definition": metric,
+        F.append({"finding_id": fid, "statement": statement, "value": fmt(value), "numerator": fmt(num), "denominator": fmt(den), "metric_definition": metric,
                   "experiment": exp, "source_revisions": _rev(*sources), "input_records": ids, "configuration": cfg, "analysis_script": script,
                   "output_table": table, "validation_status": status, "limitations": note})
     o = e01["observed"]
@@ -49,7 +54,7 @@ def findings() -> list[dict]:
     add("F03", "MCP-Atlas reference solutions use a median of 4 tools out of 15 enabled", e04["utilization"]["median"],
         "unique reference tools (enabled)", "unique enabled tools", "per-task utilization; median over 500 tasks", "E04", ["mcp_atlas"],
         "all 500 task ids", "results/e04_utilization/config.json", "experiments/atlas_demand.py", "results/e04_utilization/utilization_analysis.csv", ok("E04"),
-        f"Mean {e04['utilization']['mean']:.3f}, 95% bootstrap CI {e04['utilization']['mean_ci95_bootstrap']}. Reference trajectories are one valid solution each.")
+        f"Mean {e04['utilization']['mean']:.3f}, 95% bootstrap CI [{e04['utilization']['mean_ci95_bootstrap'][0]:.3f}, {e04['utilization']['mean_ci95_bootstrap'][1]:.3f}]. Reference trajectories are one valid solution each.")
     c = e04["concentration_calls"]
     add("F04", "Reference calls concentrate on few tools; about half of the enabled tool universe is never called",
         e04["tools_never_invoked"], e04["tools_never_invoked"], e04["eligible_universe_tools"], "tools with zero reference calls / eligible universe (220)",
@@ -58,7 +63,7 @@ def findings() -> list[dict]:
     ct = e03["cross_server_tasks"]
     add("F05", "Almost every MCP-Atlas task's reference solution spans more than one server", round(ct["share"], 4), ct["k"], ct["n"],
         "tasks with reference calls on >1 server / tasks", "E03", ["mcp_atlas"], "all 500 task ids", "results/e03_task_anatomy/config.json",
-        "experiments/atlas_demand.py", "results/e03_task_anatomy/task_analysis.csv", ok("E03"), f"Wilson 95% CI {ct['ci95_wilson']}; reflects benchmark design.")
+        "experiments/atlas_demand.py", "results/e03_task_anatomy/task_analysis.csv", ok("E03"), f"Wilson 95% CI [{ct['ci95_wilson'][0]:.3f}, {ct['ci95_wilson'][1]:.3f}]; reflects benchmark design.")
     add("F06", "Value flow links consecutive calls in most tasks", e03["tasks_with_value_flow_dependency"], e03["tasks_with_value_flow_dependency"], 500,
         "tasks with >=1 inferred value-flow edge / tasks", "E03/E05", ["mcp_atlas"], "atlas_dependencies.parquet", "results/e05_composition/config.json",
         "normalization/atlas.py", "results/e05_composition/composition_summary.json", "automated (edges checked against real call order)",
@@ -92,13 +97,25 @@ def findings() -> list[dict]:
         add("F11", "Hypothetical tokens removable by collapsing identical definitions across identities", round(h1["share_of_identity_tokens"], 4),
             h1["tokens_removed"], e02["identity_definition_tokens_total"], "tokens of duplicate identical definitions / identity-level definition tokens",
             "E02", sup, "one definition per observed identity", "results/e02_redundancy/config.json", "experiments/e02_redundancy.py",
-            "results/e02_redundancy/redundancy_summary.json", "automated; hypothetical rule", "Not observed savings; no agent exposes the whole catalog.")
+            "results/e02_redundancy/redundancy_summary.json", ok("E02") + "; hypothetical rule",
+            f"Not observed savings; no agent exposes the whole catalog. {h1['tokens_removed']:,} tokens; identities without a schema fingerprint excluded.")
+        c2 = e02["concept2_identical_definitions"]
+        add("F11b", "Tool identities whose exact definition is shared with at least one other identity", round(c2["share_identities_in_shared_fps"], 4),
+            c2["identities_in_shared_fps"], c2["identities"] - c2["identities_without_fingerprint"], "identities in a fingerprint shared by >=2 identities / fingerprinted identities",
+            "E02", sup, "one definition per observed identity", "results/e02_redundancy/config.json", "experiments/e02_redundancy.py",
+            "results/e02_redundancy/tool_duplication.csv", ok("E02"), f"{c2['fps_shared_across_2plus_providers']:,} shared definitions span >=2 providers. Cause (fork, template) not verified.")
     if (RESULTS / "e07_retrieval/catalog_environment.json").exists():
         ce = _j("e07_retrieval/catalog_environment.json")
         add("F12", "Eval tasks with at least one reference tool findable in the observed catalog (natural coverage)", ce["tasks_with_any_mapped_reference"],
             ce["tasks_with_any_mapped_reference"], 400, "tasks with >=1 mapped reference tool / eval tasks", "E07/E06", ["mcp_atlas"] + sup, "400 eval tasks",
             "results/e07_retrieval/frozen_params.json", "experiments/e07_retrieval.py", "results/e07_retrieval/natural_coverage_C.csv", "automated",
             f"All references mapped in {ce['tasks_all_references_mapped']} tasks; mean share mapped {ce['mean_share_refs_mapped']:.3f}.")
+        bC, bB = sv("C_natural_mapped", "capability_aware", 10, "recall"), sv("B_atlas_inventory", "capability_aware", 10, "recall")
+        add("F13", "Known-reference recall@10 collapses when the candidate pool grows from 220 benchmark tools to the 277k-definition catalog (exploratory)",
+            round(bC, 4), f"{bC:.4f}", f"{bB:.4f}", "recall@10 capability_aware, C natural (mapped tasks) vs B (eval)", "E07", ["mcp_atlas"] + sup,
+            f"{ce['tasks_with_any_mapped_reference']} eval tasks with a mapped reference", "results/e07_retrieval/frozen_params.json", "experiments/e07_retrieval.py",
+            "results/e07_retrieval/retrieval_summary.csv", ok("E07") + "; exploratory (not pre-registered)",
+            f"{sv('C_natural_mapped', 'capability_aware', 10, 'unjudged_share'):.1%} of top-10 candidates are unjudged and may be valid substitutes; lower bound on usefulness.")
     return F
 
 

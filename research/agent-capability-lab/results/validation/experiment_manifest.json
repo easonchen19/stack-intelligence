@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-15T22:26:47Z",
-  "code_commit": "b703419268e5fa96c83b961a3df73189358180ea",
+  "generated_utc": "2026-12-15T23:04:07Z",
+  "code_commit": "69b4952d25deb8e4656bcdab013fcc89e575dd5c",
   "experiments": {
     "e01_universe": {
       "config": "results/e01_universe/config.json",
@@ -15,6 +15,16 @@
         "project_overlap_by_stream.csv",
         "raw_records_by_source.csv",
         "schema_completeness_by_stream.csv"
+      ]
+    },
+    "e02_redundancy": {
+      "config": "results/e02_redundancy/config.json",
+      "outputs": [
+        "config.json",
+        "redundancy_summary.json",
+        "similarity_bands.csv",
+        "similarity_candidates.parquet",
+        "tool_duplication.csv"
       ]
     },
     "e03_task_anatomy": {
@@ -57,6 +67,7 @@
         "alignment_summary.json",
         "atlas_catalog_mapping.parquet",
         "config.json",
+        "reference_tool_alternatives.csv",
         "supply_demand_alignment.csv",
         "task_supply_combinations.csv"
       ]

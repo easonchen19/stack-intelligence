@@ -53,7 +53,7 @@ Exact identity keys extracted per server record (registry_name, package, reposit
 | `key_value` | String |
 | `key_version` | String |
 
-## server_projects.parquet (281,431 rows)
+## server_projects.parquet (263,084 rows)
 
 Entity-resolved server projects: union of records linked by exact keys (levels 1-4). Ambiguous keys never link.
 
@@ -69,7 +69,7 @@ Entity-resolved server projects: union of records linked by exact keys (levels 1
 | `n_endpoints` | UInt32 |
 | `n_registry_versions` | UInt32 |
 
-## providers.parquet (152,943 rows)
+## providers.parquet (152,164 rows)
 
 Publisher/provider identities, derived in order: registry namespace, repository owner, io.github namespace, npm scope, declared publisher, endpoint domain.
 
@@ -81,7 +81,7 @@ Publisher/provider identities, derived in order: registry namespace, repository 
 | `sources` | List(String) |
 | `identity_method` | String |
 
-## cross_source_matches.parquet (750,529 rows)
+## cross_source_matches.parquet (799,161 rows)
 
 Every server-level and definition-level (L5 fingerprint) match with method, score, evidence, confidence and review status (verified / high_confidence_candidate / ambiguous / unmatched).
 
@@ -102,7 +102,7 @@ Every server-level and definition-level (L5 fingerprint) match with method, scor
 | `review_status` | String |
 | `entity_level` | String |
 
-## ambiguous_identity_keys.parquet (37,045 rows)
+## ambiguous_identity_keys.parquet (20,211 rows)
 
 Identity keys that would join records naming different registry names or packages (forks, monorepos, generic packages); excluded from linking.
 
@@ -147,7 +147,7 @@ One row per observed tool definition per source. `observation_type`: introspecte
 | `def_tokens` | Int64 |
 | `desc_tokens` | Int64 |
 
-## tool_versions.parquet (303,959 rows)
+## tool_versions.parquet (301,146 rows)
 
 Distinct definition versions per (server project, tool name), with first/last observation and source list.
 
@@ -186,7 +186,7 @@ Taxonomy nodes (parents and leaves) with version and the lexical rule used.
 | `pattern` | String |
 | `taxonomy_version` | String |
 
-## tool_capabilities.parquet (1,222,408 rows)
+## tool_capabilities.parquet (1,162,018 rows)
 
 Multi-label tool-to-capability assignments with matched terms as evidence; `unclassified` when no rule fires.
 
@@ -236,7 +236,7 @@ Demand-side tasks across cohorts. MCP-Atlas = benchmark reference trajectories; 
 | `n_unique_reference_tools` | Int64 |
 | `n_reference_servers` | Int64 |
 
-## task_capability_mapping.parquet (22,968 rows)
+## task_capability_mapping.parquet (22,389 rows)
 
 Task-to-capability links: from reference tools (Atlas) or prompt lexical rules (Atlas and ATE).
 
@@ -374,7 +374,7 @@ Best available definition per Atlas tool, by tier: exact_version, nearest_versio
 | `definition_fp` | String |
 | `def_tokens` | Int64 |
 
-## atlas_tool_capabilities.parquet (287 rows)
+## atlas_tool_capabilities.parquet (271 rows)
 
 Capability labels of the 220 Atlas tools.
 

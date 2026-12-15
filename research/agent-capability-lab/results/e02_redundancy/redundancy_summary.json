@@ -1,0 +1,138 @@
+{
+  "concept1_repeat_observations": {
+    "tool_records": 327346,
+    "identities": 294839,
+    "identities_observed_more_than_once": 29403,
+    "repeat_observation_records": 32507,
+    "identities_with_definition_change_across_observations": 7184,
+    "identities_seen_by_2plus_streams": 28605
+  },
+  "concept2_identical_definitions": {
+    "identities": 294839,
+    "identities_without_fingerprint": 1349,
+    "unique_definition_fps": 274862,
+    "fps_shared_by_2plus_identities": 12791,
+    "identities_in_shared_fps": 31419,
+    "share_identities_in_shared_fps": 0.10705305121128489,
+    "fps_shared_across_2plus_providers": 10661,
+    "identities_in_cross_provider_fps": 26064,
+    "concentration_top1pct_fps_share_of_duplicate_identities": 0.0666157420669022,
+    "largest_fp_group": [
+      {
+        "tool_name": "generate_llms_txt",
+        "n_identities": 48,
+        "n_providers": 1
+      },
+      {
+        "tool_name": "scan_competitor_ai_presence",
+        "n_identities": 48,
+        "n_providers": 1
+      },
+      {
+        "tool_name": "remember",
+        "n_identities": 48,
+        "n_providers": 1
+      },
+      {
+        "tool_name": "pipeworx_trending",
+        "n_identities": 48,
+        "n_providers": 1
+      },
+      {
+        "tool_name": "ai_visibility_check",
+        "n_identities": 48,
+        "n_providers": 1
+      }
+    ]
+  },
+  "concept3_similar_candidates": {
+    "name_blocks_with_2plus_fps": 22442,
+    "blocks_sampled_to_max": 74,
+    "candidate_pairs": 861379,
+    "pairs_cross_provider": 855280,
+    "desc_jaccard": {
+      "n": 859222,
+      "mean": 0.1452454766383126,
+      "median": 0.08928571428571429,
+      "std": 0.18122801040684214,
+      "min": 0.0,
+      "max": 1.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.038461538461538464,
+      "p50": 0.08928571428571429,
+      "p75": 0.17857142857142858,
+      "p90": 0.3333333333333333,
+      "p95": 0.5,
+      "p99": 1.0
+    },
+    "param_jaccard": {
+      "n": 784532,
+      "mean": 0.1372900525268592,
+      "median": 0.0,
+      "std": 0.2700084589799333,
+      "min": 0.0,
+      "max": 1.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.16666666666666666,
+      "p90": 0.5,
+      "p95": 1.0,
+      "p99": 1.0
+    },
+    "cosine": {
+      "n": 861379,
+      "mean": 0.7577175917758067,
+      "median": 0.7517359256744385,
+      "std": 0.08363044491747108,
+      "min": 0.37437939643859863,
+      "max": 1.0002222061157227,
+      "p5": 0.6304969191551208,
+      "p10": 0.6585679292678833,
+      "p25": 0.7027266621589661,
+      "p50": 0.7517359256744385,
+      "p75": 0.806381493806839,
+      "p90": 0.8644819736480714,
+      "p95": 0.9072428584098815,
+      "p99": 0.9999573230743408
+    }
+  },
+  "hypothetical_deduplication": {
+    "H1_identical_definitions": {
+      "rule": "Keep one copy of each identical definition (same fingerprint) across identities.",
+      "tokens_removed": 2807172,
+      "share_of_identity_tokens": 0.05574707716640531
+    },
+    "H2_same_name_desc_and_params_ge_0.8": {
+      "rule": "After H1, merge same-normalized-name definitions in different projects whose description and parameter-name Jaccard are both >= 0.8; keep the longest.",
+      "pairs": 10070,
+      "clusters": 2829,
+      "clusters_spanning_2plus_providers": 2592,
+      "additional_tokens_removed": 881135,
+      "share_of_identity_tokens": 0.017498286830668213,
+      "validation": "threshold not yet validated by human review (equivalence_review_sample.csv pending)"
+    },
+    "H2_same_name_desc_and_params_ge_0.9": {
+      "rule": "After H1, merge same-normalized-name definitions in different projects whose description and parameter-name Jaccard are both >= 0.9; keep the longest.",
+      "pairs": 8503,
+      "clusters": 2412,
+      "clusters_spanning_2plus_providers": 2224,
+      "additional_tokens_removed": 745029,
+      "share_of_identity_tokens": 0.014795384520154015,
+      "validation": "threshold not yet validated by human review (equivalence_review_sample.csv pending)"
+    },
+    "H2_same_name_desc_and_params_ge_0.95": {
+      "rule": "After H1, merge same-normalized-name definitions in different projects whose description and parameter-name Jaccard are both >= 0.95; keep the longest.",
+      "pairs": 8171,
+      "clusters": 2321,
+      "clusters_spanning_2plus_providers": 2150,
+      "additional_tokens_removed": 708172,
+      "share_of_identity_tokens": 0.014063448599190781,
+      "validation": "threshold not yet validated by human review (equivalence_review_sample.csv pending)"
+    }
+  },
+  "identity_definition_tokens_total": 50355501,
+  "caveat": "Similarity scores are lexical/semantic hypotheses; functional equivalence requires review or execution evidence."
+}

@@ -6,6 +6,7 @@ Parameters are tuned on the 100 dev tasks (environment B, recall@10) and frozen 
 from __future__ import annotations
 
 import json
+import zlib
 import time
 from collections import Counter
 
@@ -237,9 +238,9 @@ def analyze() -> dict:
     O = pl.concat(parts, how="diagonal_relaxed")
     save_table(E, "retrieval_observations.parquet", O)
     ev = O.filter(pl.col("split") == "eval")
-    rng = np.random.default_rng(SEED)
     rows = []
-    for (env, m, k), g in ev.group_by("environment", "method", "k"):
+    for (env, m, k), g in sorted(ev.group_by("environment", "method", "k"), key=lambda x: (x[0][0], x[0][1], x[0][2])):
+        g = g.sort("task_id")  # deterministic resampling: fixed row order and a per-cell seed
         rec = {"environment": env, "method": m, "k": k, "tasks": g.height, "candidates_median": float(g["candidates"].median())}
         for col in ["hit", "recall", "precision", "ndcg", "complete_coverage", "first_step_hit", "mrr", "tokens", "unjudged_share", "latency_ms"]:
             v = g[col].drop_nulls().to_numpy().astype(float)
@@ -247,6 +248,7 @@ def analyze() -> dict:
                 continue
             rec[col] = float(v.mean())
             if col in ("recall", "complete_coverage", "ndcg", "hit"):
+                rng = np.random.default_rng([SEED, zlib.crc32(f"{env}|{m}|{k}|{col}".encode())])
                 idx = rng.integers(0, v.size, size=(10_000, v.size))
                 lo, hi = np.percentile(v[idx].mean(axis=1), [2.5, 97.5])
                 rec[f"{col}_ci95_lo"], rec[f"{col}_ci95_hi"] = float(lo), float(hi)
@@ -342,6 +344,7 @@ def run_catalog_envs(split: str = "eval") -> dict:
         gs = [({ncat + pos_a[x]} | mapped.get(x, set())) for x in r["refs"] if x in pos_a]
         return gs, ncat + pos_a[r["first_tool"]] if r["first_tool"] in pos_a else None
 
+    _retrieval_review_sample(C, K, ncat, T, Q, params, g_nat, nat_mask, split)
     t0 = time.perf_counter()
     obs = evaluate_env("C_natural_mapped", C, T, g_nat, lambda r: nat_mask, params, None, Q, split=split)
     obs += evaluate_env("C_controlled_inserted", C, T, g_ctl, lambda r: all_mask, params, None, Q, split=split)
@@ -362,3 +365,45 @@ def run_catalog_envs(split: str = "eval") -> dict:
                                               "embedding_matrix_bytes": int(C.emb.nbytes), "bm25_indexes": idx_info, "eval_seconds": secs,
                                               "note": "C_natural_mapped recall is over mapped reference tools only; tasks with no mapped reference tool are excluded and counted in natural coverage."})
     return {"observations": O.height, "seconds": round(secs)}
+
+
+def _retrieval_review_sample(C, K, ncat, T, Q, params, g_nat, mask, split, n_tasks: int = 20, per_task: int = 5) -> None:
+    """100 blinded relevance judgments from environment C (natural), 5 per task for 20 seeded eval
+    tasks: the hybrid top-4 plus the task's best-ranked known reference tool (or the 5th retrieved
+    candidate if a reference is already in the top 4). Known references are pre-labelled; every other
+    candidate is 'unjudged' and must not be counted as irrelevant. Method identity, rank and score
+    live in a separate key file so reviewers stay blind to them."""
+    from common.paths import REVIEW
+    rng = np.random.default_rng(SEED)
+    rows_t = [(i, r) for i, r in enumerate(T.iter_rows(named=True)) if r["split"] == split and g_nat(r) is not None]
+    pick = [rows_t[j] for j in sorted(rng.choice(len(rows_t), size=min(n_tasks, len(rows_t)), replace=False))]
+    names, descs = K["tool_name"].to_list(), K["desc_text"].to_list()
+    review, key = [], []
+    for i, r in pick:
+        groups, _ = g_nat(r)
+        ref_docs = set().union(*groups)
+        sc, _ = score_all(C, r["prompt"], Q[i], mask, params, None, set(r["prompt_leaves"] or []), SEED)
+        h = sc["hybrid"]
+        retrieved = [int(x) for x in topk(h, per_task)]
+        ranked_refs = sorted(ref_docs, key=lambda d: rank_of(h, d))
+        best_ref = ranked_refs[0] if ranked_refs else None
+        docs = retrieved[:per_task - 1] + ([best_ref] if best_ref is not None and best_ref not in retrieved[:per_task - 1] else retrieved[per_task - 1:per_task])
+        order = rng.permutation(len(docs))
+        for j in order:
+            d = docs[j]
+            rid = f"rr_{len(review) + 1:03d}"
+            review.append({"review_id": rid, "task_id": r["task_id"], "task_prompt": r["prompt"],
+                           "candidate_tool_name": names[d] if d < ncat else None,
+                           "candidate_description": (descs[d] or "")[:800] if d < ncat else None,
+                           "proposed_label": "known_reference" if d in ref_docs else "unjudged",
+                           "suitability": "", "reviewer": "", "notes": ""})
+            key.append({"review_id": rid, "environment": "C_natural_mapped", "method": "hybrid", "rank": rank_of(h, d),
+                        "in_retrieved_top": d in retrieved, "added_as_known_reference": d == best_ref and d not in retrieved[:per_task - 1],
+                        "score": float(h[d]), "catalog_doc": d})
+    REVIEW.mkdir(parents=True, exist_ok=True)
+    pl.DataFrame(review).write_csv(REVIEW / "retrieval_review_sample.csv")
+    pl.DataFrame(key).write_csv(REVIEW / "retrieval_review_key.csv")
+    (REVIEW / "retrieval_review_README.txt").write_text(
+        "suitability: fully_suitable | partially_suitable | incorrect_scope | incompatible_inputs_outputs | missing_permissions_or_auth | unknown\n"
+        "Candidates are shown in random order without method or score. 'unjudged' means no reference judgment exists; it is not a negative label.\n"
+        "retrieval_review_key.csv maps review_id to method, rank and score; keep it hidden from reviewers.\n")

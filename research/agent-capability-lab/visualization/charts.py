@@ -141,7 +141,8 @@ def build() -> dict:
         keys = list(r)
         vals = [100 * (r[k].get("share_of_identity_tokens") or 0) for k in keys]
         fig, ax = plt.subplots(figsize=(7, 2.6))
-        _hbar(ax, [k.replace("_", " ") for k in keys], vals, fmt="{:.1f}%")
+        labels = ["H1: identical definitions" if k.startswith("H1") else "H2: + near-duplicates, Jaccard ≥ " + k.rsplit("_", 1)[-1] for k in keys]
+        _hbar(ax, labels, vals, fmt="{:.1f}%")
         ax.set_title("Hypothetical definition tokens removable by deduplication rule", loc="left", fontsize=11)
         ax.set_xlabel("% of identity-level definition tokens (H2 rows are in addition to H1)")
         made += _save(fig, "fig09_dedup_tokens", "E02; hypothetical rules, thresholds pending human review")

@@ -1,22 +1,22 @@
 {
   "atlas_tools": 220,
   "mapping_all_tools": {
-    "server_unmatched": 76,
+    "server_matched_tool_absent": 26,
     "candidate_identity": 42,
-    "verified_identity": 76,
-    "server_matched_tool_absent": 26
+    "server_unmatched": 76,
+    "verified_identity": 76
   },
   "mapping_referenced_tools": {
-    "server_unmatched": 19,
+    "server_matched_tool_absent": 17,
     "verified_identity": 47,
     "candidate_identity": 23,
-    "server_matched_tool_absent": 17
+    "server_unmatched": 19
   },
   "reference_calls_by_mapping_class": {
+    "verified_identity": 1240,
     "candidate_identity": 642,
     "server_matched_tool_absent": 332,
-    "server_unmatched": 209,
-    "verified_identity": 1240
+    "server_unmatched": 209
   },
   "tasks_all_reference_tools_verified": 89,
   "tasks_all_reference_tools_mapped": 245,
@@ -40,7 +40,66 @@
     "p99": 9380.000000000004
   },
   "alternatives": {
-    "status": "not computed: No module named 'retrieval.atlas_docs'"
+    "reference_tools": 106,
+    "with_capability_leaf": 103,
+    "cos_ge_0.7": {
+      "tools_with_any_alternative": 103,
+      "alternative_providers": {
+        "n": 106,
+        "mean": 93.77358490566037,
+        "median": 61.5,
+        "std": 98.51026371653995,
+        "min": 0.0,
+        "max": 406.0,
+        "p5": 2.25,
+        "p10": 7.5,
+        "p25": 16.25,
+        "p50": 61.5,
+        "p75": 137.25,
+        "p90": 221.0,
+        "p95": 299.25,
+        "p99": 365.80000000000007
+      }
+    },
+    "cos_ge_0.8": {
+      "tools_with_any_alternative": 89,
+      "alternative_providers": {
+        "n": 106,
+        "mean": 13.18867924528302,
+        "median": 4.0,
+        "std": 18.779478773408446,
+        "min": 0.0,
+        "max": 95.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 1.0,
+        "p50": 4.0,
+        "p75": 19.0,
+        "p90": 39.5,
+        "p95": 48.75,
+        "p99": 83.30000000000004
+      }
+    },
+    "cos_ge_0.9": {
+      "tools_with_any_alternative": 48,
+      "alternative_providers": {
+        "n": 106,
+        "mean": 1.6132075471698113,
+        "median": 0.0,
+        "std": 2.873758961019128,
+        "min": 0.0,
+        "max": 15.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 2.0,
+        "p90": 5.0,
+        "p95": 7.0,
+        "p99": 13.950000000000003
+      }
+    },
+    "status": "unvalidated functional hypotheses (Level 2 review pending)"
   },
   "task_combinations": {
     "tasks": 500,
@@ -49,7 +108,7 @@
       "n": 500,
       "mean": 11.004754654755432,
       "median": 9.921074627963748,
-      "std": 5.030192819487206,
+      "std": 5.0301928194872065,
       "min": 2.359835482339888,
       "max": 31.93763051342499,
       "p5": 5.141590856992357,
