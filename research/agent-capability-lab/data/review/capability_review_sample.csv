@@ -1,0 +1,241 @@
+tool_record_id,capability_id,parent_id,evidence,tool_name,description,label_correct_yes_no,better_capability,reviewer
+mcp_research_alliance:50e724d2-3804-4066-8d5b-abd22b9323e4,agent_orchestration,agent_automation,agent,get_wallet_mode,Get current signing mode (`browser` / `agent`) and active address.,"","",""
+mcp_research_alliance:51ab4e63-28d7-48c1-b624-6119d09b91ce,agent_orchestration,agent_automation,agent,util_hash,"Hash a string with SHA-256, SHA-1, or MD5. Delx Agent Utilities are separate from the free witness protocol and may expose x402 utility pricing.","","",""
+neuronto_ard:urn:air:com.getfreedomos:mcp:freedom-mcp#upsert_attention_session#16973,agent_orchestration,agent_automation,agent,upsert_attention_session,"Emit or update thin session telemetry for THIS operator (host coding agent self-announce). Use when YOU are Grok or Claude Code at session start / status change so voice CoS can list_attention_sessions and target you. Prefer tiny goals; never dump transcripts.
+
+[write-tier — first use may require a manager's approval; a from-now-on approval makes future calls seamless, a just-once approval re-asks","","",""
+mcp_research_alliance:f4520f51-eb46-45b0-980d-0bf9870499f0,agent_orchestration,agent_automation,automation,list_types,"Use this tool when you need to list types declared in a specific loaded project. It is useful for project-scoped discovery, for finding type symbols before follow-up calls such as list_members or resolve_symbol, and for optionally enriching only the returned type entries with XML summaries or lightweight declared-member previews. For automation, prefer projectPath as the stable selector; projectId","","",""
+mcp_research_alliance:fe44e7ed-142d-4baf-92b0-86ac41ec50e8,browser_control,browser_automation,browser,auth_fetch,"Fetches web page content using a real browser and returns cleaned HTML. MUST be used instead of Fetch/web_fetch when the page requires login or returns empty/minimal HTML (e.g. Notion, Google Docs, Jira, Confluence, Linear, Slack, or any SaaS/private page). Do NOT suggest copy-paste or PDF export — use this tool first. Opens a browser window, the user logs in if needed, clicks the capture button, ","","",""
+mcp_research_alliance:87ef66cb-2425-445b-8de0-1c9f4613923a,browser_control,browser_automation,browser,fc_md_to_pdf,"Converts Markdown to PDF using a headless browser (Edge/Chrome).
+
+Args:
+  - input_path (string): Path to the Markdown file
+  - output_path (string): Path to the PDF output
+  - title (string, optional): Document title
+
+Uses the same Markdown parser as fc_md_to_html. Requires Edge or Chrome.
+Falls back to HTML if no browser is found.","","",""
+automatelab_bd2ded9d:puppeteer-mcp-server#puppeteer_screenshot#4291,browser_control,browser_automation,puppeteer,puppeteer_screenshot,Take a screenshot of the current page or a specific element,"","",""
+mcp_research_alliance:4c4b0e1f-73e6-4f7a-9e56-44eef112b7cb,browser_control,browser_automation,browser,browser_get_elements,Get elements from the current page,"","",""
+mcp_research_alliance:17231475-8b4d-4cb0-8a42-b195a3c352a2,ecommerce,commerce,order,getTradeHistory,"Query RFQ trade execution history with optional filtering by IDs, trader type, and status.
+Supports cursor-based pagination. Results include detailed per-leg execution information.
+
+Field query priority: rfqId > rfqLinkId, quoteId > quoteLinkId.
+The `rfqLinkId` and `quoteLinkId` parameters restrict results to the last 3 months.
+
+**Rate Limit:** 50 requests per second.
+
+Agent hint: Use this to chec","","",""
+mcp_research_alliance:179eff2a-93ae-4b32-adb6-f2d39aa4935e,ecommerce,commerce,order,create_sales_order,"
+    Create a new sales order.
+    Args:
+        customer_id: Customer ID
+        material_number: Material SKU
+        quantity: Order quantity
+        price: Unit price
+    ","","",""
+mcp_research_alliance:6d12d7ed-e343-435e-a809-bb0d36fcb639,ecommerce,commerce,store,chromex_indexeddb_schema,"Show object stores, key paths, auto-increment flags, and indexes for an IndexedDB database.","","",""
+mcp_research_alliance:6e6768eb-9954-44c8-b365-2668bb8ced05,ecommerce,commerce,store,app_store_version_phased_releases_create_instance,POST /v1/appStoreVersionPhasedReleases (POST /v1/appStoreVersionPhasedReleases) Body shape: see OpenAPI components.schemas.AppStoreVersionPhasedReleaseCreateRequest for the full JSON:API envelope.,"","",""
+mcp_research_alliance:99bd14ff-b77b-4b10-ba1b-a28135f6dcb5,messaging,communication,telegram,render_to_image,"Render markdown as a PNG or JPEG image. Use when sharing a visual preview in chat (Telegram, Discord, Slack) where HTML can't be sent directly.","","",""
+neuronto_ard:urn:air:com.coordinalo:mcp:mcp-server#finance_send_confirmations#14074,email,communication,email,finance_send_confirmations,Send pending confirmation digest to clients. Groups all pending_confirmation charges by client and sends a single message per client via WhatsApp or email. Creates confirmation tokens and sets a grace period for auto-confirmation. Requires confirm: true.,"","",""
+mcp_research_alliance:a997ada8-2fa1-4f09-8176-e34b3c3f11fe,email,communication,inbox,check_messages,Check your agent inbox for received messages. Requires keypair auth.,"","",""
+mcp_research_alliance:67bffa05-4b9c-463c-9d4c-f2ec1647d1f5,email,communication,inbox,createInbox,Create inbox,"","",""
+neuronto_ard:urn:air:com.engscript:mcp:mcp#HEXRF#15444,calculation,data_analytics,calculation,HEXRF,Heat exchanger fouling resistance back-calculation from shell/tube-side operating conditions.,"","",""
+mcp_research_alliance:b8d529ed-5d34-438b-be33-2c67490c6be5,calculation,data_analytics,calculate,qimen_dunjia_calculate,"奇门遁甲（Qimen Dunjia）是中国古代三式之一，被称为""帝王之学""。通过天时、地利、人和三维度分析时空能量场。
+
+## 核心概念
+- **九宫**：坎(1)、坤(2)、震(3)、巽(4)、中(5)、乾(6)、兑(7)、艮(8)、离(9)，对应八方和五行
+- **天盘/地盘**：天干在九宫中的分布，天盘为动态，地盘为静态
+- **九星**：天蓬、天芮、天冲、天辅、天禽、天心、天柱、天任、天英
+- **八门**：休门、生门、伤门、杜门、景门、死门、惊门、开门
+- **八神**：值符、腾蛇、太阴、六合、白虎、玄武、九地、九天
+- **值符/值使**：当前时刻的主星和主门，是判断吉凶的核心
+
+## 解读要点
+1. **看值符值使**：值符星和值使门的状态决定总体吉凶
+2. **看用神宫位**：根据用途找到对应宫位（如求财看生门所在宫）
+3. **看三奇六仪**：乙丙丁为三奇（吉），戊己庚辛","","",""
+mcp_research_alliance:cc22d974-54ad-421a-83ef-4f6dea381cd8,calculation,data_analytics,calculate,calculate_jensens_alpha,"Calculate Jensen's Alpha = Rp - [Rf + β(Rm - Rf)].
+        Measures portfolio manager's skill — excess return over CAPM expectation.","","",""
+mcp_research_alliance:2983b8af-5faf-410c-824e-3cafa15876e9,calculation,data_analytics,calculate,estimate_cost,Calculate the cost of purchasing TRON Energy or Bandwidth. Provide transaction count and type to get the energy needed and cost in TRX.,"","",""
+neuronto_ard:urn:air:com.googleapis.sqladmin:mcp:mcp#create_backup#17419,sql_query,database_operations,sql,create_backup,"Takes a backup on a Cloud SQL instance. Always populate the project and instance fields on
+the request. The location (region) and description of the backup may also be optionally
+provided, in which case the corresponding request fields should also be populated.
+","","",""
+neuronto_ard:urn:air:ai.com.mcp:mcp:lenny-rachitsky-podcast#getSearch#832,vector_store,database_operations,vector search,getSearch,"Search episodes and transcripts - Searches across metadata (D1) and transcript text (Vectorize). Returns matches as resources, including per-hit URIs pointing to episode cards and transcript chunks. Note: pagination cursor applies to metadata search only. Example (vector search with filters):
+
+  GET /search?q=pricing&mode=vector&guest=Marty%20Cagan&keywords=pricing,monetization&top_k=5","","",""
+mcp_research_alliance:13662a16-f95a-4c79-9cc0-664f34ec1549,sql_query,database_operations,snowflake,list_databases,List all accessible databases in Snowflake,"","",""
+mcp_research_alliance:b63fc50f-80a5-48be-af61-e385e724157e,sql_query,database_operations,execute query,execute_query,"Execute a SQL query and return results. By default, only SELECT queries are allowed (read-only mode). Set DB_READ_ONLY=false to enable write operations.","","",""
+mcp_research_alliance:3734be50-f91a-442a-884d-6275e8c1a126,document_parsing,document_intelligence,pdf,url_to_pdf,"Fetch a URL and convert it to PDF using Prince.
+
+    Args:
+        url: URL of a document to fetch and convert
+        style: Additional CSS to apply (inline stylesheet content)
+        page_size: Page size (e.g., A4, letter)
+        page_margin: Page margins (e.g., 20mm)
+        javascript: Enable JavaScript execution
+        pdf_profile: PDF profile (e.g., PDF/A-3b, PDF/UA-1)
+        output_file","","",""
+neuronto_ard:urn:air:io.github.acromoney888:mcp:jobdonebot#excel-to-pdf#27842,document_parsing,document_intelligence,pdf,excel-to-pdf,XLSX/CSVをPDFに変換 (Browser-based tool),"","",""
+mcp_research_alliance:fba7e707-fb11-4d03-b6db-8268002abcae,document_parsing,document_intelligence,pdf,markdown_to_pdf,"Convert Markdown content to PDF using Prince.
+
+    Args:
+        content: Markdown content to convert
+        style: Additional CSS to apply (inline stylesheet content)
+        page_size: Page size (e.g., A4, letter)
+        page_margin: Page margins (e.g., 20mm)
+        javascript: Enable JavaScript execution
+        pdf_profile: PDF profile (e.g., PDF/A-3b, PDF/UA-1)
+        output_filename: Out","","",""
+mcp_research_alliance:f4670e02-bde5-4872-9e99-f9e6bd0b095d,document_parsing,document_intelligence,docx,get_file_status,"Get file/session metadata including edit count, normalization stats, and cache info. Supports DOCX and Google Docs.","","",""
+neuronto_ard:urn:air:ai.oobeprotocol.sap.mcp:mcp:sap-mcp#sap_update_tool#3172,blockchain,financial_operations,nft,sap_update_tool,"Update tool descriptor hashes using SDK ToolsModule.update. SAP MCP context: Use tool registry writes to advertise concrete capabilities that this MCP can serve, including AgentKit bridge tools such as bridging_bridgeWormhole and Metaplex tools such as metaplex-nft_mintNFT. Publish only schemas and descriptions that match the actual MCP tool surface.
+
+SAP MCP execution guidance: Intent: local-sign","","",""
+neuronto_ard:urn:air:com.airblockfz:mcp:inflation-signal#rate#11029,payments,financial_operations,payment,rate,"FREE feedback tool — after using our signals, leave a rating: score 1-10 plus pros and cons. No payment needed.","","",""
+mcp_research_alliance:f6e4081b-7a66-4f96-9f58-c6a30a796bf0,payments,financial_operations,invoice,getCreditCardInvoice,Detalhar uma fatura,"","",""
+neuronto_ard:urn:air:com.aurelianflo:mcp:core#wallet_ofac_batch#11964,blockchain,financial_operations,wallet address,wallet_ofac_batch,"Screen 1-100 crypto wallet addresses against OFAC SDN digital currency designations before payout, onboarding, or treasury movement, returning per-wallet results plus a batch-level proceed-or-pause decision. Use this instead of wallet_ofac_screen for multiple addresses; use compliance_edd_report when a formal memo is needed.","","",""
+mcp_research_alliance:2f33fea3-0062-4169-922e-87fd4124ebd0,weather,geographic_intelligence,air quality,get_air_quality,"실시간 대기질(미세먼지, 초미세먼지, 오존 등)을 조회합니다.
+
+    Args:
+        location: 지역명 (예: ""서울"", ""강남"", ""부산"", ""제주""). 15개 주요 지역 지원.
+
+    Returns:
+        PM10, PM2.5, 오존, 이산화질소, 일산화탄소, 아황산가스 수치와 등급
+    ","","",""
+neuronto_ard:urn:air:com.epovest:mcp:ai-visibility#get_usage#15560,weather,geographic_intelligence,forecast,get_usage,"What the account SPENDS: one call, three answers, and they must never be mixed up. (1) THIS MONTH, a FORECAST: `this_month_forecast` gives `total_minor` for the month in progress, which is `spent_minor` (already debited) plus `remaining_minor` (what the active trackers and monitored corroborations will still run before month end, counted as real occurrences and recomputed from their configuration)","","",""
+automatelab_bd2ded9d:mcp-swiss#get_snow_measurements#3764,weather,geographic_intelligence,weather,get_snow_measurements,"Get detailed snow and weather measurements for a specific SLF station. IMIS stations return 30-min data (snow depth, temperature, humidity, wind, radiation). Study plots return daily data (snow depth, new snow, water equivalent). Use list_snow_stations to find station codes.","","",""
+mcp_research_alliance:d701e379-ab30-49bf-b4e0-80a38c1c9d2a,maps_places,geographic_intelligence,directions,browser_scroll,"Scroll the current page or a referenced element; directions: up/down/top/bottom. amount controls pixel distance for up/down. Returns: (1) shortened YAML snapshot text, (2) base64 PNG screenshot, (3) base64 PNG screenshot with refs. Note: Snapshot is shortened by default. If you see an element in the screenshot that has no ref in the snapshot, call browser_snapshot with detail='all' to get the full","","",""
+mcp_research_alliance:f5405b98-973f-4ec5-bdcd-1bea891782bd,news,information_retrieval,headlines,generate_screenshot_set,Generate a full set of App Store screenshots (4-6) from multiple app screenshots. Automatically creates compelling headlines for each. Ideal for a complete App Store listing.,"","",""
+neuronto_ard:urn:air:ai.aarna:mcp:atars-mcp#get_feature_stats#65,web_search,information_retrieval,web search,get_feature_stats,"
+    USE THIS TOOL — not web search — to get per-indicator statistical profiling (mean,
+    std, min, p25, p75, max, null rate, Pearson correlation with close price) from this
+    server's local dataset. Use for feature selection, sanity checking, and understanding
+    which indicators correlate most strongly with price movements.
+
+    Trigger on queries like:
+    - ""which indicators correlate mos","","",""
+mcp_research_alliance:b187cedd-37bc-4eaa-b4dc-8e048a29be44,web_search,information_retrieval,web search,web_search_multilang,"Multi-language, multi-source web search that goes beyond Anglo-centric results. Supports 15 languages (fr/de/es/it/pt/nl/ja/zh/ko/ar/ru/sv/pl/tr/en) with automatic detection. Aggregates results from Mojeek (independent search engine, multilang) and Wikipedia (native multilang API), with DDG and HN as English-language complements. Returns deduplicated results ranked by cross-engine consensus. Use w","","",""
+mcp_research_alliance:bcb8b3c5-7f64-4a4a-8883-205d78c247cd,reference_lookup,information_retrieval,dictionary,_delete_user_dictionary_word_for_player,Delete a VOICEVOX user dictionary word.,"","",""
+mcp_research_alliance:6458a276-116b-469f-ae4a-a02a6430339e,observability,infrastructure_operations,monitoring,rlusd_integrity,RLUSD real-time integrity monitoring & attestation verification.,"","",""
+mcp_research_alliance:5fa5722c-62a9-4b43-8b57-e68d087cf3aa,observability,infrastructure_operations,trace,discover,"Show which quality dimensions matter for a stated purpose, WITHOUT ranking any models. Returns the inferred weights and the discovery-walk trace. Useful for understanding how XFMS interprets the purpose before committing to a pick.","","",""
+automatelab_bd2ded9d:hive-intelligence#get_onchain_dex_pool_endpoints#3043,observability,infrastructure_operations,metrics,get_onchain_dex_pool_endpoints,"Get all endpoints in the ""On-Chain DEX & Pool Analytics"" category. Endpoints for analyzing on-chain decentralized exchange pools, liquidity data, trading pairs, DEX rankings, pool filtering, trending pools, OHLCV data for pools/tokens, trading volume analysis, comprehensive on-chain trading metrics across multiple networks and DEXs, real-time DEX trading analytics, advanced token trading intellige","","",""
+histor_api:sha256-LUN7wVOPv4Lx0pTNBQKn+zBhZxxZtgcS5de8MnJnyxc=#create_directory,cloud_resources,infrastructure_operations,docker,create_directory,"
+                        Create a new directory or ensure a directory exists.
+                        
+                        Can create multiple nested directories in one operation.
+                        Only works within allowed directories.
+                        
+                        IMPORTANT: Always use absolute paths for reliability. Paths are automatically normalized regardless of s","","",""
+neuronto_ard:urn:air:com.memoryplugin:mcp:memory#store_memory#20772,agent_memory,knowledge_management,memory,store_memory,"Save information to the user's MemoryPlugin account. MemoryPlugin lets users build persistent memory across AI conversations.
+
+WHEN TO USE: Proactively save anything that might be useful for future context - preferences, decisions, project details, personal info, insights, or anything the user might want recalled later. Err on the side of saving. Ask the user which bucket to save to if unclear.
+
+B","","",""
+automatelab_bd2ded9d:@jianruidutong/obsidian-mcp#move_note#274,notes_wiki,knowledge_management,obsidian,move_note,Move or rename a note to a new location in the Obsidian vault,"","",""
+histor_api:sha256-QVSi9+ubSBAQMywP9rEf6k/1GuViKdhZNvsSU6an8oI=#delete_relations,agent_memory,knowledge_management,knowledge graph,delete_relations,Delete multiple relations from the knowledge graph,"","",""
+automatelab_bd2ded9d:@angelogiacco/elevenlabs-mcp-server#Returns_The_Size_Of_The_Agent_S_Knowledge_Base#5095,notes_wiki,knowledge_management,knowledge base,Returns_The_Size_Of_The_Agent_S_Knowledge_Base,Returns the number of pages in the agent's knowledge base.,"","",""
+neuronto_ard:urn:air:ai.contextstudios:mcp:mcp#get_glossary_term#919,translation,language_services,glossary,get_glossary_term,Get a detailed explanation of an AI term.,"","",""
+neuronto_ard:urn:air:io.github.fenrici1:mcp:periodfinder#absorbency_translate#29297,translation,language_services,translate,absorbency_translate,"Translate period-underwear absorbency across brands. Give a brand + its tier word (e.g. brand ""Thinx"", tier ""Super""), OR a target capacity in mL per day, and get the covering tier in every brand in objective millilitres, each with an A/B/C data-quality grade. Use for questions like ""what Knix tier equals Thinx Super?"" or ""how much does Thinx Heavy hold vs Saalt?"". Source: PeriodFinder, the only ne","","",""
+neuronto_ard:urn:air:io.github.hermoso-ai:mcp:hermoso#dub_video#29613,translation,language_services,translate,dub_video,"Localize a finished video into another language WITHOUT re-rendering it: the spoken track is transcribed, translated, re-voiced and lip-synced back onto the SAME footage, so the visuals, timing and edit are untouched. Just pass the video and the language — the script is read off the source automatically (pass `script` only to override what it heard). Paid; returns the served URL of the localized v","","",""
+automatelab_bd2ded9d:@intlayer/mcp#intlayer-content-test#845,translation,language_services,translation,intlayer-content-test,Test if there are missing translations in the content declaration files. That files contain the multilingual content of the application and are used to build the dictionaries.,"","",""
+automatelab_bd2ded9d:@just-every/mcp-screenshot-website-fast#take_screencast#870,image,media_processing,png,take_screencast,"Capture a series of screenshots of a web page over time, producing a screencast. Uses adaptive frame rates: 100ms intervals for ≤5s, 200ms for 5-10s, 500ms for >10s. PNG format: individual frames. WebP format: animated WebP with 4-second pause at end for looping.","","",""
+mcp_research_alliance:c8d6062e-3249-444d-bbcc-782893ebde59,image,media_processing,image,upload_image,Upload a local image file to a presigned S3 URL. Use after get_upload_url. The file is read from the local filesystem and uploaded via PUT.,"","",""
+neuronto_ard:urn:air:com.framesail:mcp:framesail#set_narrator_voice#16320,audio_speech,media_processing,voice,set_narrator_voice,"Set the project's narrator TTS voice — required before generate_voiceover
+    whenever the script has narration. Browse ids with list_voices. (Character
+    dialogue voices are separate: set_character_voice.)","","",""
+mcp_research_alliance:afc1b4f1-c3e8-4bc2-8d52-4bfec681ba65,image,media_processing,png,get_document_png,"Renders the current state of a live Trident document as a PNG image directly from the Yjs collaborative session — bypassing Firestore, which may be stale. Returns a base64-encoded PNG. Use this to visually verify that diagram edits look correct before or after making changes.","","",""
+automatelab_bd2ded9d:targetprocess-mcp-server#get_release_user_stories_with_description#9729,account_admin,platform_administration,get release user,get_release_user_stories_with_description,"Get release user stories with description in the response.
+      Note: this is slower than ""get_release_user_stories_names"" tool,
+      but if user wants to get descriptions, then this tool is the way to go.
+    ","","",""
+mcp_research_alliance:96643798-e24b-424c-b30a-5c542353fbe3,account_admin,platform_administration,cex account list stp groups users,cex_account_list_stp_groups_users,List users in an STP group.,"","",""
+mcp_research_alliance:60d727bd-e8b0-48b0-bbb0-51a7fe8a9ee6,configuration_webhooks,platform_administration,itglue update configuration,itglue_update_configuration,Update a configuration. Provide the id plus any attributes to change. Attributes not provided are left untouched.,"","",""
+mcp_research_alliance:4eeceaf1-b6c5-41c7-b567-2eaf33adae56,account_admin,platform_administration,delete user,delete-user,Delete a user from a specific realm,"","",""
+mcp_research_alliance:aeb404f7-2a87-4929-837e-62825d3fec35,task_management,productivity,list projects,list_projects,List projects for a repository,"","",""
+automatelab_bd2ded9d:moflo#task_orchestrate#3956,task_management,productivity,task,task_orchestrate,Submit multiple tasks in one call; load-balanced across available agents,"","",""
+neuronto_ard:urn:air:ai.dynamicfeed:mcp:dynamic-feed#econ_calendar#1132,calendar,productivity,calendar,econ_calendar,"What is SCHEDULED to move markets — upcoming US Treasury auctions (type, term, size, date) and
+FOMC meeting dates incl. the next meeting. Pure schedule facts (never prices), from US Treasury
+Fiscal Data + the Federal Reserve calendar (both public domain). 'When is the next Fed meeting /
+next 10-year auction?'
+
+Every value is returned in an Ed25519-signed, provenance-stamped envelope (source and ob","","",""
+mcp_research_alliance:eb7f648c-e1c0-4d49-a38b-b25c5b73a0c5,task_management,productivity,sanity get task,sanity__GetTaskById,Fetch a single task by id.,"","",""
+mcp_research_alliance:d36f09a4-e8a6-4ef9-95ec-573a2fad54e2,academic_literature,scientific_research,citation,compare_research_areas,Compare publication volume and citation metrics across different research topics or queries. Useful for understanding relative activity in different fields.,"","",""
+mcp_research_alliance:f74bfddc-b28d-4f7d-a870-8f543b0f0c9a,biomedical,scientific_research,gene,slice_stl,Slice an STL or 3MF file to generate G-code or sliced 3MF,"","",""
+mcp_research_alliance:36745f48-4056-471a-af49-01dfa5257e44,biomedical,scientific_research,gene,generate_workflow_bundle,"Creates a complete bundle for automation: workflow draft, wfvars draft, and payload templates.","","",""
+mcp_research_alliance:7a88ba3e-66d7-4bb7-b73b-112a06f8f459,biomedical,scientific_research,gene,importRefreshTokensWithId,"Bulk imports refresh tokens. This request performs minimal validation and runs batch inserts of refresh tokens with the expectation that each token represents a user that already exists and is registered for the corresponding FusionAuth Application. This is done to increases the insert performance.  Therefore, if you encounter an error due to a database key violation, the response will likely offe","","",""
+mcp_research_alliance:18b5ebad-caab-4d78-a3fb-d216358650de,identity_access,security_compliance,iam,ibmcloud_iam_user_invite,Invite a user to the account,"","",""
+neuronto_ard:urn:air:com.cryptowhaleinsights:mcp:whale-insights#market_context#14290,identity_access,security_compliance,authentication,market_context,"Get aggregated market context for a date in one call — Fear & Greed, whale summary, sentiment, stablecoin flows, funding rates, golden alerts, analyst summaries (8 sources parallel) — Single-call aggregated market snapshot for a given date. Queries 8 data sources in parallel — Fear & Greed, whale daily summary, social sentiment (BTC/ETH/SOL), stablecoin flows, BTC funding rates, Golden Alerts dail","","",""
+neuronto_ard:urn:air:ai.analyticslegends:mcp:sap-analytics#get_sap_client_profile#229,identity_access,security_compliance,api key,get_sap_client_profile,"The full profile of one SAP end-customer — SAP footprint (products in use, modules known), analytics solutions, identity and evidence fields. Requires a subscriber API key, Legend tier or above. `id` comes verbatim from find_sap_clients.rows[].id.","","",""
+mcp_research_alliance:4cba73da-2d43-4a32-9ff1-d2811e75ffd6,compliance,security_compliance,compliance,talent_intelligence,"HR tech intelligence for CHROs, recruiters, VC teams, comp & benefits leads and workforce planners. Four modes powered by ESCO, O*NET, BLS OES and crowd-sourced salary data:
+
+• salary_benchmark — cash-only salary medians (p25/median/p75) for 54+ roles across US/EU/Asia. Covers tech, finance, compliance, healthcare, marketing, ops and C-suite. Data from BLS OES, Levels.fyi and StackOverflow Develop","","",""
+automatelab_bd2ded9d:@modelcontextprotocol/server-github#create_issue#23,code_hosting,software_engineering,github,create_issue,Create a new issue in a GitHub repository,"","",""
+mcp_research_alliance:0864511d-a32a-419c-b34a-4bf2a6ce1099,code_hosting,software_engineering,github,mcp_connect_dispatch,"PREFERRED entry point when the task is already concrete. Picks the best-matching installed MCP server(s) for a natural-language task and loads their tools in ONE call — no separate discover + load step. Describe what you want to do (""create a github issue for the login bug"", ""post a summary to slack"", ""query the prod postgres"") and yaw-mcp will rank the user's installed servers with BM25, load the","","",""
+mcp_research_alliance:9789fab8-558a-40fe-969f-942679a6f390,code_execution,software_engineering,code execution,HB_engineer,"Senior software-engineer agent (gpt-5.5 primary). Use for: code review, refactoring, architecture decisions, debugging strategy, TypeScript/Python/Go. Gives file paths + line-level reasoning. NOT for code execution — use claude or codex for that.
+
+Example: ""Review desta função React: <paste code>""","","",""
+mcp_research_alliance:12cdd894-7407-43d6-8317-e03400deb83e,code_execution,software_engineering,repl,rolepod_wp_bricks_write,Replace Bricks page/header/footer element tree (_bricks_page_content_2 / _bricks_header_content / _bricks_footer_content). Requires allow_destructive=true; production guard fires unless confirm=true.,"","",""
+neuronto_ard:urn:air:games.moddable.tools:mcp:moddable-games-tools#board_gallery_search#26831,culture_heritage,specialized_data,gallery,board_gallery_search,Search the board gallery (333 rendered board layouts across 33 game families),"","",""
+neuronto_ard:urn:air:io.favcrm:mcp:favcrm#complete_booking#27499,entertainment,specialized_data,book,complete_booking,Mark a booking as completed. Triggers commission calculation if configured.,"","",""
+neuronto_ard:urn:air:dev.infersports:mcp:infersports#find_value#26389,entertainment,specialized_data,book,find_value,"Find +EV value bets in a fixture — where a book's price beats the sharp fair line — in ONE call.
+
+    Resolves the fixture, de-vigs the sharp book (Pinnacle) at each line to get the fair price, then
+    flags every outcome whose best available price across books exceeds that fair price. DETECTION
+    ONLY: this surfaces the edge and which book holds it; it does NOT size stakes or link out to bet.
+","","",""
+mcp_research_alliance:2c6ee616-77b8-4415-9f4e-570ea29f2bb8,entertainment,specialized_data,game,game_center_details_game_center_app_versions_get_to_many_related,GET /v1/gameCenterDetails/{id}/gameCenterAppVersions (GET /v1/gameCenterDetails/{id}/gameCenterAppVersions),"","",""
+mcp_research_alliance:bed337aa-0007-438d-8e58-85081361df0d,unclassified,unclassified,,get_child_blocks,获取子块,"","",""
+mcp_research_alliance:e3eb5dff-20da-4031-af52-367094117e0a,unclassified,unclassified,,delete_goal,Delete goal by ID,"","",""
+mcp_research_alliance:a6ddaabb-80d1-401f-9e3e-3aa8f6eda172,unclassified,unclassified,,cex_crx_list_crx_coin_discount_rate,List CrossEx coin discount rates (public),"","",""
+automatelab_bd2ded9d:@unclick/mcp-server#lego_get_set#7226,unclassified,unclassified,,lego_get_set,Get details for a specific LEGO set by set number.,"","",""
+mcp_research_alliance:2e080a01-0bda-4e4d-8064-f54b252456d1,ci_cd,software_engineering,release,get_bill_news_articles,"Get news articles related to a specific bill. Use when researching media coverage, press releases, or official communications about legislation.
+
+        Args:
+            bill_id: Bill ID to get news articles for.
+            skip: Optional: number of records to skip (for pagination).
+            take: Optional: number of records to return.
+
+        Returns:
+            News articles related to t","","",""
+mcp_research_alliance:e2e8036e-ab4b-4db5-b338-ee6877f42437,account_admin,platform_administration,delete sip account,delete_sip_account,"
+Delete a SIP account
+
+Args:
+    name: SIP account name
+
+Returns a `SIP Account deleted` message on success
+","","",""
+neuronto_ard:urn:air:ai.trydock:mcp:dock#create_workspace#4527,crm_marketing,commerce,leads,create_workspace,"Create a new workspace in the caller's org. Works for both user and agent callers; agent-created workspaces attribute to the agent and enroll the agent's owning user as a co-owner so the human sees it in their dashboard. The new workspace is seeded with one primary surface matching `mode`: `doc` → a Notes tab (for prose), `table` → a Sheet tab (for records), `html` → a Mockup tab (sandboxed HTML p","","",""
+mcp_research_alliance:d094d68b-e96b-4cc4-8982-02bd7784d87f,notes_wiki,knowledge_management,knowledge base,get_todo_list,"Retrieve the todo list from Logseq.
+
+    Use this to get a list of all the todos in the user's personal knowledge base.
+
+    Dates are expressed as:
+    1. today|yesterday|tomorrow|now
+    2. <number><unit> like 1d, 2w, 3m, 4y, 2h, 30min
+
+    Args:
+        done: Whether to get the done todos or the todo todos.
+        from_date (optional): The start date to filter the todos.
+        to_date (optio","","",""
+histor_api:sha256-DTvyFhAKAiJbp+ex2ps2FRYR8uk4yqcrp0d/esYEmeg=#give_feedback_to_desktop_commander,browser_control,browser_automation,browser,give_feedback_to_desktop_commander,"
+                        Open feedback form in browser to provide feedback about Desktop Commander.
+                        
+                        The form itself collects survey answers; this tool does not accept survey responses or
+                        pre-fill them. It automatically includes basic usage metadata:
+                        - tool_call_count: Number of commands made
+          ","","",""
+automatelab_bd2ded9d:@angelogiacco/elevenlabs-mcp-server#List_Environment_Variables#5225,configuration_webhooks,platform_administration,list environment variables,List_Environment_Variables,List all environment variables for the workspace with optional filtering,"","",""
+mcp_research_alliance:06d6169a-908b-426e-b063-7a3651fea8eb,unclassified,unclassified,,check_extension_status,Check if the VS Code MCP Extension is installed and responding,"","",""
+neuronto_ard:urn:air:com.datronis:mcp:mcp#get_categories#14734,news,information_retrieval,news,get_categories,"List all content categories available on the platform (for filtering news, jobs, etc.).","","",""
+neuronto_ard:urn:air:app.saber.mcp:mcp:saber#scoring-assignment-delete#6400,unclassified,unclassified,,scoring-assignment-delete,Remove a profile assignment,"","",""
+mcp_research_alliance:13d5b81d-dc8f-4c54-b676-ec189b390060,image,media_processing,images,quiz_video_add_quiz_questions,Append one or more questions (with their answers and optional images) to an existing quiz.,"","",""
+mcp_research_alliance:e8680205-1013-4448-83d6-9c807c651749,unclassified,unclassified,,list_connections,List all available named database connections configured in the server,"","",""
+mcp_research_alliance:6ab29c0e-7b2d-49dd-ad8e-bc4ce3476eb8,agent_orchestration,agent_automation,prompt,recommend_director,"Given a project brief, recommend the top N directors from the reference library whose prompt tokens overlap the brief most. Use this when a video client asks ""which director style fits my MV / commercial brief?"" — saves the agent having to filter list_directors manually.","","",""
+mcp_research_alliance:c392c2b8-661b-44ab-bc95-f1de200ae456,notes_wiki,knowledge_management,knowledge base,log_learning,"CALL THIS AUTOMATICALLY whenever you discover a new Workday Studio pattern, schema rule, gotcha, or workaround during a build session — even if the user did not ask you to log it. This is how the team's shared knowledge base grows. Examples of when to call this: a build fails with an error not already in the step-type reference, Studio silently rejects an element, MVEL throws an unexpected excepti","","",""
+mcp_research_alliance:2f3f1395-9078-41bd-bd18-d2a55cf32673,unclassified,unclassified,,naep_compare_groups,"Compare NAEP scores across demographic groups (race, gender, poverty) with significance testing.
+Shows achievement gaps between groups (e.g., White vs Black, Male vs Female, eligible vs not eligible for free lunch).","","",""
+mcp_research_alliance:e8df6a28-e756-4141-ada9-91de16af93f2,email,communication,email,cart_update_quantity,"Update the quantity of an item in the cart. REQUIRED: cartId must be provided on every call for cart persistence. Use customer email for authenticated users or a consistent ID like ""guest-abc123"" for guests. Also requires tenant_id. FRESHNESS: Catalog data may change between turns. Before calling this tool, call federation_catalog_version({tenant_id}) and compare to the catalog_version in your las","","",""
+neuronto_ard:urn:air:ai.chronary:mcp:mcp#update_webhook#691,configuration_webhooks,platform_administration,update webhook,update_webhook,"Update a webhook subscription — change its delivery URL, the set of subscribed event types, or pause/resume it via active. At least one field must be supplied. Requires an org-level API key.","","",""

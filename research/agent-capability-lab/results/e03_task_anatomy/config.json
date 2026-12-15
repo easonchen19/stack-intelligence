@@ -1,0 +1,12 @@
+{
+  "experiment": "e03_task_anatomy",
+  "run_at_utc": "2026-12-15T22:11:01Z",
+  "code_commit": "46606af216a822fcea93db057e5249033f2439a7",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "seed": 20261215,
+  "source": "MCP-Atlas public release (500 tasks)",
+  "steps": "distinct assistant message indices with tool calls",
+  "complexity_classes": "simple: <=3 calls and 1 server; complex: >=8 calls or >=3 servers; else moderate",
+  "intention": "capability parents of reference tools (multi-label); prompt-lexical labels reported separately"
+}

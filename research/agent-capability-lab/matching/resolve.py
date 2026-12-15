@@ -40,30 +40,39 @@ AUTHORITATIVE_PACKAGE_SOURCES = {"official_registry", "histor", "histor_api", "a
 
 
 def package_members(recs, src_of, rec_repos, rec_names):
-    """Which records a package key may merge, which are rejected, and whether the key is ambiguous.
+    """Which records a package key may merge, which are rejected, whether the key is ambiguous,
+    and whether any membership rests on the weaker rule (then the link is a candidate, not verified).
 
     Authoritative records merge unless they name more than one registry name. Scraped records
-    attach only when their repository agrees with an authoritative repository (or, with no
-    authoritative record at all, when every scraped record agrees on one repository and name)."""
+    attach when their repository agrees with an authoritative repository (verified). When the
+    authoritative records carry no repository at all (e.g. AutomateLab installs by package name),
+    scraped records attach only if they all agree on at most one repository and one registry name
+    that does not contradict the authoritative one (candidate). With no authoritative record,
+    scraped records merge when they agree on one repository and name."""
     auth = [r for r in recs if src_of[r] in AUTHORITATIVE_PACKAGE_SOURCES]
     der = [r for r in recs if src_of[r] not in AUTHORITATIVE_PACKAGE_SOURCES]
     if auth:
         names = set().union(*(rec_names.get(r, set()) for r in auth))
         if len(names) > 1:
-            return recs, [], True
+            return recs, [], True, False
         repos = set().union(*(rec_repos.get(r, set()) for r in auth))
+        if not repos and der:
+            d_repos = set().union(*(rec_repos.get(r, set()) for r in der))
+            d_names = set().union(*(rec_names.get(r, set()) for r in der))
+            if len(d_repos) <= 1 and len(d_names) <= 1 and (not names or not d_names or d_names == names):
+                return list(auth) + list(der), [], False, True
         keep, rejected = list(auth), []
         for d in der:
             if repos and rec_repos.get(d, set()) & repos:
                 keep.append(d)
             else:
                 rejected.append(d)
-        return keep, rejected, False
+        return keep, rejected, False, False
     repos = set().union(*(rec_repos.get(r, set()) for r in der))
     names = set().union(*(rec_names.get(r, set()) for r in der))
     if len(repos) <= 1 and len(names) <= 1:
-        return der, [], False
-    return der, [], True
+        return der, [], False, False
+    return der, [], True, False
 
 
 class DSU:
@@ -119,11 +128,14 @@ def resolve() -> dict[str, int]:
     dsu = DSU(len(idx))
     best_level: dict[int, tuple[int, str, str]] = {}
     ambiguous_hits: dict[int, list[str]] = {}
+    weak_keys: set[tuple[str, str]] = set()
     for kt, kv, recs, amb in key_stats.filter(pl.col("n_records") > 1).select(
             "key_type", "key_value", "records", "ambiguous").iter_rows():
         lv = LEVEL[kt]
         if kt == "package":
-            recs, rejected, amb = package_members(recs, src_of, rec_repos, rec_names)
+            recs, rejected, amb, weak = package_members(recs, src_of, rec_repos, rec_names)
+            if weak:
+                weak_keys.add((kt, kv))
             for r in rejected:
                 ambiguous_hits.setdefault(idx[r], []).append(f"{kt}:{kv}")
             if amb or rejected:
@@ -159,7 +171,8 @@ def resolve() -> dict[str, int]:
         b = best_level.get(i)
         amb = ambiguous_hits.get(i)
         if b:
-            lv_col.append(b[0]); kt_col.append(b[1]); kv_col.append(b[2]); cls_col.append(CLASS_OF[b[0]])
+            lv_col.append(b[0]); kt_col.append(b[1]); kv_col.append(b[2])
+            cls_col.append("high_confidence_candidate" if (b[1], b[2]) in weak_keys else CLASS_OF[b[0]])
         elif amb:
             lv_col.append(None); kt_col.append(amb[0].split(":", 1)[0]); kv_col.append(amb[0].split(":", 1)[1]); cls_col.append("ambiguous")
         else:

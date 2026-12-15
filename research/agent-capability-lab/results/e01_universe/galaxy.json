@@ -1,0 +1,5823 @@
+{
+  "parents": [
+    {
+      "parent_id": "productivity",
+      "parent_label": "Productivity",
+      "identities": 21649
+    },
+    {
+      "parent_id": "agent_automation",
+      "parent_label": "Agent and workflow automation",
+      "identities": 19116
+    },
+    {
+      "parent_id": "commerce",
+      "parent_label": "Commerce",
+      "identities": 18405
+    },
+    {
+      "parent_id": "scientific_research",
+      "parent_label": "Scientific research",
+      "identities": 17284
+    },
+    {
+      "parent_id": "infrastructure_operations",
+      "parent_label": "Infrastructure operations",
+      "identities": 16785
+    },
+    {
+      "parent_id": "software_engineering",
+      "parent_label": "Software engineering",
+      "identities": 16659
+    },
+    {
+      "parent_id": "platform_administration",
+      "parent_label": "Platform administration",
+      "identities": 14605
+    },
+    {
+      "parent_id": "media_processing",
+      "parent_label": "Media processing",
+      "identities": 14152
+    },
+    {
+      "parent_id": "financial_operations",
+      "parent_label": "Financial operations",
+      "identities": 13620
+    },
+    {
+      "parent_id": "security_compliance",
+      "parent_label": "Security and compliance",
+      "identities": 13050
+    },
+    {
+      "parent_id": "communication",
+      "parent_label": "Communication",
+      "identities": 10875
+    },
+    {
+      "parent_id": "data_analytics",
+      "parent_label": "Data analytics",
+      "identities": 8552
+    },
+    {
+      "parent_id": "knowledge_management",
+      "parent_label": "Knowledge management",
+      "identities": 8124
+    },
+    {
+      "parent_id": "information_retrieval",
+      "parent_label": "Information retrieval",
+      "identities": 6920
+    },
+    {
+      "parent_id": "geographic_intelligence",
+      "parent_label": "Geographic intelligence",
+      "identities": 6060
+    },
+    {
+      "parent_id": "browser_automation",
+      "parent_label": "Browser automation",
+      "identities": 5519
+    },
+    {
+      "parent_id": "specialized_data",
+      "parent_label": "Specialized data APIs",
+      "identities": 5361
+    },
+    {
+      "parent_id": "database_operations",
+      "parent_label": "Database operations",
+      "identities": 3549
+    },
+    {
+      "parent_id": "document_intelligence",
+      "parent_label": "Document intelligence",
+      "identities": 2933
+    },
+    {
+      "parent_id": "language_services",
+      "parent_label": "Language services",
+      "identities": 1180
+    }
+  ],
+  "leaves": [
+    {
+      "capability_id": "agent_orchestration",
+      "label": "Agents, LLMs and workflow automation",
+      "parent_id": "agent_automation",
+      "identities": 19116
+    },
+    {
+      "capability_id": "biomedical",
+      "label": "Clinical and biomedical data",
+      "parent_id": "scientific_research",
+      "identities": 14048
+    },
+    {
+      "capability_id": "ecommerce",
+      "label": "E-commerce and catalogs",
+      "parent_id": "commerce",
+      "identities": 12798
+    },
+    {
+      "capability_id": "task_management",
+      "label": "Tasks and project management",
+      "parent_id": "productivity",
+      "identities": 11611
+    },
+    {
+      "capability_id": "account_admin",
+      "label": "Users, accounts and workspace administration",
+      "parent_id": "platform_administration",
+      "identities": 11097
+    },
+    {
+      "capability_id": "identity_access",
+      "label": "Identity, secrets and access",
+      "parent_id": "security_compliance",
+      "identities": 9853
+    },
+    {
+      "capability_id": "observability",
+      "label": "Monitoring and observability",
+      "parent_id": "infrastructure_operations",
+      "identities": 8873
+    },
+    {
+      "capability_id": "email",
+      "label": "Email",
+      "parent_id": "communication",
+      "identities": 7741
+    },
+    {
+      "capability_id": "image",
+      "label": "Images",
+      "parent_id": "media_processing",
+      "identities": 7457
+    },
+    {
+      "capability_id": "payments",
+      "label": "Payments and billing",
+      "parent_id": "financial_operations",
+      "identities": 6872
+    },
+    {
+      "capability_id": "file_storage",
+      "label": "Files and storage",
+      "parent_id": "productivity",
+      "identities": 6345
+    },
+    {
+      "capability_id": "code_execution",
+      "label": "Code execution and sandboxes",
+      "parent_id": "software_engineering",
+      "identities": 6179
+    },
+    {
+      "capability_id": "agent_memory",
+      "label": "Agent memory and knowledge graphs",
+      "parent_id": "knowledge_management",
+      "identities": 5918
+    },
+    {
+      "capability_id": "crm_marketing",
+      "label": "CRM, sales and marketing",
+      "parent_id": "commerce",
+      "identities": 5906
+    },
+    {
+      "capability_id": "code_hosting",
+      "label": "Code hosting, issues and pull requests",
+      "parent_id": "software_engineering",
+      "identities": 5676
+    },
+    {
+      "capability_id": "browser_control",
+      "label": "Browser control",
+      "parent_id": "browser_automation",
+      "identities": 5519
+    },
+    {
+      "capability_id": "data_analysis",
+      "label": "Data analysis and visualization",
+      "parent_id": "data_analytics",
+      "identities": 5507
+    },
+    {
+      "capability_id": "entertainment",
+      "label": "Entertainment and media catalogs",
+      "parent_id": "specialized_data",
+      "identities": 4646
+    },
+    {
+      "capability_id": "video",
+      "label": "Video",
+      "parent_id": "media_processing",
+      "identities": 4595
+    },
+    {
+      "capability_id": "ci_cd",
+      "label": "Build, CI and deployment",
+      "parent_id": "software_engineering",
+      "identities": 4575
+    },
+    {
+      "capability_id": "cloud_resources",
+      "label": "Cloud resources and Kubernetes",
+      "parent_id": "infrastructure_operations",
+      "identities": 4573
+    },
+    {
+      "capability_id": "maps_places",
+      "label": "Maps, places and routing",
+      "parent_id": "geographic_intelligence",
+      "identities": 4232
+    },
+    {
+      "capability_id": "audio_speech",
+      "label": "Audio and speech",
+      "parent_id": "media_processing",
+      "identities": 3846
+    },
+    {
+      "capability_id": "blockchain",
+      "label": "Blockchain and on-chain data",
+      "parent_id": "financial_operations",
+      "identities": 3777
+    },
+    {
+      "capability_id": "academic_literature",
+      "label": "Academic literature",
+      "parent_id": "scientific_research",
+      "identities": 3655
+    },
+    {
+      "capability_id": "configuration_webhooks",
+      "label": "Configuration, settings and webhooks",
+      "parent_id": "platform_administration",
+      "identities": 3618
+    },
+    {
+      "capability_id": "calendar",
+      "label": "Calendar and scheduling",
+      "parent_id": "productivity",
+      "identities": 3114
+    },
+    {
+      "capability_id": "calculation",
+      "label": "Calculation and math",
+      "parent_id": "data_analytics",
+      "identities": 2952
+    },
+    {
+      "capability_id": "messaging",
+      "label": "Team messaging and chat",
+      "parent_id": "communication",
+      "identities": 2926
+    },
+    {
+      "capability_id": "document_parsing",
+      "label": "Document parsing and OCR",
+      "parent_id": "document_intelligence",
+      "identities": 2777
+    },
+    {
+      "capability_id": "market_data",
+      "label": "Market and price data",
+      "parent_id": "financial_operations",
+      "identities": 2619
+    },
+    {
+      "capability_id": "sql_query",
+      "label": "SQL databases",
+      "parent_id": "database_operations",
+      "identities": 2435
+    },
+    {
+      "capability_id": "reference_lookup",
+      "label": "Encyclopedic and reference lookup",
+      "parent_id": "information_retrieval",
+      "identities": 2304
+    },
+    {
+      "capability_id": "notes_wiki",
+      "label": "Notes, wikis and pages",
+      "parent_id": "knowledge_management",
+      "identities": 2288
+    },
+    {
+      "capability_id": "domain_network",
+      "label": "Domains, DNS and network lookup",
+      "parent_id": "infrastructure_operations",
+      "identities": 2197
+    },
+    {
+      "capability_id": "compliance",
+      "label": "Compliance and policy",
+      "parent_id": "security_compliance",
+      "identities": 2115
+    },
+    {
+      "capability_id": "weather",
+      "label": "Weather and climate",
+      "parent_id": "geographic_intelligence",
+      "identities": 2036
+    },
+    {
+      "capability_id": "web_extraction",
+      "label": "Web extraction and crawling",
+      "parent_id": "information_retrieval",
+      "identities": 1885
+    },
+    {
+      "capability_id": "shell_system",
+      "label": "Shell and system commands",
+      "parent_id": "infrastructure_operations",
+      "identities": 1710
+    },
+    {
+      "capability_id": "news",
+      "label": "News and current events",
+      "parent_id": "information_retrieval",
+      "identities": 1691
+    },
+    {
+      "capability_id": "web_search",
+      "label": "Web search",
+      "parent_id": "information_retrieval",
+      "identities": 1393
+    },
+    {
+      "capability_id": "security_scanning",
+      "label": "Security scanning and threat intel",
+      "parent_id": "security_compliance",
+      "identities": 1323
+    },
+    {
+      "capability_id": "accounting",
+      "label": "Accounting and finance records",
+      "parent_id": "financial_operations",
+      "identities": 1295
+    },
+    {
+      "capability_id": "translation",
+      "label": "Translation and language",
+      "parent_id": "language_services",
+      "identities": 1180
+    },
+    {
+      "capability_id": "spreadsheets",
+      "label": "Spreadsheets and tabular apps",
+      "parent_id": "productivity",
+      "identities": 996
+    },
+    {
+      "capability_id": "nosql_query",
+      "label": "NoSQL and document stores",
+      "parent_id": "database_operations",
+      "identities": 780
+    },
+    {
+      "capability_id": "voice_sms",
+      "label": "Phone, SMS and voice",
+      "parent_id": "communication",
+      "identities": 616
+    },
+    {
+      "capability_id": "version_control",
+      "label": "Local version control",
+      "parent_id": "software_engineering",
+      "identities": 611
+    },
+    {
+      "capability_id": "sports",
+      "label": "Sports data",
+      "parent_id": "specialized_data",
+      "identities": 583
+    },
+    {
+      "capability_id": "developer_docs",
+      "label": "Library and API documentation",
+      "parent_id": "software_engineering",
+      "identities": 498
+    },
+    {
+      "capability_id": "vector_store",
+      "label": "Vector and semantic stores",
+      "parent_id": "database_operations",
+      "identities": 433
+    },
+    {
+      "capability_id": "web_analytics",
+      "label": "Product and web analytics",
+      "parent_id": "data_analytics",
+      "identities": 292
+    },
+    {
+      "capability_id": "culture_heritage",
+      "label": "Museums and cultural collections",
+      "parent_id": "specialized_data",
+      "identities": 278
+    },
+    {
+      "capability_id": "document_generation",
+      "label": "Document generation",
+      "parent_id": "document_intelligence",
+      "identities": 256
+    }
+  ],
+  "provider_edges": [
+    {
+      "provider_id": "martinshein",
+      "capability_id": "agent_memory",
+      "w": 4
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "messaging",
+      "w": 7
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "calculation",
+      "w": 17
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "ecommerce",
+      "w": 11
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "account_admin",
+      "w": 11
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "messaging",
+      "w": 6
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "image",
+      "w": 4
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "identity_access",
+      "w": 8
+    },
+    {
+      "provider_id": "itunified-io",
+      "capability_id": "configuration_webhooks",
+      "w": 21
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "calculation",
+      "w": 5
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "email",
+      "w": 10
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "voice_sms",
+      "w": 4
+    },
+    {
+      "provider_id": "markswendsen-code",
+      "capability_id": "calendar",
+      "w": 19
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "calculation",
+      "w": 8
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "web_extraction",
+      "w": 16
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "security_scanning",
+      "w": 4
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "messaging",
+      "w": 5
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "file_storage",
+      "w": 20
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "entertainment",
+      "w": 5
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "browser_control",
+      "w": 5
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "ci_cd",
+      "w": 3
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "identity_access",
+      "w": 79
+    },
+    {
+      "provider_id": "ainumbers.co",
+      "capability_id": "biomedical",
+      "w": 13
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "biomedical",
+      "w": 4
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "sql_query",
+      "w": 18
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "sql_query",
+      "w": 33
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "news",
+      "w": 8
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "biomedical",
+      "w": 12
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "maps_places",
+      "w": 30
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "compliance",
+      "w": 5
+    },
+    {
+      "provider_id": "ainumbers.co",
+      "capability_id": "calculation",
+      "w": 23
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "entertainment",
+      "w": 6
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "ecommerce",
+      "w": 33
+    },
+    {
+      "provider_id": "itunified-io",
+      "capability_id": "file_storage",
+      "w": 3
+    },
+    {
+      "provider_id": "meta-council.com",
+      "capability_id": "accounting",
+      "w": 10
+    },
+    {
+      "provider_id": "rosenadvertising",
+      "capability_id": "email",
+      "w": 21
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "agent_orchestration",
+      "w": 11
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "identity_access",
+      "w": 31
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "agent_orchestration",
+      "w": 188
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "web_analytics",
+      "w": 5
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "code_execution",
+      "w": 143
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "account_admin",
+      "w": 31
+    },
+    {
+      "provider_id": "codeislaw101",
+      "capability_id": "reference_lookup",
+      "w": 4
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "image",
+      "w": 18
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "shell_system",
+      "w": 9
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "account_admin",
+      "w": 12
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "entertainment",
+      "w": 3
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "agent_orchestration",
+      "w": 123
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "file_storage",
+      "w": 3
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "agent_orchestration",
+      "w": 72
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "audio_speech",
+      "w": 19
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "cloud_resources",
+      "w": 5
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "image",
+      "w": 5
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "file_storage",
+      "w": 15
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "cloud_resources",
+      "w": 3
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "weather",
+      "w": 5
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "email",
+      "w": 4
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "calendar",
+      "w": 3
+    },
+    {
+      "provider_id": "helbertparanhos",
+      "capability_id": "image",
+      "w": 6
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "audio_speech",
+      "w": 60
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "academic_literature",
+      "w": 7
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "image",
+      "w": 20
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "identity_access",
+      "w": 6
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "maps_places",
+      "w": 59
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "messaging",
+      "w": 6
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "accounting",
+      "w": 8
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "code_execution",
+      "w": 26
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "web_extraction",
+      "w": 4
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "compliance",
+      "w": 7
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "agent_orchestration",
+      "w": 46
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "agent_orchestration",
+      "w": 4
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "account_admin",
+      "w": 3
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "ecommerce",
+      "w": 23
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "code_execution",
+      "w": 4
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "video",
+      "w": 7
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "payments",
+      "w": 13
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "translation",
+      "w": 4
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "account_admin",
+      "w": 15
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "biomedical",
+      "w": 53
+    },
+    {
+      "provider_id": "rosenadvertising",
+      "capability_id": "messaging",
+      "w": 7
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "observability",
+      "w": 5
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "entertainment",
+      "w": 96
+    },
+    {
+      "provider_id": "helbertparanhos",
+      "capability_id": "cloud_resources",
+      "w": 17
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "video",
+      "w": 14
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "configuration_webhooks",
+      "w": 6
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "file_storage",
+      "w": 9
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "email",
+      "w": 6
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "data_analysis",
+      "w": 4
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "configuration_webhooks",
+      "w": 20
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "video",
+      "w": 30
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "data_analysis",
+      "w": 6
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "ecommerce",
+      "w": 8
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "payments",
+      "w": 102
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "compliance",
+      "w": 7
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "image",
+      "w": 16
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "agent_orchestration",
+      "w": 482
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "image",
+      "w": 21
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "calendar",
+      "w": 22
+    },
+    {
+      "provider_id": "markswendsen-code",
+      "capability_id": "identity_access",
+      "w": 27
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "sql_query",
+      "w": 10
+    },
+    {
+      "provider_id": "fusionauth.io",
+      "capability_id": "biomedical",
+      "w": 64
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "image",
+      "w": 4
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "data_analysis",
+      "w": 3
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "sql_query",
+      "w": 14
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "video",
+      "w": 56
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "email",
+      "w": 26
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "market_data",
+      "w": 4
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "news",
+      "w": 194
+    },
+    {
+      "provider_id": "fusionauth.io",
+      "capability_id": "ecommerce",
+      "w": 5
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "observability",
+      "w": 5
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "web_analytics",
+      "w": 5
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "payments",
+      "w": 12
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "code_hosting",
+      "w": 24
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "web_extraction",
+      "w": 5
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "agent_orchestration",
+      "w": 10
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "task_management",
+      "w": 62
+    },
+    {
+      "provider_id": "martinshein",
+      "capability_id": "agent_orchestration",
+      "w": 102
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "document_parsing",
+      "w": 6
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "accounting",
+      "w": 5
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "agent_orchestration",
+      "w": 74
+    },
+    {
+      "provider_id": "meta-council.com",
+      "capability_id": "email",
+      "w": 7
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "agent_orchestration",
+      "w": 74
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "code_hosting",
+      "w": 15
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "account_admin",
+      "w": 3
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "news",
+      "w": 9
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "agent_memory",
+      "w": 166
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "weather",
+      "w": 13
+    },
+    {
+      "provider_id": "ainumbers.co",
+      "capability_id": "compliance",
+      "w": 230
+    },
+    {
+      "provider_id": "acromoney888",
+      "capability_id": "ecommerce",
+      "w": 4
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "observability",
+      "w": 4
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "code_execution",
+      "w": 36
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "observability",
+      "w": 6
+    },
+    {
+      "provider_id": "rosenadvertising",
+      "capability_id": "calendar",
+      "w": 26
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "crm_marketing",
+      "w": 3
+    },
+    {
+      "provider_id": "helbertparanhos",
+      "capability_id": "task_management",
+      "w": 53
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "video",
+      "w": 6
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "code_execution",
+      "w": 44
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "ci_cd",
+      "w": 4
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "task_management",
+      "w": 4
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "agent_orchestration",
+      "w": 186
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "code_execution",
+      "w": 11
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "market_data",
+      "w": 3
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "sports",
+      "w": 7
+    },
+    {
+      "provider_id": "itunified-io",
+      "capability_id": "observability",
+      "w": 8
+    },
+    {
+      "provider_id": "jsvvsolsllc",
+      "capability_id": "image",
+      "w": 81
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "payments",
+      "w": 37
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "code_execution",
+      "w": 15
+    },
+    {
+      "provider_id": "meta-council.com",
+      "capability_id": "observability",
+      "w": 5
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "messaging",
+      "w": 18
+    },
+    {
+      "provider_id": "acromoney888",
+      "capability_id": "image",
+      "w": 23
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "ecommerce",
+      "w": 34
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "code_execution",
+      "w": 4
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "security_scanning",
+      "w": 12
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "configuration_webhooks",
+      "w": 14
+    },
+    {
+      "provider_id": "rosenadvertising",
+      "capability_id": "crm_marketing",
+      "w": 28
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "video",
+      "w": 5
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "translation",
+      "w": 4
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "agent_memory",
+      "w": 9
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "video",
+      "w": 5
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "document_parsing",
+      "w": 5
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "ecommerce",
+      "w": 5
+    },
+    {
+      "provider_id": "martinshein",
+      "capability_id": "ecommerce",
+      "w": 16
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "data_analysis",
+      "w": 7
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "accounting",
+      "w": 4
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "academic_literature",
+      "w": 5
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "entertainment",
+      "w": 5
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "ci_cd",
+      "w": 8
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "crm_marketing",
+      "w": 20
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "academic_literature",
+      "w": 18
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "file_storage",
+      "w": 16
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "maps_places",
+      "w": 18
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "file_storage",
+      "w": 16
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "video",
+      "w": 82
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "payments",
+      "w": 78
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "weather",
+      "w": 6
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "observability",
+      "w": 31
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "email",
+      "w": 10
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "crm_marketing",
+      "w": 19
+    },
+    {
+      "provider_id": "jsvvsolsllc",
+      "capability_id": "document_parsing",
+      "w": 25
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "translation",
+      "w": 4
+    },
+    {
+      "provider_id": "kyanitelabs",
+      "capability_id": "translation",
+      "w": 9
+    },
+    {
+      "provider_id": "acedatacloud",
+      "capability_id": "agent_orchestration",
+      "w": 35
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "identity_access",
+      "w": 144
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "agent_memory",
+      "w": 13
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "email",
+      "w": 30
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "configuration_webhooks",
+      "w": 32
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "identity_access",
+      "w": 6
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "calendar",
+      "w": 12
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "cloud_resources",
+      "w": 3
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "domain_network",
+      "w": 20
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "agent_orchestration",
+      "w": 75
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "weather",
+      "w": 3
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "ecommerce",
+      "w": 16
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "identity_access",
+      "w": 6
+    },
+    {
+      "provider_id": "damientilman",
+      "capability_id": "crm_marketing",
+      "w": 45
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "web_search",
+      "w": 3
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "code_hosting",
+      "w": 12
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "image",
+      "w": 3
+    },
+    {
+      "provider_id": "acedatacloud",
+      "capability_id": "data_analysis",
+      "w": 3
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "security_scanning",
+      "w": 6
+    },
+    {
+      "provider_id": "codeislaw101",
+      "capability_id": "data_analysis",
+      "w": 9
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "ecommerce",
+      "w": 5
+    },
+    {
+      "provider_id": "bruhsb",
+      "capability_id": "biomedical",
+      "w": 4
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "biomedical",
+      "w": 23
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "cloud_resources",
+      "w": 3
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "market_data",
+      "w": 12
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "academic_literature",
+      "w": 12
+    },
+    {
+      "provider_id": "wyre-technology",
+      "capability_id": "account_admin",
+      "w": 19
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "news",
+      "w": 18
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "file_storage",
+      "w": 13
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "security_scanning",
+      "w": 17
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "maps_places",
+      "w": 25
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "blockchain",
+      "w": 49
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "image",
+      "w": 22
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "security_scanning",
+      "w": 20
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "entertainment",
+      "w": 8
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "web_search",
+      "w": 7
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "agent_orchestration",
+      "w": 3
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "task_management",
+      "w": 11
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "calculation",
+      "w": 5
+    },
+    {
+      "provider_id": "markswendsen-code",
+      "capability_id": "payments",
+      "w": 17
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "maps_places",
+      "w": 9
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "crm_marketing",
+      "w": 26
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "video",
+      "w": 3
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "domain_network",
+      "w": 23
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "crm_marketing",
+      "w": 10
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "video",
+      "w": 11
+    },
+    {
+      "provider_id": "fusionauth.io",
+      "capability_id": "email",
+      "w": 22
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "code_hosting",
+      "w": 17
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "video",
+      "w": 3
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "maps_places",
+      "w": 33
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "voice_sms",
+      "w": 4
+    },
+    {
+      "provider_id": "helbertparanhos",
+      "capability_id": "ecommerce",
+      "w": 10
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "audio_speech",
+      "w": 5
+    },
+    {
+      "provider_id": "damientilman",
+      "capability_id": "compliance",
+      "w": 3
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "email",
+      "w": 68
+    },
+    {
+      "provider_id": "codeislaw101",
+      "capability_id": "blockchain",
+      "w": 15
+    },
+    {
+      "provider_id": "acedatacloud",
+      "capability_id": "web_search",
+      "w": 11
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "audio_speech",
+      "w": 3
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "cloud_resources",
+      "w": 14
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "developer_docs",
+      "w": 4
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "biomedical",
+      "w": 21
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "compliance",
+      "w": 21
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "voice_sms",
+      "w": 20
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "accounting",
+      "w": 9
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "crm_marketing",
+      "w": 25
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "task_management",
+      "w": 18
+    },
+    {
+      "provider_id": "rosenadvertising",
+      "capability_id": "voice_sms",
+      "w": 3
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "configuration_webhooks",
+      "w": 4
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "code_execution",
+      "w": 12
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "market_data",
+      "w": 3
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "calculation",
+      "w": 4
+    },
+    {
+      "provider_id": "damientilman",
+      "capability_id": "email",
+      "w": 40
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "calculation",
+      "w": 3
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "maps_places",
+      "w": 11
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "file_storage",
+      "w": 4
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "cloud_resources",
+      "w": 10
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "payments",
+      "w": 17
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "payments",
+      "w": 4
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "account_admin",
+      "w": 11
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "accounting",
+      "w": 57
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "reference_lookup",
+      "w": 50
+    },
+    {
+      "provider_id": "ainumbers.co",
+      "capability_id": "code_execution",
+      "w": 5
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "domain_network",
+      "w": 28
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "entertainment",
+      "w": 48
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "domain_network",
+      "w": 13
+    },
+    {
+      "provider_id": "kyanitelabs",
+      "capability_id": "agent_orchestration",
+      "w": 8
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "account_admin",
+      "w": 22
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "agent_orchestration",
+      "w": 94
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "payments",
+      "w": 3
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "payments",
+      "w": 8
+    },
+    {
+      "provider_id": "meta-council.com",
+      "capability_id": "crm_marketing",
+      "w": 31
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "voice_sms",
+      "w": 15
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "cloud_resources",
+      "w": 9
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "account_admin",
+      "w": 12
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "account_admin",
+      "w": 33
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "biomedical",
+      "w": 33
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "ci_cd",
+      "w": 8
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "web_extraction",
+      "w": 4
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "maps_places",
+      "w": 34
+    },
+    {
+      "provider_id": "kyanitelabs",
+      "capability_id": "image",
+      "w": 19
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "data_analysis",
+      "w": 51
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "code_execution",
+      "w": 5
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "observability",
+      "w": 8
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "task_management",
+      "w": 16
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "identity_access",
+      "w": 4
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "audio_speech",
+      "w": 4
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "domain_network",
+      "w": 6
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "entertainment",
+      "w": 6
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "email",
+      "w": 6
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "crm_marketing",
+      "w": 5
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "observability",
+      "w": 11
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "crm_marketing",
+      "w": 46
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "task_management",
+      "w": 24
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "code_execution",
+      "w": 21
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "account_admin",
+      "w": 29
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "agent_orchestration",
+      "w": 135
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "ecommerce",
+      "w": 40
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "sports",
+      "w": 4
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "ci_cd",
+      "w": 18
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "reference_lookup",
+      "w": 6
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "calendar",
+      "w": 7
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "ecommerce",
+      "w": 10
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "file_storage",
+      "w": 6
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "ci_cd",
+      "w": 12
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "email",
+      "w": 7
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "news",
+      "w": 26
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "identity_access",
+      "w": 10
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "news",
+      "w": 3
+    },
+    {
+      "provider_id": "ainumbers.co",
+      "capability_id": "browser_control",
+      "w": 363
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "calendar",
+      "w": 5
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "observability",
+      "w": 18
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "reference_lookup",
+      "w": 4
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "identity_access",
+      "w": 36
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "messaging",
+      "w": 4
+    },
+    {
+      "provider_id": "rosenadvertising",
+      "capability_id": "task_management",
+      "w": 75
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "image",
+      "w": 3
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "document_parsing",
+      "w": 4
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "news",
+      "w": 4
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "task_management",
+      "w": 11
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "observability",
+      "w": 3
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "nosql_query",
+      "w": 4
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "nosql_query",
+      "w": 10
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "account_admin",
+      "w": 62
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "ecommerce",
+      "w": 134
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "web_search",
+      "w": 11
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "observability",
+      "w": 6
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "ci_cd",
+      "w": 10
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "biomedical",
+      "w": 7
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "biomedical",
+      "w": 10
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "market_data",
+      "w": 3
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "data_analysis",
+      "w": 3
+    },
+    {
+      "provider_id": "rosenadvertising",
+      "capability_id": "payments",
+      "w": 54
+    },
+    {
+      "provider_id": "meta-council.com",
+      "capability_id": "academic_literature",
+      "w": 4
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "biomedical",
+      "w": 301
+    },
+    {
+      "provider_id": "helbertparanhos",
+      "capability_id": "code_execution",
+      "w": 7
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "academic_literature",
+      "w": 6
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "configuration_webhooks",
+      "w": 6
+    },
+    {
+      "provider_id": "markswendsen-code",
+      "capability_id": "ecommerce",
+      "w": 75
+    },
+    {
+      "provider_id": "wyre-technology",
+      "capability_id": "ecommerce",
+      "w": 16
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "weather",
+      "w": 14
+    },
+    {
+      "provider_id": "kyanitelabs",
+      "capability_id": "video",
+      "w": 97
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "file_storage",
+      "w": 33
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "biomedical",
+      "w": 26
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "maps_places",
+      "w": 13
+    },
+    {
+      "provider_id": "wyre-technology",
+      "capability_id": "task_management",
+      "w": 37
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "email",
+      "w": 13
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "image",
+      "w": 3
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "calculation",
+      "w": 6
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "ci_cd",
+      "w": 5
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "spreadsheets",
+      "w": 7
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "image",
+      "w": 10
+    },
+    {
+      "provider_id": "acedatacloud",
+      "capability_id": "image",
+      "w": 49
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "account_admin",
+      "w": 8
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "payments",
+      "w": 14
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "news",
+      "w": 9
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "academic_literature",
+      "w": 5
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "crm_marketing",
+      "w": 3
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "code_hosting",
+      "w": 45
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "email",
+      "w": 5
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "image",
+      "w": 78
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "email",
+      "w": 12
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "cloud_resources",
+      "w": 23
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "video",
+      "w": 61
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "weather",
+      "w": 14
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "payments",
+      "w": 5
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "web_extraction",
+      "w": 4
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "entertainment",
+      "w": 3
+    },
+    {
+      "provider_id": "wyre-technology",
+      "capability_id": "identity_access",
+      "w": 3
+    },
+    {
+      "provider_id": "ainumbers.co",
+      "capability_id": "cloud_resources",
+      "w": 343
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "observability",
+      "w": 3
+    },
+    {
+      "provider_id": "kyanitelabs",
+      "capability_id": "vector_store",
+      "w": 3
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "domain_network",
+      "w": 10
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "document_parsing",
+      "w": 24
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "messaging",
+      "w": 3
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "market_data",
+      "w": 7
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "messaging",
+      "w": 3
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "shell_system",
+      "w": 124
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "calculation",
+      "w": 4
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "file_storage",
+      "w": 7
+    },
+    {
+      "provider_id": "meta-council.com",
+      "capability_id": "biomedical",
+      "w": 6
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "ecommerce",
+      "w": 12
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "identity_access",
+      "w": 192
+    },
+    {
+      "provider_id": "ainumbers.co",
+      "capability_id": "blockchain",
+      "w": 5
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "ecommerce",
+      "w": 11
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "account_admin",
+      "w": 51
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "messaging",
+      "w": 4
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "agent_memory",
+      "w": 6
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "data_analysis",
+      "w": 7
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "identity_access",
+      "w": 4
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "academic_literature",
+      "w": 4
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "blockchain",
+      "w": 173
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "task_management",
+      "w": 4
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "biomedical",
+      "w": 8
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "image",
+      "w": 4
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "blockchain",
+      "w": 5
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "blockchain",
+      "w": 45
+    },
+    {
+      "provider_id": "wyre-technology",
+      "capability_id": "academic_literature",
+      "w": 4
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "observability",
+      "w": 15
+    },
+    {
+      "provider_id": "helbertparanhos",
+      "capability_id": "identity_access",
+      "w": 10
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "web_extraction",
+      "w": 48
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "audio_speech",
+      "w": 9
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "developer_docs",
+      "w": 3
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "task_management",
+      "w": 31
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "domain_network",
+      "w": 10
+    },
+    {
+      "provider_id": "fusionauth.io",
+      "capability_id": "compliance",
+      "w": 3
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "security_scanning",
+      "w": 4
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "reference_lookup",
+      "w": 4
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "image",
+      "w": 31
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "weather",
+      "w": 26
+    },
+    {
+      "provider_id": "martinshein",
+      "capability_id": "account_admin",
+      "w": 10
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "code_hosting",
+      "w": 7
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "maps_places",
+      "w": 8
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "account_admin",
+      "w": 31
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "domain_network",
+      "w": 7
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "market_data",
+      "w": 10
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "data_analysis",
+      "w": 5
+    },
+    {
+      "provider_id": "ainumbers.co",
+      "capability_id": "maps_places",
+      "w": 4
+    },
+    {
+      "provider_id": "meta-council.com",
+      "capability_id": "task_management",
+      "w": 24
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "ecommerce",
+      "w": 23
+    },
+    {
+      "provider_id": "acedatacloud",
+      "capability_id": "task_management",
+      "w": 26
+    },
+    {
+      "provider_id": "codeislaw101",
+      "capability_id": "observability",
+      "w": 101
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "payments",
+      "w": 4
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "crm_marketing",
+      "w": 16
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "payments",
+      "w": 16
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "messaging",
+      "w": 23
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "maps_places",
+      "w": 3
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "biomedical",
+      "w": 33
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "cloud_resources",
+      "w": 8
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "ecommerce",
+      "w": 3
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "email",
+      "w": 13
+    },
+    {
+      "provider_id": "martinshein",
+      "capability_id": "observability",
+      "w": 3
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "agent_orchestration",
+      "w": 58
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "academic_literature",
+      "w": 7
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "biomedical",
+      "w": 20
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "sql_query",
+      "w": 4
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "crm_marketing",
+      "w": 11
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "identity_access",
+      "w": 35
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "observability",
+      "w": 10
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "image",
+      "w": 53
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "crm_marketing",
+      "w": 25
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "biomedical",
+      "w": 117
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "document_parsing",
+      "w": 6
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "ecommerce",
+      "w": 3
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "calendar",
+      "w": 23
+    },
+    {
+      "provider_id": "wyre-technology",
+      "capability_id": "observability",
+      "w": 3
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "task_management",
+      "w": 46
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "crm_marketing",
+      "w": 145
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "image",
+      "w": 13
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "entertainment",
+      "w": 3
+    },
+    {
+      "provider_id": "itunified-io",
+      "capability_id": "account_admin",
+      "w": 7
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "code_execution",
+      "w": 20
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "payments",
+      "w": 32
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "observability",
+      "w": 9
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "developer_docs",
+      "w": 4
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "code_execution",
+      "w": 11
+    },
+    {
+      "provider_id": "helbertparanhos",
+      "capability_id": "account_admin",
+      "w": 20
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "video",
+      "w": 6
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "identity_access",
+      "w": 54
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "agent_orchestration",
+      "w": 52
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "identity_access",
+      "w": 18
+    },
+    {
+      "provider_id": "helbertparanhos",
+      "capability_id": "observability",
+      "w": 3
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "crm_marketing",
+      "w": 43
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "browser_control",
+      "w": 23
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "task_management",
+      "w": 7
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "ecommerce",
+      "w": 12
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "audio_speech",
+      "w": 9
+    },
+    {
+      "provider_id": "kyanitelabs",
+      "capability_id": "biomedical",
+      "w": 35
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "biomedical",
+      "w": 4
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "market_data",
+      "w": 3
+    },
+    {
+      "provider_id": "bruhsb",
+      "capability_id": "observability",
+      "w": 4
+    },
+    {
+      "provider_id": "meta-council.com",
+      "capability_id": "agent_orchestration",
+      "w": 18
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "reference_lookup",
+      "w": 4
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "email",
+      "w": 35
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "document_parsing",
+      "w": 3
+    },
+    {
+      "provider_id": "meta-council.com",
+      "capability_id": "identity_access",
+      "w": 58
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "version_control",
+      "w": 7
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "code_execution",
+      "w": 24
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "market_data",
+      "w": 4
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "ecommerce",
+      "w": 9
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "account_admin",
+      "w": 45
+    },
+    {
+      "provider_id": "helbertparanhos",
+      "capability_id": "domain_network",
+      "w": 11
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "maps_places",
+      "w": 14
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "ecommerce",
+      "w": 21
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "compliance",
+      "w": 19
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "audio_speech",
+      "w": 3
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "shell_system",
+      "w": 6
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "observability",
+      "w": 13
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "observability",
+      "w": 4
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "task_management",
+      "w": 9
+    },
+    {
+      "provider_id": "wyre-technology",
+      "capability_id": "configuration_webhooks",
+      "w": 5
+    },
+    {
+      "provider_id": "markswendsen-code",
+      "capability_id": "entertainment",
+      "w": 39
+    },
+    {
+      "provider_id": "damientilman",
+      "capability_id": "observability",
+      "w": 7
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "security_scanning",
+      "w": 3
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "observability",
+      "w": 17
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "configuration_webhooks",
+      "w": 6
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "data_analysis",
+      "w": 9
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "domain_network",
+      "w": 17
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "web_search",
+      "w": 12
+    },
+    {
+      "provider_id": "acromoney888",
+      "capability_id": "data_analysis",
+      "w": 4
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "accounting",
+      "w": 9
+    },
+    {
+      "provider_id": "codeislaw101",
+      "capability_id": "identity_access",
+      "w": 4
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "security_scanning",
+      "w": 4
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "ecommerce",
+      "w": 22
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "web_search",
+      "w": 5
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "entertainment",
+      "w": 58
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "biomedical",
+      "w": 10
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "code_execution",
+      "w": 7
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "vector_store",
+      "w": 5
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "account_admin",
+      "w": 19
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "configuration_webhooks",
+      "w": 10
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "identity_access",
+      "w": 19
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "image",
+      "w": 4
+    },
+    {
+      "provider_id": "codeislaw101",
+      "capability_id": "file_storage",
+      "w": 4
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "blockchain",
+      "w": 17
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "biomedical",
+      "w": 31
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "calendar",
+      "w": 5
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "audio_speech",
+      "w": 12
+    },
+    {
+      "provider_id": "codeislaw101",
+      "capability_id": "weather",
+      "w": 3
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "agent_memory",
+      "w": 5
+    },
+    {
+      "provider_id": "codeislaw101",
+      "capability_id": "agent_orchestration",
+      "w": 106
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "domain_network",
+      "w": 12
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "vector_store",
+      "w": 10
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "accounting",
+      "w": 3
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "code_hosting",
+      "w": 6
+    },
+    {
+      "provider_id": "helbertparanhos",
+      "capability_id": "email",
+      "w": 26
+    },
+    {
+      "provider_id": "wyre-technology",
+      "capability_id": "crm_marketing",
+      "w": 3
+    },
+    {
+      "provider_id": "bruhsb",
+      "capability_id": "account_admin",
+      "w": 6
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "account_admin",
+      "w": 24
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "compliance",
+      "w": 17
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "account_admin",
+      "w": 11
+    },
+    {
+      "provider_id": "rosenadvertising",
+      "capability_id": "account_admin",
+      "w": 55
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "crm_marketing",
+      "w": 5
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "email",
+      "w": 23
+    },
+    {
+      "provider_id": "itunified-io",
+      "capability_id": "maps_places",
+      "w": 14
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "sql_query",
+      "w": 11
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "payments",
+      "w": 13
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "vector_store",
+      "w": 4
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "market_data",
+      "w": 13
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "news",
+      "w": 16
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "sports",
+      "w": 17
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "reference_lookup",
+      "w": 4
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "maps_places",
+      "w": 7
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "ecommerce",
+      "w": 24
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "entertainment",
+      "w": 4
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "ecommerce",
+      "w": 8
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "spreadsheets",
+      "w": 6
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "code_hosting",
+      "w": 3
+    },
+    {
+      "provider_id": "bruhsb",
+      "capability_id": "file_storage",
+      "w": 5
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "agent_memory",
+      "w": 10
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "observability",
+      "w": 17
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "code_execution",
+      "w": 61
+    },
+    {
+      "provider_id": "meta-council.com",
+      "capability_id": "code_execution",
+      "w": 12
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "payments",
+      "w": 5
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "biomedical",
+      "w": 16
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "data_analysis",
+      "w": 4
+    },
+    {
+      "provider_id": "damientilman",
+      "capability_id": "ecommerce",
+      "w": 24
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "identity_access",
+      "w": 29
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "security_scanning",
+      "w": 7
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "image",
+      "w": 36
+    },
+    {
+      "provider_id": "itunified-io",
+      "capability_id": "code_execution",
+      "w": 8
+    },
+    {
+      "provider_id": "itunified-io",
+      "capability_id": "ci_cd",
+      "w": 3
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "academic_literature",
+      "w": 284
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "data_analysis",
+      "w": 9
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "file_storage",
+      "w": 3
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "ci_cd",
+      "w": 16
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "image",
+      "w": 8
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "email",
+      "w": 30
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "code_execution",
+      "w": 8
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "configuration_webhooks",
+      "w": 13
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "task_management",
+      "w": 21
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "calendar",
+      "w": 4
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "accounting",
+      "w": 24
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "nosql_query",
+      "w": 5
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "observability",
+      "w": 6
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "web_analytics",
+      "w": 15
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "ecommerce",
+      "w": 7
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "agent_memory",
+      "w": 41
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "biomedical",
+      "w": 10
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "ci_cd",
+      "w": 14
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "account_admin",
+      "w": 11
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "web_extraction",
+      "w": 22
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "maps_places",
+      "w": 8
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "sql_query",
+      "w": 4
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "identity_access",
+      "w": 6
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "code_execution",
+      "w": 17
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "identity_access",
+      "w": 3
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "entertainment",
+      "w": 6
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "account_admin",
+      "w": 3
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "code_hosting",
+      "w": 4
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "translation",
+      "w": 3
+    },
+    {
+      "provider_id": "bruhsb",
+      "capability_id": "code_hosting",
+      "w": 3
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "identity_access",
+      "w": 6
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "news",
+      "w": 33
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "identity_access",
+      "w": 17
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "agent_orchestration",
+      "w": 59
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "agent_memory",
+      "w": 7
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "identity_access",
+      "w": 5
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "image",
+      "w": 44
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "ecommerce",
+      "w": 21
+    },
+    {
+      "provider_id": "itunified-io",
+      "capability_id": "cloud_resources",
+      "w": 96
+    },
+    {
+      "provider_id": "damientilman",
+      "capability_id": "account_admin",
+      "w": 18
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "calculation",
+      "w": 7
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "audio_speech",
+      "w": 81
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "ecommerce",
+      "w": 50
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "email",
+      "w": 13
+    },
+    {
+      "provider_id": "helbertparanhos",
+      "capability_id": "ci_cd",
+      "w": 38
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "academic_literature",
+      "w": 4
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "account_admin",
+      "w": 7
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "task_management",
+      "w": 37
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "code_hosting",
+      "w": 3
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "blockchain",
+      "w": 9
+    },
+    {
+      "provider_id": "martinshein",
+      "capability_id": "configuration_webhooks",
+      "w": 11
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "web_extraction",
+      "w": 5
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "ecommerce",
+      "w": 11
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "maps_places",
+      "w": 8
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "security_scanning",
+      "w": 3
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "audio_speech",
+      "w": 4
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "agent_memory",
+      "w": 14
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "identity_access",
+      "w": 10
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "agent_orchestration",
+      "w": 15
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "compliance",
+      "w": 4
+    },
+    {
+      "provider_id": "fusionauth.io",
+      "capability_id": "account_admin",
+      "w": 74
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "image",
+      "w": 4
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "image",
+      "w": 13
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "code_hosting",
+      "w": 100
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "code_execution",
+      "w": 10
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "calculation",
+      "w": 3
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "image",
+      "w": 3
+    },
+    {
+      "provider_id": "markswendsen-code",
+      "capability_id": "image",
+      "w": 6
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "voice_sms",
+      "w": 10
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "ecommerce",
+      "w": 14
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "vector_store",
+      "w": 50
+    },
+    {
+      "provider_id": "codeislaw101",
+      "capability_id": "market_data",
+      "w": 7
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "calendar",
+      "w": 3
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "web_analytics",
+      "w": 3
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "entertainment",
+      "w": 3
+    },
+    {
+      "provider_id": "fusionauth.io",
+      "capability_id": "identity_access",
+      "w": 48
+    },
+    {
+      "provider_id": "acedatacloud",
+      "capability_id": "code_execution",
+      "w": 4
+    },
+    {
+      "provider_id": "acedatacloud",
+      "capability_id": "video",
+      "w": 59
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "ci_cd",
+      "w": 11
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "audio_speech",
+      "w": 30
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "code_hosting",
+      "w": 4
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "maps_places",
+      "w": 4
+    },
+    {
+      "provider_id": "itunified-io",
+      "capability_id": "identity_access",
+      "w": 5
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "account_admin",
+      "w": 5
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "biomedical",
+      "w": 6
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "calendar",
+      "w": 3
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "weather",
+      "w": 4
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "biomedical",
+      "w": 3
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "payments",
+      "w": 26
+    },
+    {
+      "provider_id": "acromoney888",
+      "capability_id": "calculation",
+      "w": 26
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "biomedical",
+      "w": 8
+    },
+    {
+      "provider_id": "markswendsen-code",
+      "capability_id": "biomedical",
+      "w": 4
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "messaging",
+      "w": 4
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "calculation",
+      "w": 147
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "video",
+      "w": 19
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "code_execution",
+      "w": 29
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "data_analysis",
+      "w": 4
+    },
+    {
+      "provider_id": "bruhsb",
+      "capability_id": "agent_orchestration",
+      "w": 41
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "crm_marketing",
+      "w": 8
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "blockchain",
+      "w": 5
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "biomedical",
+      "w": 6
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "observability",
+      "w": 24
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "entertainment",
+      "w": 8
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "agent_memory",
+      "w": 8
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "biomedical",
+      "w": 3
+    },
+    {
+      "provider_id": "jsvvsolsllc",
+      "capability_id": "video",
+      "w": 55
+    },
+    {
+      "provider_id": "bruhsb",
+      "capability_id": "task_management",
+      "w": 7
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "email",
+      "w": 58
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "image",
+      "w": 6
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "ecommerce",
+      "w": 114
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "messaging",
+      "w": 4
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "payments",
+      "w": 4
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "identity_access",
+      "w": 36
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "audio_speech",
+      "w": 4
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "calendar",
+      "w": 9
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "blockchain",
+      "w": 27
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "payments",
+      "w": 551
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "account_admin",
+      "w": 13
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "payments",
+      "w": 4
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "agent_orchestration",
+      "w": 102
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "sql_query",
+      "w": 8
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "calculation",
+      "w": 3
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "agent_memory",
+      "w": 13
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "code_hosting",
+      "w": 19
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "maps_places",
+      "w": 3
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "web_extraction",
+      "w": 11
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "data_analysis",
+      "w": 6
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "observability",
+      "w": 69
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "data_analysis",
+      "w": 12
+    },
+    {
+      "provider_id": "damientilman",
+      "capability_id": "code_execution",
+      "w": 9
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "cloud_resources",
+      "w": 84
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "weather",
+      "w": 5
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "data_analysis",
+      "w": 3
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "ecommerce",
+      "w": 20
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "file_storage",
+      "w": 8
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "sql_query",
+      "w": 6
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "ci_cd",
+      "w": 60
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "identity_access",
+      "w": 37
+    },
+    {
+      "provider_id": "itunified-io",
+      "capability_id": "domain_network",
+      "w": 50
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "security_scanning",
+      "w": 10
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "code_execution",
+      "w": 10
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "email",
+      "w": 3
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "data_analysis",
+      "w": 30
+    },
+    {
+      "provider_id": "codeislaw101",
+      "capability_id": "biomedical",
+      "w": 5
+    },
+    {
+      "provider_id": "jsvvsolsllc",
+      "capability_id": "browser_control",
+      "w": 97
+    },
+    {
+      "provider_id": "ainumbers.co",
+      "capability_id": "observability",
+      "w": 10
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "task_management",
+      "w": 15
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "biomedical",
+      "w": 48
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "audio_speech",
+      "w": 6
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "biomedical",
+      "w": 18
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "document_parsing",
+      "w": 4
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "maps_places",
+      "w": 3
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "cloud_resources",
+      "w": 3
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "agent_orchestration",
+      "w": 33
+    },
+    {
+      "provider_id": "itunified-io",
+      "capability_id": "agent_memory",
+      "w": 3
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "identity_access",
+      "w": 6
+    },
+    {
+      "provider_id": "wyre-technology",
+      "capability_id": "accounting",
+      "w": 72
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "security_scanning",
+      "w": 6
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "data_analysis",
+      "w": 8
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "web_analytics",
+      "w": 4
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "email",
+      "w": 18
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "observability",
+      "w": 16
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "market_data",
+      "w": 8
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "web_search",
+      "w": 6
+    },
+    {
+      "provider_id": "acedatacloud",
+      "capability_id": "biomedical",
+      "w": 110
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "biomedical",
+      "w": 4
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "observability",
+      "w": 4
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "calendar",
+      "w": 13
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "calendar",
+      "w": 4
+    },
+    {
+      "provider_id": "damientilman",
+      "capability_id": "configuration_webhooks",
+      "w": 3
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "web_analytics",
+      "w": 3
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "academic_literature",
+      "w": 8
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "academic_literature",
+      "w": 4
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "agent_orchestration",
+      "w": 12
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "ecommerce",
+      "w": 200
+    },
+    {
+      "provider_id": "fusionauth.io",
+      "capability_id": "configuration_webhooks",
+      "w": 17
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "account_admin",
+      "w": 14
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "cloud_resources",
+      "w": 3
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "file_storage",
+      "w": 13
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "web_search",
+      "w": 8
+    },
+    {
+      "provider_id": "bruhsb",
+      "capability_id": "ecommerce",
+      "w": 5
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "calendar",
+      "w": 3
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "compliance",
+      "w": 3
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "video",
+      "w": 12
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "account_admin",
+      "w": 12
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "image",
+      "w": 12
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "ci_cd",
+      "w": 67
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "account_admin",
+      "w": 36
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "data_analysis",
+      "w": 4
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "code_hosting",
+      "w": 11
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "task_management",
+      "w": 20
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "entertainment",
+      "w": 344
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "ci_cd",
+      "w": 115
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "web_extraction",
+      "w": 6
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "calculation",
+      "w": 10
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "video",
+      "w": 50
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "agent_orchestration",
+      "w": 15
+    },
+    {
+      "provider_id": "helbertparanhos",
+      "capability_id": "code_hosting",
+      "w": 5
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "news",
+      "w": 32
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "biomedical",
+      "w": 18
+    },
+    {
+      "provider_id": "codeislaw101",
+      "capability_id": "entertainment",
+      "w": 16
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "notes_wiki",
+      "w": 20
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "ecommerce",
+      "w": 34
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "notes_wiki",
+      "w": 4
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "entertainment",
+      "w": 5
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "data_analysis",
+      "w": 4
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "sql_query",
+      "w": 3
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "entertainment",
+      "w": 3
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "email",
+      "w": 11
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "code_execution",
+      "w": 4
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "calendar",
+      "w": 4
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "agent_orchestration",
+      "w": 30
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "compliance",
+      "w": 4
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "biomedical",
+      "w": 52
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "email",
+      "w": 27
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "calendar",
+      "w": 4
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "biomedical",
+      "w": 12
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "calendar",
+      "w": 6
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "configuration_webhooks",
+      "w": 3
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "image",
+      "w": 5
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "code_execution",
+      "w": 4
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "browser_control",
+      "w": 6
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "compliance",
+      "w": 18
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "video",
+      "w": 6
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "code_execution",
+      "w": 3
+    },
+    {
+      "provider_id": "markswendsen-code",
+      "capability_id": "account_admin",
+      "w": 9
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "calendar",
+      "w": 4
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "web_extraction",
+      "w": 8
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "biomedical",
+      "w": 6
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "domain_network",
+      "w": 14
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "code_execution",
+      "w": 3
+    },
+    {
+      "provider_id": "jojapi.com",
+      "capability_id": "account_admin",
+      "w": 106
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "code_execution",
+      "w": 3
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "agent_memory",
+      "w": 5
+    },
+    {
+      "provider_id": "acromoney888",
+      "capability_id": "document_parsing",
+      "w": 35
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "document_parsing",
+      "w": 4
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "observability",
+      "w": 13
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "audio_speech",
+      "w": 7
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "data_analysis",
+      "w": 15
+    },
+    {
+      "provider_id": "helbertparanhos",
+      "capability_id": "configuration_webhooks",
+      "w": 21
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "crm_marketing",
+      "w": 9
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "agent_memory",
+      "w": 3
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "agent_orchestration",
+      "w": 29
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "entertainment",
+      "w": 6
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "ecommerce",
+      "w": 68
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "biomedical",
+      "w": 74
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "agent_memory",
+      "w": 28
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "voice_sms",
+      "w": 6
+    },
+    {
+      "provider_id": "acedatacloud",
+      "capability_id": "culture_heritage",
+      "w": 3
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "market_data",
+      "w": 3
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "account_admin",
+      "w": 14
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "observability",
+      "w": 38
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "crm_marketing",
+      "w": 109
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "ecommerce",
+      "w": 6
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "data_analysis",
+      "w": 71
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "task_management",
+      "w": 4
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "identity_access",
+      "w": 9
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "configuration_webhooks",
+      "w": 4
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "image",
+      "w": 11
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "observability",
+      "w": 17
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "vector_store",
+      "w": 6
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "biomedical",
+      "w": 22
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "data_analysis",
+      "w": 5
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "agent_orchestration",
+      "w": 10
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "sports",
+      "w": 34
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "vector_store",
+      "w": 4
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "crm_marketing",
+      "w": 21
+    },
+    {
+      "provider_id": "martinshein",
+      "capability_id": "image",
+      "w": 3
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "account_admin",
+      "w": 16
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "task_management",
+      "w": 7
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "web_extraction",
+      "w": 4
+    },
+    {
+      "provider_id": "meta-council.com",
+      "capability_id": "ecommerce",
+      "w": 13
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "account_admin",
+      "w": 63
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "news",
+      "w": 12
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "sql_query",
+      "w": 13
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "academic_literature",
+      "w": 5
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "configuration_webhooks",
+      "w": 8
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "email",
+      "w": 18
+    },
+    {
+      "provider_id": "ainumbers.co",
+      "capability_id": "weather",
+      "w": 3
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "calculation",
+      "w": 86
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "news",
+      "w": 8
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "entertainment",
+      "w": 9
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "market_data",
+      "w": 28
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "payments",
+      "w": 6
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "notes_wiki",
+      "w": 7
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "agent_memory",
+      "w": 48
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "code_execution",
+      "w": 162
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "account_admin",
+      "w": 100
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "agent_memory",
+      "w": 144
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "calendar",
+      "w": 3
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "messaging",
+      "w": 12
+    },
+    {
+      "provider_id": "markswendsen-code",
+      "capability_id": "email",
+      "w": 6
+    },
+    {
+      "provider_id": "automatelab-tech",
+      "capability_id": "academic_literature",
+      "w": 50
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "video",
+      "w": 44
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "file_storage",
+      "w": 3
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "maps_places",
+      "w": 8
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "ecommerce",
+      "w": 34
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "identity_access",
+      "w": 3
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "email",
+      "w": 54
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "calendar",
+      "w": 4
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "data_analysis",
+      "w": 10
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "news",
+      "w": 18
+    },
+    {
+      "provider_id": "damientilman",
+      "capability_id": "cloud_resources",
+      "w": 3
+    },
+    {
+      "provider_id": "damientilman",
+      "capability_id": "culture_heritage",
+      "w": 5
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "ci_cd",
+      "w": 3
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "configuration_webhooks",
+      "w": 5
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "agent_memory",
+      "w": 28
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "configuration_webhooks",
+      "w": 6
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "code_hosting",
+      "w": 16
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "nosql_query",
+      "w": 3
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "market_data",
+      "w": 14
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "agent_orchestration",
+      "w": 3
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "blockchain",
+      "w": 34
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "payments",
+      "w": 4
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "observability",
+      "w": 12
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "nosql_query",
+      "w": 5
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "data_analysis",
+      "w": 9
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "shell_system",
+      "w": 8
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "agent_orchestration",
+      "w": 3
+    },
+    {
+      "provider_id": "acedatacloud",
+      "capability_id": "audio_speech",
+      "w": 50
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "weather",
+      "w": 12
+    },
+    {
+      "provider_id": "ainumbers.co",
+      "capability_id": "ecommerce",
+      "w": 343
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "code_execution",
+      "w": 5
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "maps_places",
+      "w": 4
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "ci_cd",
+      "w": 3
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "maps_places",
+      "w": 21
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "crm_marketing",
+      "w": 19
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "account_admin",
+      "w": 91
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "biomedical",
+      "w": 6
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "shell_system",
+      "w": 3
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "academic_literature",
+      "w": 21
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "biomedical",
+      "w": 3
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "email",
+      "w": 5
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "accounting",
+      "w": 12
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "account_admin",
+      "w": 35
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "calendar",
+      "w": 11
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "entertainment",
+      "w": 12
+    },
+    {
+      "provider_id": "bybit-exchange",
+      "capability_id": "market_data",
+      "w": 15
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "messaging",
+      "w": 5
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "biomedical",
+      "w": 38
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "ci_cd",
+      "w": 3
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "email",
+      "w": 3
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "agent_orchestration",
+      "w": 20
+    },
+    {
+      "provider_id": "kyanitelabs",
+      "capability_id": "file_storage",
+      "w": 16
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "calendar",
+      "w": 3
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "web_search",
+      "w": 4
+    },
+    {
+      "provider_id": "bruhsb",
+      "capability_id": "identity_access",
+      "w": 54
+    },
+    {
+      "provider_id": "acromoney888",
+      "capability_id": "browser_control",
+      "w": 153
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "version_control",
+      "w": 12
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "data_analysis",
+      "w": 19
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "audio_speech",
+      "w": 4
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "web_analytics",
+      "w": 4
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "ecommerce",
+      "w": 11
+    },
+    {
+      "provider_id": "wyre-technology",
+      "capability_id": "agent_orchestration",
+      "w": 4
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "file_storage",
+      "w": 9
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "observability",
+      "w": 11
+    },
+    {
+      "provider_id": "codeislaw101",
+      "capability_id": "image",
+      "w": 8
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "web_search",
+      "w": 49
+    },
+    {
+      "provider_id": "damientilman",
+      "capability_id": "identity_access",
+      "w": 111
+    },
+    {
+      "provider_id": "wyre-technology",
+      "capability_id": "email",
+      "w": 4
+    },
+    {
+      "provider_id": "gate",
+      "capability_id": "configuration_webhooks",
+      "w": 5
+    },
+    {
+      "provider_id": "jsvvsolsllc",
+      "capability_id": "audio_speech",
+      "w": 54
+    },
+    {
+      "provider_id": "ainumbers.co",
+      "capability_id": "payments",
+      "w": 28
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "biomedical",
+      "w": 9
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "audio_speech",
+      "w": 4
+    },
+    {
+      "provider_id": "acromoney888",
+      "capability_id": "payments",
+      "w": 6
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "ecommerce",
+      "w": 119
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "spreadsheets",
+      "w": 4
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "maps_places",
+      "w": 6
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "crm_marketing",
+      "w": 22
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "blockchain",
+      "w": 4
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "observability",
+      "w": 7
+    },
+    {
+      "provider_id": "martinshein",
+      "capability_id": "task_management",
+      "w": 48
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "task_management",
+      "w": 6
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "browser_control",
+      "w": 29
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "email",
+      "w": 33
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "web_search",
+      "w": 3
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "observability",
+      "w": 106
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "web_extraction",
+      "w": 16
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "ci_cd",
+      "w": 6
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "crm_marketing",
+      "w": 12
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "messaging",
+      "w": 8
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "configuration_webhooks",
+      "w": 6
+    },
+    {
+      "provider_id": "theyahia",
+      "capability_id": "configuration_webhooks",
+      "w": 4
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "observability",
+      "w": 22
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "spreadsheets",
+      "w": 11
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "email",
+      "w": 3
+    },
+    {
+      "provider_id": "com.stratalize",
+      "capability_id": "compliance",
+      "w": 18
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "ci_cd",
+      "w": 16
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "maps_places",
+      "w": 13
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "file_storage",
+      "w": 20
+    },
+    {
+      "provider_id": "ainumbers.co",
+      "capability_id": "agent_orchestration",
+      "w": 56
+    },
+    {
+      "provider_id": "ibm",
+      "capability_id": "biomedical",
+      "w": 21
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "calculation",
+      "w": 41
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "ecommerce",
+      "w": 29
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "ecommerce",
+      "w": 12
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "messaging",
+      "w": 7
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "data_analysis",
+      "w": 10
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "ci_cd",
+      "w": 7
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "weather",
+      "w": 18
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "academic_literature",
+      "w": 9
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "observability",
+      "w": 13
+    },
+    {
+      "provider_id": "martinshein",
+      "capability_id": "email",
+      "w": 10
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "video",
+      "w": 28
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "voice_sms",
+      "w": 5
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "ecommerce",
+      "w": 34
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "compliance",
+      "w": 72
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "messaging",
+      "w": 5
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "biomedical",
+      "w": 28
+    },
+    {
+      "provider_id": "effinai",
+      "capability_id": "file_storage",
+      "w": 3
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "calendar",
+      "w": 6
+    },
+    {
+      "provider_id": "alpinedataworks.com",
+      "capability_id": "weather",
+      "w": 35
+    },
+    {
+      "provider_id": "theprotocol.cloud",
+      "capability_id": "payments",
+      "w": 14
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "ecommerce",
+      "w": 28
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "translation",
+      "w": 5
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "email",
+      "w": 16
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "configuration_webhooks",
+      "w": 23
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "messaging",
+      "w": 46
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "payments",
+      "w": 123
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "biomedical",
+      "w": 13
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "ci_cd",
+      "w": 6
+    },
+    {
+      "provider_id": "cmdenney",
+      "capability_id": "payments",
+      "w": 6
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "reference_lookup",
+      "w": 9
+    },
+    {
+      "provider_id": "fusionauth.io",
+      "capability_id": "observability",
+      "w": 5
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "identity_access",
+      "w": 9
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "ci_cd",
+      "w": 3
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "crm_marketing",
+      "w": 3
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "observability",
+      "w": 5
+    },
+    {
+      "provider_id": "stornoro",
+      "capability_id": "configuration_webhooks",
+      "w": 34
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "observability",
+      "w": 30
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "compliance",
+      "w": 3
+    },
+    {
+      "provider_id": "borealhost.ai",
+      "capability_id": "agent_memory",
+      "w": 6
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "email",
+      "w": 6
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "notes_wiki",
+      "w": 16
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "payments",
+      "w": 4
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "entertainment",
+      "w": 4
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "voice_sms",
+      "w": 20
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "file_storage",
+      "w": 17
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "cloud_resources",
+      "w": 6
+    },
+    {
+      "provider_id": "sveritg",
+      "capability_id": "notes_wiki",
+      "w": 4
+    },
+    {
+      "provider_id": "rosenadvertising",
+      "capability_id": "biomedical",
+      "w": 6
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "account_admin",
+      "w": 42
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "reference_lookup",
+      "w": 4
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "data_analysis",
+      "w": 5
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "news",
+      "w": 10
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "code_execution",
+      "w": 3
+    },
+    {
+      "provider_id": "getgapup",
+      "capability_id": "notes_wiki",
+      "w": 8
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "agent_orchestration",
+      "w": 7
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "developer_docs",
+      "w": 3
+    },
+    {
+      "provider_id": "bruhsb",
+      "capability_id": "academic_literature",
+      "w": 100
+    },
+    {
+      "provider_id": "roxyapi.com",
+      "capability_id": "image",
+      "w": 7
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "payments",
+      "w": 6
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "agent_orchestration",
+      "w": 3
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "code_hosting",
+      "w": 8
+    },
+    {
+      "provider_id": "io.github.hermoso-ai",
+      "capability_id": "audio_speech",
+      "w": 20
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "biomedical",
+      "w": 37
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "agent_orchestration",
+      "w": 71
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "configuration_webhooks",
+      "w": 7
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "image",
+      "w": 14
+    },
+    {
+      "provider_id": "codeislaw101",
+      "capability_id": "academic_literature",
+      "w": 100
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "web_analytics",
+      "w": 10
+    },
+    {
+      "provider_id": "sigvardt",
+      "capability_id": "code_execution",
+      "w": 18
+    },
+    {
+      "provider_id": "getfreedomos.com",
+      "capability_id": "weather",
+      "w": 4
+    },
+    {
+      "provider_id": "taylorwilsdon",
+      "capability_id": "document_parsing",
+      "w": 6
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "configuration_webhooks",
+      "w": 16
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "shell_system",
+      "w": 16
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "agent_orchestration",
+      "w": 41
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "agent_orchestration",
+      "w": 360
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "audio_speech",
+      "w": 5
+    },
+    {
+      "provider_id": "googlarz",
+      "capability_id": "sql_query",
+      "w": 12
+    },
+    {
+      "provider_id": "davidmosiah",
+      "capability_id": "academic_literature",
+      "w": 3
+    },
+    {
+      "provider_id": "unclick",
+      "capability_id": "biomedical",
+      "w": 26
+    },
+    {
+      "provider_id": "acromoney888",
+      "capability_id": "biomedical",
+      "w": 34
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "weather",
+      "w": 99
+    },
+    {
+      "provider_id": "kyanitelabs",
+      "capability_id": "web_analytics",
+      "w": 4
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "browser_control",
+      "w": 42
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "task_management",
+      "w": 87
+    },
+    {
+      "provider_id": "oobeprotocol.ai",
+      "capability_id": "messaging",
+      "w": 3
+    },
+    {
+      "provider_id": "mseep",
+      "capability_id": "browser_control",
+      "w": 4
+    },
+    {
+      "provider_id": "rosenadvertising",
+      "capability_id": "configuration_webhooks",
+      "w": 19
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "ecommerce",
+      "w": 106
+    },
+    {
+      "provider_id": "seldonframe",
+      "capability_id": "image",
+      "w": 4
+    },
+    {
+      "provider_id": "kivanccakmak",
+      "capability_id": "agent_memory",
+      "w": 13
+    },
+    {
+      "provider_id": "markswendsen-code",
+      "capability_id": "maps_places",
+      "w": 5
+    },
+    {
+      "provider_id": "damientilman",
+      "capability_id": "agent_orchestration",
+      "w": 7
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "video",
+      "w": 13
+    },
+    {
+      "provider_id": "itunified-io",
+      "capability_id": "ecommerce",
+      "w": 7
+    },
+    {
+      "provider_id": "angelogiacco",
+      "capability_id": "agent_orchestration",
+      "w": 50
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "identity_access",
+      "w": 98
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "account_admin",
+      "w": 58
+    },
+    {
+      "provider_id": "devinwang",
+      "capability_id": "ci_cd",
+      "w": 55
+    },
+    {
+      "provider_id": "pipeworx-io",
+      "capability_id": "market_data",
+      "w": 291
+    },
+    {
+      "provider_id": "immersivecommons.com",
+      "capability_id": "identity_access",
+      "w": 5
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "cloud_resources",
+      "w": 27
+    },
+    {
+      "provider_id": "rosenadvertising",
+      "capability_id": "identity_access",
+      "w": 4
+    },
+    {
+      "provider_id": "mikusnuz",
+      "capability_id": "calendar",
+      "w": 4
+    },
+    {
+      "provider_id": "kyanitelabs",
+      "capability_id": "audio_speech",
+      "w": 25
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "document_parsing",
+      "w": 7
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "ci_cd",
+      "w": 6
+    },
+    {
+      "provider_id": "meta-council.com",
+      "capability_id": "payments",
+      "w": 13
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "translation",
+      "w": 8
+    },
+    {
+      "provider_id": "martinshein",
+      "capability_id": "identity_access",
+      "w": 8
+    },
+    {
+      "provider_id": "tooloracle.io",
+      "capability_id": "accounting",
+      "w": 3
+    },
+    {
+      "provider_id": "jsvvsolsllc",
+      "capability_id": "biomedical",
+      "w": 9
+    },
+    {
+      "provider_id": "intuitek.ai",
+      "capability_id": "market_data",
+      "w": 38
+    },
+    {
+      "provider_id": "csoai-org",
+      "capability_id": "compliance",
+      "w": 84
+    },
+    {
+      "provider_id": "bach-ai-tools",
+      "capability_id": "maps_places",
+      "w": 27
+    },
+    {
+      "provider_id": "ruvnet",
+      "capability_id": "culture_heritage",
+      "w": 8
+    },
+    {
+      "provider_id": "wyre-technology",
+      "capability_id": "payments",
+      "w": 34
+    },
+    {
+      "provider_id": "yawlabs",
+      "capability_id": "ecommerce",
+      "w": 29
+    },
+    {
+      "provider_id": "aliyun",
+      "capability_id": "payments",
+      "w": 3
+    },
+    {
+      "provider_id": "malamutemayhem",
+      "capability_id": "ci_cd",
+      "w": 32
+    },
+    {
+      "provider_id": "eyalm321",
+      "capability_id": "reference_lookup",
+      "w": 28
+    },
+    {
+      "provider_id": "snokam",
+      "capability_id": "audio_speech",
+      "w": 13
+    },
+    {
+      "provider_id": "acromoney888",
+      "capability_id": "video",
+      "w": 10
+    },
+    {
+      "provider_id": "smithery.ai",
+      "capability_id": "agent_orchestration",
+      "w": 8
+    }
+  ],
+  "note": "Top 60 providers by observed tool identities; edges with at least 3 identities."
+}

@@ -19,6 +19,14 @@ from .sources import LOADERS
 BY_SOURCE = NORMALIZED / "by_source"
 
 
+def unique_tool_ids(df: pl.DataFrame) -> pl.DataFrame:
+    """Sources can list the same tool twice under one server (ATE does). Keep every row, but make
+    the record id unique and deterministic by appending the occurrence number (first stays bare)."""
+    k = pl.int_range(pl.len()).over("tool_record_id")
+    return df.with_columns(pl.when(k == 0).then(pl.col("tool_record_id"))
+                           .otherwise(pl.col("tool_record_id") + pl.lit("#dup") + k.cast(pl.Utf8)).alias("tool_record_id"))
+
+
 def _enrich_tools(tools: list[dict[str, Any]]) -> pl.DataFrame:
     defs, descs = [], []
     for t in tools:
@@ -51,7 +59,7 @@ def build_source(source_id: str) -> dict[str, int]:
     pl.DataFrame(servers, infer_schema_length=None).write_parquet(BY_SOURCE / f"{source_id}__servers.parquet")
     pl.DataFrame(idents, infer_schema_length=None).write_parquet(BY_SOURCE / f"{source_id}__identifiers.parquet")
     if tools:
-        _enrich_tools(tools).write_parquet(BY_SOURCE / f"{source_id}__tools.parquet")
+        unique_tool_ids(_enrich_tools(tools)).write_parquet(BY_SOURCE / f"{source_id}__tools.parquet")
     stats = {"servers": len(servers), "identifiers": len(idents), "tools": len(tools), "seconds": round(time.time() - t0, 1)}
     write_json(BY_SOURCE / f"{source_id}__stats.json", {**stats, "built_at": utc_now()})
     return stats

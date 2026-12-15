@@ -1,0 +1,9 @@
+source_id,observation_type,server_records,tool_records
+automatelab_bd2ded9d,introspection_attempt,926,9971
+cohere_ate,directory_listing,123069,696291
+histor,history_index,135611,0
+histor_api,introspection_attempt,74,1119
+mcp_atlas,benchmark_harness,36,220
+mcp_research_alliance,directory_listing,78302,284845
+neuronto_ard,introspection_attempt,7708,31411
+official_registry,registry_listing,357823,0

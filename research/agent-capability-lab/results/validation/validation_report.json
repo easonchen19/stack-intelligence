@@ -1,0 +1,228 @@
+{
+  "generated_utc": "2026-12-15T22:11:05Z",
+  "checks": [
+    {
+      "check": "atlas_task_ids_unique",
+      "passed": true,
+      "failure_kind": null,
+      "rows": 500,
+      "distinct": 500
+    },
+    {
+      "check": "servers_primary_key_unique",
+      "passed": true,
+      "failure_kind": null,
+      "rows": 703549,
+      "distinct": 703549
+    },
+    {
+      "check": "tools_primary_key_unique",
+      "passed": true,
+      "failure_kind": null,
+      "rows": 1023857,
+      "distinct": 1023857
+    },
+    {
+      "check": "server_projects_primary_key_unique",
+      "passed": true,
+      "failure_kind": null,
+      "rows": 263084,
+      "distinct": 263084
+    },
+    {
+      "check": "providers_primary_key_unique",
+      "passed": true,
+      "failure_kind": null,
+      "rows": 152164,
+      "distinct": 152164
+    },
+    {
+      "check": "tools_reference_existing_servers",
+      "passed": true,
+      "failure_kind": null,
+      "orphans": 0
+    },
+    {
+      "check": "tool_record_projects_complete",
+      "passed": true,
+      "failure_kind": null,
+      "tools": 1023857,
+      "mapped": 1023857
+    },
+    {
+      "check": "projects_exist_for_servers",
+      "passed": true,
+      "failure_kind": null
+    },
+    {
+      "check": "reference_invocations_task_ids_exist",
+      "passed": true,
+      "failure_kind": null,
+      "orphans": 0
+    },
+    {
+      "check": "atlas_exposure_task_ids_exist",
+      "passed": true,
+      "failure_kind": null,
+      "orphans": 0
+    },
+    {
+      "check": "atlas_claims_task_ids_exist",
+      "passed": true,
+      "failure_kind": null,
+      "orphans": 0
+    },
+    {
+      "check": "atlas_dependencies_task_ids_exist",
+      "passed": true,
+      "failure_kind": null,
+      "orphans": 0
+    },
+    {
+      "check": "dependency_edges_reference_real_calls_in_order",
+      "passed": true,
+      "failure_kind": null,
+      "invalid_edges": 0
+    },
+    {
+      "check": "every_record_source_in_manifest",
+      "passed": true,
+      "failure_kind": null,
+      "sources": [
+        "automatelab_bd2ded9d",
+        "cohere_ate",
+        "histor",
+        "histor_api",
+        "mcp_atlas",
+        "mcp_research_alliance",
+        "neuronto_ard",
+        "official_registry"
+      ],
+      "missing": []
+    },
+    {
+      "check": "every_record_has_source_revision",
+      "passed": true,
+      "failure_kind": null,
+      "missing": 0
+    },
+    {
+      "check": "schema_status_recorded",
+      "passed": true,
+      "failure_kind": null,
+      "status_counts": {
+        "present": 325957,
+        "not_collected_by_source": 696291,
+        "truncated": 154,
+        "not_in_public_release": 220,
+        "missing": 1235
+      }
+    },
+    {
+      "check": "present_schemas_parse_as_json_sample",
+      "passed": true,
+      "failure_kind": null,
+      "sample": 20000,
+      "failures": 0
+    },
+    {
+      "check": "timestamps_parse",
+      "passed": true,
+      "failure_kind": null,
+      "sample_distinct": 5000,
+      "failures": 0
+    },
+    {
+      "check": "reference_tools_in_enabled_list",
+      "passed": false,
+      "failure_kind": "source_inconsistency_preserved",
+      "inconsistent_calls": 4,
+      "cases": [
+        [
+          "689f4d693e212e8ef339071d",
+          "github_get_pull_request"
+        ],
+        [
+          "689cd6f8522029b7ad7b2015",
+          "filesystem_read_file"
+        ],
+        [
+          "68a398aa2f58036e8d45edeb",
+          "mongodb_aggregate"
+        ],
+        [
+          "6896416f7b30e5d8ccd7c8b9",
+          "filesystem_list_allowed_directories"
+        ]
+      ],
+      "note": "Kept as observed; utilization excludes them from the numerator, a variant includes them."
+    },
+    {
+      "check": "enabled_tools_belong_to_harness_servers",
+      "passed": false,
+      "failure_kind": "source_inconsistency_preserved",
+      "non_harness_servers": {
+        "f1-mcp-server": 8,
+        "balldontlie": 2,
+        "rijksmuseum-server": 3,
+        "anili": 12
+      },
+      "note": "Enabled in tasks but absent from the public harness template; never referenced."
+    },
+    {
+      "check": "non_harness_tools_never_referenced",
+      "passed": true,
+      "failure_kind": null,
+      "calls": 0
+    },
+    {
+      "check": "claims_parsed_structurally",
+      "passed": false,
+      "failure_kind": "source_inconsistency_preserved",
+      "fallback_tasks": [
+        "689cd6f8522029b7ad7b1fe5"
+      ]
+    },
+    {
+      "check": "reference_arguments_parse",
+      "passed": true,
+      "failure_kind": null,
+      "failures": 0,
+      "statuses": {
+        "json": 2423
+      }
+    },
+    {
+      "check": "reference_call_order_unique_per_task",
+      "passed": true,
+      "failure_kind": null,
+      "duplicates": 0
+    },
+    {
+      "check": "every_atlas_tool_has_capability_row",
+      "passed": true,
+      "failure_kind": null,
+      "missing": 0
+    }
+  ],
+  "passed": 22,
+  "failed": 3,
+  "pipeline_defects": [],
+  "source_inconsistencies_preserved": [
+    "reference_tools_in_enabled_list",
+    "enabled_tools_belong_to_harness_servers",
+    "claims_parsed_structurally"
+  ],
+  "review_samples": {
+    "parsing": 50,
+    "matching": 100,
+    "capability": 100,
+    "status": "pending human review; no labels have been entered",
+    "files": [
+      "capability_review_sample.csv",
+      "matching_review_sample.csv",
+      "parsing_review_sample.csv"
+    ]
+  },
+  "note": "Automated checks only. Claude-assisted review, if any, is preliminary and not independent human validation."
+}

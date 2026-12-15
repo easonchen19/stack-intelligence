@@ -1,0 +1,12 @@
+{
+  "experiment": "e04_utilization",
+  "run_at_utc": "2026-12-15T22:11:01Z",
+  "code_commit": "46606af216a822fcea93db057e5249033f2439a7",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "seed": 20261215,
+  "utilization": "unique reference tools that were enabled / unique enabled tools, per task",
+  "variant_all_refs": "unique reference tools (incl. 4 calls to non-enabled tools) / unique enabled tools",
+  "eligible_universe": "union of all enabled tools and all referenced tools (zero-invocation tools included)",
+  "bootstrap": "10,000 task-level resamples"
+}

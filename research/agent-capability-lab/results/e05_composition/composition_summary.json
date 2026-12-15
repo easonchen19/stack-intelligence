@@ -1,0 +1,74 @@
+{
+  "tasks": 500,
+  "min_task_support": 5,
+  "tool_pairs_meeting_support": 166,
+  "capability_pairs_meeting_support": 121,
+  "server_pairs_meeting_support": 65,
+  "transitions_total": 1923,
+  "self_transitions": 306,
+  "parallel_transitions": 2,
+  "transitions_with_value_flow_on_same_pair": 967,
+  "graph": {
+    "nodes": 65,
+    "edges": 166,
+    "communities": 6,
+    "modularity": 0.6625442429201679,
+    "community_sizes": [
+      15,
+      12,
+      12,
+      10,
+      9,
+      7
+    ]
+  },
+  "dependency_graph": {
+    "nodes": 89,
+    "edges": 210,
+    "value_flow_edges": 1636
+  },
+  "distinct_capability_stacks": 249,
+  "top_capability_stacks": [
+    [
+      "database_operations+information_retrieval",
+      22
+    ],
+    [
+      "geographic_intelligence+information_retrieval",
+      21
+    ],
+    [
+      "information_retrieval+productivity",
+      14
+    ],
+    [
+      "productivity+specialized_data",
+      13
+    ],
+    [
+      "information_retrieval+media_processing+specialized_data",
+      10
+    ],
+    [
+      "database_operations+information_retrieval+scientific_research",
+      10
+    ],
+    [
+      "infrastructure_operations+software_engineering+unclassified",
+      9
+    ],
+    [
+      "productivity+software_engineering",
+      8
+    ],
+    [
+      "information_retrieval+productivity+software_engineering",
+      7
+    ],
+    [
+      "data_analytics+productivity+software_engineering",
+      7
+    ]
+  ],
+  "caveat": "Co-occurrence and transitions describe reference solutions; chronology is not causality."
+}

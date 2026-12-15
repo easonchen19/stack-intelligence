@@ -1,0 +1,12 @@
+{
+  "experiment": "splits",
+  "run_at_utc": "2026-12-15T22:12:03Z",
+  "code_commit": "46606af216a822fcea93db057e5249033f2439a7",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "seed": 20261215,
+  "dev_n": 100,
+  "family_rule": "TF-IDF(1-2gram) cosine >= 0.6 or identical reference tool sequence",
+  "strata": "primary reference capability parent x complexity class",
+  "frozen_before_eval": true
+}

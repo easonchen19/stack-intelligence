@@ -1,0 +1,11 @@
+{
+  "tasks": 500,
+  "dev": 100,
+  "eval": 400,
+  "families": 429,
+  "multi_task_families": 49,
+  "tasks_in_multi_task_families": 120,
+  "near_duplicate_pairs_cosine_ge_0.6": 5,
+  "max_prompt_cosine": 0.7468144409881111,
+  "strata": 32
+}

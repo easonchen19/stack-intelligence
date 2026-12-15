@@ -1,0 +1,14 @@
+{
+  "experiment": "e01_universe",
+  "run_at_utc": "2026-12-15T22:10:54Z",
+  "code_commit": "46606af216a822fcea93db057e5249033f2439a7",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "seed": 20261215,
+  "observed_observation_types": [
+    "introspected",
+    "third_party_reported"
+  ],
+  "identity": "server_project_id + tool_name",
+  "tokenizer": "o200k_base over compact JSON {name, description, input_schema}"
+}

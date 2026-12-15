@@ -11,7 +11,9 @@ APIs that are 4 of MCP-Atlas's 40 servers) and `language_services` (translation)
 v1.1 (act-2026.12.1): after the first pass left 47% of introspected definitions unclassified, the
 most frequent unclassified name tokens were generic resource words (task, project, user, account,
 webhook, config, workspace). Added the evolved parent `platform_administration` and widened
-`task_management` to bare task/project/milestone/sprint words. Both changes are recorded here so
+`task_management` to bare task/project/milestone/sprint words. These generic words match only in
+the tool NAME (the segment before " . "), because in descriptions they are too common to be
+evidence (e.g. a web search tool that "finds user profiles"). Both changes are recorded here so
 the review sample can measure whether they raised recall at the cost of precision.
 """
 from __future__ import annotations
@@ -52,7 +54,7 @@ LEAVES: dict[str, tuple[str, str, str]] = {
     "agent_memory": ("knowledge_management", "Agent memory and knowledge graphs", rf"{W}(knowledge graph|memor(y|ies)|remember|entities and relations|observations? (to|about) entit)"),
     # productivity
     "calendar": ("productivity", "Calendar and scheduling", rf"{W}(calendar|schedul(e|ing) (a )?(meeting|event)|events? (list|create)|availability|appointment)"),
-    "task_management": ("productivity", "Tasks and project management", rf"{W}(jira|linear|asana|trello|todoist|clickup|monday\.com|task(s)?|to-?dos?|project(s)?|milestones?|sprints?|project management|ticket(s)?|kanban)\b"),
+    "task_management": ("productivity", "Tasks and project management", rf"{W}(jira|linear|asana|trello|todoist|clickup|monday\.com|project management|kanban)|^[^.]*{W}(tasks?|to-?dos?|projects?|milestones?|sprints?|tickets?)\b"),
     "spreadsheets": ("productivity", "Spreadsheets and tabular apps", rf"{W}(spreadsheet|google sheets|excel|airtable|rows? (in|of) (a |the )?(table|sheet)|base(s)? and tables)"),
     "file_storage": ("productivity", "Files and storage", rf"{W}(file ?system|directory|directories|read (a |the )?file|write (a |the )?file|list files|google drive|dropbox|onedrive|s3 bucket|upload (a )?file|download (a )?file)"),
     # finance
@@ -89,8 +91,8 @@ LEAVES: dict[str, tuple[str, str, str]] = {
     "identity_access": ("security_compliance", "Identity, secrets and access", rf"{W}(authenticat(e|ion)|oauth|api keys?|secrets? (manager|vault)|permissions? (for|of) (user|role)|iam|access control|password(s)?)"),
     "compliance": ("security_compliance", "Compliance and policy", rf"{W}(compliance|gdpr|soc ?2|hipaa|audit log|policy (check|evaluation))"),
     # platform administration (evolved, v1.1)
-    "account_admin": ("platform_administration", "Users, accounts and workspace administration", rf"{W}(users?|accounts?|profiles?|members?|teams?|organi[sz]ations?|orgs?|workspaces?|tenants?|roles?)\b"),
-    "configuration_webhooks": ("platform_administration", "Configuration, settings and webhooks", rf"{W}(config(uration)?s?|settings?|preferences|webhooks?|environment variables?|feature flags?|integrations?)\b"),
+    "account_admin": ("platform_administration", "Users, accounts and workspace administration", rf"^[^.]*{W}(users?|accounts?|profiles?|members?|teams?|organi[sz]ations?|orgs?|workspaces?|tenants?|roles?)\b"),
+    "configuration_webhooks": ("platform_administration", "Configuration, settings and webhooks", rf"^[^.]*{W}(config(uration)?s?|settings?|preferences|webhooks?|environment variables?|feature flags?|integrations?)\b"),
     # agent automation (evolved)
     "agent_orchestration": ("agent_automation", "Agents, LLMs and workflow automation", rf"{W}(llm|language model|prompt(s)?|agent(s)?|zapier|n8n|make\.com|workflow automation|trigger(s)? (a )?workflow|automation)"),
     # specialized data (evolved)

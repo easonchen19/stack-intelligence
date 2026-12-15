@@ -1,0 +1,22 @@
+parent_label,parent_id,identities,share_of_identities
+Unclassified,,135210,0.45858926397118427
+Productivity,productivity,21649,0.07342651413144123
+Agent and workflow automation,agent_automation,19116,0.06483538473539796
+Commerce,commerce,18405,0.06242389914495708
+Scientific research,scientific_research,17284,0.05862182411417757
+Infrastructure operations,infrastructure_operations,16785,0.05692937501483861
+Software engineering,software_engineering,16659,0.05650202313805162
+Platform administration,platform_administration,14605,0.04953550921011128
+Media processing,media_processing,14152,0.04799907746261519
+Financial operations,financial_operations,13620,0.04619470287173678
+Security and compliance,security_compliance,13050,0.04426144438150991
+Communication,communication,10875,0.03688453698459159
+Data analytics,data_analytics,8552,0.029005660716526646
+Knowledge management,knowledge_management,8124,0.027554021008075594
+Information retrieval,information_retrieval,6920,0.023470436407666558
+Geographic intelligence,geographic_intelligence,6060,0.020553590264517245
+Browser automation,browser_automation,5519,0.01871869053958262
+Specialized data APIs,specialized_data,5361,0.01818280485281798
+Database operations,database_operations,3549,0.012037077862833614
+Document intelligence,document_intelligence,2933,0.009947802020763875
+Language services,language_services,1180,0.0040021842429258

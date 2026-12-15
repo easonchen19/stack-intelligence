@@ -1,0 +1,56 @@
+capability_id,label,parent_id,identities
+unclassified,Unclassified,,135210
+agent_orchestration,"Agents, LLMs and workflow automation",agent_automation,19116
+biomedical,Clinical and biomedical data,scientific_research,14048
+ecommerce,E-commerce and catalogs,commerce,12798
+task_management,Tasks and project management,productivity,11611
+account_admin,"Users, accounts and workspace administration",platform_administration,11097
+identity_access,"Identity, secrets and access",security_compliance,9853
+observability,Monitoring and observability,infrastructure_operations,8873
+email,Email,communication,7741
+image,Images,media_processing,7457
+payments,Payments and billing,financial_operations,6872
+file_storage,Files and storage,productivity,6345
+code_execution,Code execution and sandboxes,software_engineering,6179
+agent_memory,Agent memory and knowledge graphs,knowledge_management,5918
+crm_marketing,"CRM, sales and marketing",commerce,5906
+code_hosting,"Code hosting, issues and pull requests",software_engineering,5676
+browser_control,Browser control,browser_automation,5519
+data_analysis,Data analysis and visualization,data_analytics,5507
+entertainment,Entertainment and media catalogs,specialized_data,4646
+video,Video,media_processing,4595
+ci_cd,"Build, CI and deployment",software_engineering,4575
+cloud_resources,Cloud resources and Kubernetes,infrastructure_operations,4573
+maps_places,"Maps, places and routing",geographic_intelligence,4232
+audio_speech,Audio and speech,media_processing,3846
+blockchain,Blockchain and on-chain data,financial_operations,3777
+academic_literature,Academic literature,scientific_research,3655
+configuration_webhooks,"Configuration, settings and webhooks",platform_administration,3618
+calendar,Calendar and scheduling,productivity,3114
+calculation,Calculation and math,data_analytics,2952
+messaging,Team messaging and chat,communication,2926
+document_parsing,Document parsing and OCR,document_intelligence,2777
+market_data,Market and price data,financial_operations,2619
+sql_query,SQL databases,database_operations,2435
+reference_lookup,Encyclopedic and reference lookup,information_retrieval,2304
+notes_wiki,"Notes, wikis and pages",knowledge_management,2288
+domain_network,"Domains, DNS and network lookup",infrastructure_operations,2197
+compliance,Compliance and policy,security_compliance,2115
+weather,Weather and climate,geographic_intelligence,2036
+web_extraction,Web extraction and crawling,information_retrieval,1885
+shell_system,Shell and system commands,infrastructure_operations,1710
+news,News and current events,information_retrieval,1691
+web_search,Web search,information_retrieval,1393
+security_scanning,Security scanning and threat intel,security_compliance,1323
+accounting,Accounting and finance records,financial_operations,1295
+translation,Translation and language,language_services,1180
+spreadsheets,Spreadsheets and tabular apps,productivity,996
+nosql_query,NoSQL and document stores,database_operations,780
+voice_sms,"Phone, SMS and voice",communication,616
+version_control,Local version control,software_engineering,611
+sports,Sports data,specialized_data,583
+developer_docs,Library and API documentation,software_engineering,498
+vector_store,Vector and semantic stores,database_operations,433
+web_analytics,Product and web analytics,data_analytics,292
+culture_heritage,Museums and cultural collections,specialized_data,278
+document_generation,Document generation,document_intelligence,256
