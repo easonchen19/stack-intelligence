@@ -55,8 +55,27 @@ def cmd_collect(args: argparse.Namespace) -> None:
                 "blocked_reason": src["blocked_reason"], "license": src["license"],
                 "redistribution": src["redistribution"]})
             print(f"   not collected: {src['blocked_reason'][:90]}...")
+    if not wanted or "histor_api" in wanted:
+        from ingestion import histor_toolsets
+        from common.paths import NORMALIZED
+        if (NORMALIZED / "by_source" / "histor__servers.parquet").exists():
+            print("[collect] histor_api", histor_toolsets.collect(net))
+        else:
+            print("[collect] histor_api: run `normalize` first (needs the HISTOR server index)")
     rebuild_checksum_file()
     print(f"[collect] download budget used: {net.spent()/1e6:.1f} MB of {cfg['download_budget_bytes']/1e9:.1f} GB")
+
+
+def cmd_normalize(args: argparse.Namespace) -> None:
+    from normalization import build
+    from normalization.sources import LOADERS
+    print("[normalize] mcp_atlas", build.build_atlas())
+    for sid in (args.source or list(LOADERS)):
+        if args.skip_cached and (build.BY_SOURCE / f"{sid}__stats.json").exists():
+            print(f"[normalize] {sid}: cached")
+            continue
+        print(f"[normalize] {sid}", build.build_source(sid), flush=True)
+    print("[normalize] combined", build.combine())
 
 
 def main() -> None:
@@ -66,6 +85,10 @@ def main() -> None:
     c = sub.add_parser("collect")
     c.add_argument("--source", action="append")
     c.set_defaults(func=cmd_collect)
+    n = sub.add_parser("normalize")
+    n.add_argument("--source", action="append")
+    n.add_argument("--skip-cached", action="store_true")
+    n.set_defaults(func=cmd_normalize)
     args = p.parse_args()
     args.func(args)
 

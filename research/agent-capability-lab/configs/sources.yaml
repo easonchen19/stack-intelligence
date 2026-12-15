@@ -12,6 +12,7 @@ allowed_hosts:
   - registry.modelcontextprotocol.io
   - github.com
   - openaipublic.blob.core.windows.net   # tiktoken o200k_base vocabulary
+  - histor.modelmarket.dev              # HISTOR content-addressed tool sets (bounded fetch)
 sources:
   - id: mcp_atlas
     tier: 1

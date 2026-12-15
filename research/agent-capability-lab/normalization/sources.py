@@ -104,8 +104,8 @@ def official_registry():
                              package_version=next((p.get("version") for p in pkgs if p.get("version")), None),
                              repository=repo, endpoint=norm_endpoint(eps[0]) if eps else None,
                              endpoint_host=endpoint_host(eps[0]) if eps else None,
-                             transport=",".join(sorted({(r.get("type") or "") for r in remotes} |
-                                                       {((p.get("transport") or {}).get("type") or "") for p in pkgs}) - {""}) or None,
+                             transport=",".join(sorted(({(r.get("type") or "") for r in remotes} |
+                                                        {((p.get("transport") or {}).get("type") or "") for p in pkgs}) - {""})) or None,
                              status=meta.get("status"), observed_at=meta.get("updatedAt") or meta.get("publishedAt"),
                              description=s.get("description"), is_latest=meta.get("isLatest"))
                 servers.append(rec)
@@ -123,7 +123,7 @@ def automatelab():
     src = source("automatelab_bd2ded9d")
     rev = src["revision"]
     con = duckdb.connect()
-    srows = con.execute(f"select * from read_parquet('{_one('automatelab_bd2ded9d/*/data/servers.parquet')}')").fetchdf().to_dict("records")
+    srows = con.sql(f"select * from read_parquet('{_one('automatelab_bd2ded9d/*/data/servers.parquet')}')").pl().to_dicts()
     servers, idents, by_pkg = [], [], {}
     for r in srows:
         info = {}
@@ -142,7 +142,7 @@ def automatelab():
         servers.append(rec)
         idents.append(ident(rec["server_record_id"], "package", pkg, rec["package_version"]))
         by_pkg.setdefault(r["package"], []).append(rec["server_record_id"])
-    trows = con.execute(f"select * from read_parquet('{_one('automatelab_bd2ded9d/*/data/tools.parquet')}')").fetchdf().to_dict("records")
+    trows = con.sql(f"select * from read_parquet('{_one('automatelab_bd2ded9d/*/data/tools.parquet')}')").pl().to_dicts()
     tools = []
     for i, r in enumerate(trows):
         sids = [s for s in by_pkg.get(r["package"], [])]
@@ -210,10 +210,10 @@ def mcp_research_alliance():
     rev = src["revision"]
     con = duckdb.connect()
     P = lambda t: _one(f"mcp_research_alliance/*/parquet/{t}.parquet")  # noqa: E731
-    srows = con.execute(f"select server_id::varchar as server_id, repository_url, website_url, server_name, canonical_name, discovery_source, created_at::varchar created_at, last_updated::varchar last_updated from read_parquet('{P('mcp_servers')}')").fetchdf().to_dict("records")
-    trans = con.execute(f"select server_id::varchar sid, transport_type, endpoint_url, package_registry, package_identifier from read_parquet('{P('mcp_server_transports')}')").fetchdf().to_dict("records")
-    listings = con.execute(f"""select l.server_id::varchar sid, l.listed_as_name, r.name registry
-        from read_parquet('{P('server_registry_listings')}') l join read_parquet('{P('mcp_registries')}') r on l.registry_id = r.registry_id""").fetchdf().to_dict("records")
+    srows = con.sql(f"select server_id::varchar as server_id, repository_url, website_url, server_name, canonical_name, discovery_source, created_at::varchar created_at, last_updated::varchar last_updated from read_parquet('{P('mcp_servers')}')").pl().to_dicts()
+    trans = con.sql(f"select server_id::varchar sid, transport_type, endpoint_url, package_registry, package_identifier from read_parquet('{P('mcp_server_transports')}')").pl().to_dicts()
+    listings = con.sql(f"""select l.server_id::varchar sid, l.listed_as_name, r.registry_name registry
+        from read_parquet('{P('server_registry_listings')}') l join read_parquet('{P('mcp_registries')}') r on l.registry_id = r.registry_id""").pl().to_dicts()
     by_sid: dict[str, dict] = {}
     for t in trans:
         d = by_sid.setdefault(t["sid"], {"pk": [], "ep": [], "tr": set()})
@@ -268,7 +268,7 @@ def cohere_ate():
     src = source("cohere_ate")
     rev = src["revision"]
     con = duckdb.connect()
-    srows = con.execute(f"select mcp_id, name, description, github_url, source, scraped_at, npm_package, pypi_package, n_tools, category from read_parquet('{_one('cohere_ate/*/data/servers/*.parquet')}')").fetchdf().to_dict("records")
+    srows = con.sql(f"select mcp_id, name, description, github_url, source, scraped_at, npm_package, pypi_package, n_tools, category from read_parquet('{_one('cohere_ate/*/data/servers/*.parquet')}')").pl().to_dicts()
     servers, idents = [], []
     for r in srows:
         repo = norm_repo(r["github_url"])
@@ -341,3 +341,35 @@ LOADERS = {
     "cohere_ate": cohere_ate,
     "histor": histor,
 }
+
+
+def histor_api():
+    """Tool sets fetched by digest for the MCP-Atlas harness packages (see ingestion/histor_toolsets.py).
+    One server record per digest (the versions that served it are listed), one tool record per tool."""
+    obs_path = RAW / "histor_api" / "atlas_package_observations.json"
+    obs = json.loads(obs_path.read_text())
+    by_digest: dict[str, list[dict]] = {}
+    for o in obs:
+        by_digest.setdefault(o["digest"], []).append(o)
+    servers, idents, tools = [], [], []
+    for digest, rows in sorted(by_digest.items()):
+        f = RAW / "histor_api" / "toolsets" / (digest.replace("/", "_").replace("+", "-") + ".json")
+        body = json.loads(f.read_text())
+        versions = sorted({r["observed_version"] for r in rows if r["observed_version"]})
+        first_obs = min(r["first_observed"] for r in rows)
+        rec = server("histor_api", "content-addressed", digest, "introspection_attempt", name=rows[0]["server_key"],
+                     package_key=rows[0]["package_key"], package_version=",".join(versions) or None, status="ok",
+                     tool_count=len(body), observed_at=max(r["last_observed"] for r in rows), transport="stdio")
+        rec["atlas_server_key"], rec["pinned_version"] = rows[0]["server_key"], rows[0]["pinned_version"]
+        rec["first_observed"], rec["histor_server_id"] = first_obs, rows[0]["histor_server_id"]
+        servers.append(rec)
+        for v in versions or [None]:
+            idents.append(ident(rec["server_record_id"], "package", rec["package_key"], v))
+        for t in body:
+            tools.append(tool("histor_api", "content-addressed", rec["server_record_id"], f"{digest}#{t.get('name')}",
+                              "introspected", t.get("name"), t.get("description"), t.get("inputSchema"),
+                              rec["observed_at"], has_output_schema="outputSchema" in t))
+    return servers, [i for i in idents if i], tools
+
+
+LOADERS["histor_api"] = histor_api

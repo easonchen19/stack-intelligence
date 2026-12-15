@@ -818,7 +818,802 @@
         "2026-09-24T10:53:44Z",
         "2026-12-07T06:09:29Z"
       ]
+    },
+    "official_registry": {
+      "name": "Official MCP Registry (v0 API)",
+      "publisher": "Model Context Protocol project",
+      "tier": 1,
+      "role": "identity",
+      "original_urls": [
+        "https://registry.modelcontextprotocol.io/",
+        "https://github.com/modelcontextprotocol/registry"
+      ],
+      "api": "https://registry.modelcontextprotocol.io/v0/servers",
+      "revision": "api-snapshot-2026-12-15T19:21:09Z",
+      "collection_started_utc": "2026-12-15T19:21:09Z",
+      "collection_finished_utc": "2026-12-15T21:43:45Z",
+      "pages": 3579,
+      "raw_records": 357823,
+      "page_size": 100,
+      "rate_limit_rps": 4,
+      "files": [
+        {
+          "path": "pages.jsonl.gz",
+          "local_path": "data/raw/official_registry/20261215T192109Z/pages.jsonl.gz",
+          "download_url": "https://registry.modelcontextprotocol.io/v0/servers",
+          "bytes": 26670543,
+          "sha256": "f4bf91114c40398ed85352bdd173a3aa14e0bdad3c81b4d6e8853fe182920a9a",
+          "publisher_checksum": null,
+          "checksum_verified": null,
+          "status": "downloaded"
+        }
+      ],
+      "license": "Registry metadata; see https://github.com/modelcontextprotocol/registry (MIT for code). Publisher-supplied fields.",
+      "attribution": "Official MCP Registry, registry.modelcontextprotocol.io",
+      "redistribution": "identifiers_only",
+      "sampling_bias": "Self-published listings; a listing is not a verified working server and carries no tool definitions.",
+      "methodology": "GET /v0/servers?limit=100 with cursor pagination until nextCursor is absent; every page stored verbatim."
+    },
+    "histor_api": {
+      "name": "HISTOR API - tool sets for MCP-Atlas harness packages (bounded fetch)",
+      "publisher": "alexar76 / histor.modelmarket.dev",
+      "tier": 3,
+      "role": "definitions_for_benchmark_tools",
+      "original_urls": [
+        "https://histor.modelmarket.dev",
+        "https://github.com/alexar76/histor"
+      ],
+      "revision": "content-addressed; fetched 2026-12-15T21:45:52Z",
+      "license": "CC-BY-4.0",
+      "attribution": "HISTOR, histor.modelmarket.dev, CC BY 4.0",
+      "redistribution": "allowed_with_attribution",
+      "files": [
+        {
+          "path": "sha256--edROA4DYcKWWLcX9cl38ljrLLoDmr3kHeYk2kvz7PQ=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256--edROA4DYcKWWLcX9cl38ljrLLoDmr3kHeYk2kvz7PQ=.json",
+          "sri": "sha256-+edROA4DYcKWWLcX9cl38ljrLLoDmr3kHeYk2kvz7PQ=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-%2BedROA4DYcKWWLcX9cl38ljrLLoDmr3kHeYk2kvz7PQ%3D",
+          "bytes": 11718,
+          "sha256": "8e8d9c59b6514771d8458ce83780da7044eb7ff83ecff5feee85c27e1aa0f685",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256--txiPkNzRxLHYNkrJ3xZF5W5-Y2YHhguyxlP7KUraFs=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256--txiPkNzRxLHYNkrJ3xZF5W5-Y2YHhguyxlP7KUraFs=.json",
+          "sri": "sha256-+txiPkNzRxLHYNkrJ3xZF5W5+Y2YHhguyxlP7KUraFs=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-%2BtxiPkNzRxLHYNkrJ3xZF5W5%2BY2YHhguyxlP7KUraFs%3D",
+          "bytes": 71991,
+          "sha256": "f0a686a24d619be41969c642500de9c9b40d4f710470d2cc3dd0da54970ebca7",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-_2fO_8TCvydvPc17PIn8z8F3No8oE3dpXffQ3A5jAZU=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-_2fO_8TCvydvPc17PIn8z8F3No8oE3dpXffQ3A5jAZU=.json",
+          "sri": "sha256-/2fO/8TCvydvPc17PIn8z8F3No8oE3dpXffQ3A5jAZU=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-%2F2fO%2F8TCvydvPc17PIn8z8F3No8oE3dpXffQ3A5jAZU%3D",
+          "bytes": 1501,
+          "sha256": "3a3058fb895509897453a10bc97a7e2811abdd46e72ec44ba80c23d2ec437edc",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-_OJIyfp9kRKJBMNAo6VjnB_ufH06z4VtB9k_EjTQqI8=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-_OJIyfp9kRKJBMNAo6VjnB_ufH06z4VtB9k_EjTQqI8=.json",
+          "sri": "sha256-/OJIyfp9kRKJBMNAo6VjnB/ufH06z4VtB9k/EjTQqI8=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-%2FOJIyfp9kRKJBMNAo6VjnB%2FufH06z4VtB9k%2FEjTQqI8%3D",
+          "bytes": 70010,
+          "sha256": "fab1bc91d5b7036b5439e06455d81020cb6cc9df963c57ed7701e4c0c486be2a",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-1GOwwaLi3juIZehx4qqtiWrcPQZweLD4cOXpL-iSP-M=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-1GOwwaLi3juIZehx4qqtiWrcPQZweLD4cOXpL-iSP-M=.json",
+          "sri": "sha256-1GOwwaLi3juIZehx4qqtiWrcPQZweLD4cOXpL+iSP+M=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-1GOwwaLi3juIZehx4qqtiWrcPQZweLD4cOXpL%2BiSP%2BM%3D",
+          "bytes": 4713,
+          "sha256": "eecbc25d9f9282da0d96a606b51b2d0b17de2a5ab9c98e61f51b06342333dfb8",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-1jTEUFjzcY9skpQZMXasl3jxDwiJ_2Q7EuWqYd7Dh6o=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-1jTEUFjzcY9skpQZMXasl3jxDwiJ_2Q7EuWqYd7Dh6o=.json",
+          "sri": "sha256-1jTEUFjzcY9skpQZMXasl3jxDwiJ/2Q7EuWqYd7Dh6o=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-1jTEUFjzcY9skpQZMXasl3jxDwiJ%2F2Q7EuWqYd7Dh6o%3D",
+          "bytes": 54254,
+          "sha256": "1ae38e2973cacc380c37e4e8e529132d6a417188c9a78cb6736cf82aa2c05d1e",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-2KBI46xc2v6IMfRSLAc_U1wENfiFx3iiNoyAYaAz1qs=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-2KBI46xc2v6IMfRSLAc_U1wENfiFx3iiNoyAYaAz1qs=.json",
+          "sri": "sha256-2KBI46xc2v6IMfRSLAc/U1wENfiFx3iiNoyAYaAz1qs=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-2KBI46xc2v6IMfRSLAc%2FU1wENfiFx3iiNoyAYaAz1qs%3D",
+          "bytes": 37534,
+          "sha256": "7c87807420653924f0164c863b9a98c29292f81f5eb7edd8e9c387772383332b",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-2cC7hFbmGcIYII9A3wL5K_oIBB2fR8q13Siru3mOI5g=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-2cC7hFbmGcIYII9A3wL5K_oIBB2fR8q13Siru3mOI5g=.json",
+          "sri": "sha256-2cC7hFbmGcIYII9A3wL5K/oIBB2fR8q13Siru3mOI5g=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-2cC7hFbmGcIYII9A3wL5K%2FoIBB2fR8q13Siru3mOI5g%3D",
+          "bytes": 5296,
+          "sha256": "413aaf7a8be3c6fd39ab2b5a0d10deaa13da4fe39a89c741a34facb8c9db3ea0",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-35Fkmjf_CocEnI8jMGrXx7iED7cyI97ealupc7FZDxw=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-35Fkmjf_CocEnI8jMGrXx7iED7cyI97ealupc7FZDxw=.json",
+          "sri": "sha256-35Fkmjf/CocEnI8jMGrXx7iED7cyI97ealupc7FZDxw=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-35Fkmjf%2FCocEnI8jMGrXx7iED7cyI97ealupc7FZDxw%3D",
+          "bytes": 17349,
+          "sha256": "f8ab64aac1db0c4c7ea92cce9baca04175edb9d70074dc5e24245dc18d097719",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-3VjZ100eSp9cRWT5gWy4vSuWmfng79tWO4uudmzjpdg=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-3VjZ100eSp9cRWT5gWy4vSuWmfng79tWO4uudmzjpdg=.json",
+          "sri": "sha256-3VjZ100eSp9cRWT5gWy4vSuWmfng79tWO4uudmzjpdg=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-3VjZ100eSp9cRWT5gWy4vSuWmfng79tWO4uudmzjpdg%3D",
+          "bytes": 101897,
+          "sha256": "f9414740ae9c1fce1e097746f530fde4de42c7c8616aedbe5546b91c750376c8",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-3p5bYaoZ59ZVzIhkVlUAJNTIekW-pjxrDgK7WujRMP8=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-3p5bYaoZ59ZVzIhkVlUAJNTIekW-pjxrDgK7WujRMP8=.json",
+          "sri": "sha256-3p5bYaoZ59ZVzIhkVlUAJNTIekW+pjxrDgK7WujRMP8=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-3p5bYaoZ59ZVzIhkVlUAJNTIekW%2BpjxrDgK7WujRMP8%3D",
+          "bytes": 5007,
+          "sha256": "9a69dabb299c357c146239c9fa394e40b6dcd3124d0ba25a813d09c93b5c684b",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-4cx1S7BLvFNL128jLxlZ8rUaCbR0hEOxWTELloxvgk0=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-4cx1S7BLvFNL128jLxlZ8rUaCbR0hEOxWTELloxvgk0=.json",
+          "sri": "sha256-4cx1S7BLvFNL128jLxlZ8rUaCbR0hEOxWTELloxvgk0=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-4cx1S7BLvFNL128jLxlZ8rUaCbR0hEOxWTELloxvgk0%3D",
+          "bytes": 1414,
+          "sha256": "d300ce0afb5dd0487696f36338c7a8250605e30eb8706553a2cd881c6b380ca3",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-7GTc8R63y33PwkBU8TiMRW3cG7Q8eqo0FvukGKakdQ0=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-7GTc8R63y33PwkBU8TiMRW3cG7Q8eqo0FvukGKakdQ0=.json",
+          "sri": "sha256-7GTc8R63y33PwkBU8TiMRW3cG7Q8eqo0FvukGKakdQ0=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-7GTc8R63y33PwkBU8TiMRW3cG7Q8eqo0FvukGKakdQ0%3D",
+          "bytes": 80271,
+          "sha256": "3b56553b68bc61388952d63af72a78af2db638b5fa4272443367fe207b7252bb",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-7TvII9cymKYEl2P-Yqzogvl4e8kIQsc-9UeEcA0eht4=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-7TvII9cymKYEl2P-Yqzogvl4e8kIQsc-9UeEcA0eht4=.json",
+          "sri": "sha256-7TvII9cymKYEl2P+Yqzogvl4e8kIQsc+9UeEcA0eht4=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-7TvII9cymKYEl2P%2BYqzogvl4e8kIQsc%2B9UeEcA0eht4%3D",
+          "bytes": 10170,
+          "sha256": "b98b4f34fc3211d018e50ba4d16a7c7c1d842e9a172078f55966b696e1d4ebd9",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-7mtHxET5Le_7hcxYii2D53VNcp5XeLxaIO7Q0he9iOI=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-7mtHxET5Le_7hcxYii2D53VNcp5XeLxaIO7Q0he9iOI=.json",
+          "sri": "sha256-7mtHxET5Le/7hcxYii2D53VNcp5XeLxaIO7Q0he9iOI=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-7mtHxET5Le%2F7hcxYii2D53VNcp5XeLxaIO7Q0he9iOI%3D",
+          "bytes": 17954,
+          "sha256": "32964090e76118b3ad471b8929f9254c2ac1e495cfa50e6ae3ec98e2463a6ffb",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-8yysB-16xoLmVeh7GgvTLGLDgOD6vQ1z0wx09i-yEZU=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-8yysB-16xoLmVeh7GgvTLGLDgOD6vQ1z0wx09i-yEZU=.json",
+          "sri": "sha256-8yysB+16xoLmVeh7GgvTLGLDgOD6vQ1z0wx09i+yEZU=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-8yysB%2B16xoLmVeh7GgvTLGLDgOD6vQ1z0wx09i%2ByEZU%3D",
+          "bytes": 99659,
+          "sha256": "64a843a90613cea0058d09e3d92802a68a65e8ca8962e674c60e5380d9366852",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-AjmySX8jrRTv98btJi5oL5wTo7otlVoXdllvP6CUVMw=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-AjmySX8jrRTv98btJi5oL5wTo7otlVoXdllvP6CUVMw=.json",
+          "sri": "sha256-AjmySX8jrRTv98btJi5oL5wTo7otlVoXdllvP6CUVMw=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-AjmySX8jrRTv98btJi5oL5wTo7otlVoXdllvP6CUVMw%3D",
+          "bytes": 38918,
+          "sha256": "e99142df3cb782163c2f42c66c1ee01efa0a3c3336c7ab2b69be84f76fb389ad",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-B2T2zDSbcuWBPNxIDHy4CL7GTR7C6_vqZq5j3LTWW3k=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-B2T2zDSbcuWBPNxIDHy4CL7GTR7C6_vqZq5j3LTWW3k=.json",
+          "sri": "sha256-B2T2zDSbcuWBPNxIDHy4CL7GTR7C6/vqZq5j3LTWW3k=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-B2T2zDSbcuWBPNxIDHy4CL7GTR7C6%2FvqZq5j3LTWW3k%3D",
+          "bytes": 6650,
+          "sha256": "0db6d6d9989cb2adc345790c3271c7157edafc73257d2b0e2b32ffa2825048ff",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-BaB1BMO0jF7vmAE_6BjUmwyhYc9XocKdV7MtvbxtA1A=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-BaB1BMO0jF7vmAE_6BjUmwyhYc9XocKdV7MtvbxtA1A=.json",
+          "sri": "sha256-BaB1BMO0jF7vmAE/6BjUmwyhYc9XocKdV7MtvbxtA1A=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-BaB1BMO0jF7vmAE%2F6BjUmwyhYc9XocKdV7MtvbxtA1A%3D",
+          "bytes": 53963,
+          "sha256": "5e0fb87f74281a7babb1c7776beb5b54e53fd2871e58b075200e89ea73ec7655",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-DTvyFhAKAiJbp-ex2ps2FRYR8uk4yqcrp0d_esYEmeg=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-DTvyFhAKAiJbp-ex2ps2FRYR8uk4yqcrp0d_esYEmeg=.json",
+          "sri": "sha256-DTvyFhAKAiJbp+ex2ps2FRYR8uk4yqcrp0d/esYEmeg=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-DTvyFhAKAiJbp%2Bex2ps2FRYR8uk4yqcrp0d%2FesYEmeg%3D",
+          "bytes": 53963,
+          "sha256": "de53c613c72ce2f7b84f38d85f954f22a7613e9863b56e149e615c3320439780",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-DmDIUoM0p5HdCfuSxhElVKMC8Sd-cPSy2nLMoMVAfeE=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-DmDIUoM0p5HdCfuSxhElVKMC8Sd-cPSy2nLMoMVAfeE=.json",
+          "sri": "sha256-DmDIUoM0p5HdCfuSxhElVKMC8Sd+cPSy2nLMoMVAfeE=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-DmDIUoM0p5HdCfuSxhElVKMC8Sd%2BcPSy2nLMoMVAfeE%3D",
+          "bytes": 2163,
+          "sha256": "84cf3f53769abb1d9357e13713594aa92a269a922b5e82b649800c2269afaa1e",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-DxQoc3JUmpbJSAS6_jR3hB6tyNnHPyA_6kPCuNBeNoI=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-DxQoc3JUmpbJSAS6_jR3hB6tyNnHPyA_6kPCuNBeNoI=.json",
+          "sri": "sha256-DxQoc3JUmpbJSAS6/jR3hB6tyNnHPyA/6kPCuNBeNoI=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-DxQoc3JUmpbJSAS6%2FjR3hB6tyNnHPyA%2F6kPCuNBeNoI%3D",
+          "bytes": 15050,
+          "sha256": "28651441b55130390cde5bbe63e81e02e6322630d36db2831aee5cba5d121098",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-GQZ4gxL_gVhD8dE5EfMyTbMFMLT2MmpZH6owCY1GCow=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-GQZ4gxL_gVhD8dE5EfMyTbMFMLT2MmpZH6owCY1GCow=.json",
+          "sri": "sha256-GQZ4gxL/gVhD8dE5EfMyTbMFMLT2MmpZH6owCY1GCow=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-GQZ4gxL%2FgVhD8dE5EfMyTbMFMLT2MmpZH6owCY1GCow%3D",
+          "bytes": 1907,
+          "sha256": "a5e43f967c36f00f73b95f4017391f80e918290de96387b596479e15985338a4",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-Gz-vKIvAZUZd2ZEXpH-Q9B4Rtg9o3T8hMUeD12p9Suc=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-Gz-vKIvAZUZd2ZEXpH-Q9B4Rtg9o3T8hMUeD12p9Suc=.json",
+          "sri": "sha256-Gz+vKIvAZUZd2ZEXpH+Q9B4Rtg9o3T8hMUeD12p9Suc=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-Gz%2BvKIvAZUZd2ZEXpH%2BQ9B4Rtg9o3T8hMUeD12p9Suc%3D",
+          "bytes": 38926,
+          "sha256": "80bee3ab895851dbbd7b7421bf83433f65000b8b788d851ee4b85e424c2b2bc2",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-J4XW1U0CY7yyZoGmtgafDZbRzXYa4-1t9fCrpVPvq-E=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-J4XW1U0CY7yyZoGmtgafDZbRzXYa4-1t9fCrpVPvq-E=.json",
+          "sri": "sha256-J4XW1U0CY7yyZoGmtgafDZbRzXYa4+1t9fCrpVPvq+E=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-J4XW1U0CY7yyZoGmtgafDZbRzXYa4%2B1t9fCrpVPvq%2BE%3D",
+          "bytes": 54254,
+          "sha256": "58f08b53329407d068d032c80a8857e6e3ba0ef97c8e04f60dc7ac8439b9f904",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-KSDcyCe5YwSqsVsHfd3GMdsqMBtgzkj7xK0kzWLvm0c=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-KSDcyCe5YwSqsVsHfd3GMdsqMBtgzkj7xK0kzWLvm0c=.json",
+          "sri": "sha256-KSDcyCe5YwSqsVsHfd3GMdsqMBtgzkj7xK0kzWLvm0c=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-KSDcyCe5YwSqsVsHfd3GMdsqMBtgzkj7xK0kzWLvm0c%3D",
+          "bytes": 54254,
+          "sha256": "2e70d92a53d0a399df25cfc4db36e3259584c45e50485f61d1eaa83468197ae7",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-LUN7wVOPv4Lx0pTNBQKn-zBhZxxZtgcS5de8MnJnyxc=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-LUN7wVOPv4Lx0pTNBQKn-zBhZxxZtgcS5de8MnJnyxc=.json",
+          "sri": "sha256-LUN7wVOPv4Lx0pTNBQKn+zBhZxxZtgcS5de8MnJnyxc=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-LUN7wVOPv4Lx0pTNBQKn%2BzBhZxxZtgcS5de8MnJnyxc%3D",
+          "bytes": 57965,
+          "sha256": "3de323f10292ebe0fe1ab9510e753fa9ed4bfc451d1fb5c29c833f9b0f337d0c",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-LYcgDK_17FJPJ9DbqxLNlz-vt9DDG2F6BKWlqKnAa8U=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-LYcgDK_17FJPJ9DbqxLNlz-vt9DDG2F6BKWlqKnAa8U=.json",
+          "sri": "sha256-LYcgDK/17FJPJ9DbqxLNlz+vt9DDG2F6BKWlqKnAa8U=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-LYcgDK%2F17FJPJ9DbqxLNlz%2Bvt9DDG2F6BKWlqKnAa8U%3D",
+          "bytes": 4345,
+          "sha256": "ba256546c01b7ad853591856ce2c65c81686526ff100753efe34b893cc627ed4",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-LocHzgfCvvWyfSnhWXdGJrircffiPes8n-lFOLUKsQY=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-LocHzgfCvvWyfSnhWXdGJrircffiPes8n-lFOLUKsQY=.json",
+          "sri": "sha256-LocHzgfCvvWyfSnhWXdGJrircffiPes8n+lFOLUKsQY=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-LocHzgfCvvWyfSnhWXdGJrircffiPes8n%2BlFOLUKsQY%3D",
+          "bytes": 38321,
+          "sha256": "7a2323686e0c36aa8500c5b0d79179bbc3d5c9fb9064ade510be06cb2cd09ece",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-NPdr3KJCpI8FCdOvWjkq2p7No_GN7ZO73JX40UyoZII=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-NPdr3KJCpI8FCdOvWjkq2p7No_GN7ZO73JX40UyoZII=.json",
+          "sri": "sha256-NPdr3KJCpI8FCdOvWjkq2p7No/GN7ZO73JX40UyoZII=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-NPdr3KJCpI8FCdOvWjkq2p7No%2FGN7ZO73JX40UyoZII%3D",
+          "bytes": 75416,
+          "sha256": "92fc57681f460edfa819e2f2eadb8fc32954e0e60b5a5b341f18c565fb98d432",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-PdnzExhCrlqEgCJoVz4UdN8Zf8f80ES-PW5xIRDlAsY=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-PdnzExhCrlqEgCJoVz4UdN8Zf8f80ES-PW5xIRDlAsY=.json",
+          "sri": "sha256-PdnzExhCrlqEgCJoVz4UdN8Zf8f80ES+PW5xIRDlAsY=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-PdnzExhCrlqEgCJoVz4UdN8Zf8f80ES%2BPW5xIRDlAsY%3D",
+          "bytes": 14482,
+          "sha256": "bbb22ee6560b93d1ec266818aa4899b614b12d6683731edccb3ee18870535291",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-PoILzgUqk2vmKB0dbn3QqykKdQyHH6OtuMXg-k6iIA0=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-PoILzgUqk2vmKB0dbn3QqykKdQyHH6OtuMXg-k6iIA0=.json",
+          "sri": "sha256-PoILzgUqk2vmKB0dbn3QqykKdQyHH6OtuMXg+k6iIA0=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-PoILzgUqk2vmKB0dbn3QqykKdQyHH6OtuMXg%2Bk6iIA0%3D",
+          "bytes": 2818,
+          "sha256": "590e78e0ab4fb820f10f88e697f8247b9de5d44ad90c2bcd814f72eb69b3f243",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-Q2VOQG2JE1rcg-Myaj_KikNql50WMSTxwOGAsVM-EzE=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-Q2VOQG2JE1rcg-Myaj_KikNql50WMSTxwOGAsVM-EzE=.json",
+          "sri": "sha256-Q2VOQG2JE1rcg+Myaj/KikNql50WMSTxwOGAsVM+EzE=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-Q2VOQG2JE1rcg%2BMyaj%2FKikNql50WMSTxwOGAsVM%2BEzE%3D",
+          "bytes": 37438,
+          "sha256": "9cc1cd4b598bb09e23ad76e19fc94bd1ff10a86c26cd3a484afae41f8d186c6c",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-QVSi9-ubSBAQMywP9rEf6k_1GuViKdhZNvsSU6an8oI=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-QVSi9-ubSBAQMywP9rEf6k_1GuViKdhZNvsSU6an8oI=.json",
+          "sri": "sha256-QVSi9+ubSBAQMywP9rEf6k/1GuViKdhZNvsSU6an8oI=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-QVSi9%2BubSBAQMywP9rEf6k%2F1GuViKdhZNvsSU6an8oI%3D",
+          "bytes": 10260,
+          "sha256": "f015772f025ed752551dac51f8ec3c3e1cdb6d74312efe1c3d03c4a3d179a7ea",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-Te6jPmBEf14FZ2a4RGlOAeVJQ0rdH7qiU8jO4d92854=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-Te6jPmBEf14FZ2a4RGlOAeVJQ0rdH7qiU8jO4d92854=.json",
+          "sri": "sha256-Te6jPmBEf14FZ2a4RGlOAeVJQ0rdH7qiU8jO4d92854=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-Te6jPmBEf14FZ2a4RGlOAeVJQ0rdH7qiU8jO4d92854%3D",
+          "bytes": 404,
+          "sha256": "c4914604546c621f9473418b821f7abb54131ac9cbff4fab2e190e1f7aa8964c",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-TepK_yJ78hEAjRaaKXlLBp3Vmp7Uhi3RskxU9DzHWE8=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-TepK_yJ78hEAjRaaKXlLBp3Vmp7Uhi3RskxU9DzHWE8=.json",
+          "sri": "sha256-TepK/yJ78hEAjRaaKXlLBp3Vmp7Uhi3RskxU9DzHWE8=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-TepK%2FyJ78hEAjRaaKXlLBp3Vmp7Uhi3RskxU9DzHWE8%3D",
+          "bytes": 739,
+          "sha256": "fdf18655c5c31e497e3c735a02b59bfa3c41a6104e788e349344de58b1f72eac",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-U0isHHHYgT6cmqbXHmGrBIuH7p2mt3V6me--cdpMGlU=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-U0isHHHYgT6cmqbXHmGrBIuH7p2mt3V6me--cdpMGlU=.json",
+          "sri": "sha256-U0isHHHYgT6cmqbXHmGrBIuH7p2mt3V6me++cdpMGlU=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-U0isHHHYgT6cmqbXHmGrBIuH7p2mt3V6me%2B%2BcdpMGlU%3D",
+          "bytes": 14606,
+          "sha256": "c1f5eb729d969d7f46d3fa5039371a013def46d0d6533e8b04d654ac37e06bdb",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-UX5h7TwSMXQ4t_tcewu7uj03FcgRXWV_oVrjYMHdbAg=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-UX5h7TwSMXQ4t_tcewu7uj03FcgRXWV_oVrjYMHdbAg=.json",
+          "sri": "sha256-UX5h7TwSMXQ4t/tcewu7uj03FcgRXWV/oVrjYMHdbAg=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-UX5h7TwSMXQ4t%2Ftcewu7uj03FcgRXWV%2FoVrjYMHdbAg%3D",
+          "bytes": 1161,
+          "sha256": "825505ea0b726f387654bfdbe0c9bcf4e8ee773aa286db99e0a57ad504fc701b",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-UZapY0seivvlKJeH1DG-iA_ZVAl9iqd_22f28w05FCo=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-UZapY0seivvlKJeH1DG-iA_ZVAl9iqd_22f28w05FCo=.json",
+          "sri": "sha256-UZapY0seivvlKJeH1DG+iA/ZVAl9iqd/22f28w05FCo=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-UZapY0seivvlKJeH1DG%2BiA%2FZVAl9iqd%2F22f28w05FCo%3D",
+          "bytes": 80122,
+          "sha256": "a5e529bf76602256a10c2226470a5364c4ad1bfcf89d41187c5018cf2b2f347e",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-Vk9w0g9lMIi8SSBr292_euQezngvCJRgM_e4gu-dJpE=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-Vk9w0g9lMIi8SSBr292_euQezngvCJRgM_e4gu-dJpE=.json",
+          "sri": "sha256-Vk9w0g9lMIi8SSBr292/euQezngvCJRgM/e4gu+dJpE=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-Vk9w0g9lMIi8SSBr292%2FeuQezngvCJRgM%2Fe4gu%2BdJpE%3D",
+          "bytes": 5136,
+          "sha256": "2d3496d3cadfb6674dcb2968c34d96945b1c6bb3e5bd65bfc13279b61710049f",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-XpeSi1ir5PNF5yunuB1mfnHR-1IpBb5-X-N-JhSTt8E=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-XpeSi1ir5PNF5yunuB1mfnHR-1IpBb5-X-N-JhSTt8E=.json",
+          "sri": "sha256-XpeSi1ir5PNF5yunuB1mfnHR+1IpBb5+X+N+JhSTt8E=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-XpeSi1ir5PNF5yunuB1mfnHR%2B1IpBb5%2BX%2BN%2BJhSTt8E%3D",
+          "bytes": 4997,
+          "sha256": "ed56048ed76970799c0401252ccc3175b243767eb74963e9f8f264d04ec5d0e0",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-XvRfdyfRS10GgztLzw2_LlGvOno82gr3omxMsXlODec=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-XvRfdyfRS10GgztLzw2_LlGvOno82gr3omxMsXlODec=.json",
+          "sri": "sha256-XvRfdyfRS10GgztLzw2/LlGvOno82gr3omxMsXlODec=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-XvRfdyfRS10GgztLzw2%2FLlGvOno82gr3omxMsXlODec%3D",
+          "bytes": 13455,
+          "sha256": "baa8e0a2c96791b38f4409d1bcfa7929bfbef01127177ea20cabbd99b3469dbf",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-YyT8ewbJ58WMmBjUa1os18ytNL0MTBspA5KeSPAXvDs=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-YyT8ewbJ58WMmBjUa1os18ytNL0MTBspA5KeSPAXvDs=.json",
+          "sri": "sha256-YyT8ewbJ58WMmBjUa1os18ytNL0MTBspA5KeSPAXvDs=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-YyT8ewbJ58WMmBjUa1os18ytNL0MTBspA5KeSPAXvDs%3D",
+          "bytes": 75520,
+          "sha256": "718d790c7bdf87103a82a126582ffb8710a0ab7b2136bf4bc0f9f4023e855c31",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-Ze3Sm-oYGvT2Cv6SRCTUcUcQhAyjRFwmyzmPhd96bsk=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-Ze3Sm-oYGvT2Cv6SRCTUcUcQhAyjRFwmyzmPhd96bsk=.json",
+          "sri": "sha256-Ze3Sm+oYGvT2Cv6SRCTUcUcQhAyjRFwmyzmPhd96bsk=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-Ze3Sm%2BoYGvT2Cv6SRCTUcUcQhAyjRFwmyzmPhd96bsk%3D",
+          "bytes": 54254,
+          "sha256": "040d735818df32e9d3df81ebee2365de58fdc6756c1bb24530170b7ddbf56c95",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-a_xLB6DYaPMHKCmUYdDbg_sldv7B1Hh-dKe_o2hHONE=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-a_xLB6DYaPMHKCmUYdDbg_sldv7B1Hh-dKe_o2hHONE=.json",
+          "sri": "sha256-a/xLB6DYaPMHKCmUYdDbg/sldv7B1Hh+dKe/o2hHONE=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-a%2FxLB6DYaPMHKCmUYdDbg%2Fsldv7B1Hh%2BdKe%2Fo2hHONE%3D",
+          "bytes": 71550,
+          "sha256": "2b651043a9ce9177967791d4798e0ab83cc549124231ba1f59ad1a2f830dd5cd",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-axD07WxUCTosW6ThVnTT_nQzIkmhtzv3yHhocKiA49g=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-axD07WxUCTosW6ThVnTT_nQzIkmhtzv3yHhocKiA49g=.json",
+          "sri": "sha256-axD07WxUCTosW6ThVnTT/nQzIkmhtzv3yHhocKiA49g=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-axD07WxUCTosW6ThVnTT%2FnQzIkmhtzv3yHhocKiA49g%3D",
+          "bytes": 54254,
+          "sha256": "0c57d489128646b50b9a472d3243f150152187bc15f3e766da51b1d73897aeb2",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-buSRNeKmvU9JvMEp3IMBJi1awpYw0dNEXGJtAjU3tQY=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-buSRNeKmvU9JvMEp3IMBJi1awpYw0dNEXGJtAjU3tQY=.json",
+          "sri": "sha256-buSRNeKmvU9JvMEp3IMBJi1awpYw0dNEXGJtAjU3tQY=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-buSRNeKmvU9JvMEp3IMBJi1awpYw0dNEXGJtAjU3tQY%3D",
+          "bytes": 22743,
+          "sha256": "2968558efe18f77d4dd920a977f88933c73756850f8bd0ee5283d85c8c152645",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-djTttUhCP1mN6MNWNZIYZFoTnqYngG02XUUzLOuRJ-M=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-djTttUhCP1mN6MNWNZIYZFoTnqYngG02XUUzLOuRJ-M=.json",
+          "sri": "sha256-djTttUhCP1mN6MNWNZIYZFoTnqYngG02XUUzLOuRJ+M=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-djTttUhCP1mN6MNWNZIYZFoTnqYngG02XUUzLOuRJ%2BM%3D",
+          "bytes": 1219,
+          "sha256": "03ef4d966631317a94607c3a0a79c62654928cda94c652c4c6b8bcd36a3a6e16",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-dyfFGMo1t6ApGHXOJ3HGXsn9Z7XrftTAMYfssVXJEl8=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-dyfFGMo1t6ApGHXOJ3HGXsn9Z7XrftTAMYfssVXJEl8=.json",
+          "sri": "sha256-dyfFGMo1t6ApGHXOJ3HGXsn9Z7XrftTAMYfssVXJEl8=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-dyfFGMo1t6ApGHXOJ3HGXsn9Z7XrftTAMYfssVXJEl8%3D",
+          "bytes": 5500,
+          "sha256": "a37b1870a38b524716e92858d75c77441ed3e4285e9f0b7883b9ffaa89696a43",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-euroiLHcmGOhDfGmoSz-caAr9BM7y6D_IFPxaak6HdU=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-euroiLHcmGOhDfGmoSz-caAr9BM7y6D_IFPxaak6HdU=.json",
+          "sri": "sha256-euroiLHcmGOhDfGmoSz+caAr9BM7y6D/IFPxaak6HdU=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-euroiLHcmGOhDfGmoSz%2BcaAr9BM7y6D%2FIFPxaak6HdU%3D",
+          "bytes": 91923,
+          "sha256": "2a5b2bc23d9d5c30aa1fe1df03202c1dd55941d7018ed2d39977866bfb59bf05",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-gp4gHYYDwcmaPeY4Olx-qD4tZEbDZ_1xVN5xDHqlehs=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-gp4gHYYDwcmaPeY4Olx-qD4tZEbDZ_1xVN5xDHqlehs=.json",
+          "sri": "sha256-gp4gHYYDwcmaPeY4Olx+qD4tZEbDZ/1xVN5xDHqlehs=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-gp4gHYYDwcmaPeY4Olx%2BqD4tZEbDZ%2F1xVN5xDHqlehs%3D",
+          "bytes": 21036,
+          "sha256": "581f7e0ec97c2e372fbe79151542d576554f68871958fca73fe2e42bc12c24f2",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-iDoxKFCO-LpJLq0wXh1HQ3otYWU3ydbKhscaZ6DQCME=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-iDoxKFCO-LpJLq0wXh1HQ3otYWU3ydbKhscaZ6DQCME=.json",
+          "sri": "sha256-iDoxKFCO+LpJLq0wXh1HQ3otYWU3ydbKhscaZ6DQCME=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-iDoxKFCO%2BLpJLq0wXh1HQ3otYWU3ydbKhscaZ6DQCME%3D",
+          "bytes": 84877,
+          "sha256": "634187cbdc1edab1cadbf781dd86a2f222b28bcc2f2c96e59a1a1c9d58e40c74",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-if1jw_W8CEf4vBAHNKB_6mYRPTBfUz0aZ7E1u5MzM1Y=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-if1jw_W8CEf4vBAHNKB_6mYRPTBfUz0aZ7E1u5MzM1Y=.json",
+          "sri": "sha256-if1jw/W8CEf4vBAHNKB/6mYRPTBfUz0aZ7E1u5MzM1Y=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-if1jw%2FW8CEf4vBAHNKB%2F6mYRPTBfUz0aZ7E1u5MzM1Y%3D",
+          "bytes": 5061,
+          "sha256": "55e765740e269f18b99873265c890567f007316245bf8a0ab709460492d74534",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-js3dsErNOKfY0Ei0TWxkCN1lSW3WpDfZj8jT-tFAD0U=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-js3dsErNOKfY0Ei0TWxkCN1lSW3WpDfZj8jT-tFAD0U=.json",
+          "sri": "sha256-js3dsErNOKfY0Ei0TWxkCN1lSW3WpDfZj8jT+tFAD0U=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-js3dsErNOKfY0Ei0TWxkCN1lSW3WpDfZj8jT%2BtFAD0U%3D",
+          "bytes": 6994,
+          "sha256": "e7bab26557f6e14c6f9aaccd9ed72d20a371516e229a1c90388511c00f60dd27",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-kN2AZ8Y6BqPZvi-T2O0-_rLXncj75QG_OFNYaaHB9kM=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-kN2AZ8Y6BqPZvi-T2O0-_rLXncj75QG_OFNYaaHB9kM=.json",
+          "sri": "sha256-kN2AZ8Y6BqPZvi+T2O0+/rLXncj75QG/OFNYaaHB9kM=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-kN2AZ8Y6BqPZvi%2BT2O0%2B%2FrLXncj75QG%2FOFNYaaHB9kM%3D",
+          "bytes": 54254,
+          "sha256": "256c926d821d65cca2da95e1b242c2b5e20af26c1c48ca6c4030459a8b3ba187",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-koxD-2wwU1ahJS2gTtGRYgPs5jq3ZF5Fq0WsvBuxZ-g=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-koxD-2wwU1ahJS2gTtGRYgPs5jq3ZF5Fq0WsvBuxZ-g=.json",
+          "sri": "sha256-koxD+2wwU1ahJS2gTtGRYgPs5jq3ZF5Fq0WsvBuxZ+g=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-koxD%2B2wwU1ahJS2gTtGRYgPs5jq3ZF5Fq0WsvBuxZ%2Bg%3D",
+          "bytes": 18236,
+          "sha256": "72f7604adcb68ecce2c716f632c79736fc42605135f70be49a83407bbbd05dfc",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-kyG0AgN5L5sw3CT2Ae2jkTrYAzidxShQe-ckiI_b67g=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-kyG0AgN5L5sw3CT2Ae2jkTrYAzidxShQe-ckiI_b67g=.json",
+          "sri": "sha256-kyG0AgN5L5sw3CT2Ae2jkTrYAzidxShQe+ckiI/b67g=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-kyG0AgN5L5sw3CT2Ae2jkTrYAzidxShQe%2BckiI%2Fb67g%3D",
+          "bytes": 66737,
+          "sha256": "f7677e9c1aee825754ebe3df99460421ba12527ea420e83c7348bcdaaff7d98a",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-m6raBEt_PMIWMsCBV2rIgqCRDuLdpz2iuJdN0OXMIns=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-m6raBEt_PMIWMsCBV2rIgqCRDuLdpz2iuJdN0OXMIns=.json",
+          "sri": "sha256-m6raBEt/PMIWMsCBV2rIgqCRDuLdpz2iuJdN0OXMIns=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-m6raBEt%2FPMIWMsCBV2rIgqCRDuLdpz2iuJdN0OXMIns%3D",
+          "bytes": 54254,
+          "sha256": "97066e8bb85be05c2a3e620294d7dfe544412e26710d41f60da81637b8429bcd",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-onfWOsMZgjZVI1d5rFPH882jwVpeC7GifANwb97qWCs=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-onfWOsMZgjZVI1d5rFPH882jwVpeC7GifANwb97qWCs=.json",
+          "sri": "sha256-onfWOsMZgjZVI1d5rFPH882jwVpeC7GifANwb97qWCs=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-onfWOsMZgjZVI1d5rFPH882jwVpeC7GifANwb97qWCs%3D",
+          "bytes": 76353,
+          "sha256": "cb0ba309f3c6b778d57259da84fd084a179e5b54a35dc7ec6df167617af92087",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-p--6MmM19ggxgf32F4Q97GBlZNyTDzmfMm1NDe9NxP0=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-p--6MmM19ggxgf32F4Q97GBlZNyTDzmfMm1NDe9NxP0=.json",
+          "sri": "sha256-p++6MmM19ggxgf32F4Q97GBlZNyTDzmfMm1NDe9NxP0=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-p%2B%2B6MmM19ggxgf32F4Q97GBlZNyTDzmfMm1NDe9NxP0%3D",
+          "bytes": 53963,
+          "sha256": "8a5700d5282893c9f0816388ed76ab8cf1e5c8daa6f82e8d772a64310344040b",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-pJifPbnqpLcwuZU6r00-lxppWwIYB1QSgl6v9Q2K554=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-pJifPbnqpLcwuZU6r00-lxppWwIYB1QSgl6v9Q2K554=.json",
+          "sri": "sha256-pJifPbnqpLcwuZU6r00+lxppWwIYB1QSgl6v9Q2K554=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-pJifPbnqpLcwuZU6r00%2BlxppWwIYB1QSgl6v9Q2K554%3D",
+          "bytes": 6487,
+          "sha256": "b9e60a7220e33ca051e42dcdac4e1c6130e111cdb296ad2ef5f01e29a5a81c43",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-pK8Dyd79-LU1h6cUbLn0qeRrP7iXY60Z5GYwg9Q850g=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-pK8Dyd79-LU1h6cUbLn0qeRrP7iXY60Z5GYwg9Q850g=.json",
+          "sri": "sha256-pK8Dyd79+LU1h6cUbLn0qeRrP7iXY60Z5GYwg9Q850g=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-pK8Dyd79%2BLU1h6cUbLn0qeRrP7iXY60Z5GYwg9Q850g%3D",
+          "bytes": 53963,
+          "sha256": "52d42436571af15f17bba7f4b2365d79369e5a49053a496e90f4dbaa3ef931a9",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-q-T9eru3u2z9oAh7gnKbcSEtMOKA2Zl2e3scj9GmYWA=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-q-T9eru3u2z9oAh7gnKbcSEtMOKA2Zl2e3scj9GmYWA=.json",
+          "sri": "sha256-q+T9eru3u2z9oAh7gnKbcSEtMOKA2Zl2e3scj9GmYWA=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-q%2BT9eru3u2z9oAh7gnKbcSEtMOKA2Zl2e3scj9GmYWA%3D",
+          "bytes": 1142,
+          "sha256": "0b7574b31da7b0a5b00183475eeeb8c186d95af386a8da24ec157da0309bce05",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-s5PkXgHzOrV_OkJSnRgI-akbTjSESb0vlyTVWlfitGs=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-s5PkXgHzOrV_OkJSnRgI-akbTjSESb0vlyTVWlfitGs=.json",
+          "sri": "sha256-s5PkXgHzOrV/OkJSnRgI+akbTjSESb0vlyTVWlfitGs=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-s5PkXgHzOrV%2FOkJSnRgI%2BakbTjSESb0vlyTVWlfitGs%3D",
+          "bytes": 11734,
+          "sha256": "35749b683a64d028812aecb3786115dc129d777af9decd3c14edbf29da0efa43",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-tPwALEx1m2b94rbTYzyFZO74bLf1t2PbnbODyMJ0_60=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-tPwALEx1m2b94rbTYzyFZO74bLf1t2PbnbODyMJ0_60=.json",
+          "sri": "sha256-tPwALEx1m2b94rbTYzyFZO74bLf1t2PbnbODyMJ0/60=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-tPwALEx1m2b94rbTYzyFZO74bLf1t2PbnbODyMJ0%2F60%3D",
+          "bytes": 5304,
+          "sha256": "9f6157c10c84cb439cb0fa9775310fc872380ccbb03e88c2ca09372d06382147",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-uCnLI42-BnhbqQeA-H0QY9K2_RAx6aiVJFPnj7682Zc=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-uCnLI42-BnhbqQeA-H0QY9K2_RAx6aiVJFPnj7682Zc=.json",
+          "sri": "sha256-uCnLI42+BnhbqQeA+H0QY9K2/RAx6aiVJFPnj7682Zc=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-uCnLI42%2BBnhbqQeA%2BH0QY9K2%2FRAx6aiVJFPnj7682Zc%3D",
+          "bytes": 1102,
+          "sha256": "458d64ccb67ad69bade9f138bc17029dce34ab18f52fbae0f5dc284233612dfe",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-w7iyipWN6LBRxgR3RhiM1JfIk_eNUlGcs8QGibJKmts=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-w7iyipWN6LBRxgR3RhiM1JfIk_eNUlGcs8QGibJKmts=.json",
+          "sri": "sha256-w7iyipWN6LBRxgR3RhiM1JfIk/eNUlGcs8QGibJKmts=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-w7iyipWN6LBRxgR3RhiM1JfIk%2FeNUlGcs8QGibJKmts%3D",
+          "bytes": 36892,
+          "sha256": "eb4fa7aa12a3483a17bf57dba8599c111d94f273a264b7d7fd843fbdcd1f4996",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-wK6CwDL04yI-qCnVn7p_FCv7SqlDOv_fDytN5kW8e5k=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-wK6CwDL04yI-qCnVn7p_FCv7SqlDOv_fDytN5kW8e5k=.json",
+          "sri": "sha256-wK6CwDL04yI+qCnVn7p/FCv7SqlDOv/fDytN5kW8e5k=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-wK6CwDL04yI%2BqCnVn7p%2FFCv7SqlDOv%2FfDytN5kW8e5k%3D",
+          "bytes": 103632,
+          "sha256": "cbac5c4af182cf4b4cf2841b1e9ea3835ee02a13e786f3c38aedc7b4c06bdbd6",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-wiPHZoskJijrQEyR4tzryKyGHl0HF_CiKovHK3u6H54=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-wiPHZoskJijrQEyR4tzryKyGHl0HF_CiKovHK3u6H54=.json",
+          "sri": "sha256-wiPHZoskJijrQEyR4tzryKyGHl0HF/CiKovHK3u6H54=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-wiPHZoskJijrQEyR4tzryKyGHl0HF%2FCiKovHK3u6H54%3D",
+          "bytes": 233538,
+          "sha256": "6b6e99ea759e9b0e10536c43217ab89ef54597f1440e123d6f0cd81121c1d8b7",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-yK70qpeNxsCTcF-1OUuiDPy2gAvJEIb7SVy3x1va8q8=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-yK70qpeNxsCTcF-1OUuiDPy2gAvJEIb7SVy3x1va8q8=.json",
+          "sri": "sha256-yK70qpeNxsCTcF+1OUuiDPy2gAvJEIb7SVy3x1va8q8=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-yK70qpeNxsCTcF%2B1OUuiDPy2gAvJEIb7SVy3x1va8q8%3D",
+          "bytes": 8545,
+          "sha256": "76cc540d306863ffb9939a7fd0ae3ef20a6bb00cb5692160a4952685d7adfb9c",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-yYA7mqAnsU86w2143nOP9p-MHdP4Ft1qrMtt5_YLPlg=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-yYA7mqAnsU86w2143nOP9p-MHdP4Ft1qrMtt5_YLPlg=.json",
+          "sri": "sha256-yYA7mqAnsU86w2143nOP9p+MHdP4Ft1qrMtt5/YLPlg=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-yYA7mqAnsU86w2143nOP9p%2BMHdP4Ft1qrMtt5%2FYLPlg%3D",
+          "bytes": 14663,
+          "sha256": "7b1e75d6580283bfde60278f21a37007dffaa1a11b6ffc7f988c3a8eb3bee857",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-z-NN2xFMoQVjf-YCqAJXNK-Z9xuOTBEsrPhdRR1AIvU=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-z-NN2xFMoQVjf-YCqAJXNK-Z9xuOTBEsrPhdRR1AIvU=.json",
+          "sri": "sha256-z+NN2xFMoQVjf+YCqAJXNK+Z9xuOTBEsrPhdRR1AIvU=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-z%2BNN2xFMoQVjf%2BYCqAJXNK%2BZ9xuOTBEsrPhdRR1AIvU%3D",
+          "bytes": 53963,
+          "sha256": "a52d25dc5683a043ff3a28431ee3e6ee50e8fe53f2c89152085e40f9b5225688",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-zI6OfsbS34bNUG598KGscKdhnTNRwLAAh8uzIrOc71k=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-zI6OfsbS34bNUG598KGscKdhnTNRwLAAh8uzIrOc71k=.json",
+          "sri": "sha256-zI6OfsbS34bNUG598KGscKdhnTNRwLAAh8uzIrOc71k=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-zI6OfsbS34bNUG598KGscKdhnTNRwLAAh8uzIrOc71k%3D",
+          "bytes": 6574,
+          "sha256": "4580e9976d2ee26edf5eeaee8eeefcac160a5eafe8030b646f7da1f85d24de7d",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        },
+        {
+          "path": "sha256-zY7wYSwLZoBJSQF2FjYfXk-lpo5FoDjzERwHdPQ1Np8=.json",
+          "local_path": "data/raw/histor_api/toolsets/sha256-zY7wYSwLZoBJSQF2FjYfXk-lpo5FoDjzERwHdPQ1Np8=.json",
+          "sri": "sha256-zY7wYSwLZoBJSQF2FjYfXk+lpo5FoDjzERwHdPQ1Np8=",
+          "download_url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-zY7wYSwLZoBJSQF2FjYfXk%2Blpo5FoDjzERwHdPQ1Np8%3D",
+          "bytes": 53963,
+          "sha256": "efd3e77bf48e6c8e713af8e094c2ef6918cba6d728f4a4e8825e63a8f762ac8f",
+          "checksum_verified": true,
+          "publisher_checksum_source": "histor_sri_rfc8785"
+        }
+      ],
+      "digests_requested": 74,
+      "digests_verified": 74,
+      "methodology": "All tool-set digests HISTOR observed for the npm/PyPI packages pinned by the MCP-Atlas harness, fetched once each at 1 request/second.",
+      "sampling_bias": "HISTOR observes package versions from 2026-09-24 onward; older pinned versions are often not observed, so nearest-version definitions are used and labelled."
     }
   },
-  "updated_at": "2026-12-15T19:20:58Z"
+  "updated_at": "2026-12-15T21:45:52Z"
 }
