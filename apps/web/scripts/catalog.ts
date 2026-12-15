@@ -30,6 +30,7 @@ import {
 import { curate as curateMappings, syncRegistry } from "../src/server/catalog/sync";
 import { replaceServerTools, resetLocalCatalog } from "./catalog/tools-writer";
 import { buildSyncGate, CATALOG_SYNC_LOCK } from "./catalog/build-sync";
+import { copyVisitorData } from "./catalog/copy-visitor-data";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
@@ -111,7 +112,8 @@ async function deploySync() {
     console.log(`Catalog build sync skipped: ${gate.reason}`);
     return;
   }
-  process.env.DATABASE_URL = gate.databaseUrl;
+  // Pin every connection in this process (pool, migrations, sync) to the target.
+  process.env.SI_DATABASE_URL = gate.databaseUrl;
   // Bulk writes on a small, possibly cold compute need more than the page default.
   process.env.DATABASE_STATEMENT_TIMEOUT_MS ??= "120000";
 
@@ -125,6 +127,15 @@ async function deploySync() {
       return;
     }
     await prepare();
+    if (gate.copyFrom) {
+      // Failure fails the build: production keeps running on the old database.
+      const copy = await copyVisitorData(gate.copyFrom);
+      console.log(
+        copy.status === "copied"
+          ? `Copied visitor data from the previous database: ${JSON.stringify(copy.rows)}`
+          : `Visitor data copy skipped: ${copy.reason}`,
+      );
+    }
     const complete = await lastSuccessfulRun(REGISTRY_SOURCE_ID, ["full"]);
     if (!complete) {
       console.log("No complete catalog yet: running a full registry sync");

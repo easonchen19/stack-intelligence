@@ -58,5 +58,42 @@ export async function migrate(dir = findMigrationsDir()): Promise<MigrationResul
     });
     result.applied.push(file);
   }
+  await restrictDataApi();
   return result;
+}
+
+/**
+ * Supabase publishes the `public` schema through its Data API to anyone who
+ * has the project's publishable (anon) key, and grants its `anon` and
+ * `authenticated` roles access to new tables by default. The site never uses
+ * that API: it connects as the tables' owner, which row-level security does
+ * not restrict. So every table gets RLS with no policies, and those two roles
+ * lose their grants. Runs after every migrate, so later tables are covered
+ * too. Elsewhere (local, CI, Neon) only the RLS step applies, and owners and
+ * superusers bypass it.
+ */
+export async function restrictDataApi(): Promise<void> {
+  await query(`do $$
+declare
+  t record;
+  r text;
+begin
+  for t in
+    select format('%I.%I', n.nspname, c.relname) as name
+    from pg_class c join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relkind in ('r', 'p') and not c.relrowsecurity
+  loop
+    begin
+      execute 'alter table ' || t.name || ' enable row level security';
+    exception when insufficient_privilege then
+      raise notice 'not the owner of %, skipped', t.name;
+    end;
+  end loop;
+  foreach r in array array['anon', 'authenticated'] loop
+    if exists (select 1 from pg_roles where rolname = r) then
+      execute format('revoke all on all tables in schema public from %I', r);
+      execute format('revoke all on all sequences in schema public from %I', r);
+    end if;
+  end loop;
+end $$`);
 }

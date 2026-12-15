@@ -145,10 +145,10 @@ export default function PrivacyPage() {
 
         <Block id="processors" title="Where data is stored">
           <p>
-            The site runs on Vercel and its database on Neon, both in the United States. They process data on our behalf
-            (Vercel also provides the page-view and page-speed statistics above); Vercel also keeps short-lived request
-            logs (including network addresses) to operate the service, which we use only for debugging. We don&apos;t
-            sell or share personal data with anyone else.
+            The site runs on Vercel and its database on Supabase, both in the United States. They process data on our
+            behalf (Vercel also provides the page-view and page-speed statistics above); Vercel also keeps short-lived
+            request logs (including network addresses) to operate the service, which we use only for debugging. We
+            don&apos;t sell or share personal data with anyone else.
           </p>
           <p>
             Share buttons are plain links to LinkedIn and X: nothing is sent to them unless you click one. Fonts are

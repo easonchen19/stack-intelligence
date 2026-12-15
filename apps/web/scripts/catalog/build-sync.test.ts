@@ -33,3 +33,30 @@ describe("buildSyncGate", () => {
     expect(() => buildSyncGate({ VERCEL_ENV: "production", SI_CATALOG_ON_BUILD: "1" })).toThrow(/no database URL/);
   });
 });
+
+describe("buildSyncGate with Supabase connected", () => {
+  const supa = {
+    SUPABASE_POSTGRES_POSTGRES_URL: "postgres://u.ref:p@aws-0-us-east-1.pooler.supabase.com:6543/postgres",
+    SUPABASE_POSTGRES_POSTGRES_URL_NON_POOLING: "postgres://u.ref:p@aws-0-us-east-1.pooler.supabase.com:5432/postgres",
+  };
+  const prod = { VERCEL_ENV: "production", SI_CATALOG_ON_BUILD: "1" };
+
+  it("targets Supabase's session connection and names Neon as the copy source", () => {
+    expect(buildSyncGate({ ...prod, ...db, ...supa })).toEqual({
+      run: true,
+      databaseUrl: supa.SUPABASE_POSTGRES_POSTGRES_URL_NON_POOLING,
+      copyFrom: db.DATABASE_URL_UNPOOLED,
+    });
+  });
+
+  it("has nothing to copy once the previous database is disconnected", () => {
+    expect(buildSyncGate({ ...prod, ...supa })).toEqual({
+      run: true,
+      databaseUrl: supa.SUPABASE_POSTGRES_POSTGRES_URL_NON_POOLING,
+    });
+  });
+
+  it("never copies when Supabase isn't the target", () => {
+    expect(buildSyncGate({ ...prod, ...db })).not.toHaveProperty("copyFrom");
+  });
+});

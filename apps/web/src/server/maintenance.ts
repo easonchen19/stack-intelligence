@@ -1,7 +1,8 @@
 import "server-only";
 import { timingSafeEqual } from "node:crypto";
 import { Client } from "pg";
-import { databaseUrl, query, withVerifiedTls } from "@/server/db/client";
+import { query } from "@/server/db/client";
+import { pgConnection, resolveDatabaseUrls } from "@/server/db/connection";
 import { REGISTRY_SOURCE_ID } from "@/catalog/registry";
 import { CATALOG_SYNC_LOCK, syncRegistry, type SyncResult } from "@/server/catalog/sync";
 import { lastSuccessfulRun } from "@/server/catalog/writer";
@@ -65,9 +66,10 @@ export type CatalogRefresh =
  * on a direct (unpooled) session: a transaction-mode pooler can't keep one.
  */
 export async function refreshCatalog(env: Record<string, string | undefined> = process.env): Promise<CatalogRefresh> {
-  const direct = env.DATABASE_URL_UNPOOLED || databaseUrl();
+  const direct = resolveDatabaseUrls(env).direct;
   if (!direct) return { status: "skipped", reason: "no database configured" };
-  const lock = new Client({ connectionString: withVerifiedTls(direct), connectionTimeoutMillis: 8_000 });
+  const { connectionString, ssl } = pgConnection(direct);
+  const lock = new Client({ connectionString, ssl, connectionTimeoutMillis: 8_000 });
   try {
     await lock.connect();
     const { rows } = await lock.query<{ locked: boolean }>("select pg_try_advisory_lock($1) as locked", [

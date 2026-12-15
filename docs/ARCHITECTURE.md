@@ -12,7 +12,7 @@ Status legend: **[built]** exists and is tested · **[planned]** designed, not y
                  └───────────────┬──────────────────────────────┘
                                  │ server-side queries only
                  ┌───────────────▼──────────────────────────────┐
-                 │ PostgreSQL (Neon in production)              │ [built]
+                 │ PostgreSQL (Supabase in production)          │ [built]
                  │ servers · tools · capabilities · provenance  │
                  │ stacks · signups · traces · outcomes         │
                  └───────▲───────────────────────▲──────────────┘
@@ -82,8 +82,19 @@ catalog: pages are 24 rows, and filters live in the URL.
   runner that records a checksum and refuses edited migrations.
 - **Local:** `scripts/dev-db.sh start` runs Postgres 16 on 127.0.0.1:54329
   (`stack_intel` for real data, `stack_intel_test` for fixtures).
-- **Production:** Neon via the Vercel integration (`DATABASE_URL` or
-  `POSTGRES_URL`). The app uses a small `pg` pool attached with
+- **Production:** Supabase project `optivio` (US East) via the Vercel
+  integration: `SUPABASE_POSTGRES_POSTGRES_URL` (transaction pooler) for pages,
+  `SUPABASE_POSTGRES_POSTGRES_URL_NON_POOLING` (session) for migrations, the
+  catalog load and the sync lock. The resolution order (override, Supabase,
+  then `DATABASE_URL`/`POSTGRES_URL`) lives in `src/server/db/connection.ts`.
+  TLS is verified against Supabase's root CA, bundled in the app
+  (`supabase-ca.ts`), because Node doesn't trust it by default. Supabase's Data
+  API (PostgREST) isn't used: after every migration run, row-level security is
+  on for every table (no policies) and the `anon`/`authenticated` roles hold no
+  grants, so the public keys reach nothing. The app connects as the owner role.
+  Before 2026-12-15 production ran on Neon; the first Supabase build copied the
+  visitor data across once (`scripts/catalog/copy-visitor-data.ts`, recorded in
+  `data_migrations`). The app uses a small `pg` pool attached with
   `attachDatabasePool` on Vercel, and every page that reads the database calls
   `connection()` first, so nothing is queried at build time.
 
@@ -151,7 +162,7 @@ server from that state: clients never submit manifests.
 - **Never executed:** local packages (npm, PyPI, OCI, …). Their tools are
   reported as "not observed".
 - **Production loading (build-time).** The production connection string exists
-  only inside Vercel (a sensitive variable set by the Neon integration), so the
+  only inside Vercel (a sensitive variable set by the database integration), so the
   production build loads the catalog itself: `apps/web/vercel.json` runs
   `catalog deploy-sync` before `next build`. It runs only when
   `VERCEL_ENV=production` and `SI_CATALOG_ON_BUILD=1`, uses the direct

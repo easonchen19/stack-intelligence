@@ -590,3 +590,30 @@ Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
   design; the normal suites don't render them.
 - Tests: unit 15 + 303 (6 redaction, 3 preview guard); browser 403 passed,
   8 skipped; deployment-shaped 207 passed, 3 skipped.
+
+### Production database: Neon → Supabase (2026-12-15)
+
+- **Why:** owner request; the owner created the Supabase project `optivio`
+  (Pro plan, Micro compute, US East) and connected it to the Vercel project for
+  production and preview (env prefix `SUPABASE_POSTGRES`).
+- **Connection choice** (`src/server/db/connection.ts`): `SI_DATABASE_URL`,
+  then the Supabase variables (pooled for pages, session for migrations and
+  the sync lock), then `DATABASE_URL`/`POSTGRES_URL`. Supabase TLS is verified
+  against the Supabase Root 2021 CA bundled in `supabase-ca.ts` (SHA-256
+  `80:70:25:AD:…:CA:FA`, valid to 2031-04-26), because Node doesn't trust it and
+  `sslmode` in the URL would otherwise override the TLS options. Through the
+  transaction pooler, the per-query timeout is client-side (`query_timeout`).
+- **Data API lockdown:** after every migration run, RLS is on for every table
+  (no policies) and `anon`/`authenticated` hold no grants (`restrictDataApi`).
+- **Visitor data copied once** at the first Supabase production build
+  (`copy-visitor-data.ts`, migration `0006` table `data_migrations`): sign-ups,
+  inquiries, funnel events, stacks and revisions, ids kept, identity sequences
+  moved past them, all in one transaction; a failure fails the build, so
+  production stays on Neon. Rehearsed locally against a mock of Supabase's
+  default grants: ids and JSON intact, next ids continue, second run skipped,
+  no table left without RLS, no `anon`/`authenticated` grants.
+- **Health** now reports `schema: "missing"` (503) for a reachable but
+  unmigrated database, so a new database isn't mistaken for an outage.
+- **Neon kept** connected but unused, as a fallback (see `docs/OPERATIONS.md`).
+- **Not verifiable from here:** Supabase's dashboard (backups, branching
+  settings) and the connection strings themselves (never decrypted).

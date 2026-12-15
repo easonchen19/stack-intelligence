@@ -1,10 +1,14 @@
 import { Pool, type PoolClient, type QueryResultRow } from "pg";
+import { isLocalDatabaseUrl, pgConnection, resolveDatabaseUrls, withVerifiedTls } from "./connection";
+
+export { isLocalDatabaseUrl, withVerifiedTls };
 
 /**
  * PostgreSQL access for server code and ingestion scripts.
  *
- * - The connection string comes from DATABASE_URL (or POSTGRES_URL, which the
- *   Vercel Neon integration also sets). Nothing is read at module scope.
+ * - The connection string is resolved by `resolveDatabaseUrls` (connection.ts):
+ *   the Supabase integration first, then DATABASE_URL / POSTGRES_URL. Nothing
+ *   is read at module scope.
  * - Queries are always parameterized; never interpolate input into SQL text.
  * - On Vercel, the pool is attached to the function lifecycle so idle
  *   connections are released before the instance suspends.
@@ -20,56 +24,33 @@ export class DatabaseNotConfiguredError extends Error {
 let pool: Pool | undefined;
 let poolUrl: string | undefined;
 
+/** The request-time connection string, unmodified (TLS options are applied in getPool). */
 export function databaseUrl(): string | undefined {
-  const url = process.env.DATABASE_URL || process.env.POSTGRES_URL || undefined;
-  return url && withVerifiedTls(url);
-}
-
-/**
- * pg currently treats sslmode=require/prefer/verify-ca as verify-full (full
- * certificate and hostname checks) and warns on every cold start that pg v9
- * will weaken them to libpq semantics. Pin verify-full explicitly: the same
- * security today, no weakening on upgrade, and no warning in the error logs.
- */
-export function withVerifiedTls(url: string): string {
-  try {
-    const parsed = new URL(url);
-    const mode = parsed.searchParams.get("sslmode");
-    if (mode !== "require" && mode !== "prefer" && mode !== "verify-ca") return url;
-    parsed.searchParams.set("sslmode", "verify-full");
-    return parsed.toString();
-  } catch {
-    return url;
-  }
+  return resolveDatabaseUrls(process.env).pooled;
 }
 
 export function isDatabaseConfigured(): boolean {
   return Boolean(databaseUrl());
 }
 
-/** True for loopback hosts. Used to keep fixture data away from shared databases. */
-export function isLocalDatabaseUrl(url: string): boolean {
-  try {
-    const host = new URL(url).hostname;
-    return host === "127.0.0.1" || host === "localhost" || host === "::1" || host === "[::1]";
-  } catch {
-    return false;
-  }
-}
-
 export function getPool(): Pool {
   const url = databaseUrl();
   if (!url) throw new DatabaseNotConfiguredError();
   if (pool && poolUrl === url) return pool;
+  const conn = pgConnection(url);
+  // Bound every statement; public pages must never hang on the database. On a
+  // server that accepts it, the limit is enforced by Postgres itself; behind
+  // Supabase's pooler the client gives up instead (and discards the client).
+  const timeout = Number(process.env.DATABASE_STATEMENT_TIMEOUT_MS ?? 10_000);
   pool = new Pool({
-    connectionString: url,
+    connectionString: conn.connectionString,
+    ssl: conn.ssl,
     // Small on purpose: every server instance gets its own pool, and a burst
     // of requests can start many instances against one small database.
     max: Number(process.env.DATABASE_POOL_MAX ?? 3),
     idleTimeoutMillis: 10_000,
     connectionTimeoutMillis: 8_000,
-    // Bound every statement; public pages must never hang on the database.
-    statement_timeout: Number(process.env.DATABASE_STATEMENT_TIMEOUT_MS ?? 10_000),
+    ...(conn.serverSettingsAllowed ? { statement_timeout: timeout } : { query_timeout: timeout }),
     application_name: "optivio-web",
   });
   poolUrl = url;
@@ -87,17 +68,19 @@ export async function query<T extends QueryResultRow>(text: string, params: read
 /** Run `fn` in a transaction. Rolls back on any error. */
 export async function withTransaction<T>(fn: (client: PoolClient) => Promise<T>): Promise<T> {
   const client = await getPool().connect();
+  let value: T;
   try {
     await client.query("begin");
-    const value = await fn(client);
+    value = await fn(client);
     await client.query("commit");
-    return value;
   } catch (err) {
     await client.query("rollback").catch(() => undefined);
+    // A failed or timed-out client may be mid-query: discard it, don't reuse it.
+    client.release(err instanceof Error ? err : true);
     throw err;
-  } finally {
-    client.release();
   }
+  client.release();
+  return value;
 }
 
 export async function closePool(): Promise<void> {
