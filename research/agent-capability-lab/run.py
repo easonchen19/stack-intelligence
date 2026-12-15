@@ -76,6 +76,13 @@ def cmd_normalize(args: argparse.Namespace) -> None:
             continue
         print(f"[normalize] {sid}", build.build_source(sid), flush=True)
     print("[normalize] combined", build.combine())
+    from matching import resolve
+    print("[normalize] entity resolution", resolve.resolve())
+    from normalization import atlas_definitions, tasks
+    print("[normalize] atlas definitions", atlas_definitions.build())
+    from taxonomy import classify
+    print("[normalize] taxonomy", classify.run())
+    print("[normalize] tasks", tasks.build())
 
 
 def main() -> None:
