@@ -1,0 +1,14 @@
+{
+  "experiment": "e08_e10_inference",
+  "run_at_utc": "2026-12-15T22:22:51Z",
+  "code_commit": "b703419268e5fa96c83b961a3df73189358180ea",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "seed": 20261215,
+  "prompt_template": "You are an agent with access to the tools below. Make the FIRST tool call needed to start solving this task. Call exactly one tool.\n\nTask: {prompt}",
+  "max_output_tokens": 1024,
+  "temperature": "provider default (Claude 5.x rejects sampling params)",
+  "selection_correct": "first tool call equals the first reference tool; also reported: any reference tool",
+  "argument_check": "keys and normalized values compared with the reference first-call arguments",
+  "e09_design": "2^(4-1) fractional factorial, defining relation I = ABCD; main effects aliased with 3-way interactions"
+}

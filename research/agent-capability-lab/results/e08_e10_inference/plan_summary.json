@@ -1,0 +1,136 @@
+{
+  "pilot_tasks": 50,
+  "task_ids": [
+    "686d2c79e1db37ea23ddda08",
+    "686d2c79e1db37ea23ddda15",
+    "687ebf5ff5a578e0055a455e",
+    "6886306b5ed4da6b2c381199",
+    "688706e2ca6b3308497106fc",
+    "688a441c1a0d2e5c93853e5a",
+    "688ba1b3e95696e72dd93eaf",
+    "688ba1b3e95696e72dd93ed3",
+    "688fb11183792b921381bd21",
+    "68925f01db31fe35560e3e9d",
+    "68925f01db31fe35560e3eaf",
+    "68925f01db31fe35560e3ec1",
+    "68940d8355faa0b720f0b499",
+    "68952adeba1c2ad4e6a5db37",
+    "68952adeba1c2ad4e6a5db5b",
+    "68952adeba1c2ad4e6a5db8f",
+    "6896416f7b30e5d8ccd7c8dd",
+    "6896416f7b30e5d8ccd7c8e0",
+    "6896416f7b30e5d8ccd7c8e2",
+    "6896416f7b30e5d8ccd7c8f7",
+    "6897a6002b64a8c831efa2fa",
+    "6897a6002b64a8c831efa314",
+    "68993ef3cf3e953b8ab83fbc",
+    "68993ef3cf3e953b8ab83fbd",
+    "689a373e148a49f91233dfca",
+    "689a373e148a49f91233dfcd",
+    "689a373e148a49f91233dfcf",
+    "689a373e148a49f91233e01a",
+    "689af4e653c3905e7b5b2568",
+    "689bd255c0422b257e7dfcaf",
+    "689bd255c0422b257e7dfcb1",
+    "689bd255c0422b257e7dfccf",
+    "689cd6f8522029b7ad7b1fdc",
+    "689cd6f8522029b7ad7b1ff0",
+    "689cd6f8522029b7ad7b1ff9",
+    "689cd6f8522029b7ad7b2007",
+    "689cd6f8522029b7ad7b200e",
+    "689cd6f8522029b7ad7b2034",
+    "689e0b1d9c8e2ac413c1f20e",
+    "689e0b1d9c8e2ac413c1f211",
+    "689e0b1d9c8e2ac413c1f228",
+    "689f4d693e212e8ef3390707",
+    "689f4d693e212e8ef339073a",
+    "689f4d693e212e8ef3390740",
+    "689f4d693e212e8ef3390744",
+    "68a398aa2f58036e8d45edd1",
+    "68a398aa2f58036e8d45eddb",
+    "68a398aa2f58036e8d45ede8",
+    "68a398aa2f58036e8d45edfc",
+    "68a398aa2f58036e8d45ee19"
+  ],
+  "record_type": "dry_run",
+  "pricing_usd_per_mtok": {
+    "claude-opus-5-5": [
+      4.0,
+      20.0
+    ],
+    "claude-sonnet-5-5": [
+      2.0,
+      10.0
+    ],
+    "claude-haiku-5-5": [
+      0.1,
+      0.5
+    ]
+  },
+  "pricing_note": "Anthropic list prices as cached on 2026-11-03; OpenAI and local prices must be supplied before a run.",
+  "e08": {
+    "requests_per_model": 400,
+    "conditions": [
+      "N10_similar_invalid",
+      "N10_unrelated",
+      "N20_similar_invalid",
+      "N20_unrelated",
+      "N50_similar_invalid",
+      "N50_unrelated",
+      "N5_similar_invalid",
+      "N5_unrelated"
+    ],
+    "mean_est_input_tokens": 4600.955,
+    "est_cost_usd_per_model": {
+      "claude-opus-5-5": 9.76,
+      "claude-sonnet-5-5": 4.88,
+      "claude-haiku-5-5": 0.24
+    }
+  },
+  "e09": {
+    "requests_per_model": 400,
+    "conditions": [
+      "name=neutral,desc=first_sentence,params=present,example=off",
+      "name=neutral,desc=first_sentence,params=removed,example=on",
+      "name=neutral,desc=original,params=present,example=on",
+      "name=neutral,desc=original,params=removed,example=off",
+      "name=original,desc=first_sentence,params=present,example=on",
+      "name=original,desc=first_sentence,params=removed,example=off",
+      "name=original,desc=original,params=present,example=off",
+      "name=original,desc=original,params=removed,example=on"
+    ],
+    "mean_est_input_tokens": 2322.555,
+    "est_cost_usd_per_model": {
+      "claude-opus-5-5": 6.12,
+      "claude-sonnet-5-5": 3.06,
+      "claude-haiku-5-5": 0.15
+    }
+  },
+  "e10": {
+    "requests_per_model": 350,
+    "conditions": [
+      "bm25_k10",
+      "bm25_k5",
+      "capability_k10",
+      "capability_k5",
+      "compressed_full",
+      "dynamic_k5",
+      "full_enabled"
+    ],
+    "mean_est_input_tokens": 3244.08,
+    "est_cost_usd_per_model": {
+      "claude-opus-5-5": 6.64,
+      "claude-sonnet-5-5": 3.32,
+      "claude-haiku-5-5": 0.17
+    }
+  },
+  "compression_contract_failures": 0,
+  "cross_model_evaluation": {
+    "tasks": 100,
+    "status": "planned; build with build_plans(100) after the pilot is reviewed"
+  },
+  "local_smoke_test": {
+    "status": "not run",
+    "reason": "no local model server (Ollama/vLLM) and no model weights available in this environment"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "experiment": "e11_evolution",
+  "run_at_utc": "2026-12-15T22:20:02Z",
+  "code_commit": "b703419268e5fa96c83b961a3df73189358180ea",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "seed": 20261215,
+  "source": "HISTOR snapshot revision 00da0b27 (changes, servers) + HISTOR API tool sets for MCP-Atlas packages",
+  "comparable_window": "servers observed >=30 days; changes normalized per 30 days"
+}

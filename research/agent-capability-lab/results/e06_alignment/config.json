@@ -1,0 +1,21 @@
+{
+  "experiment": "e06_alignment",
+  "run_at_utc": "2026-12-15T22:13:52Z",
+  "code_commit": "b703419268e5fa96c83b961a3df73189358180ea",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "seed": 20261215,
+  "mapping_classes": [
+    "verified_identity",
+    "candidate_identity",
+    "server_matched_tool_absent",
+    "server_unmatched"
+  ],
+  "alternatives": "catalog identities sharing >=1 capability leaf with the reference tool, embedding cosine >= threshold, different provider",
+  "cosine_thresholds": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "embedding_model": "BAAI/bge-small-en-v1.5"
+}

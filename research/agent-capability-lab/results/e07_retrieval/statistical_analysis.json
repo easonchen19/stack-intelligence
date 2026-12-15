@@ -1,0 +1,128 @@
+{
+  "split": "eval (400 tasks)",
+  "environment": "B_atlas_inventory",
+  "hypotheses": {
+    "H1": {
+      "a": "bm25_name_desc_schema",
+      "b": "bm25_name",
+      "metric": "recall@10",
+      "n_tasks": 400,
+      "mean_a": 0.25264583333333335,
+      "mean_b": 0.2182440476190476,
+      "diff": 0.03440178571428572,
+      "ci95": [
+        0.01025877976190476,
+        0.058347916666666624
+      ],
+      "p_bootstrap": 0.0066,
+      "n_boot": 10000,
+      "relative_change": 0.1576298922678304,
+      "wilcoxon_p": 5.696742799059825e-05,
+      "effect_size_dz": 0.13981684402685257,
+      "tasks_a_better": 131,
+      "tasks_b_better": 64,
+      "ties": 205,
+      "p_holm": 0.019799999999999998,
+      "supported_at_0.05": true
+    },
+    "H2": {
+      "a": "semantic",
+      "b": "bm25_name_desc_schema",
+      "metric": "recall@10",
+      "n_tasks": 400,
+      "mean_a": 0.21352976190476192,
+      "mean_b": 0.25264583333333335,
+      "diff": -0.03911607142857143,
+      "ci95": [
+        -0.06199724702380952,
+        -0.015401488095238102
+      ],
+      "p_bootstrap": 0.0008,
+      "n_boot": 10000,
+      "relative_change": -0.15482571357890892,
+      "wilcoxon_p": 0.0004144506085652198,
+      "effect_size_dz": -0.16403474166549162,
+      "tasks_a_better": 71,
+      "tasks_b_better": 127,
+      "ties": 202,
+      "p_holm": 0.004,
+      "supported_at_0.05": false
+    },
+    "H3": {
+      "a": "hybrid",
+      "b": "bm25_name_desc_schema",
+      "metric": "recall@10",
+      "n_tasks": 400,
+      "mean_a": 0.2757678571428571,
+      "mean_b": 0.25264583333333335,
+      "diff": 0.023122023809523808,
+      "ci95": [
+        0.008249999999999999,
+        0.0390000744047619
+      ],
+      "p_bootstrap": 0.0032,
+      "n_boot": 10000,
+      "relative_change": 0.09151951371791398,
+      "wilcoxon_p": 0.03510990677692785,
+      "effect_size_dz": 0.14888723724987174,
+      "tasks_a_better": 70,
+      "tasks_b_better": 46,
+      "ties": 284,
+      "p_holm": 0.0128,
+      "supported_at_0.05": true
+    },
+    "H4": {
+      "a": "capability_aware",
+      "b": "hybrid",
+      "metric": "recall@10",
+      "n_tasks": 400,
+      "mean_a": 0.28651785714285716,
+      "mean_b": 0.2757678571428571,
+      "diff": 0.010749999999999997,
+      "ci95": [
+        -0.000333333333333333,
+        0.022375000000000003
+      ],
+      "p_bootstrap": 0.0586,
+      "n_boot": 10000,
+      "relative_change": 0.03898206307064689,
+      "wilcoxon_p": 0.33093239960672627,
+      "effect_size_dz": 0.09093100763884812,
+      "tasks_a_better": 31,
+      "tasks_b_better": 20,
+      "ties": 349,
+      "p_holm": 0.1172,
+      "supported_at_0.05": false
+    },
+    "H5": {
+      "a": "hybrid",
+      "b": "bm25_name_desc_schema",
+      "metric": "complete_coverage@20",
+      "n_tasks": 400,
+      "mean_a": 0.065,
+      "mean_b": 0.05,
+      "diff": 0.015,
+      "ci95": [
+        -0.0075,
+        0.0375
+      ],
+      "p_bootstrap": 0.2188,
+      "n_boot": 10000,
+      "relative_change": 0.3,
+      "mcnemar": {
+        "a_only": 13,
+        "b_only": 7,
+        "p_exact": 0.26317596435546875
+      },
+      "wilcoxon_p": 0.5680318625444409,
+      "effect_size_dz": 0.06714939078706399,
+      "tasks_a_better": 13,
+      "tasks_b_better": 7,
+      "ties": 380,
+      "p_holm": 0.26317596435546875,
+      "supported_at_0.05": false
+    }
+  },
+  "relevance": "known-reference (incomplete); unjudged retrieved tools are not counted as wrong in claims",
+  "multiple_comparisons": "Holm across H1-H5"
+}

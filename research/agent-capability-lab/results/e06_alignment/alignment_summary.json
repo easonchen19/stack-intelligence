@@ -1,0 +1,66 @@
+{
+  "atlas_tools": 220,
+  "mapping_all_tools": {
+    "server_unmatched": 76,
+    "candidate_identity": 42,
+    "verified_identity": 76,
+    "server_matched_tool_absent": 26
+  },
+  "mapping_referenced_tools": {
+    "server_unmatched": 19,
+    "verified_identity": 47,
+    "candidate_identity": 23,
+    "server_matched_tool_absent": 17
+  },
+  "reference_calls_by_mapping_class": {
+    "candidate_identity": 642,
+    "server_matched_tool_absent": 332,
+    "server_unmatched": 209,
+    "verified_identity": 1240
+  },
+  "tasks_all_reference_tools_verified": 89,
+  "tasks_all_reference_tools_mapped": 245,
+  "tasks": 500,
+  "capability_leaves_demanded": 37,
+  "leaves_with_zero_observed_supply": [],
+  "supply_providers_per_leaf": {
+    "n": 37,
+    "mean": 1590.1081081081081,
+    "median": 926.0,
+    "std": 2074.320849817595,
+    "min": 131.0,
+    "max": 12179.0,
+    "p5": 233.8,
+    "p10": 306.4,
+    "p25": 646.0,
+    "p50": 926.0,
+    "p75": 1447.0,
+    "p90": 3033.999999999999,
+    "p95": 4047.999999999998,
+    "p99": 9380.000000000004
+  },
+  "alternatives": {
+    "status": "not computed: No module named 'retrieval.atlas_docs'"
+  },
+  "task_combinations": {
+    "tasks": 500,
+    "tasks_with_unsupplied_leaf": 0,
+    "log10_combinations": {
+      "n": 500,
+      "mean": 11.004754654755432,
+      "median": 9.921074627963748,
+      "std": 5.030192819487206,
+      "min": 2.359835482339888,
+      "max": 31.93763051342499,
+      "p5": 5.141590856992357,
+      "p10": 5.549165172156314,
+      "p25": 6.271804446060571,
+      "p50": 9.921074627963748,
+      "p75": 14.68621105814859,
+      "p90": 18.26211602933466,
+      "p95": 21.336287583795116,
+      "p99": 25.26775249941173
+    }
+  },
+  "guard": "Benchmark-relative alignment. Supply counts are observed catalog listings, not market demand or opportunity."
+}

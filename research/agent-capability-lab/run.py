@@ -85,6 +85,54 @@ def cmd_normalize(args: argparse.Namespace) -> None:
     print("[normalize] tasks", tasks.build())
 
 
+def cmd_embed(args: argparse.Namespace) -> None:
+    from retrieval import embeddings
+    print("[embed] catalog", embeddings.build_catalog())
+
+
+def cmd_experiments(args: argparse.Namespace) -> None:
+    from experiments import atlas_demand, e01_universe, e02_redundancy, e06_alignment, e07_retrieval, e08_e10, e11_evolution, splits
+    steps = {
+        "e01": e01_universe.run, "e03": atlas_demand.run_e03, "e04": atlas_demand.run_e04, "e05": atlas_demand.run_e05,
+        "splits": splits.run, "e06": e06_alignment.run, "e07": lambda: (e07_retrieval.run_atlas_envs(), e07_retrieval.run_catalog_envs(), e07_retrieval.analyze()),
+        "e02": e02_redundancy.run, "e11": e11_evolution.run, "e08_e10_plans": lambda: e08_e10.build_plans(50),
+    }
+    for name, fn in steps.items():
+        if args.only and name not in args.only:
+            continue
+        print(f"[experiments] {name}", fn(), flush=True)
+
+
+def cmd_validate(args: argparse.Namespace) -> None:
+    from validation import data_dictionary, integrity, reconcile
+    print("[validate] integrity", integrity.run())
+    print("[validate] reconciliation", reconcile.run())
+    print("[validate] data dictionary", data_dictionary.build())
+
+
+def cmd_report(args: argparse.Namespace) -> None:
+    from visualization import charts, dashboard
+    from evaluation import ledger
+    print("[report] ledger", ledger.build())
+    print("[report] charts", charts.build())
+    print("[report] dashboard", dashboard.build())
+
+
+def cmd_package(args: argparse.Namespace) -> None:
+    from evaluation import package
+    print("[package]", package.build())
+
+
+def cmd_all(args: argparse.Namespace) -> None:
+    """Full offline analysis from already-collected raw data (no network needed except the first
+    embedding-model download)."""
+    cmd_normalize(argparse.Namespace(source=None, skip_cached=True))
+    cmd_embed(args)
+    cmd_experiments(argparse.Namespace(only=None))
+    cmd_validate(args)
+    cmd_report(args)
+
+
 def main() -> None:
     ensure_dirs()
     p = argparse.ArgumentParser(prog="run.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -96,6 +144,14 @@ def main() -> None:
     n.add_argument("--source", action="append")
     n.add_argument("--skip-cached", action="store_true")
     n.set_defaults(func=cmd_normalize)
+    sub.add_parser("embed", help="local embeddings for the observed catalog").set_defaults(func=cmd_embed)
+    x = sub.add_parser("experiments", help="run offline experiments")
+    x.add_argument("--only", action="append", help="e01 e02 e03 e04 e05 splits e06 e07 e11 e08_e10_plans")
+    x.set_defaults(func=cmd_experiments)
+    sub.add_parser("validate", help="integrity checks, review samples, reconciliation").set_defaults(func=cmd_validate)
+    sub.add_parser("report", help="findings ledger, charts, dashboard").set_defaults(func=cmd_report)
+    sub.add_parser("package", help="build the two ZIP archives").set_defaults(func=cmd_package)
+    sub.add_parser("all", help="normalize -> embed -> experiments -> validate -> report").set_defaults(func=cmd_all)
     args = p.parse_args()
     args.func(args)
 

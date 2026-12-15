@@ -12,3 +12,5 @@ results/**/*.parquet
 dist/
 *.part
 *.tmp
+# dry-run inference plans embed full tool definitions; regenerate with run.py experiments --only e08_e10_plans
+results/e08_e10_inference/plans/

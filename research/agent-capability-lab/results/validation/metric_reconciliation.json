@@ -1,0 +1,112 @@
+{
+  "generated_utc": "2026-12-15T22:23:34Z",
+  "checks": [
+    {
+      "check": "atlas_task_count",
+      "primary": 500,
+      "independent": 500,
+      "match": true,
+      "finding": "E03"
+    },
+    {
+      "check": "atlas_reference_calls",
+      "primary": 2423,
+      "independent": 2423,
+      "match": true,
+      "finding": "E03/E04"
+    },
+    {
+      "check": "cross_server_tasks",
+      "primary": 495,
+      "independent": 495,
+      "match": true,
+      "finding": "E03"
+    },
+    {
+      "check": "per_tool_call_counts_max_abs_diff",
+      "primary": 0,
+      "independent": 0,
+      "match": true,
+      "finding": "E04"
+    },
+    {
+      "check": "tools_never_invoked",
+      "primary": 114,
+      "independent": 114,
+      "match": true,
+      "finding": "E04"
+    },
+    {
+      "check": "utilization_per_task_max_abs_diff",
+      "primary": 0.0,
+      "independent": 0.0,
+      "match": true,
+      "finding": "E04"
+    },
+    {
+      "check": "median_utilization",
+      "primary": 0.26666666666666666,
+      "independent": 0.26666666666666666,
+      "match": true,
+      "finding": "E04"
+    },
+    {
+      "check": "tool_cooccurrence_edges_identical",
+      "primary": true,
+      "independent": true,
+      "match": true,
+      "finding": "E05"
+    },
+    {
+      "check": "tool_cooccurrence_edge_count",
+      "primary": 166,
+      "independent": 166,
+      "match": true,
+      "finding": "E05"
+    },
+    {
+      "check": "e01_observed_tool_records",
+      "primary": 327346,
+      "independent": 327346,
+      "match": true,
+      "finding": "E01"
+    },
+    {
+      "check": "e01_unique_tool_identities",
+      "primary": 294839,
+      "independent": 294839,
+      "match": true,
+      "finding": "E01"
+    },
+    {
+      "check": "e01_unique_definition_fps",
+      "primary": 281954,
+      "independent": 281954,
+      "match": true,
+      "finding": "E01"
+    },
+    {
+      "check": "e07_summary_recall_max_abs_diff",
+      "primary": 0.0,
+      "independent": 9.992007221626409e-16,
+      "match": true,
+      "finding": "E07"
+    },
+    {
+      "check": "e07_summary_coverage_max_abs_diff",
+      "primary": 0.0,
+      "independent": 8.326672684688674e-17,
+      "match": true,
+      "finding": "E07"
+    },
+    {
+      "check": "e07_bm25_name_desc_recall@10_B_sql_reimplementation",
+      "primary": 0.2552827380952381,
+      "independent": 0.25528273809523816,
+      "match": true,
+      "finding": "E07 H1/H3"
+    }
+  ],
+  "all_match": true,
+  "unvalidated_findings": []
+}

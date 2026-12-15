@@ -1,0 +1,20 @@
+[project]
+name = "agent-capability-lab"
+version = "0.1.0"
+description = "Reproducible research platform: agent capability supply, task demand, tool discovery and composition."
+requires-python = ">=3.12"
+license = { text = "Code: MIT. Data: see data/manifests/source_manifest.json for each source's license." }
+dependencies = [
+  "duckdb==2.0.1", "polars==2.2.0", "pyarrow==26.0.1", "numpy==2.5.5", "scipy==1.18.1",
+  "scikit-learn==1.10.0", "networkx==3.7", "tiktoken==0.14.0", "fastembed==0.10.0",
+  "matplotlib==3.11.2", "plotly==7.2.0", "jsonschema==4.26.0", "requests==2.34.2",
+  "pyyaml==6.0.5", "packaging==26.4",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+# Only for approved live inference (E08-E10). Not needed for any offline result.
+inference = ["anthropic", "openai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

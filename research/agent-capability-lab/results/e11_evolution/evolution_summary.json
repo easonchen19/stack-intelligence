@@ -1,0 +1,95 @@
+{
+  "ecosystem": {
+    "window": [
+      "2026-09-24T10:53:44Z",
+      "2026-12-07T06:09:29Z"
+    ],
+    "change_events": 292110,
+    "servers_listed": 135611,
+    "servers_delisted": 12450,
+    "servers_with_2plus_observations": 67597,
+    "servers_with_any_change_among_2plus": 26054,
+    "share_with_any_change": 0.3854313061230528,
+    "servers_observed_30plus_days": 43805,
+    "changes_per_30d_among_30plus_days": {
+      "n": 43805,
+      "mean": 3.630666022597353,
+      "median": 0.0,
+      "std": 16.636251081464863,
+      "min": 0.0,
+      "max": 1133.5061620154377,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.8440761453074479,
+      "p90": 3.7834960177050556,
+      "p95": 15.515988223738228,
+      "p99": 65.53390782278176
+    },
+    "changes_per_changing_server": {
+      "n": 26055,
+      "mean": 11.211283822682786,
+      "median": 2.0,
+      "std": 39.1505254144838,
+      "min": 1.0,
+      "max": 1684.0,
+      "p5": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 5.0,
+      "p90": 19.0,
+      "p95": 91.0,
+      "p99": 105.0
+    },
+    "share_changes_without_server_version_change": 0.8880216356851871,
+    "modified_field_counts": {
+      "description": 903120,
+      "inputSchema": 362799,
+      "outputSchema": 102776
+    },
+    "tools_added": 172433,
+    "tools_removed": 141340,
+    "description_edit_size_share_of_original": {
+      "n": 903083,
+      "mean": 0.21661526617294033,
+      "median": 0.01834862385321101,
+      "std": 0.8086961853121214,
+      "min": 0.0004734101309768029,
+      "max": 116.05263157894737,
+      "p5": 0.006596306068601583,
+      "p10": 0.009302325581395349,
+      "p25": 0.011857707509881422,
+      "p50": 0.01834862385321101,
+      "p75": 0.079820946758208,
+      "p90": 0.5543259901501087,
+      "p95": 1.0762403396622453,
+      "p99": 3.1818909090908827
+    },
+    "guard": "Metadata changes only; not evidence of functional change or security incidents."
+  },
+  "atlas_retrieval_drift": {
+    "servers_with_2plus_versions_and_eval_tasks": 9,
+    "versions_evaluated": 57,
+    "abs_rank_change_between_consecutive_versions": {
+      "n": 2339,
+      "mean": 1.483539974348012,
+      "median": 0.0,
+      "std": 9.20794177546653,
+      "min": 0.0,
+      "max": 123.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p90": 1.0,
+      "p95": 4.0,
+      "p99": 66.61999999999989
+    },
+    "share_pairs_rank_changed": 0.12312954253954682,
+    "max_recall10_swing": 0.5,
+    "method": "BM25 name+description+schema with frozen E07 parameters; only the server's own definitions are swapped"
+  }
+}
