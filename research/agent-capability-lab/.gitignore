@@ -1,0 +1,14 @@
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/cache/
+# Raw and normalized data are reproducible from configs/sources.yaml and are not redistributed.
+data/raw/
+data/normalized/
+# Large or restricted intermediate results (small CSV/JSON results are committed)
+results/**/*.parquet
+dist/
+*.part
+*.tmp

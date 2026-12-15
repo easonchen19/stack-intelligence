@@ -1,0 +1,16 @@
+duckdb
+polars
+pyarrow
+pandas
+numpy
+scipy
+scikit-learn
+networkx
+plotly
+matplotlib
+tiktoken
+jsonschema
+requests
+pytest
+pyyaml
+fastembed

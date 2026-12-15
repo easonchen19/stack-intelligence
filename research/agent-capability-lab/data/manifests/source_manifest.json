@@ -1,0 +1,824 @@
+{
+  "generated_by": "agent-capability-lab",
+  "sources": {
+    "mcp_atlas": {
+      "name": "Scale AI MCP-Atlas (public 500-task release)",
+      "publisher": "Scale AI",
+      "tier": 1,
+      "role": "demand",
+      "original_urls": [
+        "https://huggingface.co/datasets/ScaleAI/MCP-Atlas",
+        "https://github.com/scaleapi/mcp-atlas",
+        "https://arxiv.org/abs/2602.00933"
+      ],
+      "repo": "ScaleAI/MCP-Atlas",
+      "revision": "8c563b55d7c967755f474299848049834d624617",
+      "revision_last_modified": "2026-08-03T18:16:35.000Z",
+      "card_license": "cc-by-4.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Scale AI, MCP-Atlas (2026), CC BY 4.0",
+      "redistribution": "allowed_with_attribution",
+      "collection_started_utc": "2026-12-15T19:20:33Z",
+      "collection_finished_utc": "2026-12-15T19:20:34Z",
+      "files": [
+        {
+          "path": "MCP-Atlas.parquet",
+          "local_path": "data/raw/mcp_atlas/8c563b55d7c967755f474299848049834d624617/MCP-Atlas.parquet",
+          "download_url": "https://huggingface.co/datasets/ScaleAI/MCP-Atlas/resolve/8c563b55d7c967755f474299848049834d624617/MCP-Atlas.parquet",
+          "bytes": 15638757,
+          "sha256": "2d7bc052f14cbcb3b8294293481053f7111d256f9c9deaa96f3ff632d19958d0",
+          "publisher_checksum": "2d7bc052f14cbcb3b8294293481053f7111d256f9c9deaa96f3ff632d19958d0",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "cached"
+        },
+        {
+          "path": "README.md",
+          "local_path": "data/raw/mcp_atlas/8c563b55d7c967755f474299848049834d624617/README.md",
+          "download_url": "https://huggingface.co/datasets/ScaleAI/MCP-Atlas/resolve/8c563b55d7c967755f474299848049834d624617/README.md",
+          "bytes": 2285,
+          "sha256": "3c9dd5938958120d6192db6f576b2208238e14c98978fac6d842e726bc67aeee",
+          "publisher_checksum": "bda1688f0b846726429faac74c31a3cb5cfbf998",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "cached"
+        }
+      ],
+      "excluded_files": [
+        ".gitattributes"
+      ],
+      "exclusion_note": null,
+      "advertised_counts": {
+        "tasks": 500,
+        "servers": 36,
+        "tools": 220
+      },
+      "sampling_bias": "Public subset of a larger benchmark; tasks authored for 36 servers chosen by the benchmark authors; 3-6 tool calls per task by construction.",
+      "methodology": "Hugging Face resolve URLs pinned to the revision SHA; SHA-256 checked against the LFS object id where the file is LFS-tracked.",
+      "code_repository": {
+        "repository": "https://github.com/scaleapi/mcp-atlas",
+        "commit": "a0b3c97962e5b5e5b5dd7c519cdd699e9804ac16",
+        "local_path": "data/raw/repos/scaleapi_mcp-atlas@a0b3c97962e5",
+        "cloned_utc": "2026-12-15T19:20:34Z"
+      }
+    },
+    "automatelab_bd2ded9d": {
+      "name": "AutomateLab MCP Servers Tool Catalog (original snapshot used by the prior study)",
+      "publisher": "AutomateLab",
+      "tier": 1,
+      "role": "supply",
+      "original_urls": [
+        "https://huggingface.co/datasets/automatelab/mcp-servers-tool-catalog",
+        "https://github.com/AutomateLab-tech/mcp-tool-catalog"
+      ],
+      "repo": "automatelab/mcp-servers-tool-catalog",
+      "revision": "bd2ded9d155a38bf104a0b49949df68af32900af",
+      "revision_last_modified": "2026-12-01T20:44:05.000Z",
+      "card_license": "cc-by-4.0",
+      "license": "CC-BY-4.0",
+      "attribution": "AutomateLab, MCP Servers Tool Catalog, CC BY 4.0",
+      "redistribution": "allowed_with_attribution",
+      "collection_started_utc": "2026-12-15T19:20:34Z",
+      "collection_finished_utc": "2026-12-15T19:20:35Z",
+      "files": [
+        {
+          "path": "data/tools.parquet",
+          "local_path": "data/raw/automatelab_bd2ded9d/bd2ded9d155a38bf104a0b49949df68af32900af/data/tools.parquet",
+          "download_url": "https://huggingface.co/datasets/automatelab/mcp-servers-tool-catalog/resolve/bd2ded9d155a38bf104a0b49949df68af32900af/data/tools.parquet",
+          "bytes": 3150628,
+          "sha256": "218c31077110ea4ae26d766f783a56808fd7e14eba96d49cce8b31dc730fb83c",
+          "publisher_checksum": "218c31077110ea4ae26d766f783a56808fd7e14eba96d49cce8b31dc730fb83c",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "cached"
+        },
+        {
+          "path": "data/servers.parquet",
+          "local_path": "data/raw/automatelab_bd2ded9d/bd2ded9d155a38bf104a0b49949df68af32900af/data/servers.parquet",
+          "download_url": "https://huggingface.co/datasets/automatelab/mcp-servers-tool-catalog/resolve/bd2ded9d155a38bf104a0b49949df68af32900af/data/servers.parquet",
+          "bytes": 78978,
+          "sha256": "2b721acdfafb41ba051f9635473e52a906bbad44c02568a985bb6202eb85400a",
+          "publisher_checksum": "2b721acdfafb41ba051f9635473e52a906bbad44c02568a985bb6202eb85400a",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "cached"
+        },
+        {
+          "path": "README.md",
+          "local_path": "data/raw/automatelab_bd2ded9d/bd2ded9d155a38bf104a0b49949df68af32900af/README.md",
+          "download_url": "https://huggingface.co/datasets/automatelab/mcp-servers-tool-catalog/resolve/bd2ded9d155a38bf104a0b49949df68af32900af/README.md",
+          "bytes": 5822,
+          "sha256": "a16d2f2aea78b0dc03fdd550170e068c8c53f9eab6cb5b4d1a7a09de049b335a",
+          "publisher_checksum": "5bb34c4e042adc00b7557c54be9c2cf5996624c1",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "cached"
+        },
+        {
+          "path": "dataset_infos.json",
+          "local_path": "data/raw/automatelab_bd2ded9d/bd2ded9d155a38bf104a0b49949df68af32900af/dataset_infos.json",
+          "download_url": "https://huggingface.co/datasets/automatelab/mcp-servers-tool-catalog/resolve/bd2ded9d155a38bf104a0b49949df68af32900af/dataset_infos.json",
+          "bytes": 150,
+          "sha256": "9347c4e61d061787a56c501a002c37a2b2eac8d4e55f5b1ea1e0abe02cbb5011",
+          "publisher_checksum": "8cda712fbf8cad7a9e9b5416bfa2dbe687c18556",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "cached"
+        }
+      ],
+      "excluded_files": [
+        ".gitattributes"
+      ],
+      "exclusion_note": null,
+      "advertised_counts": {
+        "tools": 9971,
+        "packages": 361,
+        "servers_ok": 363,
+        "servers_attempted": 926
+      },
+      "sampling_bias": "npm packages only, introspected over stdio with dummy credentials; servers needing real credentials, config or Python are under-represented.",
+      "methodology": "Hugging Face resolve URLs pinned to the revision SHA; SHA-256 checked against the LFS object id where the file is LFS-tracked."
+    },
+    "neuronto_ard": {
+      "name": "Neuronto Agentic Resource Discovery - Verified MCP Tools",
+      "publisher": "Neuronto",
+      "tier": 1,
+      "role": "supply",
+      "original_urls": [
+        "https://huggingface.co/datasets/AgenticResourceDiscovery/verified-mcp-tools",
+        "https://neuronto.com/tools/"
+      ],
+      "repo": "AgenticResourceDiscovery/verified-mcp-tools",
+      "revision": "8356c9079b9ac3229ff7acc0b02287644109afc2",
+      "revision_last_modified": "2026-09-01T10:22:30.000Z",
+      "card_license": "cc-by-4.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Neuronto Agentic Resource Discovery (ARD) Index, neuronto.com, CC BY 4.0",
+      "redistribution": "allowed_with_attribution",
+      "collection_started_utc": "2026-12-15T19:20:35Z",
+      "collection_finished_utc": "2026-12-15T19:20:36Z",
+      "files": [
+        {
+          "path": "tools.jsonl",
+          "local_path": "data/raw/neuronto_ard/8356c9079b9ac3229ff7acc0b02287644109afc2/tools.jsonl",
+          "download_url": "https://huggingface.co/datasets/AgenticResourceDiscovery/verified-mcp-tools/resolve/8356c9079b9ac3229ff7acc0b02287644109afc2/tools.jsonl",
+          "bytes": 42563682,
+          "sha256": "b98e7aa27cb42f17d882c4f377c714ce1a1059d9abd42dfebeae34cc75b13ece",
+          "publisher_checksum": "b98e7aa27cb42f17d882c4f377c714ce1a1059d9abd42dfebeae34cc75b13ece",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "cached"
+        },
+        {
+          "path": "servers.jsonl",
+          "local_path": "data/raw/neuronto_ard/8356c9079b9ac3229ff7acc0b02287644109afc2/servers.jsonl",
+          "download_url": "https://huggingface.co/datasets/AgenticResourceDiscovery/verified-mcp-tools/resolve/8356c9079b9ac3229ff7acc0b02287644109afc2/servers.jsonl",
+          "bytes": 3355073,
+          "sha256": "338bb372d10ccd53574dfe2837f6764df350bb28f45ce8c5dd776af2b44e6f1f",
+          "publisher_checksum": "2543867cc9f0581087b6a09e4ae922fb6c38b43d",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "cached"
+        },
+        {
+          "path": "stats.json",
+          "local_path": "data/raw/neuronto_ard/8356c9079b9ac3229ff7acc0b02287644109afc2/stats.json",
+          "download_url": "https://huggingface.co/datasets/AgenticResourceDiscovery/verified-mcp-tools/resolve/8356c9079b9ac3229ff7acc0b02287644109afc2/stats.json",
+          "bytes": 191,
+          "sha256": "1c6585bcb3410616d6b5206d7409cb16fc1cd4794c0095414e5af8d1c61cf965",
+          "publisher_checksum": "85ee96207cd0c3dca4b80900f8fd80d61ecb5589",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "cached"
+        },
+        {
+          "path": "README.md",
+          "local_path": "data/raw/neuronto_ard/8356c9079b9ac3229ff7acc0b02287644109afc2/README.md",
+          "download_url": "https://huggingface.co/datasets/AgenticResourceDiscovery/verified-mcp-tools/resolve/8356c9079b9ac3229ff7acc0b02287644109afc2/README.md",
+          "bytes": 3250,
+          "sha256": "c6c85add85cf79f3236a0bc5c60b69a9600181d3c820d4d286f6e5fab207d6fd",
+          "publisher_checksum": "73cb68cd9c9c073289459c152a277a72f6e398fb",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "cached"
+        }
+      ],
+      "excluded_files": [
+        ".gitattributes"
+      ],
+      "exclusion_note": null,
+      "advertised_counts": {
+        "tools": 31411,
+        "servers_with_tools": 2223,
+        "servers_introspected": 7708
+      },
+      "sampling_bias": "Remote streamable-HTTP endpoints only, no credentials; auth-gated servers (about a quarter of attempts) contribute no tools; schemas over 8 KB dropped.",
+      "methodology": "Hugging Face resolve URLs pinned to the revision SHA; SHA-256 checked against the LFS object id where the file is LFS-tracked."
+    },
+    "cohere_ate": {
+      "name": "Cohere Labs Agentic Task Ecosystem (ATE)",
+      "publisher": "Cohere Labs",
+      "tier": 2,
+      "role": "demand_and_supply_reported",
+      "original_urls": [
+        "https://huggingface.co/datasets/CohereLabs/ATE",
+        "https://cohere.com/blog/automations-early-footprint"
+      ],
+      "repo": "CohereLabs/ATE",
+      "revision": "4b567ba98acc6ddf27b2abb9004844581083c5d8",
+      "revision_last_modified": "2026-09-03T11:20:54.000Z",
+      "card_license": null,
+      "license": "Not declared on the dataset card (HF license field empty). Used for analysis only; not redistributed.",
+      "attribution": "Cohere Labs, Agentic Task Ecosystem (ATE)",
+      "redistribution": "not_allowed",
+      "collection_started_utc": "2026-12-15T19:20:36Z",
+      "collection_finished_utc": "2026-12-15T19:20:43Z",
+      "files": [
+        {
+          "path": "README.md",
+          "local_path": "data/raw/cohere_ate/4b567ba98acc6ddf27b2abb9004844581083c5d8/README.md",
+          "download_url": "https://huggingface.co/datasets/CohereLabs/ATE/resolve/4b567ba98acc6ddf27b2abb9004844581083c5d8/README.md",
+          "bytes": 7955,
+          "sha256": "370317e3a6d36ba000d8190adbaa5ca5ff0daca7f349343eb53511f237ab97bd",
+          "publisher_checksum": "1247ded7aab6712352747b672340995b2d73df04",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "DATA_DICTIONARY.md",
+          "local_path": "data/raw/cohere_ate/4b567ba98acc6ddf27b2abb9004844581083c5d8/DATA_DICTIONARY.md",
+          "download_url": "https://huggingface.co/datasets/CohereLabs/ATE/resolve/4b567ba98acc6ddf27b2abb9004844581083c5d8/DATA_DICTIONARY.md",
+          "bytes": 18649,
+          "sha256": "a1011e7ffb9e5ba80d412e0899ee2918aff4415275c6782d2f02ef7f12fe930d",
+          "publisher_checksum": "cb014ad413548573789648e94f01165daee1e208",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "MANIFEST.json",
+          "local_path": "data/raw/cohere_ate/4b567ba98acc6ddf27b2abb9004844581083c5d8/MANIFEST.json",
+          "download_url": "https://huggingface.co/datasets/CohereLabs/ATE/resolve/4b567ba98acc6ddf27b2abb9004844581083c5d8/MANIFEST.json",
+          "bytes": 13889,
+          "sha256": "bcd60bb94d625cdc73cc988ae4c5c245c0a7957f1356b288f4e8ce596fa9cb35",
+          "publisher_checksum": "e4a8d19574c4b8e29cf7b6814282a11f445405ae",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "local_path": "data/raw/cohere_ate/4b567ba98acc6ddf27b2abb9004844581083c5d8/CHANGELOG.md",
+          "download_url": "https://huggingface.co/datasets/CohereLabs/ATE/resolve/4b567ba98acc6ddf27b2abb9004844581083c5d8/CHANGELOG.md",
+          "bytes": 304,
+          "sha256": "e65d171865c74e6d009cf303829f569b7a794cec3eb9a2713a98ef2d37da1f73",
+          "publisher_checksum": "aa6bb32d5403cd6cab470ff00cb7f7a8b36b1eb0",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "data/tasks/train-00000-of-00001.parquet",
+          "local_path": "data/raw/cohere_ate/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/tasks/train-00000-of-00001.parquet",
+          "download_url": "https://huggingface.co/datasets/CohereLabs/ATE/resolve/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/tasks/train-00000-of-00001.parquet",
+          "bytes": 1260395,
+          "sha256": "2eeca1fbc15167b452454024b338e5f751bdea9477350909e61e7c32315e4f59",
+          "publisher_checksum": "2eeca1fbc15167b452454024b338e5f751bdea9477350909e61e7c32315e4f59",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "data/tools/train-00000-of-00001.parquet",
+          "local_path": "data/raw/cohere_ate/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/tools/train-00000-of-00001.parquet",
+          "download_url": "https://huggingface.co/datasets/CohereLabs/ATE/resolve/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/tools/train-00000-of-00001.parquet",
+          "bytes": 45372226,
+          "sha256": "d5ec03a90fdde415519d68e7319aa6aead483690876ab80161f9bd0c566ee04e",
+          "publisher_checksum": "d5ec03a90fdde415519d68e7319aa6aead483690876ab80161f9bd0c566ee04e",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "data/servers/train-00000-of-00001.parquet",
+          "local_path": "data/raw/cohere_ate/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/servers/train-00000-of-00001.parquet",
+          "download_url": "https://huggingface.co/datasets/CohereLabs/ATE/resolve/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/servers/train-00000-of-00001.parquet",
+          "bytes": 28548759,
+          "sha256": "382cd437a97dedb6488ce9577ebf79161513473564aa321e14daa4c01dabedc9",
+          "publisher_checksum": "382cd437a97dedb6488ce9577ebf79161513473564aa321e14daa4c01dabedc9",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "data/clusters/train-00000-of-00001.parquet",
+          "local_path": "data/raw/cohere_ate/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/clusters/train-00000-of-00001.parquet",
+          "download_url": "https://huggingface.co/datasets/CohereLabs/ATE/resolve/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/clusters/train-00000-of-00001.parquet",
+          "bytes": 219374,
+          "sha256": "43c2ae87a48e0b8d0a506f962bd09a0c635fa40439e068284c690c7c4d936cfb",
+          "publisher_checksum": "43c2ae87a48e0b8d0a506f962bd09a0c635fa40439e068284c690c7c4d936cfb",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "data/cluster_taxonomy/train-00000-of-00001.parquet",
+          "local_path": "data/raw/cohere_ate/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/cluster_taxonomy/train-00000-of-00001.parquet",
+          "download_url": "https://huggingface.co/datasets/CohereLabs/ATE/resolve/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/cluster_taxonomy/train-00000-of-00001.parquet",
+          "bytes": 224899,
+          "sha256": "bfb1c378d68d315b10a369c893ad3a8f458fccb96dd6c233dde1cef55db24903",
+          "publisher_checksum": "bfb1c378d68d315b10a369c893ad3a8f458fccb96dd6c233dde1cef55db24903",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "data/occupation_results/train-00000-of-00001.parquet",
+          "local_path": "data/raw/cohere_ate/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/occupation_results/train-00000-of-00001.parquet",
+          "download_url": "https://huggingface.co/datasets/CohereLabs/ATE/resolve/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/occupation_results/train-00000-of-00001.parquet",
+          "bytes": 51472,
+          "sha256": "cf03006a33398d35f4b4559d2e98488d1e2c49e157f09b00d2f8b69570bb859e",
+          "publisher_checksum": "cf03006a33398d35f4b4559d2e98488d1e2c49e157f09b00d2f8b69570bb859e",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "data/coverage_by_column/train-00000-of-00001.parquet",
+          "local_path": "data/raw/cohere_ate/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/coverage_by_column/train-00000-of-00001.parquet",
+          "download_url": "https://huggingface.co/datasets/CohereLabs/ATE/resolve/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/coverage_by_column/train-00000-of-00001.parquet",
+          "bytes": 5872,
+          "sha256": "a4d5526e55cb8aab9d4b3e1031d1915198180b5b19b23eb99da3d5343361ce56",
+          "publisher_checksum": "a4d5526e55cb8aab9d4b3e1031d1915198180b5b19b23eb99da3d5343361ce56",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "data/onet_matches/train-00000-of-00001.parquet",
+          "local_path": "data/raw/cohere_ate/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/onet_matches/train-00000-of-00001.parquet",
+          "download_url": "https://huggingface.co/datasets/CohereLabs/ATE/resolve/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/onet_matches/train-00000-of-00001.parquet",
+          "bytes": 121391476,
+          "sha256": "c4764b514f64f919fe9782b9e3f48c1e32b4586eddfcb0e6a0a474ff258f80bb",
+          "publisher_checksum": "c4764b514f64f919fe9782b9e3f48c1e32b4586eddfcb0e6a0a474ff258f80bb",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "data/cluster_tools/train-00000-of-00001.parquet",
+          "local_path": "data/raw/cohere_ate/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/cluster_tools/train-00000-of-00001.parquet",
+          "download_url": "https://huggingface.co/datasets/CohereLabs/ATE/resolve/4b567ba98acc6ddf27b2abb9004844581083c5d8/data/cluster_tools/train-00000-of-00001.parquet",
+          "bytes": 12102780,
+          "sha256": "0feafa8e57739555cbbdcba31c11631baf229360349c02cc0de108a241f01571",
+          "publisher_checksum": "0feafa8e57739555cbbdcba31c11631baf229360349c02cc0de108a241f01571",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        }
+      ],
+      "excluded_files": [
+        ".gitattributes",
+        "data/usage_stats/train-00000-of-00001.parquet"
+      ],
+      "exclusion_note": "usage_stats (12.5 MB) excluded: adoption signals are not needed for any experiment.",
+      "advertised_counts": {
+        "servers": 123069,
+        "tools": 696291,
+        "tasks": 18796,
+        "onet_matches": 694411
+      },
+      "sampling_bias": "Tools extracted from README/documentation text (third-party reported, not introspected); tool-to-task links are embedding matches judged by a model, not execution telemetry.",
+      "methodology": "Hugging Face resolve URLs pinned to the revision SHA; SHA-256 checked against the LFS object id where the file is LFS-tracked."
+    },
+    "mcp_research_alliance": {
+      "name": "MCP Research Alliance Ecosystem Dataset (selected tables)",
+      "publisher": "MCP Research Alliance",
+      "tier": 2,
+      "role": "supply_and_adoption_proxy",
+      "original_urls": [
+        "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem",
+        "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem-sample"
+      ],
+      "repo": "mcp-research-alliance/mcp-ecosystem",
+      "revision": "0acd74c68f8f2b1af783bf559378f54d5ab0e71b",
+      "revision_last_modified": "2026-11-18T16:32:18.000Z",
+      "card_license": "cc-by-4.0",
+      "license": "CC-BY-4.0",
+      "attribution": "MCP Research Alliance, MCP Ecosystem Dataset, CC BY 4.0",
+      "redistribution": "allowed_with_attribution",
+      "collection_started_utc": "2026-12-15T19:20:43Z",
+      "collection_finished_utc": "2026-12-15T19:20:49Z",
+      "files": [
+        {
+          "path": "README.md",
+          "local_path": "data/raw/mcp_research_alliance/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/README.md",
+          "download_url": "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem/resolve/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/README.md",
+          "bytes": 21476,
+          "sha256": "602cf277a2aed3a6cc8b34b13ca4053fe140dcc620d28c7ff83dde408027366b",
+          "publisher_checksum": "998b9a67c574acd5c0c12dc40ea32d86a0507831",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "schema.sql",
+          "local_path": "data/raw/mcp_research_alliance/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/schema.sql",
+          "download_url": "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem/resolve/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/schema.sql",
+          "bytes": 7416,
+          "sha256": "65e34d0a07dd063d901e50200dda828db3e0813742f4f16071cdc264f3da27b8",
+          "publisher_checksum": "274d74e19819c7e513dda5181ba61e8ca525c084",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "collection_metadata.json",
+          "local_path": "data/raw/mcp_research_alliance/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/collection_metadata.json",
+          "download_url": "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem/resolve/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/collection_metadata.json",
+          "bytes": 747,
+          "sha256": "83e7a4785f561f67f65fb6bb9fc74854fbfa80c872a55e0b10c9cfdd201c916e",
+          "publisher_checksum": "9819a2394e0557134b628b0aa9b60703a9631654",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "parquet/mcp_servers.parquet",
+          "local_path": "data/raw/mcp_research_alliance/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/mcp_servers.parquet",
+          "download_url": "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem/resolve/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/mcp_servers.parquet",
+          "bytes": 6330431,
+          "sha256": "83085bc7511cf4bfcb2fd4ad90679884da8f8a6ece9a14ce42a52e5215e962f8",
+          "publisher_checksum": "83085bc7511cf4bfcb2fd4ad90679884da8f8a6ece9a14ce42a52e5215e962f8",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "parquet/mcp_tools.parquet",
+          "local_path": "data/raw/mcp_research_alliance/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/mcp_tools.parquet",
+          "download_url": "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem/resolve/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/mcp_tools.parquet",
+          "bytes": 72674276,
+          "sha256": "ad9adf2a2cd986c6c35aa50b5840392ba3ea005f570f0f98e05c65938c392b16",
+          "publisher_checksum": "ad9adf2a2cd986c6c35aa50b5840392ba3ea005f570f0f98e05c65938c392b16",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "parquet/mcp_server_transports.parquet",
+          "local_path": "data/raw/mcp_research_alliance/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/mcp_server_transports.parquet",
+          "download_url": "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem/resolve/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/mcp_server_transports.parquet",
+          "bytes": 2210260,
+          "sha256": "baeaf17c5b4f46a0351c7932d498ab6f0c82e8100590dacf3150980b1368bed6",
+          "publisher_checksum": "baeaf17c5b4f46a0351c7932d498ab6f0c82e8100590dacf3150980b1368bed6",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "parquet/server_registry_listings.parquet",
+          "local_path": "data/raw/mcp_research_alliance/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/server_registry_listings.parquet",
+          "download_url": "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem/resolve/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/server_registry_listings.parquet",
+          "bytes": 15379276,
+          "sha256": "1113787ee0d658a058ee2a01030323e2407cbbb257a9edac94313b991007f97e",
+          "publisher_checksum": "1113787ee0d658a058ee2a01030323e2407cbbb257a9edac94313b991007f97e",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "parquet/server_dependencies.parquet",
+          "local_path": "data/raw/mcp_research_alliance/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/server_dependencies.parquet",
+          "download_url": "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem/resolve/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/server_dependencies.parquet",
+          "bytes": 15418987,
+          "sha256": "dfb60e75581876a8a159651567b2b09c2ff9f7b7fac7c7a84e7f5dc9dac5a027",
+          "publisher_checksum": "dfb60e75581876a8a159651567b2b09c2ff9f7b7fac7c7a84e7f5dc9dac5a027",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "parquet/repo_server_usage.parquet",
+          "local_path": "data/raw/mcp_research_alliance/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/repo_server_usage.parquet",
+          "download_url": "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem/resolve/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/repo_server_usage.parquet",
+          "bytes": 453232,
+          "sha256": "cf4cb0cc10510dcab01e02a6f256c70908d91bda859a303ee52aa8bd02bdb527",
+          "publisher_checksum": "cf4cb0cc10510dcab01e02a6f256c70908d91bda859a303ee52aa8bd02bdb527",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "parquet/consumer_repos.parquet",
+          "local_path": "data/raw/mcp_research_alliance/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/consumer_repos.parquet",
+          "download_url": "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem/resolve/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/consumer_repos.parquet",
+          "bytes": 1256594,
+          "sha256": "08d2e878fb118be5560ca60c6dbc135e6e3f94d1a26a130c03f972bafe0e626b",
+          "publisher_checksum": "08d2e878fb118be5560ca60c6dbc135e6e3f94d1a26a130c03f972bafe0e626b",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "parquet/repo_discovery_signals.parquet",
+          "local_path": "data/raw/mcp_research_alliance/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/repo_discovery_signals.parquet",
+          "download_url": "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem/resolve/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/repo_discovery_signals.parquet",
+          "bytes": 1057888,
+          "sha256": "cd93413c93306089dce7f17d913cf39fcd4cffeb8d47d1962620937550cc8858",
+          "publisher_checksum": "cd93413c93306089dce7f17d913cf39fcd4cffeb8d47d1962620937550cc8858",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "parquet/mcp_registries.parquet",
+          "local_path": "data/raw/mcp_research_alliance/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/mcp_registries.parquet",
+          "download_url": "https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem/resolve/0acd74c68f8f2b1af783bf559378f54d5ab0e71b/parquet/mcp_registries.parquet",
+          "bytes": 2862,
+          "sha256": "141d69572066a71fd529a1eb1b3cf614b4ae30b66a15282fe0c78676fe105980",
+          "publisher_checksum": "141d69572066a71fd529a1eb1b3cf614b4ae30b66a15282fe0c78676fe105980",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        }
+      ],
+      "excluded_files": [
+        ".gitattributes",
+        "mcp-db.png",
+        "parquet/client_pull_requests.parquet",
+        "parquet/commits.parquet",
+        "parquet/ecosystem_issues.parquet",
+        "parquet/issue_comments.parquet",
+        "parquet/mcp_prompts.parquet",
+        "parquet/mcp_resources.parquet",
+        "parquet/pr_commit_bridge.parquet",
+        "parquet/pr_review_comments.parquet",
+        "parquet/pr_reviews.parquet",
+        "parquet/server_pull_requests.parquet",
+        "viewer/ecosystem_issues.parquet",
+        "viewer/manifest.json",
+        "viewer/mcp_prompts.parquet",
+        "viewer/mcp_registries.parquet",
+        "viewer/mcp_resources.parquet",
+        "viewer/mcp_server_transports.parquet",
+        "viewer/mcp_servers.parquet",
+        "viewer/mcp_tools.parquet",
+        "viewer/repo_discovery_signals.parquet",
+        "viewer/repo_server_usage.parquet",
+        "viewer/server_dependencies.parquet",
+        "viewer/server_pull_requests.parquet",
+        "viewer/server_registry_listings.parquet"
+      ],
+      "exclusion_note": "Development-activity tables (commits 1.8 GB, pull requests, issues, comments, reviews; about 5.3 GB) and viewer/ duplicates excluded: not needed for capability supply and they would exceed the download budget.",
+      "advertised_counts": null,
+      "sampling_bias": "GitHub-centric discovery; repository references and configuration declarations are adoption proxies, not proof of active use.",
+      "methodology": "Hugging Face resolve URLs pinned to the revision SHA; SHA-256 checked against the LFS object id where the file is LFS-tracked."
+    },
+    "glama": {
+      "name": "Glama MCP Directory API",
+      "publisher": "Glama",
+      "tier": 2,
+      "original_urls": [
+        "https://glama.ai/mcp/reference",
+        "https://glama.ai/mcp/methodology"
+      ],
+      "status": "not_collected",
+      "blocked_reason": "Directory read endpoints require a Glama account API key (Bearer). Data is licensed under Glama's API Data License with display and attribution conditions. Not collected: no key was available and authentication is never bypassed.",
+      "license": "Glama API Data License (attribution and linking required)",
+      "redistribution": "not_allowed"
+    },
+    "histor": {
+      "name": "HISTOR - MCP tool definitions and how they change (selected files)",
+      "publisher": "alexar76 / histor.modelmarket.dev",
+      "tier": 3,
+      "role": "history",
+      "original_urls": [
+        "https://histor.modelmarket.dev/datasets/",
+        "https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions",
+        "https://github.com/alexar76/histor"
+      ],
+      "repo": "alexar76/histor-mcp-tool-definitions",
+      "revision": "00da0b27a8e753cec70f116a28d40c135e470179",
+      "revision_last_modified": "2026-12-07T09:47:28.000Z",
+      "card_license": "cc-by-4.0",
+      "license": "CC-BY-4.0",
+      "attribution": "HISTOR, histor.modelmarket.dev, CC BY 4.0",
+      "redistribution": "allowed_with_attribution",
+      "collection_started_utc": "2026-12-15T19:20:49Z",
+      "collection_finished_utc": "2026-12-15T19:20:58Z",
+      "files": [
+        {
+          "path": "README.md",
+          "local_path": "data/raw/histor/00da0b27a8e753cec70f116a28d40c135e470179/README.md",
+          "download_url": "https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions/resolve/00da0b27a8e753cec70f116a28d40c135e470179/README.md",
+          "bytes": 16115,
+          "sha256": "5c17e914e169a4e34ebb8473445c85bea32ce591e673b945d779dca44843aa64",
+          "publisher_checksum": "0e9e0cbee2a8a75ba684b2fad7e9c855252b8d79",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "manifest.json",
+          "local_path": "data/raw/histor/00da0b27a8e753cec70f116a28d40c135e470179/manifest.json",
+          "download_url": "https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions/resolve/00da0b27a8e753cec70f116a28d40c135e470179/manifest.json",
+          "bytes": 3211,
+          "sha256": "f87c1a71ce00b39fdf0aa105bd1187fddbc5729b1a0ddac666cf3891562502ee",
+          "publisher_checksum": "62dba7d72871722a82d88c48b125c6f85d9f8706",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "CITATIONS.bib",
+          "local_path": "data/raw/histor/00da0b27a8e753cec70f116a28d40c135e470179/CITATIONS.bib",
+          "download_url": "https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions/resolve/00da0b27a8e753cec70f116a28d40c135e470179/CITATIONS.bib",
+          "bytes": 2029,
+          "sha256": "72973f62be5a5eb1b517c379e251ed373a59c6a7db672c7f01c7568b53d6473e",
+          "publisher_checksum": "eda9ab26358c7f55a96407748f2eb4683be34bbc",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "pattern-set.json",
+          "local_path": "data/raw/histor/00da0b27a8e753cec70f116a28d40c135e470179/pattern-set.json",
+          "download_url": "https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions/resolve/00da0b27a8e753cec70f116a28d40c135e470179/pattern-set.json",
+          "bytes": 22064,
+          "sha256": "c065f8d2295949a67371378c2bf8b21d5125f06523574222dce69f2bb7100c28",
+          "publisher_checksum": "957cf85d4a8f58e75c8ad9b1d910d6a21a33fe4d",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "record-set.json",
+          "local_path": "data/raw/histor/00da0b27a8e753cec70f116a28d40c135e470179/record-set.json",
+          "download_url": "https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions/resolve/00da0b27a8e753cec70f116a28d40c135e470179/record-set.json",
+          "bytes": 2357,
+          "sha256": "a491ef7c5b32f1f817d26f71bf62f92f8213afc0edcdbf7d952a4e44b1d64748",
+          "publisher_checksum": "94989ddbd8d059aa717b67b6313fe569499899b7",
+          "publisher_checksum_source": "git_blob_sha1",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "servers.jsonl.gz",
+          "local_path": "data/raw/histor/00da0b27a8e753cec70f116a28d40c135e470179/servers.jsonl.gz",
+          "download_url": "https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions/resolve/00da0b27a8e753cec70f116a28d40c135e470179/servers.jsonl.gz",
+          "bytes": 30770930,
+          "sha256": "35d3d37dbb85099b8168de10cbf658ac16f579c7a8526d73861ffdc0e6f619a8",
+          "publisher_checksum": "35d3d37dbb85099b8168de10cbf658ac16f579c7a8526d73861ffdc0e6f619a8",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "changes.jsonl.gz",
+          "local_path": "data/raw/histor/00da0b27a8e753cec70f116a28d40c135e470179/changes.jsonl.gz",
+          "download_url": "https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions/resolve/00da0b27a8e753cec70f116a28d40c135e470179/changes.jsonl.gz",
+          "bytes": 277327208,
+          "sha256": "770ef367a002cc94e177b029e901d9653e4e5fd33722701dae89a983e0bba903",
+          "publisher_checksum": "770ef367a002cc94e177b029e901d9653e4e5fd33722701dae89a983e0bba903",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "package_observations.jsonl.gz",
+          "local_path": "data/raw/histor/00da0b27a8e753cec70f116a28d40c135e470179/package_observations.jsonl.gz",
+          "download_url": "https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions/resolve/00da0b27a8e753cec70f116a28d40c135e470179/package_observations.jsonl.gz",
+          "bytes": 45610639,
+          "sha256": "dc8303fa8c3e147b7e5e8d085537e408b61219ea9809879ed91affd77f245a4e",
+          "publisher_checksum": "dc8303fa8c3e147b7e5e8d085537e408b61219ea9809879ed91affd77f245a4e",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "classifications.jsonl.gz",
+          "local_path": "data/raw/histor/00da0b27a8e753cec70f116a28d40c135e470179/classifications.jsonl.gz",
+          "download_url": "https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions/resolve/00da0b27a8e753cec70f116a28d40c135e470179/classifications.jsonl.gz",
+          "bytes": 233142,
+          "sha256": "f914212d568ef7e20e76565ea19702e6fccefdd2d4cecdbe74a753a67ae1cae2",
+          "publisher_checksum": "f914212d568ef7e20e76565ea19702e6fccefdd2d4cecdbe74a753a67ae1cae2",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        },
+        {
+          "path": "extras_changes.jsonl.gz",
+          "local_path": "data/raw/histor/00da0b27a8e753cec70f116a28d40c135e470179/extras_changes.jsonl.gz",
+          "download_url": "https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions/resolve/00da0b27a8e753cec70f116a28d40c135e470179/extras_changes.jsonl.gz",
+          "bytes": 42297297,
+          "sha256": "cc437dbc1250d1f76e17e7ed5f851c6687e60427960cd4bdd8b86dc8b1ead59a",
+          "publisher_checksum": "cc437dbc1250d1f76e17e7ed5f851c6687e60427960cd4bdd8b86dc8b1ead59a",
+          "publisher_checksum_source": "huggingface_lfs_oid_sha256",
+          "checksum_verified": true,
+          "status": "downloaded"
+        }
+      ],
+      "excluded_files": [
+        ".gitattributes",
+        "scans.jsonl.gz",
+        "tool_extras.jsonl.gz",
+        "toolsets.jsonl.gz"
+      ],
+      "exclusion_note": "toolsets.jsonl.gz (8.76 GB) excluded: alone it exceeds the 5 GB budget. tool_extras.jsonl.gz (178 MB) excluded: annotation bodies are not needed; extras_changes carries annotation movements. E11 uses changes.summaryJson (which tools were added, removed or changed and which field moved).",
+      "advertised_counts": null,
+      "sampling_bias": "Registry-listed servers polled on a schedule plus npm/PyPI packages run once per version; observation window 2026-09-24 to 2026-12-07.",
+      "methodology": "Hugging Face resolve URLs pinned to the revision SHA; SHA-256 checked against the LFS object id where the file is LFS-tracked.",
+      "histor_manifest_checks": {
+        "servers.jsonl.gz": {
+          "publisher_sha256": "35d3d37dbb85099b8168de10cbf658ac16f579c7a8526d73861ffdc0e6f619a8",
+          "publisher_rows": 135611,
+          "downloaded": true,
+          "sha256_match": true
+        },
+        "toolsets.jsonl.gz": {
+          "publisher_sha256": "123dbc3a69355772bce6c8834d73d8b1c4255198363c77b0d7239d2fa95c968a",
+          "publisher_rows": 337616,
+          "downloaded": false,
+          "sha256_match": null
+        },
+        "changes.jsonl.gz": {
+          "publisher_sha256": "770ef367a002cc94e177b029e901d9653e4e5fd33722701dae89a983e0bba903",
+          "publisher_rows": 292110,
+          "downloaded": true,
+          "sha256_match": true
+        },
+        "scans.jsonl.gz": {
+          "publisher_sha256": "f9aeb5314826e0c53112b1d77203ff539ee474a2e38306a2274b5a20e5ca717d",
+          "publisher_rows": 150188,
+          "downloaded": false,
+          "sha256_match": null
+        },
+        "classifications.jsonl.gz": {
+          "publisher_sha256": "f914212d568ef7e20e76565ea19702e6fccefdd2d4cecdbe74a753a67ae1cae2",
+          "publisher_rows": 4188,
+          "downloaded": true,
+          "sha256_match": true
+        },
+        "tool_extras.jsonl.gz": {
+          "publisher_sha256": "e8b2614bc87c46ac241acd511ed5cc28d6a2507c030dc8a53205f51baba991c8",
+          "publisher_rows": 343277,
+          "downloaded": false,
+          "sha256_match": null
+        },
+        "extras_changes.jsonl.gz": {
+          "publisher_sha256": "cc437dbc1250d1f76e17e7ed5f851c6687e60427960cd4bdd8b86dc8b1ead59a",
+          "publisher_rows": 384113,
+          "downloaded": true,
+          "sha256_match": true
+        },
+        "package_observations.jsonl.gz": {
+          "publisher_sha256": "dc8303fa8c3e147b7e5e8d085537e408b61219ea9809879ed91affd77f245a4e",
+          "publisher_rows": 451653,
+          "downloaded": true,
+          "sha256_match": true
+        },
+        "pattern-set.json": {
+          "publisher_sha256": "c065f8d2295949a67371378c2bf8b21d5125f06523574222dce69f2bb7100c28",
+          "publisher_rows": null,
+          "downloaded": true,
+          "sha256_match": true
+        },
+        "record-set.json": {
+          "publisher_sha256": "a491ef7c5b32f1f817d26f71bf62f92f8213afc0edcdbf7d952a4e44b1d64748",
+          "publisher_rows": null,
+          "downloaded": true,
+          "sha256_match": true
+        }
+      },
+      "histor_tree_head": {
+        "type": "histor.sth/v1",
+        "log": "did:key:z6Mkw1CVxsPj9utYp7VXWEbuuGM9Ev47itwKu1UfKd5ByxR9",
+        "treeSize": 4362821,
+        "rootHash": "8ad77536346c52d8d74b96d48169ae7e9a97f8dd11d955d206dce091d577ecaa",
+        "timestamp": "2026-12-07T06:10:12Z",
+        "signature": {
+          "alg": "Ed25519",
+          "verificationMethod": "did:key:z6Mkw1CVxsPj9utYp7VXWEbuuGM9Ev47itwKu1UfKd5ByxR9#z6Mkw1CVxsPj9utYp7VXWEbuuGM9Ev47itwKu1UfKd5ByxR9",
+          "value": "m0GP4py960lX14ouqgmwIYS3d2PhrimjK9Od07nonE63DBAIzvbywki4olx7fZlijRe2wga1a2KS6fVJWdDpDw"
+        }
+      },
+      "histor_counts": {
+        "listed": 123161,
+        "delisted": 12450,
+        "pinned": 65998,
+        "everChanged": 25276,
+        "blockTier": 1318,
+        "adviseOnly": 23566,
+        "packages": 62472,
+        "remote": 60689
+      },
+      "histor_window": [
+        "2026-09-24T10:53:44Z",
+        "2026-12-07T06:09:29Z"
+      ]
+    }
+  },
+  "updated_at": "2026-12-15T19:20:58Z"
+}

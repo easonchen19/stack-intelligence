@@ -1,0 +1,132 @@
+# Source registry for agent-capability-lab.
+# Every download is pinned to a revision and checked against a published checksum
+# where one exists. Counts below are the publisher's ADVERTISED figures, kept only
+# so the pipeline can compare them with what it actually parses.
+download_budget_bytes: 5000000000   # 5 GB default maximum of additional downloads
+allowed_hosts:
+  - huggingface.co
+  - cdn-lfs.hf.co
+  - cdn-lfs-us-1.hf.co
+  - cas-bridge.xethub.hf.co
+  - us.aws.cdn.hf.co                     # Hugging Face Xet CDN (resolve redirects here)
+  - registry.modelcontextprotocol.io
+  - github.com
+  - openaipublic.blob.core.windows.net   # tiktoken o200k_base vocabulary
+sources:
+  - id: mcp_atlas
+    tier: 1
+    role: demand
+    name: Scale AI MCP-Atlas (public 500-task release)
+    publisher: Scale AI
+    urls: [https://huggingface.co/datasets/ScaleAI/MCP-Atlas, https://github.com/scaleapi/mcp-atlas, https://arxiv.org/abs/2602.00933]
+    kind: huggingface
+    repo: ScaleAI/MCP-Atlas
+    revision: 8c563b55d7c967755f474299848049834d624617
+    include: [MCP-Atlas.parquet, README.md]
+    license: CC-BY-4.0
+    attribution: "Scale AI, MCP-Atlas (2026), CC BY 4.0"
+    redistribution: allowed_with_attribution
+    advertised: {tasks: 500, servers: 36, tools: 220}
+    harness_repo: {url: https://github.com/scaleapi/mcp-atlas, commit: a0b3c97962e5b5e5b5dd7c519cdd699e9804ac16}
+    sampling_bias: "Public subset of a larger benchmark; tasks authored for 36 servers chosen by the benchmark authors; 3-6 tool calls per task by construction."
+  - id: automatelab_bd2ded9d
+    tier: 1
+    role: supply
+    name: AutomateLab MCP Servers Tool Catalog (original snapshot used by the prior study)
+    publisher: AutomateLab
+    urls: [https://huggingface.co/datasets/automatelab/mcp-servers-tool-catalog, https://github.com/AutomateLab-tech/mcp-tool-catalog]
+    kind: huggingface
+    repo: automatelab/mcp-servers-tool-catalog
+    revision: bd2ded9d155a38bf104a0b49949df68af32900af
+    include: [data/tools.parquet, data/servers.parquet, README.md, dataset_infos.json]
+    license: CC-BY-4.0
+    attribution: "AutomateLab, MCP Servers Tool Catalog, CC BY 4.0"
+    redistribution: allowed_with_attribution
+    advertised: {tools: 9971, packages: 361, servers_ok: 363, servers_attempted: 926}
+    sampling_bias: "npm packages only, introspected over stdio with dummy credentials; servers needing real credentials, config or Python are under-represented."
+  - id: neuronto_ard
+    tier: 1
+    role: supply
+    name: Neuronto Agentic Resource Discovery - Verified MCP Tools
+    publisher: Neuronto
+    urls: [https://huggingface.co/datasets/AgenticResourceDiscovery/verified-mcp-tools, https://neuronto.com/tools/]
+    kind: huggingface
+    repo: AgenticResourceDiscovery/verified-mcp-tools
+    revision: 8356c9079b9ac3229ff7acc0b02287644109afc2
+    include: [tools.jsonl, servers.jsonl, stats.json, README.md]
+    license: CC-BY-4.0
+    attribution: "Neuronto Agentic Resource Discovery (ARD) Index, neuronto.com, CC BY 4.0"
+    redistribution: allowed_with_attribution
+    advertised: {tools: 31411, servers_with_tools: 2223, servers_introspected: 7708}
+    sampling_bias: "Remote streamable-HTTP endpoints only, no credentials; auth-gated servers (about a quarter of attempts) contribute no tools; schemas over 8 KB dropped."
+  - id: official_registry
+    tier: 1
+    role: identity
+    name: Official MCP Registry (v0 API)
+    publisher: Model Context Protocol project
+    urls: [https://registry.modelcontextprotocol.io/, https://github.com/modelcontextprotocol/registry]
+    kind: mcp_registry
+    api: https://registry.modelcontextprotocol.io/v0/servers
+    page_size: 100
+    requests_per_second: 4
+    license: "Registry metadata; see https://github.com/modelcontextprotocol/registry (MIT for code). Publisher-supplied fields."
+    attribution: "Official MCP Registry, registry.modelcontextprotocol.io"
+    redistribution: identifiers_only
+    sampling_bias: "Self-published listings; a listing is not a verified working server and carries no tool definitions."
+  - id: cohere_ate
+    tier: 2
+    role: demand_and_supply_reported
+    name: Cohere Labs Agentic Task Ecosystem (ATE)
+    publisher: Cohere Labs
+    urls: [https://huggingface.co/datasets/CohereLabs/ATE, https://cohere.com/blog/automations-early-footprint]
+    kind: huggingface
+    repo: CohereLabs/ATE
+    revision: 4b567ba98acc6ddf27b2abb9004844581083c5d8
+    include: [README.md, DATA_DICTIONARY.md, MANIFEST.json, CHANGELOG.md, data/tasks/train-00000-of-00001.parquet, data/tools/train-00000-of-00001.parquet, data/servers/train-00000-of-00001.parquet, data/clusters/train-00000-of-00001.parquet, data/cluster_taxonomy/train-00000-of-00001.parquet, data/occupation_results/train-00000-of-00001.parquet, data/coverage_by_column/train-00000-of-00001.parquet, data/onet_matches/train-00000-of-00001.parquet, data/cluster_tools/train-00000-of-00001.parquet]
+    exclude_note: "usage_stats (12.5 MB) excluded: adoption signals are not needed for any experiment."
+    license: "Not declared on the dataset card (HF license field empty). Used for analysis only; not redistributed."
+    attribution: "Cohere Labs, Agentic Task Ecosystem (ATE)"
+    redistribution: not_allowed
+    advertised: {servers: 123069, tools: 696291, tasks: 18796, onet_matches: 694411}
+    sampling_bias: "Tools extracted from README/documentation text (third-party reported, not introspected); tool-to-task links are embedding matches judged by a model, not execution telemetry."
+  - id: mcp_research_alliance
+    tier: 2
+    role: supply_and_adoption_proxy
+    name: MCP Research Alliance Ecosystem Dataset (selected tables)
+    publisher: MCP Research Alliance
+    urls: [https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem, https://huggingface.co/datasets/mcp-research-alliance/mcp-ecosystem-sample]
+    kind: huggingface
+    repo: mcp-research-alliance/mcp-ecosystem
+    revision: 0acd74c68f8f2b1af783bf559378f54d5ab0e71b
+    include: [README.md, schema.sql, collection_metadata.json, parquet/mcp_servers.parquet, parquet/mcp_tools.parquet, parquet/mcp_server_transports.parquet, parquet/server_registry_listings.parquet, parquet/server_dependencies.parquet, parquet/repo_server_usage.parquet, parquet/consumer_repos.parquet, parquet/repo_discovery_signals.parquet, parquet/mcp_registries.parquet]
+    exclude_note: "Development-activity tables (commits 1.8 GB, pull requests, issues, comments, reviews; about 5.3 GB) and viewer/ duplicates excluded: not needed for capability supply and they would exceed the download budget."
+    license: CC-BY-4.0
+    attribution: "MCP Research Alliance, MCP Ecosystem Dataset, CC BY 4.0"
+    redistribution: allowed_with_attribution
+    sampling_bias: "GitHub-centric discovery; repository references and configuration declarations are adoption proxies, not proof of active use."
+  - id: glama
+    tier: 2
+    role: supply_and_quality
+    name: Glama MCP Directory API
+    publisher: Glama
+    urls: [https://glama.ai/mcp/reference, https://glama.ai/mcp/methodology]
+    kind: blocked
+    blocked_reason: "Directory read endpoints require a Glama account API key (Bearer). Data is licensed under Glama's API Data License with display and attribution conditions. Not collected: no key was available and authentication is never bypassed."
+    license: "Glama API Data License (attribution and linking required)"
+    redistribution: not_allowed
+  - id: histor
+    tier: 3
+    role: history
+    name: HISTOR - MCP tool definitions and how they change (selected files)
+    publisher: alexar76 / histor.modelmarket.dev
+    urls: [https://histor.modelmarket.dev/datasets/, https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions, https://github.com/alexar76/histor]
+    kind: huggingface
+    repo: alexar76/histor-mcp-tool-definitions
+    revision: 00da0b27a8e753cec70f116a28d40c135e470179
+    include: [README.md, manifest.json, CITATIONS.bib, pattern-set.json, record-set.json, servers.jsonl.gz, changes.jsonl.gz, package_observations.jsonl.gz, classifications.jsonl.gz, extras_changes.jsonl.gz]
+    exclude_note: "toolsets.jsonl.gz (8.76 GB) excluded: alone it exceeds the 5 GB budget. tool_extras.jsonl.gz (178 MB) excluded: annotation bodies are not needed; extras_changes carries annotation movements. E11 uses changes.summaryJson (which tools were added, removed or changed and which field moved)."
+    publisher_manifest: manifest.json
+    license: CC-BY-4.0
+    attribution: "HISTOR, histor.modelmarket.dev, CC BY 4.0"
+    redistribution: allowed_with_attribution
+    sampling_bias: "Registry-listed servers polled on a schedule plus npm/PyPI packages run once per version; observation window 2026-09-24 to 2026-12-07."
