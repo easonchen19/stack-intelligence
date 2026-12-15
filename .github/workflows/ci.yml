@@ -29,6 +29,9 @@ jobs:
           --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       E2E_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/stack_intel_test
+      # A fake token builds the consent banner and Mixpanel code paths;
+      # e2e/mixpanel.spec.ts intercepts api-js.mixpanel.com, so nothing is sent.
+      NEXT_PUBLIC_MIXPANEL_TOKEN: e2e-test-token
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

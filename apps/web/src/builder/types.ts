@@ -164,5 +164,7 @@ export interface Recommendation {
   alternativeStacks: AlternativeStack[];
   /** True when the priority could not change the ordering (no measurements exist). */
   priorityUnmeasured: boolean;
+  /** Distinct catalog servers the engine evaluated (eligible or not) for this recommendation. */
+  candidatesConsidered: number;
   engine: string;
 }

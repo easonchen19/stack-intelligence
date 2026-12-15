@@ -4,7 +4,9 @@ import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { builderEvents } from "@/builder/analytics";
+import { builderMixpanelEvents } from "@/builder/mixpanel";
 import { parseBuilderState } from "@/builder/state";
+import { MixpanelEvents } from "@/components/analytics/mixpanel";
 import { TrackEvent } from "@/components/analytics/track-event";
 import { EvidencePanel } from "@/components/builder/evidence-panel";
 import { ObjectiveForm, RequirementsPanel } from "@/components/builder/requirements-panel";
@@ -70,6 +72,7 @@ async function Workspace({ searchParams }: { searchParams: PageProps<"/builder">
       {builderEvents(state, rec).map((e) => (
         <TrackEvent key={e.name} name={e.name} props={e.props} />
       ))}
+      <MixpanelEvents events={builderMixpanelEvents(state, rec)} />
       {notice && (
         <Notice tone={notice.tone} className="max-w-3xl">
           <span data-testid="builder-notice">{notice.text}</span>

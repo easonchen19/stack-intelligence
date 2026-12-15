@@ -160,6 +160,49 @@ third parties.
   `required_total`, `required_covered`, `changes`, `engine`), never objective
   text or server names.
 
+### Product analytics: Mixpanel tracking plan (web, 2026-12-15)
+
+A second, opt-in channel next to the first-party events above. Code:
+`apps/web/src/lib/mixpanel.ts` (runtime), `src/lib/mixpanel-events.ts` and
+`src/builder/mixpanel.ts` (property builders, unit-tested),
+`src/components/analytics/mixpanel.tsx` (consent banner, privacy control,
+event components). Browser tests: `e2e/mixpanel.spec.ts`.
+
+- **Consent first.** Nothing is loaded, stored or sent until the visitor
+  clicks "Allow" (choice in `localStorage.optivio_analytics_consent`). Events
+  raised before the choice wait in memory (max 20) and are dropped on
+  "Decline". Do Not Track / Global Privacy Control: never asked, nothing sent.
+  Withdrawing on `/privacy#product-analytics` stops replay and tracking and
+  deletes Mixpanel's stored data.
+- **US data residency** (`api-js.mixpanel.com`), localStorage persistence (no
+  cookies), no autocapture, no automatic page views, no identify call (no
+  email is ever a user id). `$referrer`/`$initial_referrer` are dropped;
+  `$current_url` is redacted like Vercel Analytics (`analytics-redact.ts`).
+- **Session Replay** for every consenting visitor (the user's
+  `record_sessions_percent: 100`, implemented as explicit start/stop): all
+  text and inputs masked, images/video/audio blocked, no console, network or
+  canvas capture. Never in `/builder` or `/stacks/*` (their addresses carry
+  the objective) or on pages with query keys other than `utm_*` (search).
+- Every property below is computed from real data. A property with no source
+  of truth is **omitted**, never sent as "unknown", "", null, 0 or -1. Every
+  event also carries `timestamp_utc` (ISO 8601, UTC, seconds).
+
+| Event | Fires | Properties sent | Not sent (no source of truth) |
+| --- | --- | --- | --- |
+| `landing_viewed` | Each homepage view | `source` (utm_source, else a known referring site, else `referral`/`direct`), `campaign` (utm_campaign, when present), `visitor_type` (`new`/`returning`, from a first-seen date stored after consent) | — |
+| `early_access_requested` | Successful `/early-access` signup | `email_domain` (domain only), `role` (the form's value: `agent_builder`, `ai_engineer`, `founder`, `mcp_publisher`, `devrel`, `other`; omitted if not chosen) | `company_size_band` (the form doesn't ask, by owner decision) |
+| `early_access_granted` | **Not implemented** | — | No access-granting system exists yet (gateway beta, Step 10) |
+| `agent_job_started` | Builder, first view of an objective (no customizations yet) | `job_template` (blueprint id, e.g. `company_intelligence`, or `custom`), `use_case_area` (blueprints only) | `use_case_area` for typed objectives |
+| `agent_job_defined` | Same view | `capability_count_required`, `job_complexity_band` (`low` ≤2, `medium` ≤4, else `high`; omitted when 0) | — |
+| `capability_matching_ran` | Every builder recommendation | `evidence_strategy` (the priority: `balanced`, `quality`, `cost`, `speed`, `simplicity`), `required_capabilities_matched_ratio` (omitted when nothing is required), `candidate_count_considered` (distinct catalog servers evaluated) | — |
+| `stack_composed` | Every recommendation with at least one pick | `tools_selected_count` (servers in the stack), `evidence_level_breakdown` (distinct levels present) | — |
+| `stack_exported_or_ready_for_benchmark` | Manifest download on `/stacks/[id]` | `benchmark_job_requested` (always `false`: no benchmark runs exist yet), `evidence_coverage_score` (share of evidence claims at benchmark-tested or above; omitted with no claims) | — |
+| `stack_benchmark_run_started` | **Not implemented** | — | No benchmark runner yet (Optivio Lab, Step 8) |
+| `stack_benchmark_completed` | **Not implemented** | — | Same |
+
+Never sent to Mixpanel: objective text, search terms, form free text, email
+addresses, server or tool names, stack ids, query strings other than `utm_*`.
+
 ## 9. Lead capture (`leads.ts`)
 
 - `EarlyAccessSignup`: email, role?, useCase? (≤500 chars, never sent to

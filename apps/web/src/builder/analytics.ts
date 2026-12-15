@@ -11,10 +11,9 @@ export type BuilderEvent = { name: TrackableEvent; props: EventProps };
  * - stack_customized: the user changed priority, capabilities, servers or tools.
  * - recommendation_generated: a stack was computed.
  */
-export function builderEvents(state: BuilderState, rec: Recommendation): BuilderEvent[] {
-  if (!state.intent) return [];
-  const source = state.example ? "example" : "custom";
-  const changes = [
+/** How many kinds of change the user made to the recommendation (0 = the objective as given). */
+export function customizationCount(state: BuilderState): number {
+  return [
     state.priority !== null,
     state.need.length > 0,
     state.drop.length > 0,
@@ -23,6 +22,12 @@ export function builderEvents(state: BuilderState, rec: Recommendation): Builder
     Object.keys(state.tools).length > 0,
     state.local,
   ].filter(Boolean).length;
+}
+
+export function builderEvents(state: BuilderState, rec: Recommendation): BuilderEvent[] {
+  if (!state.intent) return [];
+  const source = state.example ? "example" : "custom";
+  const changes = customizationCount(state);
   const required = rec.coverage.filter((c) => c.required);
   return [
     changes === 0

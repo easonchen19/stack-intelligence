@@ -7,6 +7,8 @@ import { Suspense } from "react";
 import { Download, Pencil } from "lucide-react";
 import { serverHref, toolHref } from "@/catalog/explore-params";
 import { getCapability } from "@/catalog/taxonomy";
+import { exportProps } from "@/builder/mixpanel";
+import { TrackedDownload } from "@/components/analytics/mixpanel";
 import { CopyButton } from "@/components/code/copy-button";
 import { EvidenceBadge } from "@/components/evidence/evidence-badge";
 import { CatalogNotConfigured } from "@/components/explore/catalog-states";
@@ -145,13 +147,13 @@ async function StackDetail({ params, searchParams }: PageProps<"/stacks/[id]">) 
               <CopyButton value={url} label="Copy link" />
             </div>
             <div className="mt-3 flex flex-col gap-2">
-              <a
+              <TrackedDownload
                 href={`/api/stacks/${id}/manifest`}
                 className={buttonStyles({ variant: "secondary", size: "sm" })}
-                download
+                event={{ name: "stack_exported_or_ready_for_benchmark", props: exportProps(m.evidence) }}
               >
                 <Download aria-hidden className="size-4" /> Download manifest (JSON)
-              </a>
+              </TrackedDownload>
               <Link
                 href={`/builder?${stack.builderQuery}${canEdit ? `&stack=${id}` : ""}`}
                 className={buttonStyles({ variant: "secondary", size: "sm" })}

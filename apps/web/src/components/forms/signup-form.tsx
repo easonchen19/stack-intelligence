@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { track } from "@/lib/analytics";
+import { mpTrack } from "@/lib/mixpanel";
+import { earlyAccessProps } from "@/lib/mixpanel-events";
 import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
 import { signupAction } from "@/server/growth/actions";
@@ -55,9 +57,16 @@ export function SignupForm({
 }) {
   const [state, action, pending] = useActionState(signupAction, IDLE);
   const errors = state.status === "error" ? (state.fieldErrors ?? {}) : {};
+  // What was submitted, read at submit time (the form still works without JavaScript).
+  const submitted = useRef<{ email: string; role: string } | null>(null);
 
   useEffect(() => {
-    if (state.status === "success") track("signup_submitted", { form: variant });
+    if (state.status !== "success") return;
+    track("signup_submitted", { form: variant });
+    // Product analytics gets the email's domain and the role only, never the address.
+    if (variant === "full" && submitted.current) {
+      mpTrack("early_access_requested", earlyAccessProps(submitted.current.email, submitted.current.role));
+    }
   }, [state, variant]);
 
   if (state.status === "success") return <FormFeedback state={state} />;
@@ -66,7 +75,16 @@ export function SignupForm({
   const id = (name: string) => `${idPrefix}-${name}`;
 
   return (
-    <form action={action} className="relative flex flex-col gap-4" noValidate data-testid={`signup-form-${variant}`}>
+    <form
+      action={action}
+      onSubmit={(e) => {
+        const data = new FormData(e.currentTarget);
+        submitted.current = { email: String(data.get("email") ?? ""), role: String(data.get("role") ?? "") };
+      }}
+      className="relative flex flex-col gap-4"
+      noValidate
+      data-testid={`signup-form-${variant}`}
+    >
       <Honeypot />
       <input type="hidden" name="path" value={path} />
       <FormFeedback state={state} />

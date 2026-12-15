@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { MixpanelConsent } from "@/components/analytics/mixpanel";
 import { VercelAnalytics } from "@/components/analytics/vercel-analytics";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -58,6 +60,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
         {/* Production only: preview and local builds send nothing. */}
         {process.env.VERCEL_ENV === "production" && <VercelAnalytics />}
+        {/* Only where a Mixpanel token is configured (Vercel Production); asks before loading anything. */}
+        {/* Reads the current path (replay start/stop), so it can't be prerendered: render it on the client. */}
+        {process.env.NEXT_PUBLIC_MIXPANEL_TOKEN && (
+          <Suspense fallback={null}>
+            <MixpanelConsent />
+          </Suspense>
+        )}
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AnalyticsChoice } from "@/components/analytics/mixpanel";
 import { PageHeader } from "@/components/layout/page-header";
 import { Notice } from "@/components/states/states";
 import { contactEmail, site } from "@/lib/site";
@@ -57,6 +58,14 @@ export default function PrivacyPage() {
               We count visits with our own event counter and with our host Vercel&apos;s page-view and page-speed
               statistics, and we record nothing in any of them if your browser sends Do Not Track or Global Privacy
               Control.
+            </li>
+            <li>
+              Only if you allow it: product analytics with Mixpanel, including session replays with all text and form
+              fields hidden. You&apos;re asked once, and can change your mind{" "}
+              <a href="#product-analytics" className={a}>
+                below
+              </a>
+              .
             </li>
             <li>You can ask us to delete what we hold about you.</li>
           </ul>
@@ -136,10 +145,53 @@ export default function PrivacyPage() {
           </p>
         </Block>
 
+        <Block id="product-analytics" title="Product analytics (Mixpanel), only if you allow it">
+          <p>
+            The first time you visit, we ask whether you allow product analytics. Until you choose &ldquo;Allow&rdquo;,
+            Mixpanel isn&apos;t loaded and nothing is sent to it; if you decline, or your browser sends Do Not Track or
+            Global Privacy Control, it never is. Events from the page you were on when you allowed it are sent at that
+            moment.
+          </p>
+          <p>
+            With your permission, your browser sends Mixpanel an event when you view the homepage (how you arrived: the
+            campaign tag or the referring site&apos;s name, and whether you&apos;ve visited before); when you use the
+            Stack Builder (whether you started from an example, how many capabilities your objective needs and how many
+            were matched, how many catalog servers were considered, the ranking priority, how many servers the stack has
+            and their evidence levels); when you request early access (your email&apos;s domain, such as
+            &ldquo;example.com&rdquo;, and the role you chose); and when you download a stack manifest. Each event also
+            carries its time, the page address with the query string removed (campaign tags excepted), your browser,
+            operating system, device type and screen size, and an approximate location (country and city) that Mixpanel
+            works out from your network address. Mixpanel assigns a random identifier, kept in your browser&apos;s local
+            storage; no cookies are used.
+          </p>
+          <p>
+            <strong className="text-text">Never sent to Mixpanel:</strong> what you type into the builder or any form,
+            email addresses, and the names of servers or tools you choose.
+          </p>
+          <p>
+            <strong className="text-text">Session replay:</strong> Mixpanel also records how pages are laid out and how
+            you move through them (clicks, scrolling, page changes) so we can see where the site is confusing. All text
+            and every form field are hidden in these recordings, and images aren&apos;t recorded. Nothing is recorded in
+            the Stack Builder, on saved stacks or on pages showing search results, because their addresses can contain
+            what you typed.
+          </p>
+          <p>
+            Mixpanel, Inc. processes this on our behalf in the United States; see its{" "}
+            <a href="https://mixpanel.com/legal/privacy-policy/" className={a} rel="noopener noreferrer">
+              privacy policy
+            </a>
+            .
+          </p>
+          <AnalyticsChoice />
+        </Block>
+
         <Block id="local" title="Stored in your browser">
           <p>
-            Your light or dark theme choice is kept in your browser&apos;s local storage and never sent to us. Campaign
-            tags, as above, live in session storage.
+            Your light or dark theme choice and your product-analytics choice are kept in your browser&apos;s local
+            storage; the theme is never sent to us. Campaign tags, as above, live in session storage. If you allow
+            product analytics, Mixpanel keeps its identifier and settings in local and session storage and unsent
+            session-replay data in your browser&apos;s database, and we note the date of your first visit there to tell
+            new visitors from returning ones. Declining later removes all of these.
           </p>
         </Block>
 
@@ -147,7 +199,8 @@ export default function PrivacyPage() {
           <p>
             The site runs on Vercel and its database on Supabase, both in the United States. They process data on our
             behalf (Vercel also provides the page-view and page-speed statistics above); Vercel also keeps short-lived
-            request logs (including network addresses) to operate the service, which we use only for debugging. We
+            request logs (including network addresses) to operate the service, which we use only for debugging. If you
+            allow product analytics, Mixpanel also processes data on our behalf, in the United States (see above). We
             don&apos;t sell or share personal data with anyone else.
           </p>
           <p>
@@ -165,6 +218,10 @@ export default function PrivacyPage() {
               Page-view and page-speed statistics in Vercel Web Analytics and Speed Insights: for the period
               Vercel&apos;s service keeps them.
             </li>
+            <li>
+              Product analytics and session replays in Mixpanel (only if you allowed them): for the retention period of
+              our Mixpanel plan; ask us and we&apos;ll delete yours.
+            </li>
             <li>Rate-limit hashes: about a day.</li>
             <li>Saved stacks: until you ask us to delete one.</li>
           </ul>
@@ -173,7 +230,11 @@ export default function PrivacyPage() {
         <Block id="choices" title="Your choices">
           <p>
             You can ask us what we hold about you, to correct it or to delete it, and you can unsubscribe from any email
-            we send.
+            we send. You can allow or decline product analytics at any time in the{" "}
+            <a href="#product-analytics" className={a}>
+              product analytics section
+            </a>
+            .
           </p>
           {email ? (
             <p>

@@ -17,6 +17,17 @@ describe("security headers", () => {
     expect(csp).not.toContain("vercel.live");
   });
 
+  it("connects to Mixpanel's API only when a Mixpanel token is configured", () => {
+    const csp = contentSecurityPolicy({
+      NODE_ENV: "production",
+      VERCEL_ENV: "production",
+      NEXT_PUBLIC_MIXPANEL_TOKEN: "t",
+    });
+    expect(directive(csp, "connect-src")).toBe("connect-src 'self' https://api-js.mixpanel.com");
+    // The SDK is bundled: no third-party script host.
+    expect(directive(csp, "script-src")).toBe("script-src 'self' 'unsafe-inline'");
+  });
+
   it("allows Vercel's toolbar on preview deployments only", () => {
     const csp = contentSecurityPolicy({ NODE_ENV: "production", VERCEL_ENV: "preview" });
     expect(directive(csp, "script-src")).toContain("https://vercel.live");

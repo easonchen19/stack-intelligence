@@ -13,6 +13,14 @@ const STANDALONE = process.env.E2E_STANDALONE === "1";
  * loads data/fixtures/catalog-fixture.json and the server reads from it.
  */
 const DATABASE_URL = process.env.E2E_DATABASE_URL;
+/**
+ * NEXT_PUBLIC_MIXPANEL_TOKEN must be the value the app was built with. With a
+ * token, every test starts as a visitor who declined analytics (no banner);
+ * e2e/mixpanel.spec.ts starts without a choice and intercepts Mixpanel's API.
+ */
+const MIXPANEL = Boolean(process.env.NEXT_PUBLIC_MIXPANEL_TOKEN);
+const BASE_URL = `http://127.0.0.1:${PORT}`;
+const DECLINED = { choice: "denied", v: 1, at: "2026-12-15T00:00:00.000Z" };
 
 /**
  * Browser tests run against a production build. Run `pnpm build` first
@@ -28,8 +36,21 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
   use: {
-    baseURL: `http://127.0.0.1:${PORT}`,
+    baseURL: BASE_URL,
     trace: "off",
+    ...(MIXPANEL
+      ? {
+          storageState: {
+            cookies: [],
+            origins: [
+              {
+                origin: BASE_URL,
+                localStorage: [{ name: "optivio_analytics_consent", value: JSON.stringify(DECLINED) }],
+              },
+            ],
+          },
+        }
+      : {}),
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
@@ -40,7 +61,7 @@ export default defineConfig({
     command: STANDALONE
       ? "node .next/standalone/apps/web/server.js"
       : `pnpm exec next start --port ${PORT} --hostname 127.0.0.1`,
-    url: `http://127.0.0.1:${PORT}`,
+    url: BASE_URL,
     reuseExistingServer: !process.env.CI,
     env: {
       SI_INTERNAL_ROUTES: "1",

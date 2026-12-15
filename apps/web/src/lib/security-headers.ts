@@ -6,13 +6,16 @@
  * the Next.js CSP guide). `'unsafe-inline'` for scripts covers the theme
  * bootstrap in the root layout and Next's inline payload scripts; everything
  * else is locked to this origin. The site loads no third-party scripts,
- * fonts, images or frames.
+ * fonts, images or frames. The one third-party connection is Mixpanel's API,
+ * allowed only when a Mixpanel token is configured (and used only after the
+ * visitor allows analytics; the SDK itself is bundled, not loaded from a CDN).
  *
  * Read at build time, so environment changes need a redeploy.
  */
 export interface HeaderEnv {
   NODE_ENV?: string;
   VERCEL_ENV?: string;
+  NEXT_PUBLIC_MIXPANEL_TOKEN?: string;
 }
 
 export function contentSecurityPolicy(env: HeaderEnv): string {
@@ -21,6 +24,7 @@ export function contentSecurityPolicy(env: HeaderEnv): string {
   // Vercel injects its feedback toolbar into preview deployments only.
   const preview = env.VERCEL_ENV === "preview";
   const live = preview ? " https://vercel.live" : "";
+  const mixpanel = env.NEXT_PUBLIC_MIXPANEL_TOKEN ? " https://api-js.mixpanel.com" : "";
 
   const directives: string[] = [
     "default-src 'self'",
@@ -28,7 +32,7 @@ export function contentSecurityPolicy(env: HeaderEnv): string {
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob:${preview ? " https://vercel.live https://vercel.com" : ""}`,
     `font-src 'self'${preview ? " https://vercel.live https://assets.vercel.com" : ""}`,
-    `connect-src 'self'${dev ? " ws:" : ""}${preview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
+    `connect-src 'self'${mixpanel}${dev ? " ws:" : ""}${preview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
     `frame-src ${preview ? "https://vercel.live" : "'none'"}`,
     "worker-src 'self' blob:",
     "manifest-src 'self'",

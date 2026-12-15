@@ -291,6 +291,7 @@ export function compose(input: ComposeInput): Recommendation {
     excluded: [...new Map(excluded.map((e) => [e.server.name, e])).values()],
     alternativeStacks,
     priorityUnmeasured: req.priority === "cost" || req.priority === "speed",
+    candidatesConsidered: unique.length,
     engine: ENGINE_VERSION,
   };
 }

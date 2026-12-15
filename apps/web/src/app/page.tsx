@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { LandingViewed } from "@/components/analytics/mixpanel";
 import { EvidenceLegend } from "@/components/evidence/evidence-badge";
 import { Announcement } from "@/components/home/announcement";
 import { BlueprintCard } from "@/components/home/blueprint-card";
@@ -54,6 +55,7 @@ export default function Home() {
 
   return (
     <>
+      <LandingViewed />
       <Announcement href="/benchmarks" cta="See the study design">
         Pilot study in preparation: {pilotRuns()} controlled runs across competing web-research stacks.
       </Announcement>

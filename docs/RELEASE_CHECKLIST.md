@@ -73,7 +73,7 @@ longer block the public launch.
 | Dependency | Needed by | Status |
 | --- | --- | --- |
 | GitHub repository (remote) | CI, persistence of work | ✅ `easonchen19/stack-intelligence` |
-| Managed PostgreSQL | Step 4+ in production | ✅ Neon `neon-camel-saddle` (Free plan: 1 GB storage, 100 CU-hours/month; region iad1, same as the functions) connected to the project for preview and production. Connection strings are sensitive Vercel variables, readable only by builds and functions. `SI_CATALOG_ON_BUILD=1` (production) turns on the build-time load. Local dev: `scripts/dev-db.sh` |
+| Managed PostgreSQL | Step 4+ in production | ✅ Supabase `optivio` since 2026-12-15 (see the entry below); before that Neon `neon-camel-saddle` (Free plan: 1 GB storage, 100 CU-hours/month; region iad1, same as the functions) connected to the project for preview and production. Connection strings are sensitive Vercel variables, readable only by builds and functions. `SI_CATALOG_ON_BUILD=1` (production) turns on the build-time load. Local dev: `scripts/dev-db.sh` |
 | Network access to `mcp.exa.ai` | Live tool discovery | ✅ Allowed in the `stack-intelligence` dev environment |
 | Persistence for signups and inquiries | Step 6 | ✅ Neon (same database): tables `signups`, `publisher_inquiries`, `growth_events` |
 | Email service (confirmations, research updates) | After launch | Not chosen. Forms confirm on screen only; nobody is emailed automatically |
@@ -88,6 +88,7 @@ longer block the public launch.
 | Gateway hosting (Railway / Render / Fly.io) | Step 10 | Not provisioned |
 | Domain | Launch | ✅ `optivio.dev` (Vercel DNS), attached; `www` redirects to it |
 | Error monitoring (e.g. Sentry) | After launch | Not set up; Vercel logs only |
+| Mixpanel project (`NEXT_PUBLIC_MIXPANEL_TOKEN`) | Product analytics (opt-in) | ✅ Owner-provided US project; token on Vercel Production only. Events and replays need checking in Mixpanel Live View (not reachable from the build environment) |
 
 ## Research findings to carry forward
 
@@ -617,3 +618,46 @@ Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
 - **Neon kept** connected but unused, as a fallback (see `docs/OPERATIONS.md`).
 - **Not verifiable from here:** Supabase's dashboard (backups, branching
   settings) and the connection strings themselves (never decrypted).
+
+### Mixpanel product analytics and Session Replay (2026-12-15)
+
+- **Owner request:** Mixpanel with the owner's US project token, 10 named
+  events, then Session Replay ("record_sessions_percent: 100"). Owner choices:
+  consent banner, US region, no autocapture, the early-access form's real
+  role values and no company-size field.
+- **SDK:** `mixpanel-browser` 2.87.0, loaded lazily in the browser only after
+  "Allow"; nothing loads, is stored or sent before. DNT/GPC: never asked.
+  Withdrawing on the privacy page stops replay and tracking and deletes
+  Mixpanel's browser storage. Tracking plan and rules:
+  `docs/DATA_CONTRACTS.md` → "Product analytics".
+- **Events:** 7 of 10 implemented from real data; 3 have no source of truth
+  yet and are not sent (`early_access_granted`: no access-granting system;
+  `stack_benchmark_run_started` / `stack_benchmark_completed`: no benchmark
+  runner until Step 8). `company_size_band` is omitted (no form field).
+- **Replay:** every consenting visitor, all text and inputs masked, media
+  blocked, console/network/canvas off; never in `/builder`, `/stacks/*` or on
+  search pages, because those addresses carry what visitors typed. A test
+  types a marker objective and checks it appears in no request.
+- **Security:** CSP `connect-src` adds `https://api-js.mixpanel.com` only
+  when a token is configured.
+- **Found by the build:** the consent component reads the path in the root
+  layout, which Cache Components rejects outside `<Suspense>` (CI builds with
+  a dummy token, so CI would have failed). Wrapped in `<Suspense>`.
+- **Tests:** unit tests for every property builder; `e2e/mixpanel.spec.ts`
+  (18 tests over 3 viewports, Mixpanel's API intercepted): no request before a
+  choice, decline sends nothing, `landing_viewed` props and URL redaction,
+  replay on the homepage, builder events with the objective in no request,
+  blueprint template/use-case area, early-access domain and role (never the
+  address), withdrawal clears storage. Every other e2e test runs as a visitor
+  who declined (preset in `playwright.config.ts`).
+- **Results (local, built with a dummy token):** unit 15 + 333 passed; full
+  browser suite 421 passed, 8 skipped; standalone 207 passed, 3 skipped;
+  Mixpanel/a11y/home rerun after the banner change 147 passed. Axe on the
+  banner itself (not covered by the suite, which presets "declined"): no
+  violations in either theme at 1440/768/360; no horizontal overflow.
+- **Phone layout:** the first banner covered the hero box at 360px; its text
+  is shorter below 640px (136px tall, was 192px).
+- **Not verifiable from here:** that events arrive in the owner's Mixpanel
+  project (Live View). The owner should check it after clicking "Allow" on
+  optivio.dev.
+

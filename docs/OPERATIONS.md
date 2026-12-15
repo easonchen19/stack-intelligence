@@ -152,6 +152,14 @@ curl -s -H "Authorization: Bearer $CRON_SECRET" https://<production-host>/api/cr
   strings other than `utm_*`, fragments and saved-stack IDs are removed,
   `/api` and `/dev` are never sent) and nothing is sent under Do Not Track or
   Global Privacy Control.
+- **Mixpanel** (product analytics and Session Replay), production only and
+  only for visitors who click "Allow" in the consent banner. Token:
+  `NEXT_PUBLIC_MIXPANEL_TOKEN` on Vercel Production (build-time; redeploy
+  after changing it). Check events in Mixpanel → **Events** (Live View) and
+  replays in **Session Replay**. Tracking plan and privacy rules:
+  `docs/DATA_CONTRACTS.md` → "Product analytics". Recommended: a separate
+  Mixpanel project for development, so test traffic never mixes with
+  production; set its token only in a local `.env.local`.
 - No third-party error-monitoring service is set up. Adding one (for example
   Sentry) is an owner decision; see the setup checklist.
 
@@ -170,7 +178,10 @@ delete from publisher_inquiries where email = lower('person@example.org');
 ```
 
 Usage events hold no email or address (a daily-rotating hash only), so they
-can't be matched to a person.
+can't be matched to a person. Mixpanel holds no email either (the domain only)
+and has no identify call, so its data can't be found by email; a visitor can
+delete what Mixpanel stored in their browser from `/privacy#product-analytics`.
+Mixpanel's own deletion tools (by distinct id) apply if someone gives us theirs.
 
 ## Going live (done 2026-12-14)
 
@@ -216,6 +227,7 @@ owner decision).
 | --- | --- | --- |
 | Contact mailbox | Launch (privacy notice) | ✅ `eason@jaguarai.ai` (owner-approved) |
 | Vercel Web Analytics and Speed Insights | Page views and Core Web Vitals | Code shipped 2026-12-15; enable both in the Vercel dashboard (Analytics and Speed Insights tabs) |
+| Mixpanel | Product analytics and Session Replay (opt-in) | ✅ Token set on Production (2026-12-15); confirm events in Live View. Recommended: a separate dev project |
 | Separate preview database | Testing forms on previews | Not set up; previews refuse visitor writes (see Environments) |
 | Domain | Launch | ✅ `optivio.dev`, registered at Vercel (DNS on Vercel); attached, `www` redirects to it |
 | Email sending (e.g. Resend, Postmark) | Signup confirmations, research updates | Not chosen; forms confirm on screen only |
