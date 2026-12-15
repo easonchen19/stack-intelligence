@@ -34,8 +34,10 @@ the public research site). Nothing here creates paid resources.
 1. Push any branch other than `main` (`git push -u origin my-change`). Vercel
    builds a preview and posts its URL on the commit and on any pull request.
    Each preview has a unique URL plus a stable branch URL
-   (`stack-intelligence-git-<branch>-eason-9892s-projects.vercel.app`) that
-   always shows the branch's latest commit.
+   (`optiviodev-git-<branch>-eason-9892s-projects.vercel.app`; long branch
+   names are shortened with a hash) that always shows the branch's latest
+   commit. First preview built this way: branch
+   `preview/analytics-and-preview-guard`, ready in 21 s (2026-12-15).
 2. Check it as described in **Checking a deploy** below. Previews are behind
    Vercel login (Standard Protection), send `noindex`, open `/dev/components`,
    and load no Vercel Analytics or Speed Insights.
