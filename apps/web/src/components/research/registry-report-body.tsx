@@ -27,7 +27,7 @@ export const REGISTRY_REPORT_SECTIONS = [
   { id: "data", label: "Data and reproduction" },
 ] as const;
 
-function H2({ id, children }: { id: string; children: ReactNode }) {
+export function H2({ id, children }: { id: string; children: ReactNode }) {
   return (
     <h2 id={id} className="display-2 scroll-mt-24 text-2xl text-balance md:text-3xl">
       {children}
@@ -35,11 +35,11 @@ function H2({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
-function Prose({ children }: { children: ReactNode }) {
+export function Prose({ children }: { children: ReactNode }) {
   return <div className="flex max-w-prose flex-col gap-4 text-base leading-relaxed text-text-muted">{children}</div>;
 }
 
-const link = "font-medium text-accent-text underline underline-offset-2 hover:text-text";
+export const link = "font-medium text-accent-text underline underline-offset-2 hover:text-text";
 
 export function RegistryReportBody() {
   const d = registryData;

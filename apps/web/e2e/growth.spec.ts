@@ -28,6 +28,34 @@ const unique = (info: { project: { name: string }; title: string }) =>
   `e2e-${info.project.name}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}@example.com`;
 
 test.describe("research center", () => {
+  test("the tool discovery note shows its findings, tables and working downloads", async ({ page, request }) => {
+    const NOTE = "/research/how-ai-agents-discover-and-select-tools";
+    await page.goto("/research");
+    await page.getByRole("link", { name: "How AI agents discover and select tools" }).first().click();
+    await expect(page).toHaveURL(new RegExp(`${NOTE}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("How AI agents discover and select tools");
+    await expect(page.getByTestId("finding")).toHaveCount(3);
+    await expect(page.getByTestId("finding").first()).toContainText("2,193");
+    for (const heading of ["Methodology", "Limitations", "References"]) {
+      await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+    }
+    await expect(page.getByText("Controlled experiment").first()).toBeVisible();
+    const downloads = {
+      ".pdf": "application/pdf",
+      ".csv": "text/csv",
+      ".json": "application/json",
+    } as const;
+    for (const [ext, type] of Object.entries(downloads)) {
+      const href = await page.locator(`a[download][href$="${ext}"]`).first().getAttribute("href");
+      const res = await request.get(href!);
+      expect(res.status(), href!).toBe(200);
+      expect(res.headers()["content-type"], href!).toContain(type);
+    }
+    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+    expect(ld.headline).toBe("How AI agents discover and select tools");
+    expect(ld.isBasedOn.description).toContain("offline BM25 retrieval study");
+  });
+
   test("lists the published report and links to it", async ({ page }) => {
     await page.goto("/research");
     await page

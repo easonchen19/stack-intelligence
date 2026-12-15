@@ -8,6 +8,7 @@ for (const theme of ["dark", "light"] as const) {
     "/dev/components",
     "/research",
     "/research/state-of-the-mcp-registry-december-2026",
+    "/research/how-ai-agents-discover-and-select-tools",
     "/benchmarks",
     "/methodology",
     "/publishers",

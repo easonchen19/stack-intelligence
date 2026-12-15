@@ -48,7 +48,7 @@ export default async function ResearchOgImage({ params }: { params: Promise<{ sl
         <div style={{ fontSize: 26, lineHeight: 1.35, color: "#3E4450", maxWidth: 1000 }}>{pub?.summary ?? ""}</div>
       </div>
       <div style={{ fontFamily: "Geist Mono", fontSize: 18, color: "#5F6672" }}>
-        {pub ? `${pub.category} · Published ${formatDate(pub.publishedAt)} · Data: Official MCP Registry` : site.name}
+        {pub ? `${pub.category} · Published ${formatDate(pub.publishedAt)} · Data: ${pub.dataset.source}` : site.name}
       </div>
     </div>,
     { ...size, fonts: OG_FONTS(sans, mono) },

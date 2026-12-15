@@ -671,3 +671,30 @@ Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
   project (Live View). The owner should check it after clicking "Allow" on
   optivio.dev.
 
+
+### Research: "How AI agents discover and select tools" (2026-12-15)
+
+- **Owner-supplied technical note** (PDF v1.0, 3 pages, read in full before
+  publishing): an offline BM25 retrieval study over 9,971 tool definitions
+  from a historical AutomateLab MCP catalog export. No tool or model was
+  invoked; it measures retrieval and definition-token footprint only.
+- **Published at** `/research/how-ai-agents-discover-and-select-tools`:
+  findings, pipeline, both tables with charts, methodology, limitations,
+  reproduction, next step and references (links taken from the PDF). The PDF
+  is served unchanged (`public/research/agent-tool-discovery-2026-12.pdf`,
+  checked by hash in a test); the aggregate tables are also CSV and JSON.
+- **Data class:** controlled experiment (offline). Category "Technical note",
+  so it isn't mistaken for the execution benchmark, which still hasn't run.
+  No observation date is shown because the source export doesn't state one.
+- **Integrity checks (unit tests):** every printed figure is recomputed from
+  the dataset (+95.9%, 2,193 → 4,296.5, all Hit@K values); the schema
+  rejects tables that don't reconcile (96 rankings, 576 observations, the
+  sweep and metadata tables agreeing at K = 5).
+- **Not published:** the research scripts and tool inventory. The page says
+  so and shows the inventory's SHA-256 for when they are.
+- **Report page generalized:** each publication names its body, sources,
+  optional PDF and optional observation date; the share image footer uses
+  the publication's own source.
+- **Tests:** unit 15 + 337 passed; research/a11y/smoke/home browser tests
+  222 passed; standalone 209 passed, 3 skipped. No horizontal overflow at
+  1440/768/360.

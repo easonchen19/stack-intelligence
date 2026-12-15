@@ -22,7 +22,7 @@ export default function ResearchPage() {
       <PageHeader
         eyebrow="Research"
         title="Independent research on AI agent tools"
-        description="We publish what we can show. Today that means analyses of public registry data; controlled benchmarks follow once our first study has run. Every report links its data, its method and its limits."
+        description="We publish what we can show. Today that means analyses of public registry and catalog data, including offline retrieval studies; controlled execution benchmarks follow once our first study has run. Every report links its data, its method and its limits."
       />
       <div className="container-page grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <section aria-labelledby="publications">

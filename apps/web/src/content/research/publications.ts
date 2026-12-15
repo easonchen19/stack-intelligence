@@ -2,6 +2,7 @@ import type { DataClass } from "@stack-intel/contracts";
 import { formatDate, formatInt } from "@/lib/format";
 import { pct, share } from "./registry-report-schema";
 import { registryData } from "./registry-report";
+import { hitRate, sweepAt, tokenIncrease, toolDiscovery } from "./tool-discovery-report";
 import { site } from "@/lib/site";
 
 /**
@@ -17,15 +18,62 @@ export type Publication = {
   author: string;
   publishedAt: string;
   updatedAt: string;
-  category: "Ecosystem analysis" | "Benchmark" | "Methodology";
+  category: "Ecosystem analysis" | "Benchmark" | "Methodology" | "Technical note";
+  /** Which report body renders it (src/app/research/[slug]/page.tsx). */
+  body: "registry" | "tool-discovery";
   dataClass: DataClass;
-  dataset: { json: string; csv: string; observedAt: string };
+  dataset: {
+    json: string;
+    csv: string;
+    /** The report as published, when it was written as a document. */
+    pdf?: string;
+    /** When the source data was observed; omitted when the source doesn't state it. */
+    observedAt?: string;
+    /** Short source name for page and image footers. */
+    source: string;
+    /** One sentence for the dataset's structured data. */
+    description: string;
+  };
   related: { label: string; href: string }[];
 };
 
 const d = registryData;
+const t = toolDiscovery;
 
 export const PUBLICATIONS: readonly Publication[] = [
+  {
+    slug: "how-ai-agents-discover-and-select-tools",
+    title: "How AI agents discover and select tools",
+    summary:
+      `A retrieval benchmark across ${formatInt(t.inventory.toolDefinitions)} MCP tool definitions: doubling a BM25 ` +
+      `shortlist from 10 to 20 added ${tokenIncrease(10, 20)} more definition tokens and no additional intended targets.`,
+    abstract:
+      `An offline study of the stage between a user's intent and a tool call: retrieval. Over ` +
+      `${formatInt(t.inventory.toolDefinitions)} tool definitions from ${formatInt(t.inventory.packageNames)} packages in a ` +
+      `historical AutomateLab MCP catalog export, we ranked tools for ${t.design.tasks} known-target tasks with BM25 and ` +
+      `measured how often the intended tool made the shortlist and how many definition tokens that shortlist costs. ` +
+      `At K = 10 and K = 20 the hit rate was ${hitRate(sweepAt(20).targetsFound)}; the token footprint nearly doubled. ` +
+      `No tool or model was invoked: this measures retrieval, not agent selection, latency or cost.`,
+    author: `${site.name} Research`,
+    publishedAt: "2026-12-15T12:00:00.000Z",
+    updatedAt: "2026-12-15T12:00:00.000Z",
+    category: "Technical note",
+    body: "tool-discovery",
+    dataClass: "controlled_experiment",
+    dataset: {
+      json: `/research/${t.id}.json`,
+      csv: `/research/${t.id}.csv`,
+      pdf: `/research/${t.id}.pdf`,
+      source: "AutomateLab MCP tool catalog (historical export)",
+      description: "Aggregate tables from an offline BM25 retrieval study over a public MCP tool catalog export.",
+    },
+    related: [
+      { label: "Explore MCP tools", href: "/explore" },
+      { label: "Find a stack", href: "/builder" },
+      { label: "For MCP publishers", href: "/publishers" },
+      { label: "How we work", href: "/methodology" },
+    ],
+  },
   {
     slug: "state-of-the-mcp-registry-december-2026",
     title: "The state of the Official MCP Registry, December 2026",
@@ -43,11 +91,14 @@ export const PUBLICATIONS: readonly Publication[] = [
     publishedAt: "2026-12-14T12:00:00.000Z",
     updatedAt: "2026-12-14T12:00:00.000Z",
     category: "Ecosystem analysis",
+    body: "registry",
     dataClass: "registry_metadata",
     dataset: {
       json: `/research/${d.id}.json`,
       csv: `/research/${d.id}.csv`,
       observedAt: d.snapshot.observedAt,
+      source: "Official MCP Registry",
+      description: "Counts derived from Official MCP Registry metadata.",
     },
     related: [
       { label: "Explore the catalog", href: "/explore" },

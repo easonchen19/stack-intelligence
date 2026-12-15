@@ -7,12 +7,21 @@ import { DataClassBadge } from "@/components/evidence/data-class-badge";
 import { SignupForm } from "@/components/forms/signup-form";
 import { PageHeader } from "@/components/layout/page-header";
 import { REGISTRY_REPORT_SECTIONS, RegistryReportBody } from "@/components/research/registry-report-body";
+import {
+  TOOL_DISCOVERY_REPORT_SECTIONS,
+  ToolDiscoveryReportBody,
+} from "@/components/research/tool-discovery-report-body";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ShareLinks } from "@/components/seo/share-links";
 import { buttonStyles } from "@/components/ui/button";
 import { getPublication, PUBLICATIONS } from "@/content/research/publications";
 import { formatDate } from "@/lib/format";
 import { site, siteUrl } from "@/lib/site";
+
+const BODIES = {
+  registry: { sections: REGISTRY_REPORT_SECTIONS, Body: RegistryReportBody },
+  "tool-discovery": { sections: TOOL_DISCOVERY_REPORT_SECTIONS, Body: ToolDiscoveryReportBody },
+} as const;
 
 export function generateStaticParams() {
   return PUBLICATIONS.map((p) => ({ slug: p.slug }));
@@ -44,6 +53,7 @@ export default async function ResearchReportPage({ params }: PageProps<"/researc
   const pub = getPublication(slug);
   if (!pub) notFound();
   const url = new URL(`/research/${pub.slug}`, siteUrl()).toString();
+  const { sections, Body } = BODIES[pub.body];
 
   return (
     <article>
@@ -62,7 +72,7 @@ export default async function ResearchReportPage({ params }: PageProps<"/researc
           isBasedOn: {
             "@type": "Dataset",
             name: `${pub.title}: aggregate tables`,
-            description: "Counts derived from Official MCP Registry metadata.",
+            description: pub.dataset.description,
             distribution: [
               {
                 "@type": "DataDownload",
@@ -88,7 +98,11 @@ export default async function ResearchReportPage({ params }: PageProps<"/researc
             <span>Published {formatDate(pub.publishedAt)}</span>
             {pub.updatedAt !== pub.publishedAt && <span>Updated {formatDate(pub.updatedAt)}</span>}
             <span>{pub.author}</span>
-            <span>Data as of {formatDate(pub.dataset.observedAt)}</span>
+            <span>
+              {pub.dataset.observedAt
+                ? `Data as of ${formatDate(pub.dataset.observedAt)}`
+                : `Data: ${pub.dataset.source}`}
+            </span>
             <DataClassBadge dataClass={pub.dataClass} />
           </>
         }
@@ -97,7 +111,7 @@ export default async function ResearchReportPage({ params }: PageProps<"/researc
         <aside className="hidden lg:block">
           <nav aria-label="In this report" className="sticky top-24 flex flex-col gap-1 text-sm">
             <p className="eyebrow mb-2 text-text-subtle">In this report</p>
-            {REGISTRY_REPORT_SECTIONS.map((s) => (
+            {sections.map((s) => (
               <a key={s.id} href={`#${s.id}`} className="rounded-sm py-1 text-text-muted hover:text-text">
                 {s.label}
               </a>
@@ -107,6 +121,11 @@ export default async function ResearchReportPage({ params }: PageProps<"/researc
         <div className="flex min-w-0 flex-col gap-12">
           <div className="flex flex-col gap-4 rounded-lg border border-border bg-canvas-2 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-2">
+              {pub.dataset.pdf && (
+                <a href={pub.dataset.pdf} download className={buttonStyles({ variant: "secondary", size: "sm" })}>
+                  <Download aria-hidden /> Report (PDF)
+                </a>
+              )}
               <a href={pub.dataset.csv} download className={buttonStyles({ variant: "secondary", size: "sm" })}>
                 <Download aria-hidden /> Dataset (CSV)
               </a>
@@ -117,7 +136,7 @@ export default async function ResearchReportPage({ params }: PageProps<"/researc
             <ShareLinks url={url} title={pub.title} />
           </div>
 
-          <RegistryReportBody />
+          <Body />
 
           <section aria-labelledby="related" className="border-t border-border pt-10">
             <h2 id="related" className="display-2 text-2xl">

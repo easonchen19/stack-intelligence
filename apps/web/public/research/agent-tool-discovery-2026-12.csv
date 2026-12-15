@@ -1,0 +1,32 @@
+section,key,label,metric,value
+inventory,tool_definitions,Tool definitions,count,9971
+inventory,package_names,Package names,count,361
+inventory,serialized_definition_tokens,Serialized definition tokens (o200k_base),count,2284901
+design,tasks,Known-target tasks,count,24
+design,observations,Sweep observations,count,576
+shortlist_sweep,k1,K = 1,targets_found,8
+shortlist_sweep,k1,K = 1,hit_rate,0.3333
+shortlist_sweep,k1,K = 1,median_definition_tokens,140.5
+shortlist_sweep,k3,K = 3,targets_found,10
+shortlist_sweep,k3,K = 3,hit_rate,0.4167
+shortlist_sweep,k3,K = 3,median_definition_tokens,489.5
+shortlist_sweep,k5,K = 5,targets_found,13
+shortlist_sweep,k5,K = 5,hit_rate,0.5417
+shortlist_sweep,k5,K = 5,median_definition_tokens,939.5
+shortlist_sweep,k10,K = 10,targets_found,16
+shortlist_sweep,k10,K = 10,hit_rate,0.6667
+shortlist_sweep,k10,K = 10,median_definition_tokens,2193
+shortlist_sweep,k20,K = 20,targets_found,16
+shortlist_sweep,k20,K = 20,hit_rate,0.6667
+shortlist_sweep,k20,K = 20,median_definition_tokens,4296.5
+shortlist_sweep,k50,K = 50,targets_found,20
+shortlist_sweep,k50,K = 50,hit_rate,0.8333
+shortlist_sweep,k50,K = 50,median_definition_tokens,11697
+indexed_fields,name,Tool name only,targets_found_at_5,5
+indexed_fields,name,Tool name only,hit_rate_at_5,0.2083
+indexed_fields,description,Description only,targets_found_at_5,13
+indexed_fields,description,Description only,hit_rate_at_5,0.5417
+indexed_fields,name_description,Name + description,targets_found_at_5,13
+indexed_fields,name_description,Name + description,hit_rate_at_5,0.5417
+indexed_fields,package_name_description,Package + name + description,targets_found_at_5,13
+indexed_fields,package_name_description,Package + name + description,hit_rate_at_5,0.5417
