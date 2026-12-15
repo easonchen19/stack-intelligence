@@ -17,7 +17,8 @@ export type EventProps = Record<string, string | number | boolean>;
 const CAMPAIGN_KEY = "si_campaign";
 const recent = new Map<string, number>();
 
-function optedOut(): boolean {
+/** True when the browser asks not to be tracked (Do Not Track or Global Privacy Control). */
+export function optedOut(): boolean {
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
   return nav.doNotTrack === "1" || nav.globalPrivacyControl === true;
 }

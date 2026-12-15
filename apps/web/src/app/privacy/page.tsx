@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "14 December 2026";
+const UPDATED = "15 December 2026";
 
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -49,13 +49,14 @@ export default function PrivacyPage() {
 
         <Block id="short" title="The short version">
           <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-text-subtle">
-            <li>No advertising, no third-party analytics and no tracking cookies.</li>
+            <li>No advertising and no tracking cookies.</li>
             <li>
               We store what you choose to send us through our forms, and use it only to reply or keep you updated.
             </li>
             <li>
-              We count page events without cookies, using an identifier that changes every day, and we record nothing if
-              your browser sends Do Not Track or Global Privacy Control.
+              We count visits with our own event counter and with our host Vercel&apos;s page-view and page-speed
+              statistics, and we record nothing in any of them if your browser sends Do Not Track or Global Privacy
+              Control.
             </li>
             <li>You can ask us to delete what we hold about you.</li>
           </ul>
@@ -112,6 +113,27 @@ export default function PrivacyPage() {
             storage for the current tab only. No cookies are used. If your browser sends Do Not Track or Global Privacy
             Control, no events are recorded at all.
           </p>
+          <p>
+            We also use Vercel Web Analytics, provided by our host, to count page views. Before a page view leaves your
+            browser, the query string is removed (campaign tags excepted), saved-stack IDs are replaced with a
+            placeholder, and nothing is sent at all if your browser sends Do Not Track or Global Privacy Control. Vercel
+            records the page path, the referring site, your country, device type, browser and operating system, and
+            assigns an anonymous visitor identifier; it does not set cookies. How Vercel processes this is described in
+            its{" "}
+            <a href="https://vercel.com/docs/analytics" className={a} rel="noopener noreferrer">
+              Web Analytics documentation
+            </a>
+            .
+          </p>
+          <p>
+            We use Vercel Speed Insights, also provided by our host, to measure how quickly pages load (Core Web
+            Vitals). It sends loading and responsiveness timings together with the same redacted page address, and sends
+            nothing if your browser sends Do Not Track or Global Privacy Control. See Vercel&apos;s{" "}
+            <a href="https://vercel.com/docs/speed-insights" className={a} rel="noopener noreferrer">
+              Speed Insights documentation
+            </a>
+            .
+          </p>
         </Block>
 
         <Block id="local" title="Stored in your browser">
@@ -123,9 +145,10 @@ export default function PrivacyPage() {
 
         <Block id="processors" title="Where data is stored">
           <p>
-            The site runs on Vercel and its database on Neon, both in the United States. They process data on our
-            behalf; Vercel also keeps short-lived request logs (including network addresses) to operate the service,
-            which we use only for debugging. We don&apos;t sell or share personal data with anyone else.
+            The site runs on Vercel and its database on Neon, both in the United States. They process data on our behalf
+            (Vercel also provides the page-view and page-speed statistics above); Vercel also keeps short-lived request
+            logs (including network addresses) to operate the service, which we use only for debugging. We don&apos;t
+            sell or share personal data with anyone else.
           </p>
           <p>
             Share buttons are plain links to LinkedIn and X: nothing is sent to them unless you click one. Fonts are
@@ -138,6 +161,10 @@ export default function PrivacyPage() {
             <li>Signups: until you unsubscribe or ask us to delete them.</li>
             <li>Publisher inquiries: up to 24 months after our last exchange.</li>
             <li>Usage events: 395 days, then deleted automatically.</li>
+            <li>
+              Page-view and page-speed statistics in Vercel Web Analytics and Speed Insights: for the period
+              Vercel&apos;s service keeps them.
+            </li>
             <li>Rate-limit hashes: about a day.</li>
             <li>Saved stacks: until you ask us to delete one.</li>
           </ul>

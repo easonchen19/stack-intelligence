@@ -567,3 +567,26 @@ Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
   more memory). Production is watched through the runtime error log.
 - Tests: unit 15 + 294 (8 new for the cache), browser 400 passed / 8 skipped,
   deployment-shaped 205 passed / 3 skipped; lint, typecheck, format, build clean.
+
+### Vercel Analytics, Speed Insights and preview deployments (2026-12-15)
+
+- **Vercel Web Analytics and Speed Insights** (`@vercel/analytics` 2.0,
+  `@vercel/speed-insights` 2.1), rendered only when `VERCEL_ENV=production`.
+  Both load same-origin scripts (`/_vercel/insights`, `/_vercel/speed-insights`),
+  so the CSP is unchanged. A shared `beforeSend` drops events under Do Not
+  Track / Global Privacy Control and redacts the address
+  (`analytics-redact.ts`: only `utm_*` query parameters kept, fragment and
+  credentials removed, `/stacks/<id>` → `/stacks/[id]`, `/api` and `/dev`
+  never sent). Privacy notice updated (15 December 2026). Owner action:
+  enable both in the Vercel dashboard, or Vercel records nothing.
+- **Preview deployments.** Previews already build for every non-`main`
+  branch, but they share the production database. New guard
+  (`previewWritesBlocked`): on `VERCEL_ENV=preview`, sign-ups, inquiries,
+  saved stacks and funnel events are refused with an explicit message unless
+  `SI_PREVIEW_DB_ISOLATED=1` (set only after Neon gives previews their own
+  branch). Workflow documented in `docs/OPERATIONS.md`.
+- Locally with `VERCEL_ENV=production` the analytics scripts 404 (they exist
+  only on Vercel), so the CSP and console-error tests fail in that mode by
+  design; the normal suites don't render them.
+- Tests: unit 15 + 303 (6 redaction, 3 preview guard); browser 403 passed,
+  8 skipped; deployment-shaped 207 passed, 3 skipped.

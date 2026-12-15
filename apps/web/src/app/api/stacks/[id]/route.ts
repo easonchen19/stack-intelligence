@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { BuilderInput, problem, readJson, stateFromInput } from "@/server/builder/api";
 import { getStack, updateStack } from "@/server/builder/stacks";
+import { PREVIEW_WRITES_MESSAGE, previewWritesBlocked } from "@/server/preview-writes";
 import { checkRateLimit, clientKey, LIMITS, writesAvailable } from "@/server/rate-limit";
 import { isDatabaseConfigured } from "@/server/db/client";
 
@@ -21,6 +22,7 @@ export async function GET(_request: Request, ctx: RouteContext<"/api/stacks/[id]
 export async function PATCH(request: Request, ctx: RouteContext<"/api/stacks/[id]">) {
   await connection();
   if (!writesAvailable()) return problem(503, "The catalog is not connected in this environment");
+  if (previewWritesBlocked()) return problem(503, PREVIEW_WRITES_MESSAGE);
   const auth = request.headers.get("authorization") ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
   if (!token) return problem(401, "Send the stack's edit token as a Bearer token", { "www-authenticate": "Bearer" });

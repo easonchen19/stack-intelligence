@@ -4,6 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { parseBuilderState } from "@/builder/state";
 import { createStack, editCookieName, STACK_ID_RE, updateStack } from "@/server/builder/stacks";
+import { previewWritesBlocked } from "@/server/preview-writes";
 import { checkRateLimit, clientKey, LIMITS, writesAvailable } from "@/server/rate-limit";
 
 /**
@@ -15,6 +16,7 @@ export async function saveStackAction(formData: FormData): Promise<void> {
   const raw = String(formData.get("query") ?? "").slice(0, 4000);
   const back = (notice: string) => redirect(`/builder?${raw ? `${raw}&` : ""}notice=${notice}`);
   if (!writesAvailable()) back("save-unavailable");
+  if (previewWritesBlocked()) back("save-preview");
 
   const limit = await checkRateLimit(LIMITS.saveStack, clientKey(await headers()));
   if (!limit.ok) back("rate-limited");

@@ -1,4 +1,5 @@
 import { ClientEventBody, optedOut, saveGrowthEvent, toGrowthEvent } from "@/server/growth/events";
+import { previewWritesBlocked } from "@/server/preview-writes";
 import { checkRateLimit, clientKey, LIMITS, writesAvailable } from "@/server/rate-limit";
 
 const MAX_BYTES = 2048;
@@ -22,7 +23,7 @@ function sameOrigin(request: Request): boolean {
  */
 export async function POST(request: Request): Promise<Response> {
   if (!sameOrigin(request)) return Response.json({ error: "cross_origin" }, { status: 403 });
-  if (optedOut(request.headers) || !writesAvailable()) return noContent();
+  if (optedOut(request.headers) || !writesAvailable() || previewWritesBlocked()) return noContent();
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BYTES) {
     return Response.json({ error: "too_large" }, { status: 413 });
   }

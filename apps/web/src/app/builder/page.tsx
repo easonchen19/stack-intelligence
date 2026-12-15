@@ -28,6 +28,10 @@ export const metadata: Metadata = {
 
 const NOTICES: Record<string, { tone: "info" | "warning"; text: string }> = {
   "save-unavailable": { tone: "warning", text: "Saving isn't available here: the catalog database isn't connected." },
+  "save-preview": {
+    tone: "warning",
+    text: "Saving is off on preview deployments, so tests never reach the production database.",
+  },
   "rate-limited": { tone: "warning", text: "Too many saves from your network. Try again later." },
   "nothing-to-save": { tone: "info", text: "There's nothing to save yet: the stack has no servers." },
   "save-failed": { tone: "warning", text: "Saving failed. Your builder state is unchanged; try again." },

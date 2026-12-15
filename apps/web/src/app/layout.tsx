@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { VercelAnalytics } from "@/components/analytics/vercel-analytics";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { indexingAllowed, site, siteUrl } from "@/lib/site";
@@ -55,6 +56,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        {/* Production only: preview and local builds send nothing. */}
+        {process.env.VERCEL_ENV === "production" && <VercelAnalytics />}
       </body>
     </html>
   );

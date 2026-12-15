@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { PREVIEW_WRITES_MESSAGE, previewWritesBlocked } from "@/server/preview-writes";
 import { checkRateLimit, clientKey, LIMITS, writesAvailable } from "@/server/rate-limit";
 import { submittedValues, type FormState } from "./form-state";
 import {
@@ -16,6 +17,7 @@ const UNAVAILABLE: FormState = {
   status: "error",
   message: "Sign-ups aren't available on this deployment yet. Nothing was saved.",
 };
+const PREVIEW: FormState = { status: "error", message: PREVIEW_WRITES_MESSAGE };
 const FAILED: FormState = { status: "error", message: "Something went wrong and nothing was saved. Please try again." };
 const RATE_LIMITED: FormState = {
   status: "error",
@@ -39,6 +41,7 @@ export async function signupAction(_prev: FormState, fd: FormData): Promise<Form
   };
   if (isHoneypotFilled(fd)) return success;
   if (!writesAvailable()) return UNAVAILABLE;
+  if (previewWritesBlocked()) return PREVIEW;
   try {
     const limit = await checkRateLimit(LIMITS.signup, clientKey(await headers()));
     if (!limit.ok) return RATE_LIMITED;
@@ -66,6 +69,7 @@ export async function publisherInquiryAction(_prev: FormState, fd: FormData): Pr
   if (isHoneypotFilled(fd)) return success;
   if (!writesAvailable())
     return { status: "error", message: "Inquiries aren't available on this deployment yet. Nothing was saved." };
+  if (previewWritesBlocked()) return PREVIEW;
   try {
     const limit = await checkRateLimit(LIMITS.publisherInquiry, clientKey(await headers()));
     if (!limit.ok) return RATE_LIMITED;

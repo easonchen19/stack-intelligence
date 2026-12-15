@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { BuilderInput, problem, readJson, stateFromInput } from "@/server/builder/api";
 import { createStack } from "@/server/builder/stacks";
+import { PREVIEW_WRITES_MESSAGE, previewWritesBlocked } from "@/server/preview-writes";
 import { checkRateLimit, clientKey, LIMITS, writesAvailable } from "@/server/rate-limit";
 
 /**
@@ -11,6 +12,7 @@ import { checkRateLimit, clientKey, LIMITS, writesAvailable } from "@/server/rat
 export async function POST(request: Request) {
   await connection();
   if (!writesAvailable()) return problem(503, "The catalog is not connected in this environment");
+  if (previewWritesBlocked()) return problem(503, PREVIEW_WRITES_MESSAGE);
   const limit = await checkRateLimit(LIMITS.saveStack, clientKey(request.headers));
   if (!limit.ok) return problem(429, "Too many requests", { "retry-after": String(limit.retryAfter) });
   const body = await readJson(request, BuilderInput);

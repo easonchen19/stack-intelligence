@@ -9,16 +9,42 @@ the public research site). Nothing here creates paid resources.
 | --- | --- | --- | --- |
 | Local | `pnpm dev` / `pnpm build && pnpm start` | Local Postgres from `scripts/dev-db.sh start` (`stack_intel` real catalog, `stack_intel_test` fixture) | Copy `apps/web/.env.example` to `apps/web/.env.local` |
 | CI | GitHub Actions (`.github/workflows/ci.yml`) | Postgres service container, fixture data only | Format, lint, typecheck, unit, build, browser tests, standalone browser tests |
-| Preview | Vercel deployments of branches other than `main` | **The production Neon database** (see warning) | Behind Vercel login |
-| Production | Vercel, every push to `main` | Neon `neon-camel-saddle` | Behind Vercel login until launch |
+| Preview | Vercel deployments of every branch other than `main` (and of pull requests) | **The production Neon database**, read-only for visitor content (see below) | Behind Vercel login; `noindex`; no Vercel Analytics |
+| Production | Vercel, every push to `main` | Neon `neon-camel-saddle` | Public at `optivio.dev` since 2026-12-14 |
 
-> **Warning: previews share the production database.** The Neon integration
-> gives preview deployments the same `DATABASE_URL` as production. Preview
-> *builds* never write (the catalog load runs only for production), but a
-> form submitted on a preview deployment is stored in production. Today only
-> `main` is deployed. Before working on branches, either turn on Neon branching
-> for previews in the integration settings, or remove the database variables
-> from the Preview environment.
+> **Previews share the production database.** The Neon integration gives
+> preview deployments the same `DATABASE_URL` as production. Preview *builds*
+> never write (the catalog load and migrations run only for production), and
+> since 2026-12-15 preview *deployments* refuse to store visitor content:
+> sign-ups, publisher inquiries, saved stacks and funnel events are turned
+> away with a "preview deployments don't store submissions" message
+> (`previewWritesBlocked`, `apps/web/src/server/preview-writes.ts`). Catalog
+> reads, the builder and rate limiting still work, so previews are fully
+> browsable.
+>
+> To test forms on previews, give previews their own database first: in
+> Vercel → **Storage** → the Neon database → its settings, turn on a database
+> branch per preview deployment (Neon Free allows 10 branches; each starts as
+> a copy of production, catalog included). Then set `SI_PREVIEW_DB_ISOLATED=1`
+> on the Preview environment only. A preview that needs a new migration also
+> needs its own branch: preview builds never apply migrations.
+
+### Preview workflow
+
+1. Push any branch other than `main` (`git push -u origin my-change`). Vercel
+   builds a preview and posts its URL on the commit and on any pull request.
+   Each preview has a unique URL plus a stable branch URL
+   (`stack-intelligence-git-<branch>-eason-9892s-projects.vercel.app`) that
+   always shows the branch's latest commit.
+2. Check it as described in **Checking a deploy** below. Previews are behind
+   Vercel login (Standard Protection), send `noindex`, open `/dev/components`,
+   and load no Vercel Analytics or Speed Insights.
+3. Merge into `main` (or push `main`) to deploy to production. The production
+   build is a fresh build from `main`; nothing is copied from the preview.
+4. Optional: a stable pre-production address such as `staging.optivio.dev`
+   can be assigned to a `staging` branch in Vercel → **Domains**. Standard
+   Protection keeps it behind Vercel login, because only production custom
+   domains are public. Not set up yet.
 
 Environment variables are documented, with defaults and how to generate
 secrets, in [`apps/web/.env.example`](../apps/web/.env.example).
@@ -96,6 +122,13 @@ curl -s -H "Authorization: Bearer $CRON_SECRET" https://<production-host>/api/cr
   sync. `status: degraded` means no database is configured; HTTP 503 means the
   database didn't answer.
 - Vercel → **Logs** and **Observability** for runtime errors.
+- Vercel → **Analytics** (page views) and **Speed Insights** (Core Web
+  Vitals), production only. Each must be enabled once in its dashboard tab;
+  until then the site loads the scripts but Vercel records nothing. The page
+  address is redacted in the browser first (`analytics-redact.ts`: query
+  strings other than `utm_*`, fragments and saved-stack IDs are removed,
+  `/api` and `/dev` are never sent) and nothing is sent under Do Not Track or
+  Global Privacy Control.
 - No third-party error-monitoring service is set up. Adding one (for example
   Sentry) is an owner decision; see the setup checklist.
 
@@ -158,7 +191,9 @@ can cost money; owner decision).
 
 | Service | Needed for | Status |
 | --- | --- | --- |
-| Contact mailbox | Launch (privacy notice) | Not provided |
+| Contact mailbox | Launch (privacy notice) | ✅ `eason@jaguarai.ai` (owner-approved) |
+| Vercel Web Analytics and Speed Insights | Page views and Core Web Vitals | Code shipped 2026-12-15; enable both in the Vercel dashboard (Analytics and Speed Insights tabs) |
+| Neon branch per preview | Testing forms on previews | Not enabled; previews refuse visitor writes until it is (see Environments) |
 | Domain | Launch | ✅ `optivio.dev`, registered at Vercel (DNS on Vercel); attached, `www` redirects to it |
 | Email sending (e.g. Resend, Postmark) | Signup confirmations, research updates | Not chosen; forms confirm on screen only |
 | Error monitoring (e.g. Sentry) | Alerts on runtime errors | Not set up; use Vercel logs |
