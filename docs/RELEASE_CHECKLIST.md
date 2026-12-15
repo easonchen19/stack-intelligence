@@ -657,6 +657,16 @@ Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
   violations in either theme at 1440/768/360; no horizontal overflow.
 - **Phone layout:** the first banner covered the hero box at 360px; its text
   is shorter below 640px (136px tall, was 192px).
+- **Production (`7766601`, 2026-12-15), real browser, Mixpanel's API
+  intercepted so no test data reached the project:** CSP `connect-src 'self'
+  https://api-js.mixpanel.com`; banner shown with 0 requests before a choice;
+  after "Allow", `landing_viewed` with the owner's token, `source` from
+  utm_source, `visitor_type: new`; a replay batch from the homepage; the
+  builder sent `agent_job_started` (`company_intelligence` /
+  `market_intelligence`), `agent_job_defined`, `capability_matching_ran`,
+  `stack_composed` (3 servers, `candidate`) and **no** replay batch; no
+  console errors; no runtime errors. `optivio.dev` was added to this
+  environment's allowed hosts for these checks (owner-approved).
 - **Not verifiable from here:** that events arrive in the owner's Mixpanel
   project (Live View). The owner should check it after clicking "Allow" on
   optivio.dev.
