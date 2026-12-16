@@ -60,6 +60,12 @@ before the main run if the estimate does not fit the budget. During the run it s
 a safety margin of the budget. It resumes from the observations already on disk, so a second call never repeats a
 finished request. Every response (usage, stop reason, retries) is kept in `results/e08_e10_inference/observations/`.
 
+**On GitHub Actions.** The workflow `.github/workflows/lab-inference.yml` runs the same commands on a GitHub-hosted
+runner. Save the key as the repository secret `ANTHROPIC_API_KEY`, then start "Lab inference (paid)" from the Actions
+tab with a budget; only the repository owner can start it. It commits the observations to the branch
+`lab/e08-e10-inference`. A later run starts from that branch, so the budget is the total across runs and finished
+requests are never sent twice. Tick "estimate only" to see the pending requests and the cost without sending anything.
+
 Every long step is resumable and idempotent: downloads skip verified files, embeddings skip finished chunks, and raw
 files are never overwritten.
 
