@@ -9,6 +9,7 @@ for (const theme of ["dark", "light"] as const) {
     "/research",
     "/research/state-of-the-mcp-registry-december-2026",
     "/research/how-ai-agents-discover-and-select-tools",
+    "/research/agent-capability-intelligence-supply-demand-discovery",
     "/benchmarks",
     "/methodology",
     "/publishers",

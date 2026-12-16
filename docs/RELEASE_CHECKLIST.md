@@ -53,7 +53,7 @@ longer block the public launch.
 | Tool discovery (`tools/list`) | ✅ Live (also runs in each production build) | Approved-endpoint allowlist (only `ai.exa/exa`), SSRF guard (DNS + private-range checks, no redirects, size/time caps, credentials stripped), MCP SDK v2. **Live run 13 Dec 2026:** `https://mcp.exa.ai/mcp` returned 2 tools (`web_search_exa`, `web_fetch_exa`), server 3.7.0, negotiated protocol 2025-11-25; both mapped by review (curated) |
 | Explorer | ✅ Live | `/explore` (servers/tools views, search, filters, sort, pagination, URL state), `/explore/<registry name>`, `/tools/<server>/<tool>`, `/capabilities`, `/capabilities/<slug>`. In navigation (`explore` is `live`). Server pages are `noindex` until they carry observed evidence (SEO policy, Step 6). Search ignores the `io.github.` namespace scheme (migration 0002) |
 | Database | ✅ Live | Postgres 16, plain-SQL migrations with checksums (`db/migrations`), `scripts/dev-db.sh` for a local server. Production: Neon, migrations applied by the production build |
-| Research center | ✅ Built | `/research`, `/research/<slug>`. One real publication: **"The state of the Official MCP Registry, December 2026"**, computed entirely from a versioned dataset (`research:registry`, local catalog only) with zod invariants. Findings text is generated from the data. Downloadable CSV/JSON (unit-tested to equal the page's data), methodology, limitations, reproduction, sources |
+| Research center | ✅ Built | `/research`, `/research/<slug>`. Three publications, each from a versioned dataset with unit-tested CSV/JSON: **"The state of the Official MCP Registry, December 2026"** (`research:registry`, local catalog only), **"How AI agents discover and select tools"** (owner's technical note, PDF served unchanged) and **"What AI agents need, what exists, and how they find it"** (`research/agent-capability-lab`, with a static dashboard and a link to the code). Findings text is generated from the data |
 | Methodology | ✅ Built | `/methodology`: principles, the five data classes (in use / planned), catalog, evidence levels, how recommendations are built, the planned experiment protocol, independence, corrections |
 | Publishers | ✅ Built | `/publishers` (offers with honest status tags, namespace lookup, independence FAQ), `/publishers/<namespace>` (registry profile, noindex), `/publishers/submit` |
 | Forms (early access, research updates, publisher inquiry) | ✅ Built | Server actions; contract validation with field errors that keep the input; a honeypot; rate limits (5 signups and 3 inquiries per hour per client); stored in Postgres (migration 0004). Repeat signups merge interests. URLs are stored, never fetched. **No emails are sent** (no email service) |
@@ -698,3 +698,42 @@ Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
 - **Tests:** unit 15 + 337 passed; research/a11y/smoke/home browser tests
   222 passed; standalone 209 passed, 3 skipped. No horizontal overflow at
   1440/768/360.
+
+### Research: "What AI agents need, what exists, and how they find it" (2026-12-16)
+
+- **Source:** the research lab in `research/agent-capability-lab` (code,
+  pinned datasets, experiments E01–E07 and E11, validation). `run.py
+  web-export` writes the page's aggregate JSON and CSV; the dashboard is the
+  lab's `reports/dashboard.html`, copied unchanged.
+- **Published at** `/research/agent-capability-intelligence-supply-demand-discovery`:
+  six findings, sources table with revisions and redistribution terms,
+  supply, demand, supply–demand alignment, retrieval (recall@10 with 95% CIs,
+  five pre-registered hypotheses, catalog-scale comparison), limitations,
+  reproduction and attribution. Downloads: CSV, JSON, a static dashboard
+  (`public/research/agent-capability-intelligence-2026-12-dashboard.html`)
+  and a link to the code on GitHub.
+- **Data class:** controlled experiment (offline); supply and demand charts
+  are marked observed public configurations. No MCP tool, server or model was
+  run. The model-selection experiments (E08–E10) are designed and their plans
+  committed, but have not run: the page says so and shows no model results.
+- **Restricted sources:** Cohere ATE and Glama-originated text appear only as
+  aggregate counts. All public files were scanned against every restricted
+  description and ATE prompt before publishing: no matches (one false
+  positive, the public registry URL in our own license note).
+- **Integrity checks (unit tests):** the schema rejects data that doesn't
+  reconcile (stream totals, alignment classes summing to referenced tools,
+  every recall inside its interval and at most its hit rate, hypothesis
+  differences, verdicts and means matching the recall table); the public
+  JSON equals the page's data and the CSV agrees with it.
+- **Fixed while publishing:** the export counted all 152,164 known providers
+  where the page needed the 15,307 with observed tools; the CSV used CRLF
+  line endings; a dashboard tile showed "NaN" source inconsistencies (it
+  formatted a list as a number; it now counts it).
+- **CI:** main had failed lint since the Mixpanel change (setState inside an
+  effect in the consent hook). The hook now uses `useSyncExternalStore`, with
+  the same behaviour, including a choice that holds for the page when storage
+  is blocked.
+- **Tests:** research unit tests 16 passed; lab tests 21 passed; full browser
+  suite with the test database and a dummy Mixpanel token 439 passed,
+  8 skipped. No horizontal overflow or console errors at 1440/768/360 on the
+  report, the research index, the homepage and the dashboard.

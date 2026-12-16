@@ -950,7 +950,7 @@ def build() -> dict:
                               "- [Report 1: The Hidden Structure of the MCP Ecosystem](#the-hidden-structure-of-the-mcp-ecosystem)\n"
                               "- [Report 2: What AI Agents Actually Need to Solve Tasks](#what-ai-agents-actually-need-to-solve-tasks)\n"
                               "- [Report 3: Engineering Better Agent Tool Discovery](#engineering-better-agent-tool-discovery)\n\n---\n\n"
-                              + r1.replace("\n# ", "\n## ") + "\n\n---\n\n" + r2 + "\n\n---\n\n" + r3,
+                              + r1 + "\n\n---\n\n" + r2 + "\n\n---\n\n" + r3,
         "executive_summary.md": executive(r), "methodology.md": methodology(r), "limitations.md": limitations(r),
         "reproducibility.md": reproducibility(r), "references.bib": BIB, "linkedin_posts.md": linkedin(r),
     }

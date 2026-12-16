@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Code, Download, LayoutDashboard } from "lucide-react";
 import { TrackEvent } from "@/components/analytics/track-event";
 import { DataClassBadge } from "@/components/evidence/data-class-badge";
+import {
+  CAPABILITY_INTELLIGENCE_REPORT_SECTIONS,
+  CapabilityIntelligenceReportBody,
+} from "@/components/research/capability-intelligence-report-body";
 import { SignupForm } from "@/components/forms/signup-form";
 import { PageHeader } from "@/components/layout/page-header";
 import { REGISTRY_REPORT_SECTIONS, RegistryReportBody } from "@/components/research/registry-report-body";
@@ -21,6 +25,10 @@ import { site, siteUrl } from "@/lib/site";
 const BODIES = {
   registry: { sections: REGISTRY_REPORT_SECTIONS, Body: RegistryReportBody },
   "tool-discovery": { sections: TOOL_DISCOVERY_REPORT_SECTIONS, Body: ToolDiscoveryReportBody },
+  "capability-intelligence": {
+    sections: CAPABILITY_INTELLIGENCE_REPORT_SECTIONS,
+    Body: CapabilityIntelligenceReportBody,
+  },
 } as const;
 
 export function generateStaticParams() {
@@ -132,6 +140,20 @@ export default async function ResearchReportPage({ params }: PageProps<"/researc
               <a href={pub.dataset.json} download className={buttonStyles({ variant: "secondary", size: "sm" })}>
                 <Download aria-hidden /> Dataset (JSON)
               </a>
+              {pub.dataset.dashboard && (
+                <a href={pub.dataset.dashboard} className={buttonStyles({ variant: "secondary", size: "sm" })}>
+                  <LayoutDashboard aria-hidden /> Dashboard
+                </a>
+              )}
+              {pub.dataset.code && (
+                <a
+                  href={pub.dataset.code}
+                  rel="noopener noreferrer"
+                  className={buttonStyles({ variant: "secondary", size: "sm" })}
+                >
+                  <Code aria-hidden /> Code
+                </a>
+              )}
             </div>
             <ShareLinks url={url} title={pub.title} />
           </div>

@@ -122,6 +122,11 @@ def cmd_report(args: argparse.Namespace) -> None:
     print("[report] reports", reports.build())
 
 
+def cmd_web_export(args: argparse.Namespace) -> None:
+    from visualization import web_export
+    print("[web-export]", web_export.build(Path(args.out), args.repository))
+
+
 def cmd_package(args: argparse.Namespace) -> None:
     from evaluation import package
     print("[package]", package.build())
@@ -176,6 +181,10 @@ def main() -> None:
     sub.add_parser("validate", help="integrity checks, review samples, reconciliation").set_defaults(func=cmd_validate)
     sub.add_parser("report", help="findings ledger, charts, dashboard").set_defaults(func=cmd_report)
     sub.add_parser("package", help="build the two ZIP archives").set_defaults(func=cmd_package)
+    we = sub.add_parser("web-export", help="aggregate-only JSON + CSV of the results for publication")
+    we.add_argument("--out", default="reports/web")
+    we.add_argument("--repository", default=None, help="public URL of the code, shown with the published results")
+    we.set_defaults(func=cmd_web_export)
     i = sub.add_parser("infer", help="PAID: E08-E10 tool-selection inference (needs an approved budget)")
     i.add_argument("--model", default="claude-haiku-5-5")
     i.add_argument("--approved-budget-usd", type=float, default=None)

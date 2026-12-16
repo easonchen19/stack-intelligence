@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-16T02:39:52Z",
-  "code_commit": "5115e3e69e21a8e71aac5558872513f3d7ca1b0b",
+  "generated_utc": "2026-12-16T03:51:05Z",
+  "code_commit": "53f78be33009f1a6c102f3d2eea9be1482826233",
   "experiments": {
     "e01_universe": {
       "config": "results/e01_universe/config.json",
@@ -8,6 +8,7 @@
         "capability_distribution_leaves.csv",
         "capability_distribution_parents.csv",
         "config.json",
+        "definition_token_histogram.csv",
         "ecosystem_statistics.json",
         "galaxy.json",
         "identity_overlap_by_stream.csv",

@@ -511,8 +511,8 @@ function inference(c, X){
 }
 section("s15", "15. Data quality and validation status", "auto", c => {
   const R = V.report || {}, Q = V.reconciliation || {};
-  tiles(c, [[`${F.int(R.passed)} / ${F.int((R.passed || 0) + (R.failed || 0))}`, "integrity checks passed"], [F.int(R.pipeline_defects), "pipeline defects"],
-    [F.int(R.source_inconsistencies_preserved), "source inconsistencies preserved (not fixed)"],
+  tiles(c, [[`${F.int(R.passed)} / ${F.int((R.passed || 0) + (R.failed || 0))}`, "integrity checks passed"], [F.int((R.pipeline_defects || []).length), "pipeline defects"],
+    [F.int((R.source_inconsistencies_preserved || []).length), "source inconsistencies preserved (not fixed)"],
     [`${F.int((Q.checks || []).filter(x => x.match).length)} / ${F.int((Q.checks || []).length)}`, "independent DuckDB reconciliations matching"]]);
   p(c, "Review samples (parsing, entity matching, capability taxonomy, equivalence, retrieval relevance) are prepared with editable label fields. <b>No human review has been performed yet</b>; automated checks are preliminary validation, not independent human validation.", "banner");
   table(c, [["check", "Check"], ["passed", "Passed", v => v ? "yes" : "no"], ["failure_kind", "Failure kind"]], (R.checks || []), {summary: "Integrity checks"});

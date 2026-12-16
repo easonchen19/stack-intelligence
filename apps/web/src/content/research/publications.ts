@@ -3,6 +3,7 @@ import { formatDate, formatInt } from "@/lib/format";
 import { pct, share } from "./registry-report-schema";
 import { registryData } from "./registry-report";
 import { hitRate, sweepAt, tokenIncrease, toolDiscovery } from "./tool-discovery-report";
+import { capabilityIntelligence, pct1, retrievalRow } from "./capability-intelligence-report";
 import { site } from "@/lib/site";
 
 /**
@@ -20,13 +21,17 @@ export type Publication = {
   updatedAt: string;
   category: "Ecosystem analysis" | "Benchmark" | "Methodology" | "Technical note";
   /** Which report body renders it (src/app/research/[slug]/page.tsx). */
-  body: "registry" | "tool-discovery";
+  body: "registry" | "tool-discovery" | "capability-intelligence";
   dataClass: DataClass;
   dataset: {
     json: string;
     csv: string;
     /** The report as published, when it was written as a document. */
     pdf?: string;
+    /** A static interactive dashboard with the same data. */
+    dashboard?: string;
+    /** Where the code that produced the data is published. */
+    code?: string;
     /** When the source data was observed; omitted when the source doesn't state it. */
     observedAt?: string;
     /** Short source name for page and image footers. */
@@ -39,8 +44,48 @@ export type Publication = {
 
 const d = registryData;
 const t = toolDiscovery;
+const c = capabilityIntelligence;
+const cBest = c.retrieval.k10[0]!;
+const cBestCatalog = retrievalRow(c.retrieval.catalog.k10, cBest.method);
 
 export const PUBLICATIONS: readonly Publication[] = [
+  {
+    slug: "agent-capability-intelligence-supply-demand-discovery",
+    title: "What AI agents need, what exists, and how they find it",
+    summary:
+      `The median MCP-Atlas task uses ${c.demand.medianUniqueReferenceTools} of ${c.demand.medianEnabledTools} enabled tools, ` +
+      `and the best retriever puts ${pct1(cBest.recall)} of the right tools in its top 10, falling to ` +
+      `${pct1(cBestCatalog.recall)} across ${formatInt(c.retrieval.catalog.definitions)} catalog definitions.`,
+    abstract:
+      `An offline study of the supply of MCP tools, the demand for them from realistic agent tasks, and the retrieval ` +
+      `step between the two. We collected ${c.sources.filter((x) => x.status === "collected").length} public datasets ` +
+      `at pinned revisions, resolved ${formatInt(c.supply.observedToolRecords)} observed tool records to ` +
+      `${formatInt(c.supply.toolIdentities)} tool identities, mapped the ${formatInt(c.demand.tasks)} tasks of Scale AI's ` +
+      `MCP-Atlas to that supply, and benchmarked ten retrieval methods with pre-registered hypotheses on held-out tasks. ` +
+      `No tool or model was run: this measures what exists, what tasks call for and what retrieval surfaces, not how ` +
+      `well a model selects.`,
+    author: `${site.name} Research`,
+    publishedAt: "2026-12-16T12:00:00.000Z",
+    updatedAt: "2026-12-16T12:00:00.000Z",
+    category: "Ecosystem analysis",
+    body: "capability-intelligence",
+    dataClass: "controlled_experiment",
+    dataset: {
+      json: `/research/${c.id}.json`,
+      csv: `/research/${c.id}.csv`,
+      dashboard: `/research/${c.id}-dashboard.html`,
+      code: c.repository,
+      source: "MCP-Atlas and public MCP tool catalogs",
+      description:
+        "Aggregate tables from an offline study of MCP tool supply, MCP-Atlas task demand and tool retrieval.",
+    },
+    related: [
+      { label: "How AI agents discover and select tools", href: "/research/how-ai-agents-discover-and-select-tools" },
+      { label: "Find a stack", href: "/builder" },
+      { label: "Explore MCP tools", href: "/explore" },
+      { label: "How we work", href: "/methodology" },
+    ],
+  },
   {
     slug: "how-ai-agents-discover-and-select-tools",
     title: "How AI agents discover and select tools",

@@ -1,6 +1,6 @@
 # Executive summary — Agent Capability Intelligence
 
-*Generated 2026-12-16 · code `5115e3e69e` · every value below is copied from `results/validation/findings_ledger.csv`.*
+*Generated 2026-12-16 · code `53f78be330` · every value below is copied from `results/validation/findings_ledger.csv`.*
 
 We combined four independent collections of MCP tool definitions, the Official MCP Registry, a historical change log and the 500 public MCP-Atlas tasks
 to study the supply of agent tool capabilities, what realistic tasks use, and how well prompts alone can find the right tools.

@@ -1,0 +1,898 @@
+{
+ "id": "agent-capability-intelligence-2026-12",
+ "generatedAt": "2026-12-16T03:45:02Z",
+ "codeCommit": "53f78be33009f1a6c102f3d2eea9be1482826233",
+ "repository": "https://github.com/easonchen19/stack-intelligence/tree/main/research/agent-capability-lab",
+ "sources": [
+  {
+   "id": "mcp_atlas",
+   "name": "Scale AI MCP-Atlas (public 500-task release)",
+   "status": "collected",
+   "revision": "8c563b55d7c9",
+   "license": "CC-BY-4.0",
+   "redistribution": "allowed_with_attribution",
+   "toolRecords": null,
+   "taskRecords": 500
+  },
+  {
+   "id": "automatelab_bd2ded9d",
+   "name": "AutomateLab MCP Servers Tool Catalog (original snapshot used by the prior study)",
+   "status": "collected",
+   "revision": "bd2ded9d155a",
+   "license": "CC-BY-4.0",
+   "redistribution": "allowed_with_attribution",
+   "toolRecords": 9971,
+   "taskRecords": null
+  },
+  {
+   "id": "neuronto_ard",
+   "name": "Neuronto Agentic Resource Discovery - Verified MCP Tools",
+   "status": "collected",
+   "revision": "8356c9079b9a",
+   "license": "CC-BY-4.0",
+   "redistribution": "allowed_with_attribution",
+   "toolRecords": 31411,
+   "taskRecords": null
+  },
+  {
+   "id": "cohere_ate",
+   "name": "Cohere Labs Agentic Task Ecosystem (ATE)",
+   "status": "collected",
+   "revision": "4b567ba98acc",
+   "license": "Not declared on the dataset card (HF license field empty). Used for analysis only; not redistributed.",
+   "redistribution": "not_allowed",
+   "toolRecords": 696291,
+   "taskRecords": 18796
+  },
+  {
+   "id": "mcp_research_alliance",
+   "name": "MCP Research Alliance Ecosystem Dataset (selected tables)",
+   "status": "collected",
+   "revision": "0acd74c68f8f",
+   "license": "CC-BY-4.0",
+   "redistribution": "allowed_with_attribution",
+   "toolRecords": 284845,
+   "taskRecords": null
+  },
+  {
+   "id": "glama",
+   "name": "Glama MCP Directory API",
+   "status": "not_collected",
+   "revision": null,
+   "license": "Glama API Data License (attribution and linking required)",
+   "redistribution": "not_allowed",
+   "toolRecords": null,
+   "taskRecords": null
+  },
+  {
+   "id": "histor",
+   "name": "HISTOR - MCP tool definitions and how they change (selected files)",
+   "status": "collected",
+   "revision": "00da0b27a8e7",
+   "license": "CC-BY-4.0",
+   "redistribution": "allowed_with_attribution",
+   "toolRecords": 0,
+   "taskRecords": null
+  },
+  {
+   "id": "official_registry",
+   "name": "Official MCP Registry (v0 API)",
+   "status": "collected",
+   "revision": "api-snapshot",
+   "license": "Registry metadata; see https://github.com/modelcontextprotocol/registry (MIT for code). Publisher-supplied fields.",
+   "redistribution": "identifiers_only",
+   "toolRecords": 0,
+   "taskRecords": null
+  },
+  {
+   "id": "histor_api",
+   "name": "HISTOR API - tool sets for MCP-Atlas harness packages (bounded fetch)",
+   "status": "collected",
+   "revision": "content-addr",
+   "license": "CC-BY-4.0",
+   "redistribution": "allowed_with_attribution",
+   "toolRecords": 1119,
+   "taskRecords": null
+  }
+ ],
+ "supply": {
+  "observedToolRecords": 327346,
+  "toolIdentities": 294839,
+  "uniqueDefinitions": 281954,
+  "serverProjectsWithTools": 19873,
+  "providersWithObservedTools": 15307,
+  "unclassifiedShare": 0.457,
+  "identitiesSharingDefinition": 31419,
+  "identitiesFingerprinted": 293490,
+  "medianDefinitionTokens": 117.0,
+  "serversChanged": 26054,
+  "serversObservedTwice": 67597,
+  "changedShare": 0.3854,
+  "changesWithoutVersionChange": 0.888,
+  "streams": [
+   {
+    "stream": "automatelab_bd2ded9d",
+    "toolRecords": 9971,
+    "toolIdentities": 9648,
+    "serverProjects": 353
+   },
+   {
+    "stream": "histor_api",
+    "toolRecords": 1119,
+    "toolIdentities": 379,
+    "serverProjects": 25
+   },
+   {
+    "stream": "mra_glama_reported",
+    "toolRecords": 174336,
+    "toolIdentities": 174336,
+    "serverProjects": 12690
+   },
+   {
+    "stream": "mra_probe",
+    "toolRecords": 110509,
+    "toolIdentities": 109598,
+    "serverProjects": 6775
+   },
+   {
+    "stream": "neuronto_ard",
+    "toolRecords": 31411,
+    "toolIdentities": 31327,
+    "serverProjects": 2207
+   }
+  ]
+ },
+ "demand": {
+  "tasks": 500,
+  "medianEnabledTools": 15.0,
+  "medianEnabledServers": 5.0,
+  "medianUniqueReferenceTools": 4.0,
+  "medianReferenceCalls": 5.0,
+  "crossServerTasks": 495,
+  "crossServerLow": 0.9768,
+  "crossServerHigh": 0.9957,
+  "valueFlowTasks": 436,
+  "medianUtilization": 0.2667,
+  "meanUtilization": 0.272,
+  "utilizationLow": 0.2661,
+  "utilizationHigh": 0.2781,
+  "enabledToolUniverse": 220,
+  "toolsNeverCalled": 114,
+  "totalCalls": 2423,
+  "top10pctShareOfCalls": 0.5501,
+  "giniCalls": 0.7774,
+  "distinctCapabilityStacks": 249,
+  "intentions": [
+   {
+    "parent": "information_retrieval",
+    "tasks": 254
+   },
+   {
+    "parent": "productivity",
+    "tasks": 172
+   },
+   {
+    "parent": "software_engineering",
+    "tasks": 146
+   },
+   {
+    "parent": "scientific_research",
+    "tasks": 132
+   },
+   {
+    "parent": "geographic_intelligence",
+    "tasks": 107
+   },
+   {
+    "parent": "data_analytics",
+    "tasks": 95
+   },
+   {
+    "parent": "infrastructure_operations",
+    "tasks": 90
+   },
+   {
+    "parent": "knowledge_management",
+    "tasks": 89
+   },
+   {
+    "parent": "database_operations",
+    "tasks": 89
+   },
+   {
+    "parent": "financial_operations",
+    "tasks": 80
+   },
+   {
+    "parent": "specialized_data",
+    "tasks": 72
+   },
+   {
+    "parent": "unclassified",
+    "tasks": 67
+   },
+   {
+    "parent": "media_processing",
+    "tasks": 59
+   },
+   {
+    "parent": "agent_automation",
+    "tasks": 50
+   },
+   {
+    "parent": "platform_administration",
+    "tasks": 48
+   },
+   {
+    "parent": "language_services",
+    "tasks": 36
+   },
+   {
+    "parent": "commerce",
+    "tasks": 35
+   },
+   {
+    "parent": "communication",
+    "tasks": 27
+   },
+   {
+    "parent": "document_intelligence",
+    "tasks": 22
+   },
+   {
+    "parent": "browser_automation",
+    "tasks": 8
+   }
+  ]
+ },
+ "alignment": {
+  "referencedTools": 106,
+  "verified": 47,
+  "candidate": 23,
+  "serverOnly": 17,
+  "unmatched": 19,
+  "leavesDemanded": 37,
+  "leavesWithoutSupply": 0,
+  "medianProvidersPerLeaf": 926.0
+ },
+ "retrieval": {
+  "evalTasks": 400,
+  "inventoryTools": 220,
+  "k10": [
+   {
+    "method": "capability_aware",
+    "label": "Capability-aware hybrid",
+    "k": 10,
+    "tasks": 400,
+    "recall": 0.2865,
+    "recallLow": 0.2595,
+    "recallHigh": 0.3144,
+    "hit": 0.665,
+    "completeCoverage": 0.0425,
+    "meanTokens": 4550.8,
+    "unjudgedShare": 0.8938
+   },
+   {
+    "method": "hybrid",
+    "label": "Hybrid (BM25 + embeddings)",
+    "k": 10,
+    "tasks": 400,
+    "recall": 0.2758,
+    "recallLow": 0.2491,
+    "recallHigh": 0.3026,
+    "hit": 0.6575,
+    "completeCoverage": 0.0325,
+    "meanTokens": 4908.0,
+    "unjudgedShare": 0.8973
+   },
+   {
+    "method": "bm25_name_desc",
+    "label": "BM25, names + descriptions",
+    "k": 10,
+    "tasks": 400,
+    "recall": 0.2553,
+    "recallLow": 0.2292,
+    "recallHigh": 0.2818,
+    "hit": 0.6175,
+    "completeCoverage": 0.025,
+    "meanTokens": 4463.4,
+    "unjudgedShare": 0.9025
+   },
+   {
+    "method": "bm25_name_desc_schema",
+    "label": "BM25, names + descriptions + schema",
+    "k": 10,
+    "tasks": 400,
+    "recall": 0.2526,
+    "recallLow": 0.2284,
+    "recallHigh": 0.2776,
+    "hit": 0.64,
+    "completeCoverage": 0.025,
+    "meanTokens": 5032.3,
+    "unjudgedShare": 0.9035
+   },
+   {
+    "method": "bm25_desc",
+    "label": "BM25, descriptions",
+    "k": 10,
+    "tasks": 400,
+    "recall": 0.2456,
+    "recallLow": 0.2206,
+    "recallHigh": 0.271,
+    "hit": 0.6075,
+    "completeCoverage": 0.0175,
+    "meanTokens": 4576.2,
+    "unjudgedShare": 0.9053
+   },
+   {
+    "method": "popularity_dev",
+    "label": "Popularity prior (fitted on dev tasks)",
+    "k": 10,
+    "tasks": 400,
+    "recall": 0.2303,
+    "recallLow": 0.2045,
+    "recallHigh": 0.2566,
+    "hit": 0.4725,
+    "completeCoverage": 0.0,
+    "meanTokens": 2740.0,
+    "unjudgedShare": 0.8917
+   },
+   {
+    "method": "bm25_name",
+    "label": "BM25, names",
+    "k": 10,
+    "tasks": 400,
+    "recall": 0.2182,
+    "recallLow": 0.1919,
+    "recallHigh": 0.2455,
+    "hit": 0.4825,
+    "completeCoverage": 0.0175,
+    "meanTokens": 1827.8,
+    "unjudgedShare": 0.9137
+   },
+   {
+    "method": "semantic",
+    "label": "Embeddings (bge-small)",
+    "k": 10,
+    "tasks": 400,
+    "recall": 0.2135,
+    "recallLow": 0.1898,
+    "recallHigh": 0.238,
+    "hit": 0.54,
+    "completeCoverage": 0.02,
+    "meanTokens": 2952.2,
+    "unjudgedShare": 0.9218
+   },
+   {
+    "method": "keyword",
+    "label": "Keyword match",
+    "k": 10,
+    "tasks": 400,
+    "recall": 0.2053,
+    "recallLow": 0.1825,
+    "recallHigh": 0.2286,
+    "hit": 0.54,
+    "completeCoverage": 0.015,
+    "meanTokens": 5242.3,
+    "unjudgedShare": 0.92
+   },
+   {
+    "method": "random",
+    "label": "Random",
+    "k": 10,
+    "tasks": 400,
+    "recall": 0.0448,
+    "recallLow": 0.0417,
+    "recallHigh": 0.0481,
+    "hit": 0.1665,
+    "completeCoverage": 0.0,
+    "meanTokens": 2642.1,
+    "unjudgedShare": 0.9819
+   }
+  ],
+  "k20": [
+   {
+    "method": "popularity_dev",
+    "label": "Popularity prior (fitted on dev tasks)",
+    "k": 20,
+    "tasks": 400,
+    "recall": 0.4404,
+    "recallLow": 0.4114,
+    "recallHigh": 0.4698,
+    "hit": 0.8275,
+    "completeCoverage": 0.0775,
+    "meanTokens": 7673.0,
+    "unjudgedShare": 0.9044
+   },
+   {
+    "method": "hybrid",
+    "label": "Hybrid (BM25 + embeddings)",
+    "k": 20,
+    "tasks": 400,
+    "recall": 0.3722,
+    "recallLow": 0.3454,
+    "recallHigh": 0.4001,
+    "hit": 0.795,
+    "completeCoverage": 0.065,
+    "meanTokens": 9104.7,
+    "unjudgedShare": 0.9287
+   },
+   {
+    "method": "capability_aware",
+    "label": "Capability-aware hybrid",
+    "k": 20,
+    "tasks": 400,
+    "recall": 0.3633,
+    "recallLow": 0.3349,
+    "recallHigh": 0.3909,
+    "hit": 0.78,
+    "completeCoverage": 0.0675,
+    "meanTokens": 8441.4,
+    "unjudgedShare": 0.9311
+   },
+   {
+    "method": "bm25_name_desc_schema",
+    "label": "BM25, names + descriptions + schema",
+    "k": 20,
+    "tasks": 400,
+    "recall": 0.3494,
+    "recallLow": 0.3231,
+    "recallHigh": 0.3762,
+    "hit": 0.78,
+    "completeCoverage": 0.05,
+    "meanTokens": 9873.5,
+    "unjudgedShare": 0.9316
+   },
+   {
+    "method": "bm25_name_desc",
+    "label": "BM25, names + descriptions",
+    "k": 20,
+    "tasks": 400,
+    "recall": 0.3338,
+    "recallLow": 0.307,
+    "recallHigh": 0.3602,
+    "hit": 0.7475,
+    "completeCoverage": 0.04,
+    "meanTokens": 8736.4,
+    "unjudgedShare": 0.9345
+   },
+   {
+    "method": "keyword",
+    "label": "Keyword match",
+    "k": 20,
+    "tasks": 400,
+    "recall": 0.3243,
+    "recallLow": 0.2977,
+    "recallHigh": 0.3527,
+    "hit": 0.7175,
+    "completeCoverage": 0.0425,
+    "meanTokens": 9005.0,
+    "unjudgedShare": 0.9355
+   },
+   {
+    "method": "bm25_desc",
+    "label": "BM25, descriptions",
+    "k": 20,
+    "tasks": 400,
+    "recall": 0.3096,
+    "recallLow": 0.2826,
+    "recallHigh": 0.3361,
+    "hit": 0.71,
+    "completeCoverage": 0.04,
+    "meanTokens": 9126.4,
+    "unjudgedShare": 0.9386
+   },
+   {
+    "method": "semantic",
+    "label": "Embeddings (bge-small)",
+    "k": 20,
+    "tasks": 400,
+    "recall": 0.2918,
+    "recallLow": 0.2658,
+    "recallHigh": 0.3187,
+    "hit": 0.6875,
+    "completeCoverage": 0.0325,
+    "meanTokens": 5785.5,
+    "unjudgedShare": 0.9457
+   },
+   {
+    "method": "bm25_name",
+    "label": "BM25, names",
+    "k": 20,
+    "tasks": 400,
+    "recall": 0.2709,
+    "recallLow": 0.2417,
+    "recallHigh": 0.3002,
+    "hit": 0.555,
+    "completeCoverage": 0.0275,
+    "meanTokens": 3161.0,
+    "unjudgedShare": 0.9447
+   },
+   {
+    "method": "random",
+    "label": "Random",
+    "k": 20,
+    "tasks": 400,
+    "recall": 0.0902,
+    "recallLow": 0.0857,
+    "recallHigh": 0.0949,
+    "hit": 0.3143,
+    "completeCoverage": 0.0005,
+    "meanTokens": 5264.0,
+    "unjudgedShare": 0.9816
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "a": "bm25_name_desc_schema",
+    "b": "bm25_name",
+    "aLabel": "BM25, names + descriptions + schema",
+    "bLabel": "BM25, names",
+    "metric": "recall@10",
+    "tasks": 400,
+    "meanA": 0.2526,
+    "meanB": 0.2182,
+    "diff": 0.0344,
+    "ciLow": 0.0103,
+    "ciHigh": 0.0583,
+    "pHolm": 0.0198,
+    "supported": true
+   },
+   {
+    "id": "H2",
+    "a": "semantic",
+    "b": "bm25_name_desc_schema",
+    "aLabel": "Embeddings (bge-small)",
+    "bLabel": "BM25, names + descriptions + schema",
+    "metric": "recall@10",
+    "tasks": 400,
+    "meanA": 0.2135,
+    "meanB": 0.2526,
+    "diff": -0.0391,
+    "ciLow": -0.062,
+    "ciHigh": -0.0154,
+    "pHolm": 0.004,
+    "supported": false
+   },
+   {
+    "id": "H3",
+    "a": "hybrid",
+    "b": "bm25_name_desc_schema",
+    "aLabel": "Hybrid (BM25 + embeddings)",
+    "bLabel": "BM25, names + descriptions + schema",
+    "metric": "recall@10",
+    "tasks": 400,
+    "meanA": 0.2758,
+    "meanB": 0.2526,
+    "diff": 0.0231,
+    "ciLow": 0.0082,
+    "ciHigh": 0.039,
+    "pHolm": 0.0128,
+    "supported": true
+   },
+   {
+    "id": "H4",
+    "a": "capability_aware",
+    "b": "hybrid",
+    "aLabel": "Capability-aware hybrid",
+    "bLabel": "Hybrid (BM25 + embeddings)",
+    "metric": "recall@10",
+    "tasks": 400,
+    "meanA": 0.2865,
+    "meanB": 0.2758,
+    "diff": 0.0107,
+    "ciLow": -0.0003,
+    "ciHigh": 0.0224,
+    "pHolm": 0.1172,
+    "supported": false
+   },
+   {
+    "id": "H5",
+    "a": "hybrid",
+    "b": "bm25_name_desc_schema",
+    "aLabel": "Hybrid (BM25 + embeddings)",
+    "bLabel": "BM25, names + descriptions + schema",
+    "metric": "complete_coverage@20",
+    "tasks": 400,
+    "meanA": 0.065,
+    "meanB": 0.05,
+    "diff": 0.015,
+    "ciLow": -0.0075,
+    "ciHigh": 0.0375,
+    "pHolm": 0.2632,
+    "supported": false
+   }
+  ],
+  "catalog": {
+   "definitions": 277529,
+   "tasksWithMappedReference": 384,
+   "k10": [
+    {
+     "method": "capability_aware",
+     "label": "Capability-aware hybrid",
+     "k": 10,
+     "tasks": 384,
+     "recall": 0.0454,
+     "recallLow": 0.0315,
+     "recallHigh": 0.0601,
+     "hit": 0.1068,
+     "completeCoverage": 0.0026,
+     "meanTokens": 4043.8,
+     "unjudgedShare": 0.9844
+    },
+    {
+     "method": "hybrid",
+     "label": "Hybrid (BM25 + embeddings)",
+     "k": 10,
+     "tasks": 384,
+     "recall": 0.0384,
+     "recallLow": 0.0265,
+     "recallHigh": 0.0512,
+     "hit": 0.099,
+     "completeCoverage": 0.0,
+     "meanTokens": 4115.9,
+     "unjudgedShare": 0.9865
+    },
+    {
+     "method": "bm25_name_desc",
+     "label": "BM25, names + descriptions",
+     "k": 10,
+     "tasks": 384,
+     "recall": 0.0291,
+     "recallLow": 0.0189,
+     "recallHigh": 0.0401,
+     "hit": 0.0781,
+     "completeCoverage": 0.0,
+     "meanTokens": 3969.2,
+     "unjudgedShare": 0.9896
+    },
+    {
+     "method": "bm25_name_desc_schema",
+     "label": "BM25, names + descriptions + schema",
+     "k": 10,
+     "tasks": 384,
+     "recall": 0.028,
+     "recallLow": 0.0182,
+     "recallHigh": 0.0388,
+     "hit": 0.0807,
+     "completeCoverage": 0.0,
+     "meanTokens": 4861.9,
+     "unjudgedShare": 0.9898
+    },
+    {
+     "method": "semantic",
+     "label": "Embeddings (bge-small)",
+     "k": 10,
+     "tasks": 384,
+     "recall": 0.0276,
+     "recallLow": 0.0166,
+     "recallHigh": 0.0401,
+     "hit": 0.0625,
+     "completeCoverage": 0.0,
+     "meanTokens": 1973.8,
+     "unjudgedShare": 0.9906
+    },
+    {
+     "method": "bm25_desc",
+     "label": "BM25, descriptions",
+     "k": 10,
+     "tasks": 384,
+     "recall": 0.0256,
+     "recallLow": 0.0161,
+     "recallHigh": 0.036,
+     "hit": 0.0729,
+     "completeCoverage": 0.0,
+     "meanTokens": 2784.8,
+     "unjudgedShare": 0.9909
+    },
+    {
+     "method": "bm25_name",
+     "label": "BM25, names",
+     "k": 10,
+     "tasks": 384,
+     "recall": 0.013,
+     "recallLow": 0.0063,
+     "recallHigh": 0.0213,
+     "hit": 0.0365,
+     "completeCoverage": 0.0026,
+     "meanTokens": 1572.0,
+     "unjudgedShare": 0.9964
+    },
+    {
+     "method": "keyword",
+     "label": "Keyword match",
+     "k": 10,
+     "tasks": 384,
+     "recall": 0.0039,
+     "recallLow": 0.0009,
+     "recallHigh": 0.0076,
+     "hit": 0.013,
+     "completeCoverage": 0.0,
+     "meanTokens": 29498.4,
+     "unjudgedShare": 0.9982
+    },
+    {
+     "method": "random",
+     "label": "Random",
+     "k": 10,
+     "tasks": 384,
+     "recall": 0.0,
+     "recallLow": 0.0,
+     "recallHigh": 0.0,
+     "hit": 0.0,
+     "completeCoverage": 0.0,
+     "meanTokens": 1728.8,
+     "unjudgedShare": 1.0
+    }
+   ]
+  }
+ },
+ "inference": {
+  "status": "not_run"
+ },
+ "findings": [
+  {
+   "id": "F01",
+   "statement": "Observed MCP tool definitions collapse from records to fewer unique tool identities and definitions",
+   "value": "294839",
+   "numerator": "294839",
+   "denominator": "327346",
+   "validation": "reconciled (independent path)",
+   "note": "Third-party-reported (Glama) rows are 53% of observed records; cross-source linking is exact-key only."
+  },
+  {
+   "id": "F02",
+   "statement": "Share of observed tool identities the lexical taxonomy could not classify",
+   "value": "0.4570",
+   "numerator": "134744",
+   "denominator": "294839",
+   "validation": "automated; taxonomy precision pending human review (capability_review_sample.csv)",
+   "note": "Lexical rules favour precision over recall."
+  },
+  {
+   "id": "F03",
+   "statement": "MCP-Atlas reference solutions use a median of 4 tools out of 15 enabled",
+   "value": "0.2667",
+   "numerator": "unique reference tools (enabled)",
+   "denominator": "unique enabled tools",
+   "validation": "reconciled (independent path)",
+   "note": "Mean 0.272, 95% bootstrap CI [0.266, 0.278]. Reference trajectories are one valid solution each."
+  },
+  {
+   "id": "F04",
+   "statement": "Reference calls concentrate on few tools; about half of the enabled tool universe is never called",
+   "value": "114",
+   "numerator": "114",
+   "denominator": "220",
+   "validation": "reconciled (independent path)",
+   "note": "Top 10% of tools = 55.0% of calls; Gini 0.777. Benchmark usage, not market share."
+  },
+  {
+   "id": "F05",
+   "statement": "Almost every MCP-Atlas task's reference solution spans more than one server",
+   "value": "0.9900",
+   "numerator": "495",
+   "denominator": "500",
+   "validation": "reconciled (independent path)",
+   "note": "Wilson 95% CI [0.977, 0.996]; reflects benchmark design."
+  },
+  {
+   "id": "F06",
+   "statement": "Value flow links consecutive calls in most tasks",
+   "value": "436",
+   "numerator": "436",
+   "denominator": "500",
+   "validation": "automated (edges checked against real call order)",
+   "note": "Inferred from repeated values; chronology, not proven causality."
+  },
+  {
+   "id": "F07",
+   "statement": "Reference tools with a verified identity in the observed external catalog",
+   "value": "47",
+   "numerator": "47",
+   "denominator": "106",
+   "validation": "automated; entity resolution pending human review (matching_review_sample.csv)",
+   "note": "Candidate identity adds 23."
+  },
+  {
+   "id": "F08-H1",
+   "statement": "E07 H1: bm25_name_desc_schema vs bm25_name on recall@10 (environment B, 400 held-out tasks)",
+   "value": "0.0344",
+   "numerator": "0.2526",
+   "denominator": "0.2182",
+   "validation": "reconciled (independent path)",
+   "note": "95% CI [0.0103, 0.0583], Holm p 0.0198, supported=True. Known-reference relevance only."
+  },
+  {
+   "id": "F08-H2",
+   "statement": "E07 H2: semantic vs bm25_name_desc_schema on recall@10 (environment B, 400 held-out tasks)",
+   "value": "-0.0391",
+   "numerator": "0.2135",
+   "denominator": "0.2526",
+   "validation": "computed; summary means reconciled",
+   "note": "95% CI [-0.062, -0.0154], Holm p 0.0040, supported=False. Known-reference relevance only."
+  },
+  {
+   "id": "F08-H3",
+   "statement": "E07 H3: hybrid vs bm25_name_desc_schema on recall@10 (environment B, 400 held-out tasks)",
+   "value": "0.0231",
+   "numerator": "0.2758",
+   "denominator": "0.2526",
+   "validation": "reconciled (independent path)",
+   "note": "95% CI [0.0082, 0.039], Holm p 0.0128, supported=True. Known-reference relevance only."
+  },
+  {
+   "id": "F08-H4",
+   "statement": "E07 H4: capability_aware vs hybrid on recall@10 (environment B, 400 held-out tasks)",
+   "value": "0.0107",
+   "numerator": "0.2865",
+   "denominator": "0.2758",
+   "validation": "computed; summary means reconciled",
+   "note": "95% CI [-0.0003, 0.0224], Holm p 0.1172, supported=False. Known-reference relevance only."
+  },
+  {
+   "id": "F08-H5",
+   "statement": "E07 H5: hybrid vs bm25_name_desc_schema on complete_coverage@20 (environment B, 400 held-out tasks)",
+   "value": "0.0150",
+   "numerator": "0.0650",
+   "denominator": "0.0500",
+   "validation": "computed; summary means reconciled",
+   "note": "95% CI [-0.0075, 0.0375], Holm p 0.2632, supported=False. Known-reference relevance only."
+  },
+  {
+   "id": "F09",
+   "statement": "A tool-popularity prior fitted on 100 dev tasks out-recalls every prompt-based method at K=20 (exploratory)",
+   "value": "0.0682",
+   "numerator": "0.4404",
+   "denominator": "0.3722",
+   "validation": "exploratory (not pre-registered)",
+   "note": "Benchmark tasks reuse a small set of tools; a prior learned on the benchmark exploits that."
+  },
+  {
+   "id": "F10",
+   "statement": "Servers whose observed tool set changed during the HISTOR window",
+   "value": "0.3854",
+   "numerator": "26054",
+   "denominator": "67597",
+   "validation": "automated",
+   "note": "88.8% of change events had no server version change. Metadata only."
+  },
+  {
+   "id": "F11",
+   "statement": "Hypothetical tokens removable by collapsing identical definitions across identities",
+   "value": "0.0557",
+   "numerator": "2807172",
+   "denominator": "50355501",
+   "validation": "reconciled (independent path); hypothetical rule",
+   "note": "Not observed savings; no agent exposes the whole catalog. 2,807,172 tokens; identities without a schema fingerprint excluded."
+  },
+  {
+   "id": "F11b",
+   "statement": "Tool identities whose exact definition is shared with at least one other identity",
+   "value": "0.1071",
+   "numerator": "31419",
+   "denominator": "293490",
+   "validation": "reconciled (independent path)",
+   "note": "10,661 shared definitions span >=2 providers. Cause (fork, template) not verified."
+  },
+  {
+   "id": "F12",
+   "statement": "Eval tasks with at least one reference tool findable in the observed catalog (natural coverage)",
+   "value": "384",
+   "numerator": "384",
+   "denominator": "400",
+   "validation": "automated",
+   "note": "All references mapped in 191 tasks; mean share mapped 0.765."
+  },
+  {
+   "id": "F13",
+   "statement": "Known-reference recall@10 collapses when the candidate pool grows from 220 benchmark tools to the 277k-definition catalog (exploratory)",
+   "value": "0.0454",
+   "numerator": "0.0454",
+   "denominator": "0.2865",
+   "validation": "reconciled (independent path); exploratory (not pre-registered)",
+   "note": "98.4% of top-10 candidates are unjudged and may be valid substitutes; lower bound on usefulness."
+  }
+ ]
+}

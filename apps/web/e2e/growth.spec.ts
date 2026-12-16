@@ -56,6 +56,39 @@ test.describe("research center", () => {
     expect(ld.isBasedOn.description).toContain("offline BM25 retrieval study");
   });
 
+  test("the capability intelligence report shows its findings, data, dashboard and code", async ({ page, request }) => {
+    const PAGE = "/research/agent-capability-intelligence-supply-demand-discovery";
+    await page.goto("/research");
+    await page.getByRole("link", { name: "What AI agents need, what exists, and how they find it" }).first().click();
+    await expect(page).toHaveURL(new RegExp(`${PAGE}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "What AI agents need, what exists, and how they find it",
+    );
+    await expect(page.getByTestId("finding")).toHaveCount(6);
+    await expect(page.getByTestId("finding").nth(2)).toContainText("28.7%");
+    for (const heading of ["Data we used", "Limitations", "Data and reproduction", "Sources and attribution"]) {
+      await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+    }
+    await expect(page.getByRole("heading", { name: "Model selection: designed, not run" })).toBeVisible();
+    for (const [ext, type] of [
+      [".csv", "text/csv"],
+      [".json", "application/json"],
+    ] as const) {
+      const href = await page.locator(`a[download][href$="${ext}"]`).first().getAttribute("href");
+      const res = await request.get(href!);
+      expect(res.status(), href!).toBe(200);
+      expect(res.headers()["content-type"], href!).toContain(type);
+    }
+    const dashboard = await page.getByRole("link", { name: "Dashboard", exact: true }).getAttribute("href");
+    const res = await request.get(dashboard!);
+    expect(res.status()).toBe(200);
+    expect(await res.text()).toContain("Agent Capability Intelligence");
+    await expect(page.getByRole("link", { name: "Code", exact: true })).toHaveAttribute(
+      "href",
+      /^https:\/\/github\.com\/.+\/research\/agent-capability-lab$/,
+    );
+  });
+
   test("lists the published report and links to it", async ({ page }) => {
     await page.goto("/research");
     await page

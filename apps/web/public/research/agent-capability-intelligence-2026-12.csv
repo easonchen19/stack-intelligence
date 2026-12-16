@@ -1,0 +1,118 @@
+section,key,value,low,high,note
+supply,observedToolRecords,327346,,,
+supply,toolIdentities,294839,,,
+supply,uniqueDefinitions,281954,,,
+supply,serverProjectsWithTools,19873,,,
+supply,providersWithObservedTools,15307,,,
+supply,unclassifiedShare,0.457,,,
+supply,identitiesSharingDefinition,31419,,,
+supply,identitiesFingerprinted,293490,,,
+supply,medianDefinitionTokens,117.0,,,
+supply,serversChanged,26054,,,
+supply,serversObservedTwice,67597,,,
+supply,changedShare,0.3854,,,
+supply,changesWithoutVersionChange,0.888,,,
+supply_stream,automatelab_bd2ded9d,9971,,,identities 9648; server projects 353
+supply_stream,histor_api,1119,,,identities 379; server projects 25
+supply_stream,mra_glama_reported,174336,,,identities 174336; server projects 12690
+supply_stream,mra_probe,110509,,,identities 109598; server projects 6775
+supply_stream,neuronto_ard,31411,,,identities 31327; server projects 2207
+demand,tasks,500,,,
+demand,medianEnabledTools,15.0,,,
+demand,medianEnabledServers,5.0,,,
+demand,medianUniqueReferenceTools,4.0,,,
+demand,medianReferenceCalls,5.0,,,
+demand,crossServerTasks,495,,,
+demand,crossServerLow,0.9768,,,
+demand,crossServerHigh,0.9957,,,
+demand,valueFlowTasks,436,,,
+demand,medianUtilization,0.2667,,,
+demand,meanUtilization,0.272,,,
+demand,utilizationLow,0.2661,,,
+demand,utilizationHigh,0.2781,,,
+demand,enabledToolUniverse,220,,,
+demand,toolsNeverCalled,114,,,
+demand,totalCalls,2423,,,
+demand,top10pctShareOfCalls,0.5501,,,
+demand,giniCalls,0.7774,,,
+demand,distinctCapabilityStacks,249,,,
+demand_intention,information_retrieval,254,,,tasks
+demand_intention,productivity,172,,,tasks
+demand_intention,software_engineering,146,,,tasks
+demand_intention,scientific_research,132,,,tasks
+demand_intention,geographic_intelligence,107,,,tasks
+demand_intention,data_analytics,95,,,tasks
+demand_intention,infrastructure_operations,90,,,tasks
+demand_intention,knowledge_management,89,,,tasks
+demand_intention,database_operations,89,,,tasks
+demand_intention,financial_operations,80,,,tasks
+demand_intention,specialized_data,72,,,tasks
+demand_intention,unclassified,67,,,tasks
+demand_intention,media_processing,59,,,tasks
+demand_intention,agent_automation,50,,,tasks
+demand_intention,platform_administration,48,,,tasks
+demand_intention,language_services,36,,,tasks
+demand_intention,commerce,35,,,tasks
+demand_intention,communication,27,,,tasks
+demand_intention,document_intelligence,22,,,tasks
+demand_intention,browser_automation,8,,,tasks
+alignment,referencedTools,106,,,
+alignment,verified,47,,,
+alignment,candidate,23,,,
+alignment,serverOnly,17,,,
+alignment,unmatched,19,,,
+alignment,leavesDemanded,37,,,
+alignment,leavesWithoutSupply,0,,,
+alignment,medianProvidersPerLeaf,926.0,,,
+retrieval_B_k10,capability_aware,0.2865,0.2595,0.3144,mean tokens 4550.8; hit 0.665
+retrieval_B_k10,hybrid,0.2758,0.2491,0.3026,mean tokens 4908.0; hit 0.6575
+retrieval_B_k10,bm25_name_desc,0.2553,0.2292,0.2818,mean tokens 4463.4; hit 0.6175
+retrieval_B_k10,bm25_name_desc_schema,0.2526,0.2284,0.2776,mean tokens 5032.3; hit 0.64
+retrieval_B_k10,bm25_desc,0.2456,0.2206,0.271,mean tokens 4576.2; hit 0.6075
+retrieval_B_k10,popularity_dev,0.2303,0.2045,0.2566,mean tokens 2740.0; hit 0.4725
+retrieval_B_k10,bm25_name,0.2182,0.1919,0.2455,mean tokens 1827.8; hit 0.4825
+retrieval_B_k10,semantic,0.2135,0.1898,0.238,mean tokens 2952.2; hit 0.54
+retrieval_B_k10,keyword,0.2053,0.1825,0.2286,mean tokens 5242.3; hit 0.54
+retrieval_B_k10,random,0.0448,0.0417,0.0481,mean tokens 2642.1; hit 0.1665
+retrieval_B_k20,popularity_dev,0.4404,0.4114,0.4698,mean tokens 7673.0; hit 0.8275
+retrieval_B_k20,hybrid,0.3722,0.3454,0.4001,mean tokens 9104.7; hit 0.795
+retrieval_B_k20,capability_aware,0.3633,0.3349,0.3909,mean tokens 8441.4; hit 0.78
+retrieval_B_k20,bm25_name_desc_schema,0.3494,0.3231,0.3762,mean tokens 9873.5; hit 0.78
+retrieval_B_k20,bm25_name_desc,0.3338,0.307,0.3602,mean tokens 8736.4; hit 0.7475
+retrieval_B_k20,keyword,0.3243,0.2977,0.3527,mean tokens 9005.0; hit 0.7175
+retrieval_B_k20,bm25_desc,0.3096,0.2826,0.3361,mean tokens 9126.4; hit 0.71
+retrieval_B_k20,semantic,0.2918,0.2658,0.3187,mean tokens 5785.5; hit 0.6875
+retrieval_B_k20,bm25_name,0.2709,0.2417,0.3002,mean tokens 3161.0; hit 0.555
+retrieval_B_k20,random,0.0902,0.0857,0.0949,mean tokens 5264.0; hit 0.3143
+retrieval_C_k10,capability_aware,0.0454,0.0315,0.0601,unjudged share 0.9844
+retrieval_C_k10,hybrid,0.0384,0.0265,0.0512,unjudged share 0.9865
+retrieval_C_k10,bm25_name_desc,0.0291,0.0189,0.0401,unjudged share 0.9896
+retrieval_C_k10,bm25_name_desc_schema,0.028,0.0182,0.0388,unjudged share 0.9898
+retrieval_C_k10,semantic,0.0276,0.0166,0.0401,unjudged share 0.9906
+retrieval_C_k10,bm25_desc,0.0256,0.0161,0.036,unjudged share 0.9909
+retrieval_C_k10,bm25_name,0.013,0.0063,0.0213,unjudged share 0.9964
+retrieval_C_k10,keyword,0.0039,0.0009,0.0076,unjudged share 0.9982
+retrieval_C_k10,random,0.0,0.0,0.0,unjudged share 1.0
+hypothesis,H1,0.0344,0.0103,0.0583,bm25_name_desc_schema vs bm25_name recall@10; Holm p 0.0198; supported True
+hypothesis,H2,-0.0391,-0.062,-0.0154,semantic vs bm25_name_desc_schema recall@10; Holm p 0.004; supported False
+hypothesis,H3,0.0231,0.0082,0.039,hybrid vs bm25_name_desc_schema recall@10; Holm p 0.0128; supported True
+hypothesis,H4,0.0107,-0.0003,0.0224,capability_aware vs hybrid recall@10; Holm p 0.1172; supported False
+hypothesis,H5,0.015,-0.0075,0.0375,hybrid vs bm25_name_desc_schema complete_coverage@20; Holm p 0.2632; supported False
+finding,F01,294839,,,Observed MCP tool definitions collapse from records to fewer unique tool identities and definitions
+finding,F02,0.4570,,,Share of observed tool identities the lexical taxonomy could not classify
+finding,F03,0.2667,,,MCP-Atlas reference solutions use a median of 4 tools out of 15 enabled
+finding,F04,114,,,Reference calls concentrate on few tools; about half of the enabled tool universe is never called
+finding,F05,0.9900,,,Almost every MCP-Atlas task's reference solution spans more than one server
+finding,F06,436,,,Value flow links consecutive calls in most tasks
+finding,F07,47,,,Reference tools with a verified identity in the observed external catalog
+finding,F08-H1,0.0344,,,"E07 H1: bm25_name_desc_schema vs bm25_name on recall@10 (environment B, 400 held-out tasks)"
+finding,F08-H2,-0.0391,,,"E07 H2: semantic vs bm25_name_desc_schema on recall@10 (environment B, 400 held-out tasks)"
+finding,F08-H3,0.0231,,,"E07 H3: hybrid vs bm25_name_desc_schema on recall@10 (environment B, 400 held-out tasks)"
+finding,F08-H4,0.0107,,,"E07 H4: capability_aware vs hybrid on recall@10 (environment B, 400 held-out tasks)"
+finding,F08-H5,0.0150,,,"E07 H5: hybrid vs bm25_name_desc_schema on complete_coverage@20 (environment B, 400 held-out tasks)"
+finding,F09,0.0682,,,A tool-popularity prior fitted on 100 dev tasks out-recalls every prompt-based method at K=20 (exploratory)
+finding,F10,0.3854,,,Servers whose observed tool set changed during the HISTOR window
+finding,F11,0.0557,,,Hypothetical tokens removable by collapsing identical definitions across identities
+finding,F11b,0.1071,,,Tool identities whose exact definition is shared with at least one other identity
+finding,F12,384,,,Eval tasks with at least one reference tool findable in the observed catalog (natural coverage)
+finding,F13,0.0454,,,Known-reference recall@10 collapses when the candidate pool grows from 220 benchmark tools to the 277k-definition catalog (exploratory)

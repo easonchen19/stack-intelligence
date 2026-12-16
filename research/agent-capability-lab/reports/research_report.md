@@ -10,7 +10,7 @@ Three complementary reports. Neutral, independent research; no commercial claims
 
 # The Hidden Structure of the MCP Ecosystem
 
-*Report 1 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `5115e3e69e`*
+*Report 1 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `53f78be330`*
 
 ## 1. Research question
 
@@ -159,7 +159,7 @@ python run.py experiments                         # E01-E07, E11 and the E08-E10
 python run.py validate
 python run.py report
 python -m pytest tests -q
-## optional, paid: E08-E10 on a Claude model (needs ANTHROPIC_API_KEY; stops before exceeding the budget)
+# optional, paid: E08-E10 on a Claude model (needs ANTHROPIC_API_KEY; stops before exceeding the budget)
 uv pip install "anthropic>=2.21,<3"
 python run.py infer --model claude-haiku-5-5 --approved-budget-usd 1
 python run.py report
@@ -186,7 +186,7 @@ Outputs: `results/e01_universe/`, `results/e02_redundancy/`, `results/e11_evolut
 
 # What AI Agents Actually Need to Solve Tasks
 
-*Report 2 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `5115e3e69e`*
+*Report 2 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `53f78be330`*
 
 **Evidence type.** Everything in this report comes from the reference trajectories of the public MCP-Atlas release: one known solution per task,
 written for a benchmark. It describes what those solutions use. It is not production telemetry, market share or customer demand.
@@ -329,7 +329,7 @@ Catalog sources as in Report 1.
 
 # Engineering Better Agent Tool Discovery
 
-*Report 3 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `5115e3e69e`*
+*Report 3 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `53f78be330`*
 
 ## 1. Research question
 

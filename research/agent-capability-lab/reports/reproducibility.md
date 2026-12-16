@@ -1,6 +1,6 @@
 # Reproducibility
 
-Code commit at generation: `5115e3e69e21a8e71aac5558872513f3d7ca1b0b`. Seed: 20261215. Python 3.13; dependencies pinned in `requirements.lock`.
+Code commit at generation: `53f78be33009f1a6c102f3d2eea9be1482826233`. Seed: 20261215. Python 3.13; dependencies pinned in `requirements.lock`.
 
 ```bash
 cd agent-capability-lab
