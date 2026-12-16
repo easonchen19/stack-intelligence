@@ -1,6 +1,6 @@
 # Executive summary — Agent Capability Intelligence
 
-*Generated 2026-12-16 · code `53f78be330` · every value below is copied from `results/validation/findings_ledger.csv`.*
+*Generated 2026-12-16 · code `13e76f0712` · every value below is copied from `results/validation/findings_ledger.csv`.*
 
 We combined four independent collections of MCP tool definitions, the Official MCP Registry, a historical change log and the 500 public MCP-Atlas tasks
 to study the supply of agent tool capabilities, what realistic tasks use, and how well prompts alone can find the right tools.
@@ -25,10 +25,15 @@ to study the supply of agent tool capabilities, what realistic tasks use, and ho
 16. **Tool identities whose exact definition is shared with at least one other identity** — value 0.1071 (31419 / 293490). *reconciled (independent path).* 10,661 shared definitions span >=2 providers. Cause (fork, template) not verified.
 17. **Eval tasks with at least one reference tool findable in the observed catalog (natural coverage)** — value 384 (384 / 400). *automated.* All references mapped in 191 tasks; mean share mapped 0.765.
 18. **Known-reference recall@10 collapses when the candidate pool grows from 220 benchmark tools to the 277k-definition catalog (exploratory)** — value 0.0454 (0.0454 / 0.2865). *reconciled (independent path); exploratory (not pre-registered).* 98.4% of top-10 candidates are unjudged and may be valid substitutes; lower bound on usefulness.
+19. **Change in first-call accuracy from 5 to 50 tools shown, with similar distractors (N50 minus N5)** — value -0.1600 (0.4400 / 0.6000). *automated; single model; interval excludes zero; Holm p 0.0078.* 95% CI [-0.260, -0.060]. One model, one first call per task, 50 tasks; small samples give wide intervals.
+20. **Change in first-call accuracy at 20 tools when distractors are similar rather than unrelated** — value -0.3600 (0.4600 / 0.8200). *automated; single model; interval excludes zero; Holm p 0.0005.* 95% CI [-0.520, -0.200]. One model, one first call per task, 50 tasks; small samples give wide intervals.
+21. **Change in first-call accuracy when all 220 benchmark tools are shown instead of the task's enabled servers** — value -0.1400 (0.3600 / 0.5000). *automated; single model; interval excludes zero; Holm p 0.1309.* 95% CI [-0.260, -0.020]. One model, one first call per task, 50 tasks; small samples give wide intervals.
+22. **Change in first-call accuracy with a 5-tool capability-aware shortlist instead of the task's enabled servers** — value -0.3200 (0.1800 / 0.5000). *automated; single model; interval excludes zero; Holm p 0.0006.* 95% CI [-0.460, -0.180]. One model, one first call per task, 50 tasks; small samples give wide intervals.
+23. **Change in first-call accuracy when tool descriptions are cut to their first sentence (E09 main effect)** — value 0.0100 (0.5450 / 0.5350). *automated; single model; interval includes zero.* 95% CI [-0.015, 0.040]. Fractional factorial: aliased with the three-way interaction of the other factors.
 
 ## What was not done
 
-- No model inference (E08–E10 are implemented as request plans only; no run has been made yet).
+- E08–E10 ran on one model only (claude-haiku-5-5); no other model was tested.
 - Glama's API was not collected (key required).
 - No human review yet: all review samples are prepared and unlabelled.
 

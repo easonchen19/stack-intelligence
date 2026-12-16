@@ -10,7 +10,7 @@ Three complementary reports. Neutral, independent research; no commercial claims
 
 # The Hidden Structure of the MCP Ecosystem
 
-*Report 1 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `53f78be330`*
+*Report 1 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `13e76f0712`*
 
 ## 1. Research question
 
@@ -186,7 +186,7 @@ Outputs: `results/e01_universe/`, `results/e02_redundancy/`, `results/e11_evolut
 
 # What AI Agents Actually Need to Solve Tasks
 
-*Report 2 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `53f78be330`*
+*Report 2 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `13e76f0712`*
 
 **Evidence type.** Everything in this report comes from the reference trajectories of the public MCP-Atlas release: one known solution per task,
 written for a benchmark. It describes what those solutions use. It is not production telemetry, market share or customer demand.
@@ -329,7 +329,7 @@ Catalog sources as in Report 1.
 
 # Engineering Better Agent Tool Discovery
 
-*Report 3 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `53f78be330`*
+*Report 3 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `13e76f0712`*
 
 ## 1. Research question
 
@@ -442,12 +442,71 @@ popularity prior (exploratory). Definition efficiency (recall per serialized tok
 and K in `retrieval_token_tradeoffs.csv`; accuracy and tokens are always reported alongside it. Token counts are estimates from a documented tokenizer, not
 provider-billed tokens, and no cost saving has been observed in production.
 
-### 4.5 What has not been run: controlled model inference (E08–E10)
+### 4.5 Controlled model inference (E08–E10), claude-haiku-5-5
 
-Retrieval finds candidates; whether a model then *selects* the right tool is a separate question. Provider adapters and fully specified request plans exist for
-50 stratified held-out tasks: E08 (tool abundance and semantic competition), E09 (a 2^(4−1) fractional factorial over
-metadata changes) and E10 (compressed definitions and shortlists, with every compressed definition checked against the original schema contract).
-**No model inference has been run**, so no model results are reported.
+Retrieval finds candidates; these experiments ask whether a model then *selects* the right tool. Each request shows one model a task prompt and a tool list and
+records its **first tool call**; it is correct when it names the task's first reference tool. 50 stratified held-out tasks,
+1,200 of 1,200 planned requests with a measured response, API spend $1.40 at list prices. Rates carry Wilson 95%
+intervals; differences use a task-level paired bootstrap, with exact McNemar p-values Holm-corrected within each experiment. These are measurements of one model
+in one setup, not of models in general.
+
+**E08: tool abundance and semantic competition.** The target tool plus N−1 distractors, either unrelated (no shared capability, low similarity) or the most
+similar defined tools by embedding.
+
+| Condition | n | First call correct [95% CI] | Same capability | No tool call | Mean input tokens |
+|---|---|---|---|---|---|
+| `N5_similar` | 50 | 60.0% [46%–72%] | 92.0% | 0.0% | 2,974 |
+| `N10_similar` | 50 | 54.0% [40%–67%] | 74.0% | 2.0% | 5,354 |
+| `N20_similar` | 50 | 46.0% [33%–60%] | 58.0% | 2.0% | 10,926 |
+| `N50_similar` | 50 | 44.0% [31%–58%] | 62.0% | 0.0% | 27,852 |
+| `N5_unrelated` | 50 | 96.0% [87%–99%] | 96.0% | 0.0% | 2,789 |
+| `N10_unrelated` | 50 | 92.0% [81%–97%] | 92.0% | 0.0% | 4,326 |
+| `N20_unrelated` | 50 | 82.0% [69%–90%] | 82.0% | 2.0% | 7,479 |
+| `N50_unrelated` | 50 | 74.0% [60%–84%] | 74.0% | 0.0% | 36,488 |
+
+**E10: exposure strategies.** The baseline is every tool of the servers the task enables (`full_enabled`). Shortlists may omit the target; the share of
+requests where the target was shown is in `e10_conditions.csv` (`target_exposed`).
+
+| Condition | n | First call correct [95% CI] | Same capability | No tool call | Mean input tokens |
+|---|---|---|---|---|---|
+| `bm25_k10` | 50 | 20.0% [11%–33%] | 40.0% | 4.0% | 8,263 |
+| `bm25_k5` | 50 | 16.0% [8%–29%] | 24.0% | 4.0% | 4,452 |
+| `capability_k10` | 50 | 18.0% [10%–31%] | 24.0% | 8.0% | 8,004 |
+| `capability_k5` | 50 | 18.0% [10%–31%] | 26.0% | 10.0% | 4,595 |
+| `compressed_full` | 50 | 58.0% [44%–71%] | 70.0% | 0.0% | 4,525 |
+| `dynamic_k5` | 50 | 20.0% [11%–33%] | 28.0% | 24.0% | 8,363 |
+| `full_enabled` | 50 | 50.0% [37%–63%] | 60.0% | 0.0% | 6,803 |
+| `full_inventory` | 50 | 36.0% [24%–50%] | 50.0% | 0.0% | 101,769 |
+
+**E09: metadata changes** (2^(4−1) fractional factorial on the target's definition; each main effect is aliased with the three-way interaction of the
+other factors).
+
+| Factor changed | Changed level | Effect [95% CI] | Tasks |
+|---|---|---|---|
+| name | neutral hashed name | -0.050 [-0.105, +0.005] | 50 |
+| description | first sentence only | +0.010 [-0.015, +0.040] | 50 |
+| param descriptions | removed | -0.020 [-0.055, +0.015] | 50 |
+| example | example call added | +0.040 [-0.010, +0.095] | 50 |
+
+**Paired comparisons.**
+
+| Comparison (A vs B) | Tasks | A | B | A − B [95% CI] | Holm p |
+|---|---|---|---|---|---|
+| E08_N5_similar_vs_unrelated | 50 | 60.0% | 96.0% | -0.360 [-0.500, -0.220] | 0.0002 |
+| E08_N10_similar_vs_unrelated | 50 | 54.0% | 92.0% | -0.380 [-0.520, -0.240] | 0.0001 |
+| E08_N20_similar_vs_unrelated | 50 | 46.0% | 82.0% | -0.360 [-0.520, -0.200] | 0.0005 |
+| E08_N50_similar_vs_unrelated | 50 | 44.0% | 74.0% | -0.300 [-0.460, -0.160] | 0.0022 |
+| E08_unrelated_N50_vs_N5 | 50 | 74.0% | 96.0% | -0.220 [-0.340, -0.120] | 0.0022 |
+| E08_similar_N50_vs_N5 | 50 | 44.0% | 60.0% | -0.160 [-0.260, -0.060] | 0.0078 |
+| E10_full_inventory_vs_full_enabled | 50 | 36.0% | 50.0% | -0.140 [-0.260, -0.020] | 0.1309 |
+| E10_bm25_k5_vs_full_enabled | 50 | 16.0% | 50.0% | -0.340 [-0.480, -0.220] | 0.0001 |
+| E10_bm25_k10_vs_full_enabled | 50 | 20.0% | 50.0% | -0.300 [-0.440, -0.180] | 0.0003 |
+| E10_capability_k5_vs_full_enabled | 50 | 18.0% | 50.0% | -0.320 [-0.460, -0.180] | 0.0006 |
+| E10_capability_k10_vs_full_enabled | 50 | 18.0% | 50.0% | -0.320 [-0.460, -0.200] | 0.0002 |
+| E10_compressed_full_vs_full_enabled | 50 | 58.0% | 50.0% | +0.080 [+0.000, +0.180] | 0.2188 |
+| E10_dynamic_k5_vs_full_enabled | 50 | 20.0% | 50.0% | -0.300 [-0.440, -0.160] | 0.0008 |
+
+Observations: `results/e08_e10_inference/observations/` (one JSON line per request, with usage, stop reason and retries) and `observations_scored.csv`.
 
 ## 5. Statistical uncertainty
 
@@ -487,7 +546,7 @@ python run.py infer --model claude-haiku-5-5 --approved-budget-usd 1
 python run.py report
 ```
 
-Pre-registration: `configs/e07_preregistration.yaml`. Outputs: `results/e07_retrieval/`, `results/splits/`, `results/e08_e10_inference/` (request plans).
+Pre-registration: `configs/e07_preregistration.yaml`. Outputs: `results/e07_retrieval/`, `results/splits/`, `results/e08_e10_inference/` (request plans, observations and paired tests).
 
 ## 9. Sources and attribution
 

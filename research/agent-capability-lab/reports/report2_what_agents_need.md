@@ -1,6 +1,6 @@
 # What AI Agents Actually Need to Solve Tasks
 
-*Report 2 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `53f78be330`*
+*Report 2 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `13e76f0712`*
 
 **Evidence type.** Everything in this report comes from the reference trajectories of the public MCP-Atlas release: one known solution per task,
 written for a benchmark. It describes what those solutions use. It is not production telemetry, market share or customer demand.

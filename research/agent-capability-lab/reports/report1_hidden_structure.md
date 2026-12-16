@@ -1,6 +1,6 @@
 # The Hidden Structure of the MCP Ecosystem
 
-*Report 1 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `53f78be330`*
+*Report 1 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `13e76f0712`*
 
 ## 1. Research question
 

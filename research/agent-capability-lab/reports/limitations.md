@@ -11,7 +11,7 @@
 7. **Incomplete relevance judgments.** Retrieval recall counts only known reference tools; unjudged candidates may be suitable.
 8. **One embedding model, prompt-only queries.** Results may change with larger models or richer queries.
 9. **Token estimates.** Definition tokens use o200k_base on our serialization and are not provider-billed tokens; no cost saving has been observed.
-10. **No model inference.** E08–E10 measure nothing yet. Tool *selection* by models is untested here.
+10. **One model, first call only.** E08–E10 measure one model (claude-haiku-5-5) choosing its first tool call on 50 held-out tasks. Multi-step success, other models and other prompts are untested; 50 tasks give wide intervals.
 11. **Exploratory analyses.** Only environment B's five hypotheses were pre-registered; other comparisons are exploratory.
 12. **No human review.** All review samples are pending; no inter-annotator agreement exists.
 13. **Historical data.** HISTOR covers a fixed window; metadata changes are not evidence of functional change or security incidents.

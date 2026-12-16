@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-16T03:51:05Z",
-  "code_commit": "53f78be33009f1a6c102f3d2eea9be1482826233",
+  "generated_utc": "2026-12-16T20:50:26Z",
+  "code_commit": "13e76f0712b6d275e4d46caff82081cf6fc7bdb7",
   "experiments": {
     "e01_universe": {
       "config": "results/e01_universe/config.json",
@@ -77,7 +77,15 @@
       "config": "results/e08_e10_inference/config.json",
       "outputs": [
         "config.json",
-        "plan_summary.json"
+        "e08_conditions.csv",
+        "e09_conditions.csv",
+        "e09_effects.csv",
+        "e10_conditions.csv",
+        "inference_summary.json",
+        "observations_scored.csv",
+        "observations_scored.parquet",
+        "plan_summary.json",
+        "run_manifest.json"
       ]
     },
     "e11_evolution": {
@@ -88,6 +96,17 @@
         "change_kinds.csv",
         "config.json",
         "evolution_summary.json"
+      ]
+    },
+    "e12_cost_overlap": {
+      "config": "results/e12_cost_overlap/config.json",
+      "outputs": [
+        "config.json",
+        "cooccurrence_top.csv",
+        "exposure_cost_by_strategy.csv",
+        "exposure_cost_tasks.csv",
+        "overlap_by_capability.csv",
+        "summary.json"
       ]
     },
     "splits": {
@@ -107,13 +126,25 @@
     "E05",
     "E06",
     "E07 (A, B, C)",
-    "E11"
+    "E11",
+    "E08 (claude-haiku-5-5, 400/400 requests)",
+    "E09 (claude-haiku-5-5, 400/400 requests)",
+    "E10 (claude-haiku-5-5, 400/400 requests)"
   ],
-  "implemented_not_executed": {
-    "E08": "no paid inference run yet; dry-run plans only",
-    "E09": "same",
-    "E10": "same"
+  "implemented_not_executed": {},
+  "inference": {
+    "model": "claude-haiku-5-5",
+    "successful": {
+      "e08": 400,
+      "e09": 400,
+      "e10": 400
+    },
+    "planned": {
+      "e08": 400,
+      "e09": 400,
+      "e10": 400
+    },
+    "spent_usd": 1.3958
   },
-  "inference": null,
   "local_smoke_test": "not run: no local model server or weights in this environment"
 }
