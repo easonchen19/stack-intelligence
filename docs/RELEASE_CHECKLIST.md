@@ -1,6 +1,6 @@
 # Release Checklist and Implementation Status
 
-Last updated: 2026-12-14 (public launch on optivio.dev; burst fix for the catalog database).
+Last updated: 2026-12-16 (research note: what it costs to show an AI agent its tools).
 
 ## Build plan
 
@@ -53,7 +53,7 @@ longer block the public launch.
 | Tool discovery (`tools/list`) | ✅ Live (also runs in each production build) | Approved-endpoint allowlist (only `ai.exa/exa`), SSRF guard (DNS + private-range checks, no redirects, size/time caps, credentials stripped), MCP SDK v2. **Live run 13 Dec 2026:** `https://mcp.exa.ai/mcp` returned 2 tools (`web_search_exa`, `web_fetch_exa`), server 3.7.0, negotiated protocol 2025-11-25; both mapped by review (curated) |
 | Explorer | ✅ Live | `/explore` (servers/tools views, search, filters, sort, pagination, URL state), `/explore/<registry name>`, `/tools/<server>/<tool>`, `/capabilities`, `/capabilities/<slug>`. In navigation (`explore` is `live`). Server pages are `noindex` until they carry observed evidence (SEO policy, Step 6). Search ignores the `io.github.` namespace scheme (migration 0002) |
 | Database | ✅ Live | Postgres 16, plain-SQL migrations with checksums (`db/migrations`), `scripts/dev-db.sh` for a local server. Production: Neon, migrations applied by the production build |
-| Research center | ✅ Built | `/research`, `/research/<slug>`. Three publications, each from a versioned dataset with unit-tested CSV/JSON: **"The state of the Official MCP Registry, December 2026"** (`research:registry`, local catalog only), **"How AI agents discover and select tools"** (owner's technical note, PDF served unchanged) and **"What AI agents need, what exists, and how they find it"** (`research/agent-capability-lab`, with a static dashboard and a link to the code). Findings text is generated from the data |
+| Research center | ✅ Built | `/research`, `/research/<slug>`. Four publications, each from a versioned dataset with unit-tested CSV/JSON: **"The state of the Official MCP Registry, December 2026"** (`research:registry`, local catalog only), **"How AI agents discover and select tools"** (owner's technical note, PDF served unchanged), **"What AI agents need, what exists, and how they find it"** (`research/agent-capability-lab`, with a static dashboard and a link to the code) and **"What it costs to show an AI agent its tools"** (lab experiment E12, modelled costs). The homepage shows the latest three. Findings text is generated from the data |
 | Methodology | ✅ Built | `/methodology`: principles, the five data classes (in use / planned), catalog, evidence levels, how recommendations are built, the planned experiment protocol, independence, corrections |
 | Publishers | ✅ Built | `/publishers` (offers with honest status tags, namespace lookup, independence FAQ), `/publishers/<namespace>` (registry profile, noindex), `/publishers/submit` |
 | Forms (early access, research updates, publisher inquiry) | ✅ Built | Server actions; contract validation with field errors that keep the input; a honeypot; rate limits (5 signups and 3 inquiries per hour per client); stored in Postgres (migration 0004). Repeat signups merge interests. URLs are stored, never fetched. **No emails are sent** (no email service) |
@@ -737,3 +737,47 @@ Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
   suite with the test database and a dummy Mixpanel token 439 passed,
   8 skipped. No horizontal overflow or console errors at 1440/768/360 on the
   report, the research index, the homepage and the dashboard.
+### Research: "What it costs to show an AI agent its tools" (2026-12-16)
+
+- **Source:** lab experiment E12 (`research/agent-capability-lab/experiments/e12_exposure_cost.py`),
+  built on the committed E03, E05, E06 and E07 results. For each of the 400
+  held-out MCP-Atlas tasks: tool-definition tokens per request under five
+  exposure strategies (all 220 tools; top 20, 10 and 5 by the frozen
+  capability-aware retriever; the task's own tools), times the task's model
+  turns (reference steps + 1), priced at Anthropic list input prices
+  (Haiku 5.5, Sonnet 5.5, Opus 5.5, as of 2026-11-03). Overlap per
+  capability, candidate alternatives and capability co-occurrence come from
+  E05/E06 unchanged. `run.py web-export` writes the page's JSON and CSV.
+- **Published at** `/research/what-it-costs-to-show-an-agent-its-tools`:
+  five findings (all tools cost 15.9× the task's own tools; 82.8% of
+  definition tokens are re-sends; the top-10 shortlist includes 28.7% of the
+  needed tools; every needed capability has at least 131 providers; 249
+  capability combinations), cost chart and per-model table, recall chart,
+  overlap and co-occurrence tables, planned measurements, method and limits,
+  reproduction. Downloads: CSV, JSON and a link to the code.
+- **Status: modelled, not measured.** No model, MCP server or tool was run.
+  The page says so in its findings, charts and limits: o200k_base stands in
+  for Claude's tokenizers, 67 of 220 tools are counted by name only, and the
+  prompt, tool results, output, thinking and prompt caching are excluded.
+  Data class: controlled experiment (offline).
+- **Restricted sources:** the public JSON/CSV and every E12 result file were
+  scanned against all restricted descriptions and ATE prompts: no matches.
+- **Integrity checks:** the schema rejects data that doesn't reconcile
+  (cost = mean tokens × price for every model, ratios against the task's own
+  tools, every mean and recall inside its interval, complete coverage at most
+  recall, definition tiers summing to the inventory, co-occurrence lift and
+  marginals); a lab test checks the same on the Python side, and that per-task
+  tokens equal tokens per request × turns.
+- **Fixed while publishing:** the re-send share rendered as 82.9% because
+  the export rounded to 4 decimals before the page rounded again (now 6);
+  the token bars were cramped at 360 px (labels now stack above the bars on
+  small screens); a price header read "$0.1".
+- **Tests:** lab `pytest` 22 passed (new `test_e12_exposure_cost_reconciles`);
+  web research unit tests 20 passed (4 files, including the new
+  `tool-exposure-cost-report.test.ts`); tsc, eslint and prettier clean;
+  `pnpm build` passes with the note statically rendered; full Playwright suite
+  with the test database and a dummy Mixpanel token: 448 passed, 8 skipped,
+  including axe scans of the note in both themes. Browser check of the note,
+  the companion report, the research index and the homepage at 1440, 768 and
+  360 px: no horizontal overflow, no console errors, no NaN or render digests.
+

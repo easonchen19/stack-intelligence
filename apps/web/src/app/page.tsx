@@ -228,7 +228,7 @@ export default function Home() {
               </Link>
             </div>
             <ul className="mt-8 grid gap-4 md:grid-cols-3">
-              {PUBLICATIONS.map((p) => (
+              {PUBLICATIONS.slice(0, 3).map((p) => (
                 <li key={p.slug}>
                   <Link
                     href={`/research/${p.slug}`}

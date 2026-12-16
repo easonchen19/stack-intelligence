@@ -12,6 +12,10 @@ import { SignupForm } from "@/components/forms/signup-form";
 import { PageHeader } from "@/components/layout/page-header";
 import { REGISTRY_REPORT_SECTIONS, RegistryReportBody } from "@/components/research/registry-report-body";
 import {
+  TOOL_EXPOSURE_COST_REPORT_SECTIONS,
+  ToolExposureCostReportBody,
+} from "@/components/research/tool-exposure-cost-report-body";
+import {
   TOOL_DISCOVERY_REPORT_SECTIONS,
   ToolDiscoveryReportBody,
 } from "@/components/research/tool-discovery-report-body";
@@ -29,6 +33,7 @@ const BODIES = {
     sections: CAPABILITY_INTELLIGENCE_REPORT_SECTIONS,
     Body: CapabilityIntelligenceReportBody,
   },
+  "tool-exposure-cost": { sections: TOOL_EXPOSURE_COST_REPORT_SECTIONS, Body: ToolExposureCostReportBody },
 } as const;
 
 export function generateStaticParams() {

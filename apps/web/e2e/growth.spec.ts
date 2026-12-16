@@ -56,6 +56,40 @@ test.describe("research center", () => {
     expect(ld.isBasedOn.description).toContain("offline BM25 retrieval study");
   });
 
+  test("the tool exposure cost note shows its findings, tables and data", async ({ page, request }) => {
+    const PAGE = "/research/what-it-costs-to-show-an-agent-its-tools";
+    await page.goto("/research");
+    await page.getByRole("link", { name: "What it costs to show an AI agent its tools" }).first().click();
+    await expect(page).toHaveURL(new RegExp(`${PAGE}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("What it costs to show an AI agent its tools");
+    await expect(page.getByTestId("finding")).toHaveCount(5);
+    await expect(page.getByTestId("finding").first()).toContainText("15.9×");
+    await expect(page.getByTestId("finding").nth(2)).toContainText("28.7%");
+    for (const heading of [
+      "What showing tools costs",
+      "Where tools overlap",
+      "What we measure next",
+      "Method and limits",
+    ]) {
+      await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+    }
+    const costs = page.getByRole("table", { name: /cost of tool definitions per 1,000 tasks/ });
+    await expect(costs.getByRole("row", { name: /All 220 benchmark tools/ })).toContainText("$1,337");
+    for (const [ext, type] of [
+      [".csv", "text/csv"],
+      [".json", "application/json"],
+    ] as const) {
+      const href = await page.locator(`a[download][href$="${ext}"]`).first().getAttribute("href");
+      const res = await request.get(href!);
+      expect(res.status(), href!).toBe(200);
+      expect(res.headers()["content-type"], href!).toContain(type);
+    }
+    await expect(page.getByRole("link", { name: "Code", exact: true })).toHaveAttribute(
+      "href",
+      /github\.com\/.+\/research\/agent-capability-lab$/,
+    );
+  });
+
   test("the capability intelligence report shows its findings, data, dashboard and code", async ({ page, request }) => {
     const PAGE = "/research/agent-capability-intelligence-supply-demand-discovery";
     await page.goto("/research");

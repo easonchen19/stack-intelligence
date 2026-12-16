@@ -4,6 +4,7 @@ import { pct, share } from "./registry-report-schema";
 import { registryData } from "./registry-report";
 import { hitRate, sweepAt, tokenIncrease, toolDiscovery } from "./tool-discovery-report";
 import { capabilityIntelligence, pct1, retrievalRow } from "./capability-intelligence-report";
+import { costOf, strategy, times, toolExposureCost, usd } from "./tool-exposure-cost-report";
 import { site } from "@/lib/site";
 
 /**
@@ -21,7 +22,7 @@ export type Publication = {
   updatedAt: string;
   category: "Ecosystem analysis" | "Benchmark" | "Methodology" | "Technical note";
   /** Which report body renders it (src/app/research/[slug]/page.tsx). */
-  body: "registry" | "tool-discovery" | "capability-intelligence";
+  body: "registry" | "tool-discovery" | "capability-intelligence" | "tool-exposure-cost";
   dataClass: DataClass;
   dataset: {
     json: string;
@@ -47,8 +48,52 @@ const t = toolDiscovery;
 const c = capabilityIntelligence;
 const cBest = c.retrieval.k10[0]!;
 const cBestCatalog = retrievalRow(c.retrieval.catalog.k10, cBest.method);
+const x = toolExposureCost;
+const xAll = strategy("all_220");
+const xOwn = strategy("task_enabled");
+const xTop10 = strategy("top_10");
+const xOpus = x.models.find((m) => m.id === "claude-opus-5-5")!;
 
 export const PUBLICATIONS: readonly Publication[] = [
+  {
+    slug: "what-it-costs-to-show-an-agent-its-tools",
+    title: "What it costs to show an AI agent its tools",
+    summary:
+      `Showing an agent all ${x.exposure.inventoryTools} MCP-Atlas tools costs ${times(xAll.ratioToTaskEnabled)} the ` +
+      `definition tokens of showing only each task's own tools, ${usd(costOf(xAll, xOpus.id))} against ` +
+      `${usd(costOf(xOwn, xOpus.id))} per 1,000 tasks at ${xOpus.label} list prices. Cheaper shortlists include ` +
+      `${pct1(xTop10.recall)} of the tools a task needs.`,
+    abstract:
+      `A modelled cost of exposing MCP tool definitions to a model, and a map of where capabilities overlap. For ` +
+      `${formatInt(x.exposure.tasks)} held-out MCP-Atlas tasks we counted the definition tokens each request would carry ` +
+      `under five exposure strategies, multiplied by each task's model turns, and priced them at Anthropic list input ` +
+      `prices. We then compared cost with how many of each task's reference tools each strategy includes, and counted ` +
+      `providers, shared definitions and candidate alternatives for the capabilities those tasks need. No model was ` +
+      `called: the costs are token counts times prices, and the measured runs that will test them are described.`,
+    author: `${site.name} Research`,
+    publishedAt: "2026-12-16T18:00:00.000Z",
+    updatedAt: "2026-12-16T18:00:00.000Z",
+    category: "Technical note",
+    body: "tool-exposure-cost",
+    dataClass: "controlled_experiment",
+    dataset: {
+      json: `/research/${x.id}.json`,
+      csv: `/research/${x.id}.csv`,
+      code: x.repository,
+      source: "MCP-Atlas and public MCP tool catalogs",
+      description:
+        "Aggregate tables from a modelled analysis of tool-definition cost by exposure strategy, and of capability overlap, over MCP-Atlas tasks.",
+    },
+    related: [
+      {
+        label: "What AI agents need, what exists, and how they find it",
+        href: "/research/agent-capability-intelligence-supply-demand-discovery",
+      },
+      { label: "How AI agents discover and select tools", href: "/research/how-ai-agents-discover-and-select-tools" },
+      { label: "Find a stack", href: "/builder" },
+      { label: "How we work", href: "/methodology" },
+    ],
+  },
   {
     slug: "agent-capability-intelligence-supply-demand-discovery",
     title: "What AI agents need, what exists, and how they find it",

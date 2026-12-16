@@ -1,0 +1,466 @@
+{
+ "id": "tool-exposure-cost-2026-12",
+ "generatedAt": "2026-12-16T16:49:26Z",
+ "codeCommit": "4e32d5b54ab9a2c17f94672314c70e3dd7b2abcc",
+ "repository": "https://github.com/easonchen19/stack-intelligence/tree/main/research/agent-capability-lab",
+ "status": "modelled",
+ "pricesAsOf": "2026-11-03",
+ "models": [
+  {
+   "id": "claude-haiku-5-5",
+   "label": "Claude Haiku 5.5",
+   "inputUsdPerMTok": 0.1
+  },
+  {
+   "id": "claude-sonnet-5-5",
+   "label": "Claude Sonnet 5.5",
+   "inputUsdPerMTok": 2.0
+  },
+  {
+   "id": "claude-opus-5-5",
+   "label": "Claude Opus 5.5",
+   "inputUsdPerMTok": 4.0
+  }
+ ],
+ "exposure": {
+  "tasks": 400,
+  "inventoryTools": 220,
+  "inventoryTokens": 57817.0,
+  "definitionTiers": {
+   "exact": 50,
+   "lineage": 35,
+   "nameOnly": 67,
+   "nearest": 68
+  },
+  "turns": {
+   "median": 6.0,
+   "mean": 5.78,
+   "p90": 7.0,
+   "min": 4.0,
+   "max": 17.0
+  },
+  "resentShare": 0.828479,
+  "retrievalMethod": "Capability-aware hybrid",
+  "strategies": [
+   {
+    "id": "all_220",
+    "label": "All 220 benchmark tools",
+    "tasks": 400,
+    "toolsShown": 220.0,
+    "perRequestMedian": 57817.0,
+    "perRequestMean": 57817.0,
+    "perTaskMedian": 346902.0,
+    "perTaskMean": 334182.3,
+    "perTaskMeanLow": 326232.4,
+    "perTaskMeanHigh": 342710.3,
+    "perTaskP90": 404719.0,
+    "ratioToTaskEnabled": 15.943685,
+    "recall": 1.0,
+    "recallLow": 1.0,
+    "recallHigh": 1.0,
+    "complete": 1.0,
+    "completeLow": 1.0,
+    "completeHigh": 1.0,
+    "costs": [
+     {
+      "model": "claude-haiku-5-5",
+      "usdPer1000Tasks": 33.42
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "usdPer1000Tasks": 668.36
+     },
+     {
+      "model": "claude-opus-5-5",
+      "usdPer1000Tasks": 1336.73
+     }
+    ]
+   },
+   {
+    "id": "top_20",
+    "label": "Top 20 of 220 by retrieval",
+    "tasks": 400,
+    "toolsShown": 20.0,
+    "perRequestMedian": 7147.0,
+    "perRequestMean": 8441.4,
+    "perTaskMedian": 41112.0,
+    "perTaskMean": 48831.8,
+    "perTaskMeanLow": 45751.3,
+    "perTaskMeanHigh": 51979.2,
+    "perTaskP90": 95194.8,
+    "ratioToTaskEnabled": 2.329745,
+    "recall": 0.363256,
+    "recallLow": 0.334869,
+    "recallHigh": 0.390926,
+    "complete": 0.0675,
+    "completeLow": 0.045,
+    "completeHigh": 0.0925,
+    "costs": [
+     {
+      "model": "claude-haiku-5-5",
+      "usdPer1000Tasks": 4.88
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "usdPer1000Tasks": 97.66
+     },
+     {
+      "model": "claude-opus-5-5",
+      "usdPer1000Tasks": 195.33
+     }
+    ]
+   },
+   {
+    "id": "top_10",
+    "label": "Top 10 of 220 by retrieval",
+    "tasks": 400,
+    "toolsShown": 10.0,
+    "perRequestMedian": 3632.5,
+    "perRequestMean": 4550.8,
+    "perTaskMedian": 20976.0,
+    "perTaskMean": 26293.4,
+    "perTaskMeanLow": 24403.5,
+    "perTaskMeanHigh": 28232.1,
+    "perTaskP90": 55693.6,
+    "ratioToTaskEnabled": 1.254448,
+    "recall": 0.286518,
+    "recallLow": 0.259511,
+    "recallHigh": 0.314394,
+    "complete": 0.0425,
+    "completeLow": 0.025,
+    "completeHigh": 0.0625,
+    "costs": [
+     {
+      "model": "claude-haiku-5-5",
+      "usdPer1000Tasks": 2.63
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "usdPer1000Tasks": 52.59
+     },
+     {
+      "model": "claude-opus-5-5",
+      "usdPer1000Tasks": 105.17
+     }
+    ]
+   },
+   {
+    "id": "top_5",
+    "label": "Top 5 of 220 by retrieval",
+    "tasks": 400,
+    "toolsShown": 5.0,
+    "perRequestMedian": 1733.0,
+    "perRequestMean": 2331.4,
+    "perTaskMedian": 9530.5,
+    "perTaskMean": 13500.1,
+    "perTaskMeanLow": 12431.5,
+    "perTaskMeanHigh": 14611.0,
+    "perTaskP90": 29876.0,
+    "ratioToTaskEnabled": 0.644084,
+    "recall": 0.208804,
+    "recallLow": 0.185309,
+    "recallHigh": 0.232738,
+    "complete": 0.0175,
+    "completeLow": 0.005,
+    "completeHigh": 0.0325,
+    "costs": [
+     {
+      "model": "claude-haiku-5-5",
+      "usdPer1000Tasks": 1.35
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "usdPer1000Tasks": 27.0
+     },
+     {
+      "model": "claude-opus-5-5",
+      "usdPer1000Tasks": 54.0
+     }
+    ]
+   },
+   {
+    "id": "task_enabled",
+    "label": "The task's own tools (hand-picked by the benchmark)",
+    "tasks": 400,
+    "toolsShown": 15.0,
+    "perRequestMedian": 3065.0,
+    "perRequestMean": 3595.1,
+    "perTaskMedian": 17033.5,
+    "perTaskMean": 20960.2,
+    "perTaskMeanLow": 19428.0,
+    "perTaskMeanHigh": 22581.8,
+    "perTaskP90": 41512.2,
+    "ratioToTaskEnabled": 1.0,
+    "recall": 1.0,
+    "recallLow": 1.0,
+    "recallHigh": 1.0,
+    "complete": 1.0,
+    "completeLow": 1.0,
+    "completeHigh": 1.0,
+    "costs": [
+     {
+      "model": "claude-haiku-5-5",
+      "usdPer1000Tasks": 2.1
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "usdPer1000Tasks": 41.92
+     },
+     {
+      "model": "claude-opus-5-5",
+      "usdPer1000Tasks": 83.84
+     }
+    ]
+   }
+  ]
+ },
+ "overlap": {
+  "tasks": 500,
+  "capabilitiesDemanded": 36,
+  "medianProviders": 915.5,
+  "minProviders": 131,
+  "identities": 294839,
+  "identityShareInSharedDefinitions": 0.107053,
+  "definitionsSharedAcrossProviders": 10661,
+  "identitiesInCrossProviderDefinitions": 26064,
+  "alternatives": {
+   "referenceTools": 106,
+   "cos07": 103,
+   "cos08": 89,
+   "cos09": 48
+  },
+  "distinctCapabilityStacks": 249,
+  "capabilities": [
+   {
+    "id": "web_search",
+    "label": "Web search",
+    "parentLabel": "Information retrieval",
+    "tasks": 206,
+    "referenceTools": 4,
+    "providers": 672,
+    "toolsChecked": 4,
+    "withAlternative": 3,
+    "medianAlternativeProviders": 11.0
+   },
+   {
+    "id": "news",
+    "label": "News and current events",
+    "parentLabel": "Information retrieval",
+    "tasks": 111,
+    "referenceTools": 2,
+    "providers": 653,
+    "toolsChecked": 2,
+    "withAlternative": 2,
+    "medianAlternativeProviders": 11.0
+   },
+   {
+    "id": "code_execution",
+    "label": "Code execution and sandboxes",
+    "parentLabel": "Software engineering",
+    "tasks": 100,
+    "referenceTools": 3,
+    "providers": 2473,
+    "toolsChecked": 3,
+    "withAlternative": 2,
+    "medianAlternativeProviders": 1.0
+   },
+   {
+    "id": "biomedical",
+    "label": "Clinical and biomedical data",
+    "parentLabel": "Scientific research",
+    "tasks": 96,
+    "referenceTools": 5,
+    "providers": 4404,
+    "toolsChecked": 5,
+    "withAlternative": 1,
+    "medianAlternativeProviders": 0.0
+   },
+   {
+    "id": "file_storage",
+    "label": "Files and storage",
+    "parentLabel": "Productivity",
+    "tasks": 94,
+    "referenceTools": 11,
+    "providers": 2352,
+    "toolsChecked": 11,
+    "withAlternative": 11,
+    "medianAlternativeProviders": 12.0
+   },
+   {
+    "id": "maps_places",
+    "label": "Maps, places and routing",
+    "parentLabel": "Geographic intelligence",
+    "tasks": 84,
+    "referenceTools": 16,
+    "providers": 1447,
+    "toolsChecked": 16,
+    "withAlternative": 13,
+    "medianAlternativeProviders": 1.5
+   },
+   {
+    "id": "shell_system",
+    "label": "Shell and system commands",
+    "parentLabel": "Infrastructure operations",
+    "tasks": 70,
+    "referenceTools": 3,
+    "providers": 905,
+    "toolsChecked": 3,
+    "withAlternative": 3,
+    "medianAlternativeProviders": 2.0
+   },
+   {
+    "id": "web_extraction",
+    "label": "Web extraction and crawling",
+    "parentLabel": "Information retrieval",
+    "tasks": 64,
+    "referenceTools": 4,
+    "providers": 851,
+    "toolsChecked": 4,
+    "withAlternative": 3,
+    "medianAlternativeProviders": 8.5
+   },
+   {
+    "id": "spreadsheets",
+    "label": "Spreadsheets and tabular apps",
+    "parentLabel": "Productivity",
+    "tasks": 62,
+    "referenceTools": 4,
+    "providers": 324,
+    "toolsChecked": 4,
+    "withAlternative": 4,
+    "medianAlternativeProviders": 2.0
+   },
+   {
+    "id": "image",
+    "label": "Images",
+    "parentLabel": "Media processing",
+    "tasks": 59,
+    "referenceTools": 3,
+    "providers": 2634,
+    "toolsChecked": 3,
+    "withAlternative": 3,
+    "medianAlternativeProviders": 1.0
+   }
+  ],
+  "cooccurrence": [
+   {
+    "a": "information_retrieval",
+    "aLabel": "Information retrieval",
+    "b": "scientific_research",
+    "bLabel": "Scientific research",
+    "tasksBoth": 75,
+    "tasksA": 254,
+    "tasksB": 132,
+    "lift": 1.118468
+   },
+   {
+    "a": "geographic_intelligence",
+    "aLabel": "Geographic intelligence",
+    "b": "information_retrieval",
+    "bLabel": "Information retrieval",
+    "tasksBoth": 71,
+    "tasksA": 107,
+    "tasksB": 254,
+    "lift": 1.306204
+   },
+   {
+    "a": "productivity",
+    "aLabel": "Productivity",
+    "b": "software_engineering",
+    "bLabel": "Software engineering",
+    "tasksBoth": 67,
+    "tasksA": 172,
+    "tasksB": 146,
+    "lift": 1.334024
+   },
+   {
+    "a": "information_retrieval",
+    "aLabel": "Information retrieval",
+    "b": "productivity",
+    "bLabel": "Productivity",
+    "tasksBoth": 59,
+    "tasksA": 254,
+    "tasksB": 172,
+    "lift": 0.675243
+   },
+   {
+    "a": "information_retrieval",
+    "aLabel": "Information retrieval",
+    "b": "software_engineering",
+    "bLabel": "Software engineering",
+    "tasksBoth": 54,
+    "tasksA": 254,
+    "tasksB": 146,
+    "lift": 0.728077
+   },
+   {
+    "a": "data_analytics",
+    "aLabel": "Data analytics",
+    "b": "software_engineering",
+    "bLabel": "Software engineering",
+    "tasksBoth": 51,
+    "tasksA": 95,
+    "tasksB": 146,
+    "lift": 1.8385
+   },
+   {
+    "a": "financial_operations",
+    "aLabel": "Financial operations",
+    "b": "scientific_research",
+    "bLabel": "Scientific research",
+    "tasksBoth": 50,
+    "tasksA": 80,
+    "tasksB": 132,
+    "lift": 2.367424
+   },
+   {
+    "a": "agent_automation",
+    "aLabel": "Agent and workflow automation",
+    "b": "information_retrieval",
+    "bLabel": "Information retrieval",
+    "tasksBoth": 50,
+    "tasksA": 50,
+    "tasksB": 254,
+    "lift": 1.968504
+   }
+  ],
+  "topStacks": [
+   {
+    "parents": [
+     "Database operations",
+     "Information retrieval"
+    ],
+    "tasks": 22
+   },
+   {
+    "parents": [
+     "Geographic intelligence",
+     "Information retrieval"
+    ],
+    "tasks": 21
+   },
+   {
+    "parents": [
+     "Information retrieval",
+     "Productivity"
+    ],
+    "tasks": 14
+   },
+   {
+    "parents": [
+     "Productivity",
+     "Specialized data APIs"
+    ],
+    "tasks": 13
+   },
+   {
+    "parents": [
+     "Information retrieval",
+     "Media processing",
+     "Specialized data APIs"
+    ],
+    "tasks": 10
+   }
+  ]
+ }
+}

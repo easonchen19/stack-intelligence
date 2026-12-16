@@ -1,0 +1,75 @@
+section,key,value,low,high,note
+exposure,tasks,400,,,
+exposure,inventoryTools,220,,,
+exposure,inventoryTokens,57817.0,,,
+exposure,resentShare,0.828479,,,
+exposure,turnsMedian,6.0,4.0,17.0,"model turns per task (min, max)"
+definition_tier,exact,50,,,of the inventory tools
+definition_tier,lineage,35,,,of the inventory tools
+definition_tier,nameOnly,67,,,of the inventory tools
+definition_tier,nearest,68,,,of the inventory tools
+tokens_per_task_mean,all_220,334182.3,326232.4,342710.3,All 220 benchmark tools
+tokens_per_request_median,all_220,57817.0,,,220 tools shown (median)
+recall,all_220,1.0,1.0,1.0,share of reference tools included
+complete_coverage,all_220,1.0,1.0,1.0,tasks with every reference tool included
+usd_per_1000_tasks,all_220:claude-haiku-5-5,33.42,,,"modelled, list input prices as of 2026-11-03"
+usd_per_1000_tasks,all_220:claude-sonnet-5-5,668.36,,,"modelled, list input prices as of 2026-11-03"
+usd_per_1000_tasks,all_220:claude-opus-5-5,1336.73,,,"modelled, list input prices as of 2026-11-03"
+tokens_per_task_mean,top_20,48831.8,45751.3,51979.2,Top 20 of 220 by retrieval
+tokens_per_request_median,top_20,7147.0,,,20 tools shown (median)
+recall,top_20,0.363256,0.334869,0.390926,share of reference tools included
+complete_coverage,top_20,0.0675,0.045,0.0925,tasks with every reference tool included
+usd_per_1000_tasks,top_20:claude-haiku-5-5,4.88,,,"modelled, list input prices as of 2026-11-03"
+usd_per_1000_tasks,top_20:claude-sonnet-5-5,97.66,,,"modelled, list input prices as of 2026-11-03"
+usd_per_1000_tasks,top_20:claude-opus-5-5,195.33,,,"modelled, list input prices as of 2026-11-03"
+tokens_per_task_mean,top_10,26293.4,24403.5,28232.1,Top 10 of 220 by retrieval
+tokens_per_request_median,top_10,3632.5,,,10 tools shown (median)
+recall,top_10,0.286518,0.259511,0.314394,share of reference tools included
+complete_coverage,top_10,0.0425,0.025,0.0625,tasks with every reference tool included
+usd_per_1000_tasks,top_10:claude-haiku-5-5,2.63,,,"modelled, list input prices as of 2026-11-03"
+usd_per_1000_tasks,top_10:claude-sonnet-5-5,52.59,,,"modelled, list input prices as of 2026-11-03"
+usd_per_1000_tasks,top_10:claude-opus-5-5,105.17,,,"modelled, list input prices as of 2026-11-03"
+tokens_per_task_mean,top_5,13500.1,12431.5,14611.0,Top 5 of 220 by retrieval
+tokens_per_request_median,top_5,1733.0,,,5 tools shown (median)
+recall,top_5,0.208804,0.185309,0.232738,share of reference tools included
+complete_coverage,top_5,0.0175,0.005,0.0325,tasks with every reference tool included
+usd_per_1000_tasks,top_5:claude-haiku-5-5,1.35,,,"modelled, list input prices as of 2026-11-03"
+usd_per_1000_tasks,top_5:claude-sonnet-5-5,27.0,,,"modelled, list input prices as of 2026-11-03"
+usd_per_1000_tasks,top_5:claude-opus-5-5,54.0,,,"modelled, list input prices as of 2026-11-03"
+tokens_per_task_mean,task_enabled,20960.2,19428.0,22581.8,The task's own tools (hand-picked by the benchmark)
+tokens_per_request_median,task_enabled,3065.0,,,15 tools shown (median)
+recall,task_enabled,1.0,1.0,1.0,share of reference tools included
+complete_coverage,task_enabled,1.0,1.0,1.0,tasks with every reference tool included
+usd_per_1000_tasks,task_enabled:claude-haiku-5-5,2.1,,,"modelled, list input prices as of 2026-11-03"
+usd_per_1000_tasks,task_enabled:claude-sonnet-5-5,41.92,,,"modelled, list input prices as of 2026-11-03"
+usd_per_1000_tasks,task_enabled:claude-opus-5-5,83.84,,,"modelled, list input prices as of 2026-11-03"
+overlap,tasks,500,,,
+overlap,capabilitiesDemanded,36,,,
+overlap,medianProviders,915.5,,,
+overlap,minProviders,131,,,
+overlap,identityShareInSharedDefinitions,0.107053,,,
+overlap,definitionsSharedAcrossProviders,10661,,,
+overlap,identitiesInCrossProviderDefinitions,26064,,,
+overlap,distinctCapabilityStacks,249,,,
+reference_tool_alternatives,referenceTools,106,,,reference tools with a candidate alternative from another provider
+reference_tool_alternatives,cos07,103,,,reference tools with a candidate alternative from another provider
+reference_tool_alternatives,cos08,89,,,reference tools with a candidate alternative from another provider
+reference_tool_alternatives,cos09,48,,,reference tools with a candidate alternative from another provider
+capability,web_search,672,,,tasks 206; reference tools 4; with alternative 3
+capability,news,653,,,tasks 111; reference tools 2; with alternative 2
+capability,code_execution,2473,,,tasks 100; reference tools 3; with alternative 2
+capability,biomedical,4404,,,tasks 96; reference tools 5; with alternative 1
+capability,file_storage,2352,,,tasks 94; reference tools 11; with alternative 11
+capability,maps_places,1447,,,tasks 84; reference tools 16; with alternative 13
+capability,shell_system,905,,,tasks 70; reference tools 3; with alternative 3
+capability,web_extraction,851,,,tasks 64; reference tools 4; with alternative 3
+capability,spreadsheets,324,,,tasks 62; reference tools 4; with alternative 4
+capability,image,2634,,,tasks 59; reference tools 3; with alternative 3
+cooccurrence,information_retrieval+scientific_research,75,,,lift 1.118468
+cooccurrence,geographic_intelligence+information_retrieval,71,,,lift 1.306204
+cooccurrence,productivity+software_engineering,67,,,lift 1.334024
+cooccurrence,information_retrieval+productivity,59,,,lift 0.675243
+cooccurrence,information_retrieval+software_engineering,54,,,lift 0.728077
+cooccurrence,data_analytics+software_engineering,51,,,lift 1.8385
+cooccurrence,financial_operations+scientific_research,50,,,lift 2.367424
+cooccurrence,agent_automation+information_retrieval,50,,,lift 1.968504
