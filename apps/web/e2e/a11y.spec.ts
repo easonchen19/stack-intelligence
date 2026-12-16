@@ -11,6 +11,7 @@ for (const theme of ["dark", "light"] as const) {
     "/research/how-ai-agents-discover-and-select-tools",
     "/research/agent-capability-intelligence-supply-demand-discovery",
     "/research/what-it-costs-to-show-an-agent-its-tools",
+    "/research/how-an-ai-agent-chooses-between-look-alike-tools",
     "/benchmarks",
     "/methodology",
     "/publishers",

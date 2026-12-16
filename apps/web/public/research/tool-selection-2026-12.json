@@ -1,0 +1,1305 @@
+{
+ "id": "tool-selection-2026-12",
+ "generatedAt": "2026-12-16T20:50:28Z",
+ "codeCommit": "13e76f0712b6d275e4d46caff82081cf6fc7bdb7",
+ "repository": "https://github.com/easonchen19/stack-intelligence/tree/main/research/agent-capability-lab",
+ "status": "measured",
+ "run": {
+  "model": "claude-haiku-5-5",
+  "modelLabel": "Claude Haiku 5.5",
+  "effort": "low",
+  "maxOutputTokens": 4096,
+  "requests": 1200,
+  "successful": 1200,
+  "errors": 0,
+  "retries": 0,
+  "stopReasons": {
+   "end_turn": 31,
+   "tool_use": 1169
+  },
+  "spentUsd": 1.3958,
+  "spentUsdStandardRateOnly": 1.1209,
+  "approvedBudgetUsd": 1.5,
+  "pricesAsOf": "2026-11-03",
+  "inputUsdPerMTok": 0.1,
+  "outputUsdPerMTok": 0.5,
+  "longPrompt": {
+   "aboveTokens": 100000,
+   "inputUsdPerMTok": 0.5,
+   "outputUsdPerMTok": 2.5
+  },
+  "cacheReadMultiplier": 0.1,
+  "cacheWriteMultiplier": 1.25,
+  "promptTokens": 14352577,
+  "outputTokens": 261910,
+  "tokenizerRatio": 1.739,
+  "startedAt": "2026-12-16T20:26:30Z",
+  "completedAt": "2026-12-16T20:33:48Z",
+  "runner": "GitHub Actions, ubuntu-latest, workflow .github/workflows/lab-inference.yml (manual start)",
+  "workflowRun": "https://github.com/easonchen19/stack-intelligence/actions/runs/49896719579",
+  "runCommit": "2f1262beab121127a2123e8564671c1e626b480b",
+  "resultsCommit": "32cd61ec8608c49e6d222891600929dd4e87a481"
+ },
+ "design": {
+  "tasks": 50,
+  "seed": 20261215,
+  "prompt": "You are an agent with access to the tools below. Make the FIRST tool call needed to start solving this task. Call exactly one tool.\n\nTask: {prompt}",
+  "correctRule": "first tool call equals the task's first reference tool"
+ },
+ "e08": {
+  "conditions": [
+   {
+    "id": "N10_similar",
+    "toolsShownMean": 10.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.54,
+     "low": 0.403989,
+     "high": 0.670303
+    },
+    "anyReference": {
+     "value": 0.54,
+     "low": 0.403989,
+     "high": 0.670303
+    },
+    "sameCapability": {
+     "value": 0.74,
+     "low": 0.604468,
+     "high": 0.841285
+    },
+    "exactArguments": {
+     "value": 0.32,
+     "low": 0.207582,
+     "high": 0.458103
+    },
+    "noToolCall": 0.02,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 5354.0,
+    "promptTokensMax": 13654,
+    "outputTokensMean": 227.2,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00064902,
+    "latencyMedianS": 1.119,
+    "targetShownTasks": 50,
+    "correctWhenShown": 27,
+    "tools": 10,
+    "distractors": "similar"
+   },
+   {
+    "id": "N10_unrelated",
+    "toolsShownMean": 10.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.92,
+     "low": 0.811618,
+     "high": 0.96845
+    },
+    "anyReference": {
+     "value": 0.92,
+     "low": 0.811618,
+     "high": 0.96845
+    },
+    "sameCapability": {
+     "value": 0.92,
+     "low": 0.811618,
+     "high": 0.96845
+    },
+    "exactArguments": {
+     "value": 0.48,
+     "low": 0.347971,
+     "high": 0.614883
+    },
+    "noToolCall": 0.0,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 4326.5,
+    "promptTokensMax": 17839,
+    "outputTokensMean": 181.4,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00052336,
+    "latencyMedianS": 1.176,
+    "targetShownTasks": 50,
+    "correctWhenShown": 46,
+    "tools": 10,
+    "distractors": "unrelated"
+   },
+   {
+    "id": "N20_similar",
+    "toolsShownMean": 20.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.46,
+     "low": 0.329697,
+     "high": 0.596011
+    },
+    "anyReference": {
+     "value": 0.46,
+     "low": 0.329697,
+     "high": 0.596011
+    },
+    "sameCapability": {
+     "value": 0.58,
+     "low": 0.442334,
+     "high": 0.70625
+    },
+    "exactArguments": {
+     "value": 0.3,
+     "low": 0.191036,
+     "high": 0.437504
+    },
+    "noToolCall": 0.02,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 10926.3,
+    "promptTokensMax": 18898,
+    "outputTokensMean": 217.3,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00120126,
+    "latencyMedianS": 1.271,
+    "targetShownTasks": 50,
+    "correctWhenShown": 23,
+    "tools": 20,
+    "distractors": "similar"
+   },
+   {
+    "id": "N20_unrelated",
+    "toolsShownMean": 20.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.82,
+     "low": 0.692039,
+     "high": 0.902298
+    },
+    "anyReference": {
+     "value": 0.82,
+     "low": 0.692039,
+     "high": 0.902298
+    },
+    "sameCapability": {
+     "value": 0.82,
+     "low": 0.692039,
+     "high": 0.902298
+    },
+    "exactArguments": {
+     "value": 0.42,
+     "low": 0.29375,
+     "high": 0.557666
+    },
+    "noToolCall": 0.02,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 7479.2,
+    "promptTokensMax": 23774,
+    "outputTokensMean": 214.9,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00085537,
+    "latencyMedianS": 1.209,
+    "targetShownTasks": 50,
+    "correctWhenShown": 41,
+    "tools": 20,
+    "distractors": "unrelated"
+   },
+   {
+    "id": "N50_similar",
+    "toolsShownMean": 50.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.44,
+     "low": 0.311622,
+     "high": 0.57694
+    },
+    "anyReference": {
+     "value": 0.44,
+     "low": 0.311622,
+     "high": 0.57694
+    },
+    "sameCapability": {
+     "value": 0.62,
+     "low": 0.481504,
+     "high": 0.741372
+    },
+    "exactArguments": {
+     "value": 0.28,
+     "low": 0.174742,
+     "high": 0.416651
+    },
+    "noToolCall": 0.0,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 27852.2,
+    "promptTokensMax": 42372,
+    "outputTokensMean": 219.7,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00289509,
+    "latencyMedianS": 1.379,
+    "targetShownTasks": 50,
+    "correctWhenShown": 22,
+    "tools": 50,
+    "distractors": "similar"
+   },
+   {
+    "id": "N50_unrelated",
+    "toolsShownMean": 50.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.74,
+     "low": 0.604468,
+     "high": 0.841285
+    },
+    "anyReference": {
+     "value": 0.74,
+     "low": 0.604468,
+     "high": 0.841285
+    },
+    "sameCapability": {
+     "value": 0.74,
+     "low": 0.604468,
+     "high": 0.841285
+    },
+    "exactArguments": {
+     "value": 0.38,
+     "low": 0.258628,
+     "high": 0.518496
+    },
+    "noToolCall": 0.0,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 36488.1,
+    "promptTokensMax": 51060,
+    "outputTokensMean": 242.5,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00377004,
+    "latencyMedianS": 1.385,
+    "targetShownTasks": 50,
+    "correctWhenShown": 37,
+    "tools": 50,
+    "distractors": "unrelated"
+   },
+   {
+    "id": "N5_similar",
+    "toolsShownMean": 5.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.6,
+     "low": 0.461814,
+     "high": 0.723916
+    },
+    "anyReference": {
+     "value": 0.6,
+     "low": 0.461814,
+     "high": 0.723916
+    },
+    "sameCapability": {
+     "value": 0.92,
+     "low": 0.811618,
+     "high": 0.96845
+    },
+    "exactArguments": {
+     "value": 0.4,
+     "low": 0.276084,
+     "high": 0.538186
+    },
+    "noToolCall": 0.0,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 2973.7,
+    "promptTokensMax": 7394,
+    "outputTokensMean": 187.2,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00039099,
+    "latencyMedianS": 1.16,
+    "targetShownTasks": 50,
+    "correctWhenShown": 30,
+    "tools": 5,
+    "distractors": "similar"
+   },
+   {
+    "id": "N5_unrelated",
+    "toolsShownMean": 5.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.96,
+     "low": 0.865399,
+     "high": 0.988961
+    },
+    "anyReference": {
+     "value": 0.96,
+     "low": 0.865399,
+     "high": 0.988961
+    },
+    "sameCapability": {
+     "value": 0.96,
+     "low": 0.865399,
+     "high": 0.988961
+    },
+    "exactArguments": {
+     "value": 0.5,
+     "low": 0.366445,
+     "high": 0.633555
+    },
+    "noToolCall": 0.0,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 2788.6,
+    "promptTokensMax": 8928,
+    "outputTokensMean": 180.6,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00036916,
+    "latencyMedianS": 1.117,
+    "targetShownTasks": 50,
+    "correctWhenShown": 48,
+    "tools": 5,
+    "distractors": "unrelated"
+   }
+  ]
+ },
+ "e09": {
+  "conditions": [
+   {
+    "id": "name=neutral,desc=first_sentence,params=present,example=off",
+    "toolsShownMean": 10.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.52,
+     "low": 0.385117,
+     "high": 0.652029
+    },
+    "anyReference": {
+     "value": 0.52,
+     "low": 0.385117,
+     "high": 0.652029
+    },
+    "sameCapability": {
+     "value": 0.76,
+     "low": 0.625873,
+     "high": 0.857026
+    },
+    "exactArguments": {
+     "value": 0.36,
+     "low": 0.241387,
+     "high": 0.49859
+    },
+    "noToolCall": 0.02,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 5228.7,
+    "promptTokensMax": 13655,
+    "outputTokensMean": 192.2,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00061898,
+    "latencyMedianS": 1.096,
+    "targetShownTasks": 50,
+    "correctWhenShown": 26,
+    "levels": {
+     "name": "neutral",
+     "description": "first_sentence",
+     "paramDescriptions": "present",
+     "example": "off"
+    }
+   },
+   {
+    "id": "name=neutral,desc=first_sentence,params=removed,example=on",
+    "toolsShownMean": 10.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.5,
+     "low": 0.366445,
+     "high": 0.633555
+    },
+    "anyReference": {
+     "value": 0.5,
+     "low": 0.366445,
+     "high": 0.633555
+    },
+    "sameCapability": {
+     "value": 0.72,
+     "low": 0.583349,
+     "high": 0.825258
+    },
+    "exactArguments": {
+     "value": 0.34,
+     "low": 0.224369,
+     "high": 0.478462
+    },
+    "noToolCall": 0.02,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 5168.2,
+    "promptTokensMax": 13126,
+    "outputTokensMean": 201.5,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00061757,
+    "latencyMedianS": 1.122,
+    "targetShownTasks": 50,
+    "correctWhenShown": 25,
+    "levels": {
+     "name": "neutral",
+     "description": "first_sentence",
+     "paramDescriptions": "removed",
+     "example": "on"
+    }
+   },
+   {
+    "id": "name=neutral,desc=original,params=present,example=on",
+    "toolsShownMean": 10.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.54,
+     "low": 0.403989,
+     "high": 0.670303
+    },
+    "anyReference": {
+     "value": 0.54,
+     "low": 0.403989,
+     "high": 0.670303
+    },
+    "sameCapability": {
+     "value": 0.74,
+     "low": 0.604468,
+     "high": 0.841285
+    },
+    "exactArguments": {
+     "value": 0.36,
+     "low": 0.241387,
+     "high": 0.49859
+    },
+    "noToolCall": 0.02,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 5386.9,
+    "promptTokensMax": 13671,
+    "outputTokensMean": 186.8,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00063207,
+    "latencyMedianS": 1.134,
+    "targetShownTasks": 50,
+    "correctWhenShown": 27,
+    "levels": {
+     "name": "neutral",
+     "description": "original",
+     "paramDescriptions": "present",
+     "example": "on"
+    }
+   },
+   {
+    "id": "name=neutral,desc=original,params=removed,example=off",
+    "toolsShownMean": 10.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.5,
+     "low": 0.366445,
+     "high": 0.633555
+    },
+    "anyReference": {
+     "value": 0.5,
+     "low": 0.366445,
+     "high": 0.633555
+    },
+    "sameCapability": {
+     "value": 0.76,
+     "low": 0.625873,
+     "high": 0.857026
+    },
+    "exactArguments": {
+     "value": 0.36,
+     "low": 0.241387,
+     "high": 0.49859
+    },
+    "noToolCall": 0.02,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 5256.9,
+    "promptTokensMax": 13110,
+    "outputTokensMean": 187.1,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00061922,
+    "latencyMedianS": 1.075,
+    "targetShownTasks": 50,
+    "correctWhenShown": 25,
+    "levels": {
+     "name": "neutral",
+     "description": "original",
+     "paramDescriptions": "removed",
+     "example": "off"
+    }
+   },
+   {
+    "id": "name=original,desc=first_sentence,params=present,example=on",
+    "toolsShownMean": 10.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.62,
+     "low": 0.481504,
+     "high": 0.741372
+    },
+    "anyReference": {
+     "value": 0.62,
+     "low": 0.481504,
+     "high": 0.741372
+    },
+    "sameCapability": {
+     "value": 0.78,
+     "low": 0.647585,
+     "high": 0.872461
+    },
+    "exactArguments": {
+     "value": 0.38,
+     "low": 0.258628,
+     "high": 0.518496
+    },
+    "noToolCall": 0.02,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 5265.3,
+    "promptTokensMax": 13670,
+    "outputTokensMean": 184.4,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00061872,
+    "latencyMedianS": 1.107,
+    "targetShownTasks": 50,
+    "correctWhenShown": 31,
+    "levels": {
+     "name": "original",
+     "description": "first_sentence",
+     "paramDescriptions": "present",
+     "example": "on"
+    }
+   },
+   {
+    "id": "name=original,desc=first_sentence,params=removed,example=off",
+    "toolsShownMean": 10.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.54,
+     "low": 0.403989,
+     "high": 0.670303
+    },
+    "anyReference": {
+     "value": 0.54,
+     "low": 0.403989,
+     "high": 0.670303
+    },
+    "sameCapability": {
+     "value": 0.74,
+     "low": 0.604468,
+     "high": 0.841285
+    },
+    "exactArguments": {
+     "value": 0.36,
+     "low": 0.241387,
+     "high": 0.49859
+    },
+    "noToolCall": 0.02,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 5135.3,
+    "promptTokensMax": 13109,
+    "outputTokensMean": 182.6,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00060485,
+    "latencyMedianS": 1.013,
+    "targetShownTasks": 50,
+    "correctWhenShown": 27,
+    "levels": {
+     "name": "original",
+     "description": "first_sentence",
+     "paramDescriptions": "removed",
+     "example": "off"
+    }
+   },
+   {
+    "id": "name=original,desc=original,params=present,example=off",
+    "toolsShownMean": 10.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.52,
+     "low": 0.385117,
+     "high": 0.652029
+    },
+    "anyReference": {
+     "value": 0.52,
+     "low": 0.385117,
+     "high": 0.652029
+    },
+    "sameCapability": {
+     "value": 0.68,
+     "low": 0.541897,
+     "high": 0.792418
+    },
+    "exactArguments": {
+     "value": 0.38,
+     "low": 0.258628,
+     "high": 0.518496
+    },
+    "noToolCall": 0.0,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 5354.0,
+    "promptTokensMax": 13654,
+    "outputTokensMean": 174.8,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00062278,
+    "latencyMedianS": 1.086,
+    "targetShownTasks": 50,
+    "correctWhenShown": 26,
+    "levels": {
+     "name": "original",
+     "description": "original",
+     "paramDescriptions": "present",
+     "example": "off"
+    }
+   },
+   {
+    "id": "name=original,desc=original,params=removed,example=on",
+    "toolsShownMean": 10.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.58,
+     "low": 0.442334,
+     "high": 0.70625
+    },
+    "anyReference": {
+     "value": 0.58,
+     "low": 0.442334,
+     "high": 0.70625
+    },
+    "sameCapability": {
+     "value": 0.8,
+     "low": 0.669629,
+     "high": 0.887563
+    },
+    "exactArguments": {
+     "value": 0.38,
+     "low": 0.258628,
+     "high": 0.518496
+    },
+    "noToolCall": 0.02,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 5293.5,
+    "promptTokensMax": 13125,
+    "outputTokensMean": 187.1,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00062292,
+    "latencyMedianS": 1.051,
+    "targetShownTasks": 50,
+    "correctWhenShown": 29,
+    "levels": {
+     "name": "original",
+     "description": "original",
+     "paramDescriptions": "removed",
+     "example": "on"
+    }
+   }
+  ],
+  "effects": [
+   {
+    "factor": "name",
+    "label": "Tool name",
+    "baseline": "original name",
+    "changed": "neutral hashed name",
+    "meanBaseline": 0.565,
+    "meanChanged": 0.515,
+    "diff": -0.05,
+    "low": -0.105,
+    "high": 0.005,
+    "p": 0.0864
+   },
+   {
+    "factor": "description",
+    "label": "Description",
+    "baseline": "full description",
+    "changed": "first sentence only",
+    "meanBaseline": 0.535,
+    "meanChanged": 0.545,
+    "diff": 0.01,
+    "low": -0.015,
+    "high": 0.04,
+    "p": 0.6182
+   },
+   {
+    "factor": "param_descriptions",
+    "label": "Parameter descriptions",
+    "baseline": "present",
+    "changed": "removed",
+    "meanBaseline": 0.55,
+    "meanChanged": 0.53,
+    "diff": -0.02,
+    "low": -0.055,
+    "high": 0.015,
+    "p": 0.3054
+   },
+   {
+    "factor": "example",
+    "label": "Example call",
+    "baseline": "no example",
+    "changed": "example call added",
+    "meanBaseline": 0.52,
+    "meanChanged": 0.56,
+    "diff": 0.04,
+    "low": -0.01,
+    "high": 0.095,
+    "p": 0.1328
+   }
+  ]
+ },
+ "e10": {
+  "conditions": [
+   {
+    "id": "bm25_k10",
+    "toolsShownMean": 10.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.2,
+     "low": 0.112437,
+     "high": 0.330371
+    },
+    "anyReference": {
+     "value": 0.38,
+     "low": 0.258628,
+     "high": 0.518496
+    },
+    "sameCapability": {
+     "value": 0.4,
+     "low": 0.276084,
+     "high": 0.538186
+    },
+    "exactArguments": {
+     "value": 0.1,
+     "low": 0.043476,
+     "high": 0.213602
+    },
+    "noToolCall": 0.04,
+    "invalidTool": 0.02,
+    "targetShown": 0.24,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 8263.3,
+    "promptTokensMax": 18790,
+    "outputTokensMean": 254.4,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00095351,
+    "latencyMedianS": 1.521,
+    "targetShownTasks": 12,
+    "correctWhenShown": 10,
+    "label": "Keyword search (BM25), top 10"
+   },
+   {
+    "id": "bm25_k5",
+    "toolsShownMean": 5.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.16,
+     "low": 0.083374,
+     "high": 0.285142
+    },
+    "anyReference": {
+     "value": 0.3,
+     "low": 0.191036,
+     "high": 0.437504
+    },
+    "sameCapability": {
+     "value": 0.24,
+     "low": 0.142974,
+     "high": 0.374127
+    },
+    "exactArguments": {
+     "value": 0.06,
+     "low": 0.020615,
+     "high": 0.162171
+    },
+    "noToolCall": 0.04,
+    "invalidTool": 0.0,
+    "targetShown": 0.2,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 4452.4,
+    "promptTokensMax": 16247,
+    "outputTokensMean": 313.9,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00060219,
+    "latencyMedianS": 1.621,
+    "targetShownTasks": 10,
+    "correctWhenShown": 8,
+    "label": "Keyword search (BM25), top 5"
+   },
+   {
+    "id": "capability_k10",
+    "toolsShownMean": 10.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.18,
+     "low": 0.097702,
+     "high": 0.307961
+    },
+    "anyReference": {
+     "value": 0.42,
+     "low": 0.29375,
+     "high": 0.557666
+    },
+    "sameCapability": {
+     "value": 0.24,
+     "low": 0.142974,
+     "high": 0.374127
+    },
+    "exactArguments": {
+     "value": 0.06,
+     "low": 0.020615,
+     "high": 0.162171
+    },
+    "noToolCall": 0.08,
+    "invalidTool": 0.0,
+    "targetShown": 0.26,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 8003.9,
+    "promptTokensMax": 24212,
+    "outputTokensMean": 291.8,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00094628,
+    "latencyMedianS": 1.463,
+    "targetShownTasks": 13,
+    "correctWhenShown": 9,
+    "label": "Capability-aware search, top 10"
+   },
+   {
+    "id": "capability_k5",
+    "toolsShownMean": 5.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.18,
+     "low": 0.097702,
+     "high": 0.307961
+    },
+    "anyReference": {
+     "value": 0.44,
+     "low": 0.311622,
+     "high": 0.57694
+    },
+    "sameCapability": {
+     "value": 0.26,
+     "low": 0.158715,
+     "high": 0.395532
+    },
+    "exactArguments": {
+     "value": 0.06,
+     "low": 0.020615,
+     "high": 0.162171
+    },
+    "noToolCall": 0.1,
+    "invalidTool": 0.0,
+    "targetShown": 0.22,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 4594.6,
+    "promptTokensMax": 13945,
+    "outputTokensMean": 316.5,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00061772,
+    "latencyMedianS": 1.628,
+    "targetShownTasks": 11,
+    "correctWhenShown": 9,
+    "label": "Capability-aware search, top 5"
+   },
+   {
+    "id": "compressed_full",
+    "toolsShownMean": 15.32,
+    "tasks": 50,
+    "correct": {
+     "value": 0.58,
+     "low": 0.442334,
+     "high": 0.70625
+    },
+    "anyReference": {
+     "value": 0.84,
+     "low": 0.714858,
+     "high": 0.916626
+    },
+    "sameCapability": {
+     "value": 0.7,
+     "low": 0.562496,
+     "high": 0.808964
+    },
+    "exactArguments": {
+     "value": 0.32,
+     "low": 0.207582,
+     "high": 0.458103
+    },
+    "noToolCall": 0.0,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 4525.4,
+    "promptTokensMax": 10786,
+    "outputTokensMean": 171.8,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00053844,
+    "latencyMedianS": 1.164,
+    "targetShownTasks": 50,
+    "correctWhenShown": 29,
+    "label": "The task's own tools, shortened definitions"
+   },
+   {
+    "id": "dynamic_k5",
+    "toolsShownMean": 5.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.2,
+     "low": 0.112437,
+     "high": 0.330371
+    },
+    "anyReference": {
+     "value": 0.38,
+     "low": 0.258628,
+     "high": 0.518496
+    },
+    "sameCapability": {
+     "value": 0.28,
+     "low": 0.174742,
+     "high": 0.416651
+    },
+    "exactArguments": {
+     "value": 0.1,
+     "low": 0.043476,
+     "high": 0.213602
+    },
+    "noToolCall": 0.24,
+    "invalidTool": 0.0,
+    "targetShown": 0.3,
+    "expanded": 0.44,
+    "requests": 50,
+    "promptTokensMean": 8362.6,
+    "promptTokensMax": 24786,
+    "outputTokensMean": 321.4,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00099696,
+    "latencyMedianS": 2.154,
+    "targetShownTasks": 15,
+    "correctWhenShown": 10,
+    "label": "Top 5, can ask for 5 more"
+   },
+   {
+    "id": "full_enabled",
+    "toolsShownMean": 15.32,
+    "tasks": 50,
+    "correct": {
+     "value": 0.5,
+     "low": 0.366445,
+     "high": 0.633555
+    },
+    "anyReference": {
+     "value": 0.82,
+     "low": 0.692039,
+     "high": 0.902298
+    },
+    "sameCapability": {
+     "value": 0.6,
+     "low": 0.461814,
+     "high": 0.723916
+    },
+    "exactArguments": {
+     "value": 0.28,
+     "low": 0.174742,
+     "high": 0.416651
+    },
+    "noToolCall": 0.0,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 6803.1,
+    "promptTokensMax": 13948,
+    "outputTokensMean": 193.3,
+    "cachedShare": 0.0,
+    "usdPerRequest": 0.00077698,
+    "latencyMedianS": 1.158,
+    "targetShownTasks": 50,
+    "correctWhenShown": 25,
+    "label": "The task's own tools"
+   },
+   {
+    "id": "full_inventory",
+    "toolsShownMean": 220.0,
+    "tasks": 50,
+    "correct": {
+     "value": 0.36,
+     "low": 0.241387,
+     "high": 0.49859
+    },
+    "anyReference": {
+     "value": 0.58,
+     "low": 0.442334,
+     "high": 0.70625
+    },
+    "sameCapability": {
+     "value": 0.5,
+     "low": 0.366445,
+     "high": 0.633555
+    },
+    "exactArguments": {
+     "value": 0.16,
+     "low": 0.083374,
+     "high": 0.285142
+    },
+    "noToolCall": 0.0,
+    "invalidTool": 0.0,
+    "targetShown": 1.0,
+    "expanded": 0.0,
+    "requests": 50,
+    "promptTokensMean": 101769.0,
+    "promptTokensMax": 101856,
+    "outputTokensMean": 207.8,
+    "cachedShare": 0.977949,
+    "usdPerRequest": 0.00687164,
+    "latencyMedianS": 1.538,
+    "targetShownTasks": 50,
+    "correctWhenShown": 18,
+    "label": "All 220 tools"
+   }
+  ]
+ },
+ "tests": [
+  {
+   "id": "E08_N5_similar_vs_unrelated",
+   "experiment": "e08",
+   "a": "N5_similar",
+   "b": "N5_unrelated",
+   "tasks": 50,
+   "meanA": 0.6,
+   "meanB": 0.96,
+   "diff": -0.36,
+   "low": -0.5,
+   "high": -0.22,
+   "aOnly": 1,
+   "bOnly": 19,
+   "pExact": 4.005e-05,
+   "pHolm": 0.00020027
+  },
+  {
+   "id": "E08_N10_similar_vs_unrelated",
+   "experiment": "e08",
+   "a": "N10_similar",
+   "b": "N10_unrelated",
+   "tasks": 50,
+   "meanA": 0.54,
+   "meanB": 0.92,
+   "diff": -0.38,
+   "low": -0.52,
+   "high": -0.24,
+   "aOnly": 1,
+   "bOnly": 20,
+   "pExact": 2.098e-05,
+   "pHolm": 0.00012589
+  },
+  {
+   "id": "E08_N20_similar_vs_unrelated",
+   "experiment": "e08",
+   "a": "N20_similar",
+   "b": "N20_unrelated",
+   "tasks": 50,
+   "meanA": 0.46,
+   "meanB": 0.82,
+   "diff": -0.36,
+   "low": -0.52,
+   "high": -0.2,
+   "aOnly": 2,
+   "bOnly": 20,
+   "pExact": 0.00012112,
+   "pHolm": 0.00048447
+  },
+  {
+   "id": "E08_N50_similar_vs_unrelated",
+   "experiment": "e08",
+   "a": "N50_similar",
+   "b": "N50_unrelated",
+   "tasks": 50,
+   "meanA": 0.44,
+   "meanB": 0.74,
+   "diff": -0.3,
+   "low": -0.46,
+   "high": -0.16,
+   "aOnly": 2,
+   "bOnly": 17,
+   "pExact": 0.00072861,
+   "pHolm": 0.00218582
+  },
+  {
+   "id": "E08_unrelated_N50_vs_N5",
+   "experiment": "e08",
+   "a": "N50_unrelated",
+   "b": "N5_unrelated",
+   "tasks": 50,
+   "meanA": 0.74,
+   "meanB": 0.96,
+   "diff": -0.22,
+   "low": -0.34,
+   "high": -0.12,
+   "aOnly": 0,
+   "bOnly": 11,
+   "pExact": 0.00097656,
+   "pHolm": 0.00218582
+  },
+  {
+   "id": "E08_similar_N50_vs_N5",
+   "experiment": "e08",
+   "a": "N50_similar",
+   "b": "N5_similar",
+   "tasks": 50,
+   "meanA": 0.44,
+   "meanB": 0.6,
+   "diff": -0.16,
+   "low": -0.26,
+   "high": -0.06,
+   "aOnly": 0,
+   "bOnly": 8,
+   "pExact": 0.0078125,
+   "pHolm": 0.0078125
+  },
+  {
+   "id": "E10_full_inventory_vs_full_enabled",
+   "experiment": "e10",
+   "a": "full_inventory",
+   "b": "full_enabled",
+   "tasks": 50,
+   "meanA": 0.36,
+   "meanB": 0.5,
+   "diff": -0.14,
+   "low": -0.26,
+   "high": -0.02,
+   "aOnly": 2,
+   "bOnly": 9,
+   "pExact": 0.06542969,
+   "pHolm": 0.13085938
+  },
+  {
+   "id": "E10_bm25_k5_vs_full_enabled",
+   "experiment": "e10",
+   "a": "bm25_k5",
+   "b": "full_enabled",
+   "tasks": 50,
+   "meanA": 0.16,
+   "meanB": 0.5,
+   "diff": -0.34,
+   "low": -0.48,
+   "high": -0.22,
+   "aOnly": 0,
+   "bOnly": 17,
+   "pExact": 1.526e-05,
+   "pHolm": 0.00010681
+  },
+  {
+   "id": "E10_bm25_k10_vs_full_enabled",
+   "experiment": "e10",
+   "a": "bm25_k10",
+   "b": "full_enabled",
+   "tasks": 50,
+   "meanA": 0.2,
+   "meanB": 0.5,
+   "diff": -0.3,
+   "low": -0.44,
+   "high": -0.18,
+   "aOnly": 0,
+   "bOnly": 15,
+   "pExact": 6.104e-05,
+   "pHolm": 0.00030518
+  },
+  {
+   "id": "E10_capability_k5_vs_full_enabled",
+   "experiment": "e10",
+   "a": "capability_k5",
+   "b": "full_enabled",
+   "tasks": 50,
+   "meanA": 0.18,
+   "meanB": 0.5,
+   "diff": -0.32,
+   "low": -0.46,
+   "high": -0.18,
+   "aOnly": 1,
+   "bOnly": 17,
+   "pExact": 0.00014496,
+   "pHolm": 0.00057983
+  },
+  {
+   "id": "E10_capability_k10_vs_full_enabled",
+   "experiment": "e10",
+   "a": "capability_k10",
+   "b": "full_enabled",
+   "tasks": 50,
+   "meanA": 0.18,
+   "meanB": 0.5,
+   "diff": -0.32,
+   "low": -0.46,
+   "high": -0.2,
+   "aOnly": 0,
+   "bOnly": 16,
+   "pExact": 3.052e-05,
+   "pHolm": 0.00018311
+  },
+  {
+   "id": "E10_compressed_full_vs_full_enabled",
+   "experiment": "e10",
+   "a": "compressed_full",
+   "b": "full_enabled",
+   "tasks": 50,
+   "meanA": 0.58,
+   "meanB": 0.5,
+   "diff": 0.08,
+   "low": 0.0,
+   "high": 0.18,
+   "aOnly": 5,
+   "bOnly": 1,
+   "pExact": 0.21875,
+   "pHolm": 0.21875
+  },
+  {
+   "id": "E10_dynamic_k5_vs_full_enabled",
+   "experiment": "e10",
+   "a": "dynamic_k5",
+   "b": "full_enabled",
+   "tasks": 50,
+   "meanA": 0.2,
+   "meanB": 0.5,
+   "diff": -0.3,
+   "low": -0.44,
+   "high": -0.16,
+   "aOnly": 1,
+   "bOnly": 16,
+   "pExact": 0.00027466,
+   "pHolm": 0.00082397
+  }
+ ]
+}

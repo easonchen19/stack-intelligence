@@ -16,6 +16,10 @@ import {
   ToolExposureCostReportBody,
 } from "@/components/research/tool-exposure-cost-report-body";
 import {
+  TOOL_SELECTION_REPORT_SECTIONS,
+  ToolSelectionReportBody,
+} from "@/components/research/tool-selection-report-body";
+import {
   TOOL_DISCOVERY_REPORT_SECTIONS,
   ToolDiscoveryReportBody,
 } from "@/components/research/tool-discovery-report-body";
@@ -34,6 +38,7 @@ const BODIES = {
     Body: CapabilityIntelligenceReportBody,
   },
   "tool-exposure-cost": { sections: TOOL_EXPOSURE_COST_REPORT_SECTIONS, Body: ToolExposureCostReportBody },
+  "tool-selection": { sections: TOOL_SELECTION_REPORT_SECTIONS, Body: ToolSelectionReportBody },
 } as const;
 
 export function generateStaticParams() {

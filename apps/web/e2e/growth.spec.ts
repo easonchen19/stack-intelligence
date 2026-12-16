@@ -56,6 +56,48 @@ test.describe("research center", () => {
     expect(ld.isBasedOn.description).toContain("offline BM25 retrieval study");
   });
 
+  test("the tool selection note shows its findings, charts, tables and data", async ({ page, request }) => {
+    const PAGE = "/research/how-an-ai-agent-chooses-between-look-alike-tools";
+    await page.goto("/research");
+    await page.getByRole("link", { name: "How an AI agent chooses between look-alike tools" }).first().click();
+    await expect(page).toHaveURL(new RegExp(`${PAGE}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "How an AI agent chooses between look-alike tools",
+    );
+    await expect(page.getByTestId("finding")).toHaveCount(5);
+    await expect(page.getByTestId("finding").first()).toContainText("96% → 60%");
+    for (const heading of [
+      "Look-alike tools",
+      "Which tools to show",
+      "Definitions and wording",
+      "Measured tokens and cost",
+      "Method and limits",
+    ]) {
+      await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+    }
+    const lists = page.getByRole("table", { name: /Tool lists compared/ });
+    await expect(lists.getByRole("row", { name: /All 220 tools/ })).toContainText("$0.0069");
+    const tests = page.getByRole("table", { name: /Every paired comparison/ });
+    await expect(tests.getByRole("row")).toHaveCount(14);
+    for (const [ext, type] of [
+      [".csv", "text/csv"],
+      [".json", "application/json"],
+    ] as const) {
+      const href = await page.locator(`a[download][href$="${ext}"]`).first().getAttribute("href");
+      const res = await request.get(href!);
+      expect(res.status(), href!).toBe(200);
+      expect(res.headers()["content-type"], href!).toContain(type);
+    }
+    await expect(page.getByRole("link", { name: "public GitHub Actions run" })).toHaveAttribute(
+      "href",
+      /^https:\/\/github\.com\/.+\/actions\/runs\/\d+$/,
+    );
+    await expect(page.getByRole("link", { name: "Code", exact: true })).toHaveAttribute(
+      "href",
+      /github\.com\/.+\/research\/agent-capability-lab$/,
+    );
+  });
+
   test("the tool exposure cost note shows its findings, tables and data", async ({ page, request }) => {
     const PAGE = "/research/what-it-costs-to-show-an-agent-its-tools";
     await page.goto("/research");
@@ -103,7 +145,7 @@ test.describe("research center", () => {
     for (const heading of ["Data we used", "Limitations", "Data and reproduction", "Sources and attribution"]) {
       await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
     }
-    await expect(page.getByRole("heading", { name: "Model selection: designed, not run" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Model selection: measured separately" })).toBeVisible();
     for (const [ext, type] of [
       [".csv", "text/csv"],
       [".json", "application/json"],

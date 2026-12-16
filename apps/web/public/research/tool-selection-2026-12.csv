@@ -1,0 +1,198 @@
+section,key,value,low,high,note
+run,model,claude-haiku-5-5,,,
+run,requests,1200,,,
+run,successful,1200,,,
+run,errors,0,,,
+run,retries,0,,,
+run,spentUsd,1.3958,,,
+run,spentUsdStandardRateOnly,1.1209,,,
+run,promptTokens,14352577,,,
+run,outputTokens,261910,,,
+run,tokenizerRatio,1.739,,,
+stop_reason,end_turn,31,,,requests
+stop_reason,tool_use,1169,,,requests
+e08_correct,N10_similar,0.54,0.403989,0.670303,50 tasks; 10 tools shown (mean)
+e08_anyReference,N10_similar,0.54,0.403989,0.670303,50 tasks; 10 tools shown (mean)
+e08_sameCapability,N10_similar,0.74,0.604468,0.841285,50 tasks; 10 tools shown (mean)
+e08_exactArguments,N10_similar,0.32,0.207582,0.458103,50 tasks; 10 tools shown (mean)
+e08_prompt_tokens_mean,N10_similar,5354.0,,,cached share 0.0
+e08_usd_per_request,N10_similar,0.00064902,,,list prices
+e08_correct_when_target_shown,N10_similar,27,,,of 50 tasks
+e08_correct,N10_unrelated,0.92,0.811618,0.96845,50 tasks; 10 tools shown (mean)
+e08_anyReference,N10_unrelated,0.92,0.811618,0.96845,50 tasks; 10 tools shown (mean)
+e08_sameCapability,N10_unrelated,0.92,0.811618,0.96845,50 tasks; 10 tools shown (mean)
+e08_exactArguments,N10_unrelated,0.48,0.347971,0.614883,50 tasks; 10 tools shown (mean)
+e08_prompt_tokens_mean,N10_unrelated,4326.5,,,cached share 0.0
+e08_usd_per_request,N10_unrelated,0.00052336,,,list prices
+e08_correct_when_target_shown,N10_unrelated,46,,,of 50 tasks
+e08_correct,N20_similar,0.46,0.329697,0.596011,50 tasks; 20 tools shown (mean)
+e08_anyReference,N20_similar,0.46,0.329697,0.596011,50 tasks; 20 tools shown (mean)
+e08_sameCapability,N20_similar,0.58,0.442334,0.70625,50 tasks; 20 tools shown (mean)
+e08_exactArguments,N20_similar,0.3,0.191036,0.437504,50 tasks; 20 tools shown (mean)
+e08_prompt_tokens_mean,N20_similar,10926.3,,,cached share 0.0
+e08_usd_per_request,N20_similar,0.00120126,,,list prices
+e08_correct_when_target_shown,N20_similar,23,,,of 50 tasks
+e08_correct,N20_unrelated,0.82,0.692039,0.902298,50 tasks; 20 tools shown (mean)
+e08_anyReference,N20_unrelated,0.82,0.692039,0.902298,50 tasks; 20 tools shown (mean)
+e08_sameCapability,N20_unrelated,0.82,0.692039,0.902298,50 tasks; 20 tools shown (mean)
+e08_exactArguments,N20_unrelated,0.42,0.29375,0.557666,50 tasks; 20 tools shown (mean)
+e08_prompt_tokens_mean,N20_unrelated,7479.2,,,cached share 0.0
+e08_usd_per_request,N20_unrelated,0.00085537,,,list prices
+e08_correct_when_target_shown,N20_unrelated,41,,,of 50 tasks
+e08_correct,N50_similar,0.44,0.311622,0.57694,50 tasks; 50 tools shown (mean)
+e08_anyReference,N50_similar,0.44,0.311622,0.57694,50 tasks; 50 tools shown (mean)
+e08_sameCapability,N50_similar,0.62,0.481504,0.741372,50 tasks; 50 tools shown (mean)
+e08_exactArguments,N50_similar,0.28,0.174742,0.416651,50 tasks; 50 tools shown (mean)
+e08_prompt_tokens_mean,N50_similar,27852.2,,,cached share 0.0
+e08_usd_per_request,N50_similar,0.00289509,,,list prices
+e08_correct_when_target_shown,N50_similar,22,,,of 50 tasks
+e08_correct,N50_unrelated,0.74,0.604468,0.841285,50 tasks; 50 tools shown (mean)
+e08_anyReference,N50_unrelated,0.74,0.604468,0.841285,50 tasks; 50 tools shown (mean)
+e08_sameCapability,N50_unrelated,0.74,0.604468,0.841285,50 tasks; 50 tools shown (mean)
+e08_exactArguments,N50_unrelated,0.38,0.258628,0.518496,50 tasks; 50 tools shown (mean)
+e08_prompt_tokens_mean,N50_unrelated,36488.1,,,cached share 0.0
+e08_usd_per_request,N50_unrelated,0.00377004,,,list prices
+e08_correct_when_target_shown,N50_unrelated,37,,,of 50 tasks
+e08_correct,N5_similar,0.6,0.461814,0.723916,50 tasks; 5 tools shown (mean)
+e08_anyReference,N5_similar,0.6,0.461814,0.723916,50 tasks; 5 tools shown (mean)
+e08_sameCapability,N5_similar,0.92,0.811618,0.96845,50 tasks; 5 tools shown (mean)
+e08_exactArguments,N5_similar,0.4,0.276084,0.538186,50 tasks; 5 tools shown (mean)
+e08_prompt_tokens_mean,N5_similar,2973.7,,,cached share 0.0
+e08_usd_per_request,N5_similar,0.00039099,,,list prices
+e08_correct_when_target_shown,N5_similar,30,,,of 50 tasks
+e08_correct,N5_unrelated,0.96,0.865399,0.988961,50 tasks; 5 tools shown (mean)
+e08_anyReference,N5_unrelated,0.96,0.865399,0.988961,50 tasks; 5 tools shown (mean)
+e08_sameCapability,N5_unrelated,0.96,0.865399,0.988961,50 tasks; 5 tools shown (mean)
+e08_exactArguments,N5_unrelated,0.5,0.366445,0.633555,50 tasks; 5 tools shown (mean)
+e08_prompt_tokens_mean,N5_unrelated,2788.6,,,cached share 0.0
+e08_usd_per_request,N5_unrelated,0.00036916,,,list prices
+e08_correct_when_target_shown,N5_unrelated,48,,,of 50 tasks
+e09_correct,"name=neutral,desc=first_sentence,params=present,example=off",0.52,0.385117,0.652029,50 tasks; 10 tools shown (mean)
+e09_anyReference,"name=neutral,desc=first_sentence,params=present,example=off",0.52,0.385117,0.652029,50 tasks; 10 tools shown (mean)
+e09_sameCapability,"name=neutral,desc=first_sentence,params=present,example=off",0.76,0.625873,0.857026,50 tasks; 10 tools shown (mean)
+e09_exactArguments,"name=neutral,desc=first_sentence,params=present,example=off",0.36,0.241387,0.49859,50 tasks; 10 tools shown (mean)
+e09_prompt_tokens_mean,"name=neutral,desc=first_sentence,params=present,example=off",5228.7,,,cached share 0.0
+e09_usd_per_request,"name=neutral,desc=first_sentence,params=present,example=off",0.00061898,,,list prices
+e09_correct_when_target_shown,"name=neutral,desc=first_sentence,params=present,example=off",26,,,of 50 tasks
+e09_correct,"name=neutral,desc=first_sentence,params=removed,example=on",0.5,0.366445,0.633555,50 tasks; 10 tools shown (mean)
+e09_anyReference,"name=neutral,desc=first_sentence,params=removed,example=on",0.5,0.366445,0.633555,50 tasks; 10 tools shown (mean)
+e09_sameCapability,"name=neutral,desc=first_sentence,params=removed,example=on",0.72,0.583349,0.825258,50 tasks; 10 tools shown (mean)
+e09_exactArguments,"name=neutral,desc=first_sentence,params=removed,example=on",0.34,0.224369,0.478462,50 tasks; 10 tools shown (mean)
+e09_prompt_tokens_mean,"name=neutral,desc=first_sentence,params=removed,example=on",5168.2,,,cached share 0.0
+e09_usd_per_request,"name=neutral,desc=first_sentence,params=removed,example=on",0.00061757,,,list prices
+e09_correct_when_target_shown,"name=neutral,desc=first_sentence,params=removed,example=on",25,,,of 50 tasks
+e09_correct,"name=neutral,desc=original,params=present,example=on",0.54,0.403989,0.670303,50 tasks; 10 tools shown (mean)
+e09_anyReference,"name=neutral,desc=original,params=present,example=on",0.54,0.403989,0.670303,50 tasks; 10 tools shown (mean)
+e09_sameCapability,"name=neutral,desc=original,params=present,example=on",0.74,0.604468,0.841285,50 tasks; 10 tools shown (mean)
+e09_exactArguments,"name=neutral,desc=original,params=present,example=on",0.36,0.241387,0.49859,50 tasks; 10 tools shown (mean)
+e09_prompt_tokens_mean,"name=neutral,desc=original,params=present,example=on",5386.9,,,cached share 0.0
+e09_usd_per_request,"name=neutral,desc=original,params=present,example=on",0.00063207,,,list prices
+e09_correct_when_target_shown,"name=neutral,desc=original,params=present,example=on",27,,,of 50 tasks
+e09_correct,"name=neutral,desc=original,params=removed,example=off",0.5,0.366445,0.633555,50 tasks; 10 tools shown (mean)
+e09_anyReference,"name=neutral,desc=original,params=removed,example=off",0.5,0.366445,0.633555,50 tasks; 10 tools shown (mean)
+e09_sameCapability,"name=neutral,desc=original,params=removed,example=off",0.76,0.625873,0.857026,50 tasks; 10 tools shown (mean)
+e09_exactArguments,"name=neutral,desc=original,params=removed,example=off",0.36,0.241387,0.49859,50 tasks; 10 tools shown (mean)
+e09_prompt_tokens_mean,"name=neutral,desc=original,params=removed,example=off",5256.9,,,cached share 0.0
+e09_usd_per_request,"name=neutral,desc=original,params=removed,example=off",0.00061922,,,list prices
+e09_correct_when_target_shown,"name=neutral,desc=original,params=removed,example=off",25,,,of 50 tasks
+e09_correct,"name=original,desc=first_sentence,params=present,example=on",0.62,0.481504,0.741372,50 tasks; 10 tools shown (mean)
+e09_anyReference,"name=original,desc=first_sentence,params=present,example=on",0.62,0.481504,0.741372,50 tasks; 10 tools shown (mean)
+e09_sameCapability,"name=original,desc=first_sentence,params=present,example=on",0.78,0.647585,0.872461,50 tasks; 10 tools shown (mean)
+e09_exactArguments,"name=original,desc=first_sentence,params=present,example=on",0.38,0.258628,0.518496,50 tasks; 10 tools shown (mean)
+e09_prompt_tokens_mean,"name=original,desc=first_sentence,params=present,example=on",5265.3,,,cached share 0.0
+e09_usd_per_request,"name=original,desc=first_sentence,params=present,example=on",0.00061872,,,list prices
+e09_correct_when_target_shown,"name=original,desc=first_sentence,params=present,example=on",31,,,of 50 tasks
+e09_correct,"name=original,desc=first_sentence,params=removed,example=off",0.54,0.403989,0.670303,50 tasks; 10 tools shown (mean)
+e09_anyReference,"name=original,desc=first_sentence,params=removed,example=off",0.54,0.403989,0.670303,50 tasks; 10 tools shown (mean)
+e09_sameCapability,"name=original,desc=first_sentence,params=removed,example=off",0.74,0.604468,0.841285,50 tasks; 10 tools shown (mean)
+e09_exactArguments,"name=original,desc=first_sentence,params=removed,example=off",0.36,0.241387,0.49859,50 tasks; 10 tools shown (mean)
+e09_prompt_tokens_mean,"name=original,desc=first_sentence,params=removed,example=off",5135.3,,,cached share 0.0
+e09_usd_per_request,"name=original,desc=first_sentence,params=removed,example=off",0.00060485,,,list prices
+e09_correct_when_target_shown,"name=original,desc=first_sentence,params=removed,example=off",27,,,of 50 tasks
+e09_correct,"name=original,desc=original,params=present,example=off",0.52,0.385117,0.652029,50 tasks; 10 tools shown (mean)
+e09_anyReference,"name=original,desc=original,params=present,example=off",0.52,0.385117,0.652029,50 tasks; 10 tools shown (mean)
+e09_sameCapability,"name=original,desc=original,params=present,example=off",0.68,0.541897,0.792418,50 tasks; 10 tools shown (mean)
+e09_exactArguments,"name=original,desc=original,params=present,example=off",0.38,0.258628,0.518496,50 tasks; 10 tools shown (mean)
+e09_prompt_tokens_mean,"name=original,desc=original,params=present,example=off",5354.0,,,cached share 0.0
+e09_usd_per_request,"name=original,desc=original,params=present,example=off",0.00062278,,,list prices
+e09_correct_when_target_shown,"name=original,desc=original,params=present,example=off",26,,,of 50 tasks
+e09_correct,"name=original,desc=original,params=removed,example=on",0.58,0.442334,0.70625,50 tasks; 10 tools shown (mean)
+e09_anyReference,"name=original,desc=original,params=removed,example=on",0.58,0.442334,0.70625,50 tasks; 10 tools shown (mean)
+e09_sameCapability,"name=original,desc=original,params=removed,example=on",0.8,0.669629,0.887563,50 tasks; 10 tools shown (mean)
+e09_exactArguments,"name=original,desc=original,params=removed,example=on",0.38,0.258628,0.518496,50 tasks; 10 tools shown (mean)
+e09_prompt_tokens_mean,"name=original,desc=original,params=removed,example=on",5293.5,,,cached share 0.0
+e09_usd_per_request,"name=original,desc=original,params=removed,example=on",0.00062292,,,list prices
+e09_correct_when_target_shown,"name=original,desc=original,params=removed,example=on",29,,,of 50 tasks
+e10_correct,bm25_k10,0.2,0.112437,0.330371,50 tasks; 10 tools shown (mean)
+e10_anyReference,bm25_k10,0.38,0.258628,0.518496,50 tasks; 10 tools shown (mean)
+e10_sameCapability,bm25_k10,0.4,0.276084,0.538186,50 tasks; 10 tools shown (mean)
+e10_exactArguments,bm25_k10,0.1,0.043476,0.213602,50 tasks; 10 tools shown (mean)
+e10_prompt_tokens_mean,bm25_k10,8263.3,,,cached share 0.0
+e10_usd_per_request,bm25_k10,0.00095351,,,list prices
+e10_correct_when_target_shown,bm25_k10,10,,,of 12 tasks
+e10_correct,bm25_k5,0.16,0.083374,0.285142,50 tasks; 5 tools shown (mean)
+e10_anyReference,bm25_k5,0.3,0.191036,0.437504,50 tasks; 5 tools shown (mean)
+e10_sameCapability,bm25_k5,0.24,0.142974,0.374127,50 tasks; 5 tools shown (mean)
+e10_exactArguments,bm25_k5,0.06,0.020615,0.162171,50 tasks; 5 tools shown (mean)
+e10_prompt_tokens_mean,bm25_k5,4452.4,,,cached share 0.0
+e10_usd_per_request,bm25_k5,0.00060219,,,list prices
+e10_correct_when_target_shown,bm25_k5,8,,,of 10 tasks
+e10_correct,capability_k10,0.18,0.097702,0.307961,50 tasks; 10 tools shown (mean)
+e10_anyReference,capability_k10,0.42,0.29375,0.557666,50 tasks; 10 tools shown (mean)
+e10_sameCapability,capability_k10,0.24,0.142974,0.374127,50 tasks; 10 tools shown (mean)
+e10_exactArguments,capability_k10,0.06,0.020615,0.162171,50 tasks; 10 tools shown (mean)
+e10_prompt_tokens_mean,capability_k10,8003.9,,,cached share 0.0
+e10_usd_per_request,capability_k10,0.00094628,,,list prices
+e10_correct_when_target_shown,capability_k10,9,,,of 13 tasks
+e10_correct,capability_k5,0.18,0.097702,0.307961,50 tasks; 5 tools shown (mean)
+e10_anyReference,capability_k5,0.44,0.311622,0.57694,50 tasks; 5 tools shown (mean)
+e10_sameCapability,capability_k5,0.26,0.158715,0.395532,50 tasks; 5 tools shown (mean)
+e10_exactArguments,capability_k5,0.06,0.020615,0.162171,50 tasks; 5 tools shown (mean)
+e10_prompt_tokens_mean,capability_k5,4594.6,,,cached share 0.0
+e10_usd_per_request,capability_k5,0.00061772,,,list prices
+e10_correct_when_target_shown,capability_k5,9,,,of 11 tasks
+e10_correct,compressed_full,0.58,0.442334,0.70625,50 tasks; 15.32 tools shown (mean)
+e10_anyReference,compressed_full,0.84,0.714858,0.916626,50 tasks; 15.32 tools shown (mean)
+e10_sameCapability,compressed_full,0.7,0.562496,0.808964,50 tasks; 15.32 tools shown (mean)
+e10_exactArguments,compressed_full,0.32,0.207582,0.458103,50 tasks; 15.32 tools shown (mean)
+e10_prompt_tokens_mean,compressed_full,4525.4,,,cached share 0.0
+e10_usd_per_request,compressed_full,0.00053844,,,list prices
+e10_correct_when_target_shown,compressed_full,29,,,of 50 tasks
+e10_correct,dynamic_k5,0.2,0.112437,0.330371,50 tasks; 5 tools shown (mean)
+e10_anyReference,dynamic_k5,0.38,0.258628,0.518496,50 tasks; 5 tools shown (mean)
+e10_sameCapability,dynamic_k5,0.28,0.174742,0.416651,50 tasks; 5 tools shown (mean)
+e10_exactArguments,dynamic_k5,0.1,0.043476,0.213602,50 tasks; 5 tools shown (mean)
+e10_prompt_tokens_mean,dynamic_k5,8362.6,,,cached share 0.0
+e10_usd_per_request,dynamic_k5,0.00099696,,,list prices
+e10_correct_when_target_shown,dynamic_k5,10,,,of 15 tasks
+e10_correct,full_enabled,0.5,0.366445,0.633555,50 tasks; 15.32 tools shown (mean)
+e10_anyReference,full_enabled,0.82,0.692039,0.902298,50 tasks; 15.32 tools shown (mean)
+e10_sameCapability,full_enabled,0.6,0.461814,0.723916,50 tasks; 15.32 tools shown (mean)
+e10_exactArguments,full_enabled,0.28,0.174742,0.416651,50 tasks; 15.32 tools shown (mean)
+e10_prompt_tokens_mean,full_enabled,6803.1,,,cached share 0.0
+e10_usd_per_request,full_enabled,0.00077698,,,list prices
+e10_correct_when_target_shown,full_enabled,25,,,of 50 tasks
+e10_correct,full_inventory,0.36,0.241387,0.49859,50 tasks; 220 tools shown (mean)
+e10_anyReference,full_inventory,0.58,0.442334,0.70625,50 tasks; 220 tools shown (mean)
+e10_sameCapability,full_inventory,0.5,0.366445,0.633555,50 tasks; 220 tools shown (mean)
+e10_exactArguments,full_inventory,0.16,0.083374,0.285142,50 tasks; 220 tools shown (mean)
+e10_prompt_tokens_mean,full_inventory,101769.0,,,cached share 0.977949
+e10_usd_per_request,full_inventory,0.00687164,,,list prices
+e10_correct_when_target_shown,full_inventory,18,,,of 50 tasks
+e09_main_effect,name,-0.05,-0.105,0.005,neutral hashed name vs original name; p 0.0864
+e09_main_effect,description,0.01,-0.015,0.04,first sentence only vs full description; p 0.6182
+e09_main_effect,param_descriptions,-0.02,-0.055,0.015,removed vs present; p 0.3054
+e09_main_effect,example,0.04,-0.01,0.095,example call added vs no example; p 0.1328
+paired_test,E08_N5_similar_vs_unrelated,-0.36,-0.5,-0.22,N5_similar vs N5_unrelated; Holm-adjusted p 0.00020027
+paired_test,E08_N10_similar_vs_unrelated,-0.38,-0.52,-0.24,N10_similar vs N10_unrelated; Holm-adjusted p 0.00012589
+paired_test,E08_N20_similar_vs_unrelated,-0.36,-0.52,-0.2,N20_similar vs N20_unrelated; Holm-adjusted p 0.00048447
+paired_test,E08_N50_similar_vs_unrelated,-0.3,-0.46,-0.16,N50_similar vs N50_unrelated; Holm-adjusted p 0.00218582
+paired_test,E08_unrelated_N50_vs_N5,-0.22,-0.34,-0.12,N50_unrelated vs N5_unrelated; Holm-adjusted p 0.00218582
+paired_test,E08_similar_N50_vs_N5,-0.16,-0.26,-0.06,N50_similar vs N5_similar; Holm-adjusted p 0.0078125
+paired_test,E10_full_inventory_vs_full_enabled,-0.14,-0.26,-0.02,full_inventory vs full_enabled; Holm-adjusted p 0.13085938
+paired_test,E10_bm25_k5_vs_full_enabled,-0.34,-0.48,-0.22,bm25_k5 vs full_enabled; Holm-adjusted p 0.00010681
+paired_test,E10_bm25_k10_vs_full_enabled,-0.3,-0.44,-0.18,bm25_k10 vs full_enabled; Holm-adjusted p 0.00030518
+paired_test,E10_capability_k5_vs_full_enabled,-0.32,-0.46,-0.18,capability_k5 vs full_enabled; Holm-adjusted p 0.00057983
+paired_test,E10_capability_k10_vs_full_enabled,-0.32,-0.46,-0.2,capability_k10 vs full_enabled; Holm-adjusted p 0.00018311
+paired_test,E10_compressed_full_vs_full_enabled,0.08,0.0,0.18,compressed_full vs full_enabled; Holm-adjusted p 0.21875
+paired_test,E10_dynamic_k5_vs_full_enabled,-0.3,-0.44,-0.16,dynamic_k5 vs full_enabled; Holm-adjusted p 0.00082397

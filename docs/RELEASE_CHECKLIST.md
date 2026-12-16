@@ -53,7 +53,7 @@ longer block the public launch.
 | Tool discovery (`tools/list`) | ✅ Live (also runs in each production build) | Approved-endpoint allowlist (only `ai.exa/exa`), SSRF guard (DNS + private-range checks, no redirects, size/time caps, credentials stripped), MCP SDK v2. **Live run 13 Dec 2026:** `https://mcp.exa.ai/mcp` returned 2 tools (`web_search_exa`, `web_fetch_exa`), server 3.7.0, negotiated protocol 2025-11-25; both mapped by review (curated) |
 | Explorer | ✅ Live | `/explore` (servers/tools views, search, filters, sort, pagination, URL state), `/explore/<registry name>`, `/tools/<server>/<tool>`, `/capabilities`, `/capabilities/<slug>`. In navigation (`explore` is `live`). Server pages are `noindex` until they carry observed evidence (SEO policy, Step 6). Search ignores the `io.github.` namespace scheme (migration 0002) |
 | Database | ✅ Live | Postgres 16, plain-SQL migrations with checksums (`db/migrations`), `scripts/dev-db.sh` for a local server. Production: Neon, migrations applied by the production build |
-| Research center | ✅ Built | `/research`, `/research/<slug>`. Four publications, each from a versioned dataset with unit-tested CSV/JSON: **"The state of the Official MCP Registry, December 2026"** (`research:registry`, local catalog only), **"How AI agents discover and select tools"** (owner's technical note, PDF served unchanged), **"What AI agents need, what exists, and how they find it"** (`research/agent-capability-lab`, with a static dashboard and a link to the code) and **"What it costs to show an AI agent its tools"** (lab experiment E12, modelled costs). The homepage shows the latest three. Findings text is generated from the data |
+| Research center | ✅ Built | `/research`, `/research/<slug>`. Five publications, each from a versioned dataset with unit-tested CSV/JSON: **"The state of the Official MCP Registry, December 2026"** (`research:registry`, local catalog only), **"How AI agents discover and select tools"** (owner's technical note, PDF served unchanged), **"What AI agents need, what exists, and how they find it"** (`research/agent-capability-lab`, with a static dashboard and a link to the code), **"What it costs to show an AI agent its tools"** (lab experiment E12, modelled costs) and **"How an AI agent chooses between look-alike tools"** (lab experiments E08–E10, measured on Claude Haiku 5.5). The homepage shows the latest three. Findings text is generated from the data |
 | Methodology | ✅ Built | `/methodology`: principles, the five data classes (in use / planned), catalog, evidence levels, how recommendations are built, the planned experiment protocol, independence, corrections |
 | Publishers | ✅ Built | `/publishers` (offers with honest status tags, namespace lookup, independence FAQ), `/publishers/<namespace>` (registry profile, noindex), `/publishers/submit` |
 | Forms (early access, research updates, publisher inquiry) | ✅ Built | Server actions; contract validation with field errors that keep the input; a honeypot; rate limits (5 signups and 3 inquiries per hour per client); stored in Postgres (migration 0004). Repeat signups merge interests. URLs are stored, never fetched. **No emails are sent** (no email service) |
@@ -714,8 +714,9 @@ Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
   and a link to the code on GitHub.
 - **Data class:** controlled experiment (offline); supply and demand charts
   are marked observed public configurations. No MCP tool, server or model was
-  run. The model-selection experiments (E08–E10) are designed and their plans
-  committed, but have not run: the page says so and shows no model results.
+  run. The model-selection experiments (E08–E10) were not run for this
+  report; they ran on 2026-12-16 and are published as their own note (see
+  below). The page now links there and still shows no model results.
 - **Restricted sources:** Cohere ATE and Glama-originated text appear only as
   aggregate counts. All public files were scanned against every restricted
   description and ATE prompt before publishing: no matches (one false
@@ -781,3 +782,54 @@ Full report: [QA_REPORT.md](QA_REPORT.md). Operations and go-live steps:
   the companion report, the research index and the homepage at 1440, 768 and
   360 px: no horizontal overflow, no console errors, no NaN or render digests.
 
+
+### Research: "How an AI agent chooses between look-alike tools" (2026-12-16)
+
+- **Source:** lab experiments E08–E10, run once on Claude Haiku 5.5 (effort
+  low) by the owner-approved GitHub Actions workflow `lab-inference.yml`
+  (run 49896719579, code 2f1262b, results 32cd61e, $1.50 cap). 50 held-out
+  MCP-Atlas tasks × 24 conditions = 1,200 first-tool-call requests; all
+  succeeded, no errors or retries. `run.py infer-analyze` re-scored the
+  committed responses byte-identically; `run.py web-export` writes the page's
+  JSON and CSV (export commit 13e76f0).
+- **Published at** `/research/how-an-ai-agent-chooses-between-look-alike-tools`:
+  five findings (look-alike tools cost 30–38 points, 96% → 60% at 5 tools;
+  50 unrelated tools 74%; search shortlists 16–20% against 50% for the task's
+  own tools, because the expected tool reached the list in 20–30% of tasks;
+  all 220 tools 36%, not significant after Holm correction; trimmed
+  definitions 58% with 33% fewer tokens), a dumbbell chart (E08), a bar chart
+  with intervals and a cost table (E10), the wording-effects table (E09),
+  measured tokens and cost, every paired test, method and limits, and
+  reproduction. Downloads: CSV, JSON, the code and the workflow run.
+- **Data class:** controlled experiment (measured). No tool was executed:
+  "correct" means the first call names the reference solution's first tool.
+- **Cost correction:** the lab priced every request at Haiku's standard rate,
+  but all 50 all-tools requests were above its 100K-token prompt line. The
+  lab now prices per request turn with the long-prompt rate; recorded spend is
+  $1.3958 ($1.1209 at the standard rate only), under the $1.50 cap. Raw
+  observations are unchanged. The provider's invoice is authoritative.
+- **Updated alongside:** the E12 note's "What we measure next" now reports
+  the measured tokenizer ratio (1.74×), the 101,769-token all-tools request,
+  caching and selection results, with a link; the companion report's model
+  selection section and findings footnote link to the note instead of saying
+  the runs haven't happened. Both carry the new updated date.
+- **Integrity checks (unit tests):** the schema rejects data that doesn't
+  reconcile (requests and stop reasons, spend within budget and above the
+  standard-rate spend, rates inside intervals, exact ≤ correct ≤ any reference,
+  correct counts equal correct-when-shown counts, tests' means, differences,
+  intervals, Holm ≥ raw p and discordant pairs, E09 effects); the public JSON
+  equals the page's data and the CSV agrees with it (quoted fields parsed).
+  Lab: `test_long_prompt_rate_applies_per_request_turn`,
+  `test_selection_export_reconciles`.
+- **Fixed while publishing:** the CSV test split quoted E09 condition ids on
+  their commas; "+1 points"; a repeated label in the wording table; the E10
+  table was too wide at 1440 px; the E12 cross-reference said "the same 50
+  tasks" where E12 used 400.
+- **Tests:** lab `pytest` 24 passed; web research unit tests 35 passed
+  (7 files); tsc, eslint and prettier clean; `pnpm build` passes with the note
+  statically rendered; full Playwright suite with the test database: 439
+  passed, 26 skipped (the Mixpanel tests skip without a build-time token;
+  this change doesn't touch Mixpanel), including axe scans of the new note in
+  both themes. Browser check of the new note, the E12 note, the companion
+  report, the research index and the homepage at 1440, 768 and 360 px: no
+  horizontal overflow, no console errors, no NaN or render digests.

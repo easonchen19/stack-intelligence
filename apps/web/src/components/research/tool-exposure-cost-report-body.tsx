@@ -5,6 +5,7 @@ import { CodeBlock } from "@/components/code/code-block";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { pct1 } from "@/content/research/capability-intelligence-report";
 import { costOf, strategy, times, toolExposureCost, usd } from "@/content/research/tool-exposure-cost-report";
+import { e10, pct0, toolSelection } from "@/content/research/tool-selection-report";
 import { formatDate, formatInt } from "@/lib/format";
 import { site } from "@/lib/site";
 import { H2, link, Prose } from "./registry-report-body";
@@ -407,23 +408,39 @@ export function ToolExposureCostReportBody() {
       <section aria-labelledby="next" className="flex flex-col gap-6">
         <H2 id="next">What we measure next</H2>
         <Prose>
-          <p>This note is a model. Measured runs will replace its assumptions with observations:</p>
+          <p>
+            This note is a model. The first measured run has since tested part of it.{" "}
+            <Link href="/research/how-an-ai-agent-chooses-between-look-alike-tools" className={link}>
+              How an AI agent chooses between look-alike tools
+            </Link>{" "}
+            reports {formatInt(toolSelection.run.requests)} first tool calls from {toolSelection.run.modelLabel} on{" "}
+            {formatInt(toolSelection.design.tasks)} of the held-out tasks used here, priced from the token usage each
+            response reported:
+          </p>
         </Prose>
         <ul className="flex max-w-prose list-disc flex-col gap-2 pl-5 leading-relaxed text-text-muted">
           <li>
-            Real token counts and costs, read from the model API&apos;s usage fields rather than a stand-in tokenizer.
+            {toolSelection.run.modelLabel}&apos;s tokenizer counted {toolSelection.run.tokenizerRatio.toFixed(2)}× our
+            stand-in&apos;s tokens. The all-tools request averaged{" "}
+            {formatInt(Math.round(e10("full_inventory").promptTokensMean))} prompt tokens, task included, against the{" "}
+            {formatInt(e.inventoryTokens)} definition tokens modelled here.
           </li>
-          <li>How much prompt caching recovers when the same definitions are re-sent turn after turn.</li>
           <li>
-            Whether a model picks the right tool as more, and more similar, tools are shown. And whether it recovers
-            when it can ask for more tools mid-task.
+            Prompt caching served {pct0(e10("full_inventory").cachedShare)} of those tokens, so each all-tools request
+            cost {(e10("full_inventory").usdPerRequest / e10("full_enabled").usdPerRequest).toFixed(1)}× a request with
+            the task&apos;s own tools.
           </li>
-          <li>The cost of a successful task end to end, with live MCP tools, not only the cost of definitions.</li>
+          <li>
+            All {formatInt(e.inventoryTools)} tools matched the expected first tool in{" "}
+            {pct0(e10("full_inventory").correct.value)} of tasks, against {pct0(e10("full_enabled").correct.value)} for
+            the task&apos;s own tools. Top-5 and top-10 shortlists matched far fewer, mostly because they left the
+            expected tool out.
+          </li>
         </ul>
         <Prose>
           <p>
-            The tool-selection experiments are fully specified, and their request plans are published with the code.
-            They have not been run yet. Results will be added here, with their raw usage data, when they have.
+            Still to measure: the cost of a successful task end to end, with live MCP tools, not only the cost of
+            choosing the first one.
           </p>
         </Prose>
       </section>
@@ -452,7 +469,7 @@ export function ToolExposureCostReportBody() {
             Prices are list input prices as of {formatDate(`${d.pricesAsOf}T12:00:00Z`)}. {haiku!.label}&apos;s price
             applies to prompts of up to 100,000 tokens and is higher above that. The all-tools request is{" "}
             {formatInt(e.inventoryTokens)} tokens by our count, so a longer prompt or a tokenizer that counts more could
-            push it over.
+            push it over. In the measured run, every all-tools request was over.
           </li>
           <li>
             &ldquo;Reference tools included&rdquo; is measured against one known solution. A shortlist may hold other

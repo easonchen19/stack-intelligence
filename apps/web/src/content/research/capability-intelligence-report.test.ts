@@ -59,7 +59,7 @@ describe("agent capability intelligence report", () => {
     expect(parentLabel("information_retrieval")).toBe("Information retrieval");
   });
 
-  it("reports no model results while the inference experiments haven't run", () => {
+  it("keeps its own dataset free of model results (they are published separately)", () => {
     expect(d.inference.status).toBe("not_run");
   });
 

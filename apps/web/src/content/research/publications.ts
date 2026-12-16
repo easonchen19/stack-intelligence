@@ -5,6 +5,7 @@ import { registryData } from "./registry-report";
 import { hitRate, sweepAt, tokenIncrease, toolDiscovery } from "./tool-discovery-report";
 import { capabilityIntelligence, pct1, retrievalRow } from "./capability-intelligence-report";
 import { costOf, strategy, times, toolExposureCost, usd } from "./tool-exposure-cost-report";
+import { e08, e10, pct0, toolSelection } from "./tool-selection-report";
 import { site } from "@/lib/site";
 
 /**
@@ -22,7 +23,7 @@ export type Publication = {
   updatedAt: string;
   category: "Ecosystem analysis" | "Benchmark" | "Methodology" | "Technical note";
   /** Which report body renders it (src/app/research/[slug]/page.tsx). */
-  body: "registry" | "tool-discovery" | "capability-intelligence" | "tool-exposure-cost";
+  body: "registry" | "tool-discovery" | "capability-intelligence" | "tool-exposure-cost" | "tool-selection";
   dataClass: DataClass;
   dataset: {
     json: string;
@@ -53,8 +54,53 @@ const xAll = strategy("all_220");
 const xOwn = strategy("task_enabled");
 const xTop10 = strategy("top_10");
 const xOpus = x.models.find((m) => m.id === "claude-opus-5-5")!;
+const sel = toolSelection;
+const selShortlists = ["bm25_k5", "bm25_k10", "capability_k5", "capability_k10"].map((id) => e10(id).correct.value);
 
 export const PUBLICATIONS: readonly Publication[] = [
+  {
+    slug: "how-an-ai-agent-chooses-between-look-alike-tools",
+    title: "How an AI agent chooses between look-alike tools",
+    summary:
+      `Shown 5 tools, ${sel.run.modelLabel} picked the expected one first in ${pct0(e08(5, "unrelated").correct.value)} ` +
+      `of tasks when the others were unrelated, and in ${pct0(e08(5, "similar").correct.value)} when they were ` +
+      `look-alikes. Search shortlists matched ${pct0(Math.min(...selShortlists))}–${pct0(Math.max(...selShortlists))} ` +
+      `of tasks, against ${pct0(e10("full_enabled").correct.value)} for each task's own tools.`,
+    abstract:
+      `A measured study of the first tool call an AI agent makes. For ${sel.design.tasks} held-out MCP-Atlas tasks we ` +
+      `asked ${sel.run.modelLabel} for the first tool call under 24 conditions: lists of 5 to 50 tools padded with ` +
+      `look-alike or unrelated tools, four changes to how the expected tool is described, and eight ways of choosing ` +
+      `which tools to show. ${formatInt(sel.run.requests)} responses were scored against each task's reference ` +
+      `solution, with paired tests corrected for multiple comparisons, and priced from the token usage each response ` +
+      `reported. No tool was run: this measures which tool the model chooses, not whether the task succeeds.`,
+    author: `${site.name} Research`,
+    publishedAt: "2026-12-16T21:00:00.000Z",
+    updatedAt: "2026-12-16T21:00:00.000Z",
+    category: "Technical note",
+    body: "tool-selection",
+    dataClass: "controlled_experiment",
+    dataset: {
+      json: `/research/${sel.id}.json`,
+      csv: `/research/${sel.id}.csv`,
+      code: sel.repository,
+      observedAt: sel.run.completedAt,
+      source: `MCP-Atlas tasks, ${sel.run.modelLabel} responses`,
+      description:
+        "Aggregate results of controlled tool-selection experiments: first-tool-call accuracy, token usage and cost by condition over held-out MCP-Atlas tasks.",
+    },
+    related: [
+      {
+        label: "What it costs to show an AI agent its tools",
+        href: "/research/what-it-costs-to-show-an-agent-its-tools",
+      },
+      {
+        label: "What AI agents need, what exists, and how they find it",
+        href: "/research/agent-capability-intelligence-supply-demand-discovery",
+      },
+      { label: "Find a stack", href: "/builder" },
+      { label: "How we work", href: "/methodology" },
+    ],
+  },
   {
     slug: "what-it-costs-to-show-an-agent-its-tools",
     title: "What it costs to show an AI agent its tools",
@@ -69,10 +115,10 @@ export const PUBLICATIONS: readonly Publication[] = [
       `under five exposure strategies, multiplied by each task's model turns, and priced them at Anthropic list input ` +
       `prices. We then compared cost with how many of each task's reference tools each strategy includes, and counted ` +
       `providers, shared definitions and candidate alternatives for the capabilities those tasks need. No model was ` +
-      `called: the costs are token counts times prices, and the measured runs that will test them are described.`,
+      `called: the costs are token counts times prices. The first measured run is reported in a separate note.`,
     author: `${site.name} Research`,
     publishedAt: "2026-12-16T18:00:00.000Z",
-    updatedAt: "2026-12-16T18:00:00.000Z",
+    updatedAt: "2026-12-16T21:00:00.000Z",
     category: "Technical note",
     body: "tool-exposure-cost",
     dataClass: "controlled_experiment",
@@ -111,7 +157,7 @@ export const PUBLICATIONS: readonly Publication[] = [
       `well a model selects.`,
     author: `${site.name} Research`,
     publishedAt: "2026-12-16T12:00:00.000Z",
-    updatedAt: "2026-12-16T12:00:00.000Z",
+    updatedAt: "2026-12-16T21:00:00.000Z",
     category: "Ecosystem analysis",
     body: "capability-intelligence",
     dataClass: "controlled_experiment",

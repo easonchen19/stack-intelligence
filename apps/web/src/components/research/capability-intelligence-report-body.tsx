@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ChartFrame } from "@/components/charts/chart-frame";
 import { RankedBarChart } from "@/components/charts/ranked-bar-chart";
 import { CodeBlock } from "@/components/code/code-block";
@@ -14,6 +15,8 @@ import { site } from "@/lib/site";
 import { H2, link, Prose } from "./registry-report-body";
 import { ShareBars } from "./share-bars";
 
+const SELECTION_NOTE = "/research/how-an-ai-agent-chooses-between-look-alike-tools";
+
 export const CAPABILITY_INTELLIGENCE_REPORT_SECTIONS = [
   { id: "findings", label: "Key findings" },
   { id: "sources", label: "Data we used" },
@@ -21,7 +24,7 @@ export const CAPABILITY_INTELLIGENCE_REPORT_SECTIONS = [
   { id: "demand", label: "What tasks need" },
   { id: "alignment", label: "Where they meet" },
   { id: "discovery", label: "Finding the right tool" },
-  { id: "selection", label: "Model selection (not run)" },
+  { id: "selection", label: "Model selection" },
   { id: "limitations", label: "Limitations" },
   { id: "reproduce", label: "Data and reproduction" },
   { id: "references", label: "Sources and attribution" },
@@ -93,7 +96,6 @@ export function CapabilityIntelligenceReportBody() {
   const bestPrompt20 = r.k20.find((x) => x.method !== "popularity_dev")!;
   const repoRoot = d.repository.split("/tree/")[0]!;
   const labPath = d.repository.split("/tree/main/")[1] ?? "research/agent-capability-lab";
-  const inferenceRun = d.inference.status !== "not_run";
 
   const findings = [
     {
@@ -162,8 +164,11 @@ export function CapabilityIntelligenceReportBody() {
         </ol>
         <p className="mt-4 max-w-prose text-sm leading-relaxed text-text-subtle">
           Every figure comes from public datasets processed offline. No MCP tool, server or language model was run for
-          this report. Model-in-the-loop experiments are designed and their request plans are published, but they have{" "}
-          {inferenceRun ? "results in the full report" : "not been run"}.
+          this report. The model-in-the-loop experiments designed here were run afterwards and are reported in{" "}
+          <Link href={SELECTION_NOTE} className={link}>
+            a separate note
+          </Link>
+          .
         </p>
       </section>
 
@@ -450,18 +455,21 @@ export function CapabilityIntelligenceReportBody() {
       </section>
 
       <section aria-labelledby="selection" className="flex flex-col gap-6">
-        <H2 id="selection">Model selection: designed, not run</H2>
+        <H2 id="selection">Model selection: measured separately</H2>
         <Prose>
           <p>
             Retrieval decides what a model sees; it doesn&apos;t tell us what the model picks. Three model-in-the-loop
             experiments are fully specified and their request plans are committed with the code: how selection degrades
             as similar distractors are added (E08), which parts of a tool definition matter (E09), and which exposure
-            strategy works best (E10). They need paid model calls.
+            strategy works best (E10).
           </p>
           <p>
-            {inferenceRun
-              ? "The runs have completed; their results are in the full report and the dashboard."
-              : "They have not been run. This page reports no model behaviour, and nothing here should be read as a measure of how well an agent selects tools."}
+            They have since been run, and the results are in{" "}
+            <Link href={SELECTION_NOTE} className={link}>
+              How an AI agent chooses between look-alike tools
+            </Link>
+            . The figures on this page still include no model behaviour: read them as what retrieval surfaces, not as
+            how well an agent selects tools.
           </p>
         </Prose>
       </section>
