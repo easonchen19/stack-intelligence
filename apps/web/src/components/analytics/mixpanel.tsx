@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { CONSENT_EVENT, readConsent, writeConsent, type AnalyticsConsent } from "@/lib/consent";
 import {
@@ -16,17 +16,29 @@ import {
 } from "@/lib/mixpanel";
 import { landingProps, type MixpanelEventSpec } from "@/lib/mixpanel-events";
 
-/** undefined: not known yet (server render and first client render), so nothing is shown. */
+/** The choice made on this page, so it holds here even when storage is blocked. */
+let pageChoice: AnalyticsConsent | undefined;
+
+function subscribeConsent(onChange: () => void) {
+  const handler = (e: Event) => {
+    pageChoice = (e as CustomEvent<AnalyticsConsent>).detail;
+    onChange();
+  };
+  window.addEventListener(CONSENT_EVENT, handler);
+  return () => window.removeEventListener(CONSENT_EVENT, handler);
+}
+
+// DNT/GPC or no token: never asked, never loaded.
+const consentSnapshot = (): AnalyticsConsent | null => (mixpanelAskable() ? (pageChoice ?? readConsent()) : "denied");
+const serverConsentSnapshot = () => undefined;
+
+/** undefined: not known yet (server render and hydration), so nothing is shown. */
 function useConsent(): AnalyticsConsent | null | undefined {
-  const [choice, setChoice] = useState<AnalyticsConsent | null | undefined>(undefined);
-  useEffect(() => {
-    // DNT/GPC or no token: never asked, never loaded.
-    setChoice(mixpanelAskable() ? readConsent() : "denied");
-    const onChange = (e: Event) => setChoice((e as CustomEvent<AnalyticsConsent>).detail);
-    window.addEventListener(CONSENT_EVENT, onChange);
-    return () => window.removeEventListener(CONSENT_EVENT, onChange);
-  }, []);
-  return choice;
+  return useSyncExternalStore<AnalyticsConsent | null | undefined>(
+    subscribeConsent,
+    consentSnapshot,
+    serverConsentSnapshot,
+  );
 }
 
 /**
