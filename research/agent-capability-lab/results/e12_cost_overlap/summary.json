@@ -1,0 +1,201 @@
+{
+  "status": "modelled (offline); no inference",
+  "exposure": {
+    "tasks": 400,
+    "inventory_tools": 220,
+    "inventory_tokens": 57817.0,
+    "inventory_definition_tiers": {
+      "exact_version": 50,
+      "name_lineage_candidate": 35,
+      "name_only": 67,
+      "nearest_version": 68
+    },
+    "turns": {
+      "n": 400,
+      "mean": 5.78,
+      "median": 6.0,
+      "std": 1.463541898005672,
+      "min": 4.0,
+      "max": 17.0,
+      "p5": 4.0,
+      "p10": 4.0,
+      "p25": 5.0,
+      "p50": 6.0,
+      "p75": 6.0,
+      "p90": 7.0,
+      "p95": 8.0,
+      "p99": 10.009999999999991
+    },
+    "resent_share_task_enabled": 0.8284788072994654,
+    "strategies": [
+      {
+        "strategy": "all_220",
+        "label": "All 220 benchmark tools",
+        "tasks": 400,
+        "tools_shown_median": 220.0,
+        "per_request_median": 57817.0,
+        "per_request_mean": 57817.0,
+        "per_task_median": 346902.0,
+        "per_task_mean": 334182.26,
+        "per_task_p90": 404719.0,
+        "per_task_mean_lo": 326232.4225,
+        "per_task_mean_hi": 342710.2675,
+        "ratio_to_task_enabled": 15.943684603627881,
+        "recall": 1.0,
+        "recall_lo": 1.0,
+        "recall_hi": 1.0,
+        "complete": 1.0,
+        "complete_lo": 1.0,
+        "complete_hi": 1.0,
+        "usd_per_1000_tasks_claude-haiku-5-5": 33.418226000000004,
+        "usd_per_1000_tasks_claude-sonnet-5-5": 668.36452,
+        "usd_per_1000_tasks_claude-opus-5-5": 1336.72904
+      },
+      {
+        "strategy": "top_20",
+        "label": "Top 20 of 220 by retrieval",
+        "tasks": 400,
+        "tools_shown_median": 20.0,
+        "per_request_median": 7147.0,
+        "per_request_mean": 8441.3875,
+        "per_task_median": 41112.0,
+        "per_task_mean": 48831.835,
+        "per_task_p90": 95194.80000000002,
+        "per_task_mean_lo": 45751.26,
+        "per_task_mean_hi": 51979.207,
+        "ratio_to_task_enabled": 2.3297447801579807,
+        "recall": 0.3632559523809524,
+        "recall_lo": 0.33486889880952386,
+        "recall_hi": 0.39092648809523806,
+        "complete": 0.0675,
+        "complete_lo": 0.045,
+        "complete_hi": 0.0925,
+        "usd_per_1000_tasks_claude-haiku-5-5": 4.8831834999999995,
+        "usd_per_1000_tasks_claude-sonnet-5-5": 97.66367,
+        "usd_per_1000_tasks_claude-opus-5-5": 195.32734
+      },
+      {
+        "strategy": "top_10",
+        "label": "Top 10 of 220 by retrieval",
+        "tasks": 400,
+        "tools_shown_median": 10.0,
+        "per_request_median": 3632.5,
+        "per_request_mean": 4550.845,
+        "per_task_median": 20976.0,
+        "per_task_mean": 26293.4475,
+        "per_task_p90": 55693.600000000006,
+        "per_task_mean_lo": 24403.473625,
+        "per_task_mean_hi": 28232.0656875,
+        "ratio_to_task_enabled": 1.2544484979006605,
+        "recall": 0.28651785714285716,
+        "recall_lo": 0.25951145833333333,
+        "recall_hi": 0.31439360119047616,
+        "complete": 0.0425,
+        "complete_lo": 0.025,
+        "complete_hi": 0.0625,
+        "usd_per_1000_tasks_claude-haiku-5-5": 2.62934475,
+        "usd_per_1000_tasks_claude-sonnet-5-5": 52.58689499999999,
+        "usd_per_1000_tasks_claude-opus-5-5": 105.17378999999998
+      },
+      {
+        "strategy": "top_5",
+        "label": "Top 5 of 220 by retrieval",
+        "tasks": 400,
+        "tools_shown_median": 5.0,
+        "per_request_median": 1733.0,
+        "per_request_mean": 2331.3625,
+        "per_task_median": 9530.5,
+        "per_task_mean": 13500.105,
+        "per_task_p90": 29876.000000000004,
+        "per_task_mean_lo": 12431.462875,
+        "per_task_mean_hi": 14610.9543125,
+        "ratio_to_task_enabled": 0.6440839086906043,
+        "recall": 0.20880357142857142,
+        "recall_lo": 0.18530892857142858,
+        "recall_hi": 0.23273809523809522,
+        "complete": 0.0175,
+        "complete_lo": 0.005,
+        "complete_hi": 0.0325,
+        "usd_per_1000_tasks_claude-haiku-5-5": 1.3500105000000002,
+        "usd_per_1000_tasks_claude-sonnet-5-5": 27.00021,
+        "usd_per_1000_tasks_claude-opus-5-5": 54.00042
+      },
+      {
+        "strategy": "task_enabled",
+        "label": "The task's own tools (hand-picked by the benchmark)",
+        "tasks": 400,
+        "tools_shown_median": 15.0,
+        "per_request_median": 3065.0,
+        "per_request_mean": 3595.1125,
+        "per_task_median": 17033.5,
+        "per_task_mean": 20960.165,
+        "per_task_p90": 41512.2,
+        "per_task_mean_lo": 19428.0423125,
+        "per_task_mean_hi": 22581.787187500002,
+        "ratio_to_task_enabled": 1.0,
+        "recall": 1.0,
+        "recall_lo": 1.0,
+        "recall_hi": 1.0,
+        "complete": 1.0,
+        "complete_lo": 1.0,
+        "complete_hi": 1.0,
+        "usd_per_1000_tasks_claude-haiku-5-5": 2.0960165,
+        "usd_per_1000_tasks_claude-sonnet-5-5": 41.92033,
+        "usd_per_1000_tasks_claude-opus-5-5": 83.84066
+      }
+    ]
+  },
+  "overlap": {
+    "tasks": 500,
+    "capabilities_demanded": 36,
+    "median_providers_per_demanded_capability": 915.5,
+    "min_providers_per_demanded_capability": 131,
+    "identical_definitions": {
+      "identities": 294839,
+      "share_identities_in_shared_fps": 0.10705305121128489,
+      "fps_shared_across_2plus_providers": 10661,
+      "identities_in_cross_provider_fps": 26064
+    },
+    "reference_tool_alternatives": {
+      "reference_tools": 106,
+      "0.7": 103,
+      "0.8": 89,
+      "0.9": 48,
+      "status": "unvalidated functional hypotheses (Level 2 review pending)"
+    },
+    "distinct_capability_stacks": 249,
+    "top_capability_stacks": [
+      [
+        "database_operations+information_retrieval",
+        22
+      ],
+      [
+        "geographic_intelligence+information_retrieval",
+        21
+      ],
+      [
+        "information_retrieval+productivity",
+        14
+      ],
+      [
+        "productivity+specialized_data",
+        13
+      ],
+      [
+        "information_retrieval+media_processing+specialized_data",
+        10
+      ]
+    ]
+  },
+  "prices_as_of": "2026-11-03",
+  "input_price_usd_per_mtok": {
+    "claude-haiku-5-5": 0.1,
+    "claude-sonnet-5-5": 2.0,
+    "claude-opus-5-5": 4.0
+  },
+  "model_labels": {
+    "claude-haiku-5-5": "Claude Haiku 5.5",
+    "claude-sonnet-5-5": "Claude Sonnet 5.5",
+    "claude-opus-5-5": "Claude Opus 5.5"
+  }
+}

@@ -91,11 +91,12 @@ def cmd_embed(args: argparse.Namespace) -> None:
 
 
 def cmd_experiments(args: argparse.Namespace) -> None:
-    from experiments import atlas_demand, e01_universe, e02_redundancy, e06_alignment, e07_retrieval, e08_e10, e11_evolution, splits
+    from experiments import atlas_demand, e01_universe, e02_redundancy, e06_alignment, e07_retrieval, e08_e10, e11_evolution, e12_exposure_cost, splits
     steps = {
         "e01": e01_universe.run, "e03": atlas_demand.run_e03, "e04": atlas_demand.run_e04, "e05": atlas_demand.run_e05,
         "splits": splits.run, "e06": e06_alignment.run, "e07": lambda: (e07_retrieval.run_atlas_envs(), e07_retrieval.run_catalog_envs(), e07_retrieval.analyze()),
         "e02": e02_redundancy.run, "e11": e11_evolution.run, "e08_e10_plans": lambda: e08_e10.build_plans(50),
+        "e12": e12_exposure_cost.run,
     }
     for name, fn in steps.items():
         if args.only and name not in args.only:
@@ -125,6 +126,8 @@ def cmd_report(args: argparse.Namespace) -> None:
 def cmd_web_export(args: argparse.Namespace) -> None:
     from visualization import web_export
     print("[web-export]", web_export.build(Path(args.out), args.repository))
+    if (web_export.RESULTS / "e12_cost_overlap" / "summary.json").exists():
+        print("[web-export]", web_export.build_cost(Path(args.out), args.repository))
 
 
 def cmd_package(args: argparse.Namespace) -> None:
@@ -176,7 +179,7 @@ def main() -> None:
     n.set_defaults(func=cmd_normalize)
     sub.add_parser("embed", help="local embeddings for the observed catalog").set_defaults(func=cmd_embed)
     x = sub.add_parser("experiments", help="run offline experiments")
-    x.add_argument("--only", nargs="+", action="extend", help="e01 e02 e03 e04 e05 splits e06 e07 e11 e08_e10_plans")
+    x.add_argument("--only", nargs="+", action="extend", help="e01 e02 e03 e04 e05 splits e06 e07 e11 e08_e10_plans e12")
     x.set_defaults(func=cmd_experiments)
     sub.add_parser("validate", help="integrity checks, review samples, reconciliation").set_defaults(func=cmd_validate)
     sub.add_parser("report", help="findings ledger, charts, dashboard").set_defaults(func=cmd_report)

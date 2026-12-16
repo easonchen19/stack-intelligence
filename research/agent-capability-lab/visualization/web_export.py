@@ -125,3 +125,85 @@ def build(out_dir: Path, repository: str | None = None) -> dict:
         for x in doc["findings"]:
             w.writerow(["finding", x["id"], x["value"], "", "", x["statement"]])
     return {"json": str(jp), "csv": str(cp)}
+
+
+COST_ID = "tool-exposure-cost-2026-12"
+TIER_KEYS = {"exact_version": "exact", "nearest_version": "nearest", "name_lineage_candidate": "lineage", "name_only": "nameOnly"}
+
+
+def build_cost(out_dir: Path, repository: str | None = None) -> dict:
+    """Aggregate export for the exposure-cost and overlap note (E12). Reads only committed E12/E05/E06 results."""
+    s = _j("e12_cost_overlap/summary.json")
+    ex, ov = s["exposure"], s["overlap"]
+    caps = pl.read_csv(RESULTS / "e12_cost_overlap/overlap_by_capability.csv").head(10).to_dicts()
+    co = pl.read_csv(RESULTS / "e12_cost_overlap/cooccurrence_top.csv").head(8).to_dicts()
+    from experiments.e12_exposure_cost import _parent_label
+
+    models = [{"id": m, "label": s["model_labels"][m], "inputUsdPerMTok": p} for m, p in s["input_price_usd_per_mtok"].items()]
+    strategies = [{
+        "id": r["strategy"], "label": r["label"], "tasks": r["tasks"], "toolsShown": r["tools_shown_median"],
+        "perRequestMedian": _f(r["per_request_median"], 1), "perRequestMean": _f(r["per_request_mean"], 1),
+        "perTaskMedian": _f(r["per_task_median"], 1), "perTaskMean": _f(r["per_task_mean"], 1),
+        "perTaskMeanLow": _f(r["per_task_mean_lo"], 1), "perTaskMeanHigh": _f(r["per_task_mean_hi"], 1),
+        "perTaskP90": _f(r["per_task_p90"], 1), "ratioToTaskEnabled": _f(r["ratio_to_task_enabled"], 6),
+        "recall": _f(r["recall"], 6), "recallLow": _f(r["recall_lo"], 6), "recallHigh": _f(r["recall_hi"], 6),
+        "complete": _f(r["complete"], 6), "completeLow": _f(r["complete_lo"], 6), "completeHigh": _f(r["complete_hi"], 6),
+        "costs": [{"model": m["id"], "usdPer1000Tasks": _f(r[f"usd_per_1000_tasks_{m['id']}"], 2)} for m in models],
+    } for r in ex["strategies"]]
+    doc = {
+        "id": COST_ID, "generatedAt": utc_now(), "codeCommit": git_commit(), "repository": repository,
+        "status": "modelled", "pricesAsOf": s["prices_as_of"], "models": models,
+        "exposure": {"tasks": ex["tasks"], "inventoryTools": ex["inventory_tools"], "inventoryTokens": ex["inventory_tokens"],
+                     "definitionTiers": {TIER_KEYS[k]: v for k, v in ex["inventory_definition_tiers"].items()},
+                     "turns": {k: ex["turns"][k] for k in ("median", "mean", "p90", "min", "max")},
+                     "resentShare": _f(ex["resent_share_task_enabled"], 6), "retrievalMethod": METHOD_LABEL["capability_aware"],
+                     "strategies": strategies},
+        "overlap": {"tasks": ov["tasks"], "capabilitiesDemanded": ov["capabilities_demanded"],
+                    "medianProviders": ov["median_providers_per_demanded_capability"], "minProviders": ov["min_providers_per_demanded_capability"],
+                    "identities": ov["identical_definitions"]["identities"],
+                    "identityShareInSharedDefinitions": _f(ov["identical_definitions"]["share_identities_in_shared_fps"], 6),
+                    "definitionsSharedAcrossProviders": ov["identical_definitions"]["fps_shared_across_2plus_providers"],
+                    "identitiesInCrossProviderDefinitions": ov["identical_definitions"]["identities_in_cross_provider_fps"],
+                    "alternatives": {"referenceTools": ov["reference_tool_alternatives"]["reference_tools"],
+                                     "cos07": ov["reference_tool_alternatives"]["0.7"], "cos08": ov["reference_tool_alternatives"]["0.8"],
+                                     "cos09": ov["reference_tool_alternatives"]["0.9"]},
+                    "distinctCapabilityStacks": ov["distinct_capability_stacks"],
+                    "capabilities": [{"id": c["capability_id"], "label": c["label"], "parentLabel": c["parent_label"], "tasks": c["demand_tasks"],
+                                      "referenceTools": c["reference_tools"], "providers": c["supply_providers"],
+                                      "toolsChecked": c["reference_tools_with_candidates_checked"] or 0,
+                                      "withAlternative": c["reference_tools_with_alternative"] or 0,
+                                      "medianAlternativeProviders": c["median_alternative_providers"]} for c in caps],
+                    "cooccurrence": [{"a": c["a"], "aLabel": c["a_label"], "b": c["b"], "bLabel": c["b_label"], "tasksBoth": c["tasks_both"],
+                                      "tasksA": c["tasks_a"], "tasksB": c["tasks_b"], "lift": _f(c["lift"], 6)} for c in co],
+                    "topStacks": [{"parents": [_parent_label(p) for p in st.split("+")], "tasks": n} for st, n in ov["top_capability_stacks"]]},
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    jp, cp = out_dir / f"{COST_ID}.json", out_dir / f"{COST_ID}.csv"
+    jp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    with open(cp, "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["section", "key", "value", "low", "high", "note"])
+        e = doc["exposure"]
+        for k in ("tasks", "inventoryTools", "inventoryTokens", "resentShare"):
+            w.writerow(["exposure", k, e[k], "", "", ""])
+        w.writerow(["exposure", "turnsMedian", e["turns"]["median"], e["turns"]["min"], e["turns"]["max"], "model turns per task (min, max)"])
+        for t, n in e["definitionTiers"].items():
+            w.writerow(["definition_tier", t, n, "", "", "of the inventory tools"])
+        for r in e["strategies"]:
+            w.writerow(["tokens_per_task_mean", r["id"], r["perTaskMean"], r["perTaskMeanLow"], r["perTaskMeanHigh"], r["label"]])
+            w.writerow(["tokens_per_request_median", r["id"], r["perRequestMedian"], "", "", f"{r['toolsShown']:g} tools shown (median)"])
+            w.writerow(["recall", r["id"], r["recall"], r["recallLow"], r["recallHigh"], "share of reference tools included"])
+            w.writerow(["complete_coverage", r["id"], r["complete"], r["completeLow"], r["completeHigh"], "tasks with every reference tool included"])
+            for c in r["costs"]:
+                w.writerow(["usd_per_1000_tasks", f"{r['id']}:{c['model']}", c["usdPer1000Tasks"], "", "", f"modelled, list input prices as of {doc['pricesAsOf']}"])
+        o = doc["overlap"]
+        for k in ("tasks", "capabilitiesDemanded", "medianProviders", "minProviders", "identityShareInSharedDefinitions",
+                  "definitionsSharedAcrossProviders", "identitiesInCrossProviderDefinitions", "distinctCapabilityStacks"):
+            w.writerow(["overlap", k, o[k], "", "", ""])
+        for k, v in o["alternatives"].items():
+            w.writerow(["reference_tool_alternatives", k, v, "", "", "reference tools with a candidate alternative from another provider"])
+        for c in o["capabilities"]:
+            w.writerow(["capability", c["id"], c["providers"], "", "", f"tasks {c['tasks']}; reference tools {c['referenceTools']}; with alternative {c['withAlternative']}"])
+        for c in o["cooccurrence"]:
+            w.writerow(["cooccurrence", f"{c['a']}+{c['b']}", c["tasksBoth"], "", "", f"lift {c['lift']}"])
+    return {"json": str(jp), "csv": str(cp)}

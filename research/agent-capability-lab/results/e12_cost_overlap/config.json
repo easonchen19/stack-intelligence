@@ -1,0 +1,31 @@
+{
+  "experiment": "e12_cost_overlap",
+  "run_at_utc": "2026-12-16T16:48:31Z",
+  "code_commit": "0dae3f8e0a0c522db6d80be80507de6cc1491357",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "seed": 20261215,
+  "retrieval_method": "capability_aware",
+  "shortlist_k": [
+    20,
+    10,
+    5
+  ],
+  "turns": "sequential reference steps + 1 final answer",
+  "tokenizer": "o200k_base (stand-in; Claude tokenizers differ)",
+  "input_price_usd_per_mtok": {
+    "claude-haiku-5-5": 0.1,
+    "claude-sonnet-5-5": 2.0,
+    "claude-opus-5-5": 4.0
+  },
+  "prices_as_of": "2026-11-03",
+  "excluded": [
+    "task prompt",
+    "tool results",
+    "output",
+    "thinking",
+    "prompt caching"
+  ],
+  "population": "MCP-Atlas held-out (eval) split",
+  "status": "modelled from offline results; no model was called"
+}

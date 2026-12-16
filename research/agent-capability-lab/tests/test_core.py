@@ -275,3 +275,28 @@ def test_plan_attribution_refuses_restricted_definition_sources(tmp_path, monkey
     import pytest
     with pytest.raises(RuntimeError):
         e08_e10.write_attribution(ok + [{"tool_name": "c", "definition_source": "glama", "definition_tool_record_id": "glama:y"}])
+
+
+def test_e12_exposure_cost_reconciles():
+    """E12's committed results: costs are tokens x list price, ratios and turns agree, recall stays in its interval."""
+    import json
+
+    from experiments.e12_exposure_cost import INPUT_PRICE
+
+    root = Path(__file__).resolve().parents[1] / "results" / "e12_cost_overlap"
+    if not (root / "summary.json").exists():
+        pytest.skip("E12 not run")
+    s = json.loads((root / "summary.json").read_text())
+    rows = {r["strategy"]: r for r in s["exposure"]["strategies"]}
+    assert set(rows) == {"all_220", "top_20", "top_10", "top_5", "task_enabled"}
+    base = rows["task_enabled"]["per_task_mean"]
+    for r in rows.values():
+        for m, p in INPUT_PRICE.items():
+            assert r[f"usd_per_1000_tasks_{m}"] == pytest.approx(r["per_task_mean"] * p / 1000)
+        assert r["ratio_to_task_enabled"] == pytest.approx(r["per_task_mean"] / base)
+        assert r["recall_lo"] <= r["recall"] <= r["recall_hi"] and r["complete"] <= r["recall"]
+        assert r["per_task_mean_lo"] <= r["per_task_mean"] <= r["per_task_mean_hi"]
+    tasks = pl.read_csv(root / "exposure_cost_tasks.csv")
+    assert (tasks["per_task"] == tasks["per_request"] * tasks["turns"]).all()
+    assert tasks.group_by("strategy").len()["len"].to_list() == [s["exposure"]["tasks"]] * 5
+    assert rows["all_220"]["per_request_median"] == s["exposure"]["inventory_tokens"]

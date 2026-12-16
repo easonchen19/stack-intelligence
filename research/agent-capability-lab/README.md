@@ -16,7 +16,7 @@ Independent research. Every number in the reports is generated from the result f
 | `matching/` | Entity resolution with match method, evidence, confidence class and review status |
 | `taxonomy/` | Versioned hierarchical, multi-label capability taxonomy and classifier |
 | `retrieval/` | BM25, keyword, local embeddings (bge-small-en-v1.5, ONNX/CPU), document builders |
-| `experiments/` | E01–E07, E11 (executed offline); E08–E10 (controlled inference; run with `run.py infer`) |
+| `experiments/` | E01–E07, E11, E12 (executed offline); E08–E10 (controlled inference; run with `run.py infer`) |
 | `providers/` | Inference adapters (Anthropic, OpenAI, OpenAI-compatible local). Never run without an approved budget |
 | `validation/` | Integrity checks, review samples, independent DuckDB/Polars reconciliation, coverage, data dictionary |
 | `evaluation/` | Findings ledger, experiment manifest, archive packaging |
@@ -36,7 +36,7 @@ uv venv && uv pip sync requirements.lock
 python run.py collect            # downloads pinned revisions (about 1.2 GB), verifies SHA-256, writes the manifest
 python run.py normalize          # unified model, entity resolution, taxonomy, tasks
 python run.py embed              # local embeddings for the observed catalog (CPU, about 40 minutes)
-python run.py experiments        # E01-E07, E11, E08-E10 request plans (or --only e07 e02 ...)
+python run.py experiments        # E01-E07, E11, E12, E08-E10 request plans (or --only e07 e02 ...)
 python run.py validate           # coverage, integrity checks, review samples, reconciliation, data dictionary
 python run.py report             # findings ledger, charts, dashboard, reports
 python run.py package            # dist/agent-capability-research-{kit,results}.zip + SHA256SUMS
@@ -79,3 +79,7 @@ files are never overwritten.
 
 See `reports/executive_summary.md` and `results/validation/` for what was executed, what passed validation and what is
 pending (human review, controlled inference, Glama collection).
+
+E12 (`experiments/e12_exposure_cost.py`, results in `results/e12_cost_overlap/`) is a modelled analysis on top of E03,
+E05, E06 and E07: tool-definition tokens per task under five exposure strategies, priced at list input prices, plus
+overlap per capability. It calls no model; its token counts use o200k_base as a stand-in for the model's tokenizer.

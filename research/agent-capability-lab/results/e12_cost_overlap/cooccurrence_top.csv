@@ -1,0 +1,13 @@
+a,b,tasks_both,tasks_a,tasks_b,support,jaccard,confidence_a_to_b,confidence_b_to_a,lift,a_label,b_label
+information_retrieval,scientific_research,75,254,132,0.15,0.24115755627009647,0.2952755905511811,0.5681818181818182,1.118468146027201,Information retrieval,Scientific research
+geographic_intelligence,information_retrieval,71,107,254,0.142,0.24482758620689654,0.6635514018691588,0.2795275590551181,1.3062035469865332,Geographic intelligence,Information retrieval
+productivity,software_engineering,67,172,146,0.134,0.26693227091633465,0.38953488372093026,0.4589041095890411,1.3340235743867477,Productivity,Software engineering
+information_retrieval,productivity,59,254,172,0.118,0.16076294277929154,0.23228346456692914,0.3430232558139535,0.6752426295550266,Information retrieval,Productivity
+information_retrieval,software_engineering,54,254,146,0.108,0.15606936416184972,0.2125984251968504,0.3698630136986301,0.7280767986193507,Information retrieval,Software engineering
+data_analytics,software_engineering,51,95,146,0.102,0.26842105263157895,0.5368421052631579,0.3493150684931507,1.8385003604902668,Data analytics,Software engineering
+financial_operations,scientific_research,50,80,132,0.1,0.30864197530864196,0.625,0.3787878787878788,2.3674242424242427,Financial operations,Scientific research
+agent_automation,information_retrieval,50,50,254,0.1,0.1968503937007874,1.0,0.1968503937007874,1.9685039370078738,Agent and workflow automation,Information retrieval
+infrastructure_operations,software_engineering,49,90,146,0.098,0.2620320855614973,0.5444444444444444,0.3356164383561644,1.8645357686453579,Infrastructure operations,Software engineering
+platform_administration,productivity,46,48,172,0.092,0.26436781609195403,0.9583333333333334,0.26744186046511625,2.785852713178295,Platform administration,Productivity
+database_operations,information_retrieval,45,89,254,0.09,0.15100671140939598,0.5056179775280899,0.17716535433070865,0.9953109793860038,Database operations,Information retrieval
+data_analytics,information_retrieval,42,95,254,0.084,0.13680781758957655,0.4421052631578947,0.16535433070866143,0.8702859510982179,Data analytics,Information retrieval
