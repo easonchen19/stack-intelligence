@@ -128,6 +128,8 @@ def cmd_web_export(args: argparse.Namespace) -> None:
     print("[web-export]", web_export.build(Path(args.out), args.repository))
     if (web_export.RESULTS / "e12_cost_overlap" / "summary.json").exists():
         print("[web-export]", web_export.build_cost(Path(args.out), args.repository))
+    if (web_export.RESULTS / "e08_e10_inference" / "inference_summary.json").exists():
+        print("[web-export]", web_export.build_selection(Path(args.out), args.repository))
 
 
 def cmd_package(args: argparse.Namespace) -> None:

@@ -249,6 +249,21 @@ def test_runner_refuses_without_budget_and_sends_nothing(tmp_path, monkeypatch):
     assert not list(tmp_path.glob("*.jsonl")) or all(p.stat().st_size == 0 for p in tmp_path.glob("*.jsonl"))
 
 
+def test_long_prompt_rate_applies_per_request_turn():
+    import experiments.e08_e10 as m
+    short = {"input_tokens": 1_000, "cache_read_tokens": 0, "cache_write_tokens": 0, "output_tokens": 100}
+    # 101,600 prompt tokens, mostly cache reads: billed at Haiku 5.5's long-prompt rate ($0.50 / $2.50 per M).
+    long = {"input_tokens": 300, "cache_read_tokens": 101_300, "cache_write_tokens": 0, "output_tokens": 200}
+    assert m.record_cost({"turns": [short]}, "claude-haiku-5-5") == pytest.approx((1_000 * 0.10 + 100 * 0.50) / 1e6)
+    assert m.record_cost({"turns": [long]}, "claude-haiku-5-5") == pytest.approx(
+        (300 * 0.50 + 101_300 * 0.50 * 0.10 + 200 * 2.50) / 1e6)
+    # Each turn is priced on its own prompt size, not the record's total.
+    assert m.record_cost({"turns": [short, short]}, "claude-haiku-5-5") == pytest.approx(2 * (1_000 * 0.10 + 100 * 0.50) / 1e6)
+    # A record without turns is priced as one request; models without a long-prompt rate keep their flat price.
+    assert m.record_cost(long, "claude-opus-5-5") == pytest.approx((300 * 4 + 101_300 * 4 * 0.10 + 200 * 20) / 1e6)
+    assert m.prices("claude-haiku-5-5", 100_000) == (0.10, 0.50) and m.prices("claude-haiku-5-5", 100_001) == (0.50, 2.50)
+
+
 def test_evaluate_scores_selection_against_the_target():
     from experiments.e08_e10 import evaluate
     inv, items = _plans_or_skip()
@@ -300,3 +315,25 @@ def test_e12_exposure_cost_reconciles():
     assert (tasks["per_task"] == tasks["per_request"] * tasks["turns"]).all()
     assert tasks.group_by("strategy").len()["len"].to_list() == [s["exposure"]["tasks"]] * 5
     assert rows["all_220"]["per_request_median"] == s["exposure"]["inventory_tokens"]
+
+
+def test_selection_export_reconciles(tmp_path):
+    import json
+    from visualization import web_export
+    base = web_export.RESULTS / "e08_e10_inference"
+    if not (base / "inference_summary.json").exists() or not (base / "run_manifest.json").exists():
+        pytest.skip("E08-E10 not run")
+    out = web_export.build_selection(tmp_path, "https://example.org/repo")
+    d = json.loads(open(out["json"]).read())
+    run = d["run"]
+    assert run["successful"] + run["errors"] == run["requests"] == sum(run["stopReasons"].values())
+    assert run["spentUsd"] >= run["spentUsdStandardRateOnly"] > 0
+    for exp in ("e08", "e09", "e10"):
+        for c in d[exp]["conditions"]:
+            for m in ("correct", "anyReference", "sameCapability", "exactArguments"):
+                assert c[m]["low"] <= c[m]["value"] <= c[m]["high"]
+            assert c["correctWhenShown"] <= c["targetShownTasks"] <= c["tasks"] == c["requests"]
+            assert round(c["correctWhenShown"] / c["tasks"], 6) == c["correct"]["value"]  # a correct pick needs the target shown
+    assert sum(c["requests"] for exp in ("e08", "e09", "e10") for c in d[exp]["conditions"]) == run["requests"]
+    text = open(out["json"]).read() + open(out["csv"]).read()
+    assert "sk-ant" not in text and "Task: " not in text.replace("Task: {prompt}", "")  # no task text, no keys

@@ -2,7 +2,7 @@
   "model": "claude-haiku-5-5",
   "record_type": "actual_inference",
   "records_on_disk": 1200,
-  "spent_usd": 1.1209,
+  "spent_usd": 1.3958,
   "successful": {
     "e08": 400,
     "e09": 400,

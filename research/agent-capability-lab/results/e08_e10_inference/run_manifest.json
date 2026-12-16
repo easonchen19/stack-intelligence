@@ -1,0 +1,27 @@
+{
+ "record_type": "run_provenance",
+ "note": "Written after the run from the GitHub Actions run record and the runner's printed report; the observations are the primary record.",
+ "model": "claude-haiku-5-5",
+ "runner": "GitHub Actions, ubuntu-latest, workflow .github/workflows/lab-inference.yml (manual start)",
+ "workflow_run": "https://github.com/easonchen19/stack-intelligence/actions/runs/49896719579",
+ "code_commit": "2f1262beab121127a2123e8564671c1e626b480b",
+ "results_commit": "32cd61ec8608c49e6d222891600929dd4e87a481",
+ "inference_started_utc": "2026-12-16T20:26:30Z",
+ "inference_completed_utc": "2026-12-16T20:33:48Z",
+ "approved_budget_usd": 1.5,
+ "runner_report": {
+  "calibration_requests": 24,
+  "calibration": {
+   "input_ratio": 1.738959807942737,
+   "output_p90_per_turn": 308.2,
+   "output_mean_per_turn": 196.04166666666666
+  },
+  "estimate_remaining_usd": 1.3167,
+  "status": "complete",
+  "ok": 1200,
+  "spent_usd_total": 1.1209,
+  "remaining_unsent": 0,
+  "seconds": 435.6
+ },
+ "spend_note": "Spend is computed from each response's usage fields at list prices (cache writes 1.25x, cache reads 0.1x input); the provider's bill is authoritative."
+}

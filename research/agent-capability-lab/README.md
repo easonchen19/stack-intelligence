@@ -84,7 +84,11 @@ files are never overwritten.
 ## Status
 
 See `reports/executive_summary.md` and `results/validation/` for what was executed, what passed validation and what is
-pending (human review, controlled inference, Glama collection).
+pending (human review, Glama collection).
+
+E08–E10 ran once on Claude Haiku 5.5 (1,200 requests, 50 held-out tasks, first tool call only) on GitHub Actions; see
+`results/e08_e10_inference/run_manifest.json` for the run, and the observations for every response. Spend is
+computed from each response's usage at list prices, with Haiku 5.5's higher rate for prompts above 100,000 tokens.
 
 E12 (`experiments/e12_exposure_cost.py`, results in `results/e12_cost_overlap/`) is a modelled analysis on top of E03,
 E05, E06 and E07: tool-definition tokens per task under five exposure strategies, priced at list input prices, plus

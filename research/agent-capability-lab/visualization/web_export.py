@@ -207,3 +207,125 @@ def build_cost(out_dir: Path, repository: str | None = None) -> dict:
         for c in o["cooccurrence"]:
             w.writerow(["cooccurrence", f"{c['a']}+{c['b']}", c["tasksBoth"], "", "", f"lift {c['lift']}"])
     return {"json": str(jp), "csv": str(cp)}
+
+
+SEL_ID = "tool-selection-2026-12"
+SEL_E10_LABEL = {
+    "full_enabled": "The task's own tools", "compressed_full": "The task's own tools, shortened definitions",
+    "full_inventory": "All 220 tools", "bm25_k10": "Keyword search (BM25), top 10", "bm25_k5": "Keyword search (BM25), top 5",
+    "capability_k10": "Capability-aware search, top 10", "capability_k5": "Capability-aware search, top 5",
+    "dynamic_k5": "Top 5, can ask for 5 more",
+}
+SEL_E09_FACTOR = {"name": ("Tool name", "original name"), "description": ("Description", "full description"),
+                  "param_descriptions": ("Parameter descriptions", "present"), "example": ("Example call", "no example")}
+SEL_MODEL_LABEL = {"claude-haiku-5-5": "Claude Haiku 5.5"}
+
+
+def build_selection(out_dir: Path, repository: str | None = None) -> dict:
+    """Aggregate export for the measured tool-selection note (E08-E10). Reads only committed E08-E10 results; no task
+    text, tool description or model output is included."""
+    from experiments import e08_e10
+
+    base = RESULTS / "e08_e10_inference"
+    s = json.loads((base / "inference_summary.json").read_text())
+    man = json.loads((base / "run_manifest.json").read_text())
+    cfg = json.loads((base / "config.json").read_text())
+    model = s["model"]
+    S = pl.read_csv(base / "observations_scored.csv")
+    pin, pout = e08_e10.PRICING[model]
+    long = e08_e10.LONG_PROMPT.get(model)
+
+    def rates(row: dict, col: str) -> dict:
+        lo, hi = json.loads(row[f"{col}_ci95"])
+        return {"value": _f(row[col], 6), "low": _f(lo, 6), "high": _f(hi, 6)}
+
+    def usage(exp: str, cond: str) -> dict:
+        g = S.filter((pl.col("exp") == exp) & (pl.col("condition") == cond))
+        prompt = g["input_tokens"] + g["cache_read_tokens"] + g["cache_write_tokens"]
+        shown = g.filter(pl.col("target_exposed"))
+        return {"requests": g.height, "promptTokensMean": _f(prompt.mean(), 1), "promptTokensMax": int(prompt.max()),
+                "outputTokensMean": _f(g["output_tokens"].mean(), 1), "cachedShare": _f(g["cache_read_tokens"].sum() / prompt.sum(), 6),
+                "usdPerRequest": _f(g["cost_usd"].sum() / g.height, 8), "latencyMedianS": _f(g["latency_s"].median(), 3),
+                "targetShownTasks": shown.height, "correctWhenShown": int(shown["selection_correct"].sum())}
+
+    def conditions(exp: str) -> list[dict]:
+        out = []
+        for row in pl.read_csv(base / f"{exp}_conditions.csv").to_dicts():
+            c = row["condition"]
+            r = {"id": c, "toolsShownMean": _f(row["mean_tools_shown"], 2), "tasks": row["n"],
+                 "correct": rates(row, "selection_correct"), "anyReference": rates(row, "selection_any_reference"),
+                 "sameCapability": rates(row, "same_capability_as_target"),
+                 "exactArguments": rates(row, "exact_selection_and_arguments"), "noToolCall": _f(row["no_tool_call"], 6),
+                 "invalidTool": _f(row["invalid_tool"], 6), "targetShown": _f(row["target_exposed"], 6),
+                 "expanded": _f(row["expanded"], 6), **usage(exp, c)}
+            if exp == "e08":
+                n, kind = c.split("_")
+                r.update({"tools": int(n[1:]), "distractors": kind})
+            elif exp == "e09":
+                lv = dict(p.split("=") for p in c.split(","))
+                r["levels"] = {"name": lv["name"], "description": lv["desc"], "paramDescriptions": lv["params"], "example": lv["example"]}
+            else:
+                r["label"] = SEL_E10_LABEL[c]
+            out.append(r)
+        return out
+
+    tests = [{"id": k, "experiment": k.split("_")[0].lower(), "a": t["a"], "b": t["b"], "tasks": t["n_tasks"],
+              "meanA": _f(t["mean_a"], 6), "meanB": _f(t["mean_b"], 6), "diff": _f(t["diff"], 6),
+              "low": _f(t["ci95"][0], 6), "high": _f(t["ci95"][1], 6), "aOnly": t["a_only"], "bOnly": t["b_only"],
+              "pExact": _f(t["p_exact"], 8), "pHolm": _f(t["holm_p"], 8)} for k, t in s["paired_tests"].items()]
+    effects = [{"factor": f, "label": SEL_E09_FACTOR[f][0], "baseline": SEL_E09_FACTOR[f][1],
+                "changed": e["changed_level"], "meanBaseline": _f(e["mean_b"], 6), "meanChanged": _f(e["mean_a"], 6), "diff": _f(e["diff"], 6),
+                "low": _f(e["ci95"][0], 6), "high": _f(e["ci95"][1], 6), "p": _f(e["p_bootstrap"], 6)}
+               for f, e in s["e09_main_effects"].items()]
+    recs = [json.loads(line) for p in sorted((base / "observations").glob(f"*.{model}.jsonl")) for line in open(p)]
+    stops: dict[str, int] = {}
+    for r in recs:
+        stops[r.get("stop_reason") or "unknown"] = stops.get(r.get("stop_reason") or "unknown", 0) + 1
+    std_cost = sum((r["input_tokens"] * pin + r["cache_write_tokens"] * pin * e08_e10.CACHE_WRITE_X
+                    + r["cache_read_tokens"] * pin * e08_e10.CACHE_READ_X + r["output_tokens"] * pout) / 1e6 for r in recs)
+    doc = {
+        "id": SEL_ID, "generatedAt": utc_now(), "codeCommit": git_commit(), "repository": repository, "status": "measured",
+        "run": {"model": model, "modelLabel": SEL_MODEL_LABEL.get(model, model), "effort": "low",
+                "maxOutputTokens": cfg["max_output_tokens"], "requests": len(recs),
+                "successful": sum(1 for r in recs if not r.get("error")), "errors": sum(1 for r in recs if r.get("error")),
+                "retries": sum(r.get("retries") or 0 for r in recs), "stopReasons": dict(sorted(stops.items())),
+                "spentUsd": _f(sum(e08_e10.record_cost(r, model) for r in recs), 4), "spentUsdStandardRateOnly": _f(std_cost, 4),
+                "approvedBudgetUsd": man["approved_budget_usd"], "pricesAsOf": "2026-11-03",
+                "inputUsdPerMTok": pin, "outputUsdPerMTok": pout,
+                "longPrompt": None if not long else {"aboveTokens": long[0], "inputUsdPerMTok": long[1], "outputUsdPerMTok": long[2]},
+                "cacheReadMultiplier": e08_e10.CACHE_READ_X, "cacheWriteMultiplier": e08_e10.CACHE_WRITE_X,
+                "promptTokens": sum(r["input_tokens"] + r["cache_read_tokens"] + r["cache_write_tokens"] for r in recs),
+                "outputTokens": sum(r["output_tokens"] for r in recs),
+                "tokenizerRatio": _f(man["runner_report"]["calibration"]["input_ratio"], 4),
+                "startedAt": man["inference_started_utc"], "completedAt": man["inference_completed_utc"],
+                "runner": man["runner"], "workflowRun": man["workflow_run"], "runCommit": man["code_commit"],
+                "resultsCommit": man["results_commit"]},
+        "design": {"tasks": s["successful"]["e08"] // 8, "seed": cfg["seed"], "prompt": cfg["prompt_template"],
+                   "correctRule": cfg["selection_correct"]},
+        "e08": {"conditions": conditions("e08")}, "e09": {"conditions": conditions("e09"), "effects": effects},
+        "e10": {"conditions": conditions("e10")}, "tests": tests,
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    jp, cp = out_dir / f"{SEL_ID}.json", out_dir / f"{SEL_ID}.csv"
+    jp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    with open(cp, "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["section", "key", "value", "low", "high", "note"])
+        run = doc["run"]
+        for k in ("model", "requests", "successful", "errors", "retries", "spentUsd", "spentUsdStandardRateOnly", "promptTokens", "outputTokens", "tokenizerRatio"):
+            w.writerow(["run", k, run[k], "", "", ""])
+        for k, v in run["stopReasons"].items():
+            w.writerow(["stop_reason", k, v, "", "", "requests"])
+        for exp in ("e08", "e09", "e10"):
+            for c in doc[exp]["conditions"]:
+                note = f"{c['tasks']} tasks; {c['toolsShownMean']:g} tools shown (mean)"
+                for m in ("correct", "anyReference", "sameCapability", "exactArguments"):
+                    w.writerow([f"{exp}_{m}", c["id"], c[m]["value"], c[m]["low"], c[m]["high"], note])
+                w.writerow([f"{exp}_prompt_tokens_mean", c["id"], c["promptTokensMean"], "", "", f"cached share {c['cachedShare']}"])
+                w.writerow([f"{exp}_usd_per_request", c["id"], c["usdPerRequest"], "", "", "list prices"])
+                w.writerow([f"{exp}_correct_when_target_shown", c["id"], c["correctWhenShown"], "", "", f"of {c['targetShownTasks']} tasks"])
+        for e in effects:
+            w.writerow(["e09_main_effect", e["factor"], e["diff"], e["low"], e["high"], f"{e['changed']} vs {e['baseline']}; p {e['p']}"])
+        for t in tests:
+            w.writerow(["paired_test", t["id"], t["diff"], t["low"], t["high"], f"{t['a']} vs {t['b']}; Holm-adjusted p {t['pHolm']}"])
+    return {"json": str(jp), "csv": str(cp)}

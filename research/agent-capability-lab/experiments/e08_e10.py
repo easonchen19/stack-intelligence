@@ -43,6 +43,9 @@ PROMPT_TEMPLATE = ("You are an agent with access to the tools below. Make the FI
 # Anthropic list prices (USD per million tokens) as cached in this tooling on 2026-11-03; verify before a run.
 # Cache prices are assumptions for budgeting only (write 1.25x input, read 0.1x input); billing is authoritative.
 PRICING = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
+# Long-prompt rate: above this many prompt tokens (uncached + cache reads + cache writes, per request) the model is
+# billed at a higher list price. Claude Haiku 5.5: $0.50 / $2.50 above 100,000 tokens (same cache multipliers assumed).
+LONG_PROMPT = {"claude-haiku-5-5": (100_000, 0.50, 2.50)}
 CACHE_WRITE_X, CACHE_READ_X = 1.25, 0.10
 TOKENIZER_MARGIN = 1.35      # the o200k estimate can undercount Claude's tokenizer; budget with a margin
 EST_OUTPUT_TOKENS = 600      # per request, for the pre-flight estimate only
@@ -316,17 +319,31 @@ def build_plans(n_tasks: int = 50) -> dict:
 
 
 # ---------------------------------------------------------------- cost
+def prices(model: str, prompt_tokens: float) -> tuple[float, float]:
+    """List input and output price per million tokens for a request with this many prompt tokens."""
+    long = LONG_PROMPT.get(model)
+    if long and prompt_tokens > long[0]:
+        return long[1], long[2]
+    return PRICING[model]
+
+
+def _turn_cost(t: dict, model: str) -> float:
+    inp, cw, cr = (t.get("input_tokens") or 0), (t.get("cache_write_tokens") or 0), (t.get("cache_read_tokens") or 0)
+    pin, pout = prices(model, inp + cw + cr)
+    return (inp * pin + cw * pin * CACHE_WRITE_X + cr * pin * CACHE_READ_X + (t.get("output_tokens") or 0) * pout) / 1e6
+
+
 def record_cost(rec: dict, model: str) -> float:
-    pin, pout = PRICING[model]
-    return ((rec.get("input_tokens") or 0) * pin + (rec.get("cache_write_tokens") or 0) * pin * CACHE_WRITE_X
-            + (rec.get("cache_read_tokens") or 0) * pin * CACHE_READ_X + (rec.get("output_tokens") or 0) * pout) / 1e6
+    """List-price cost of a record, priced per request turn (the long-prompt rate applies per request)."""
+    turns = rec.get("turns") or [rec]
+    return sum(_turn_cost(t, model) for t in turns)
 
 
 def estimate_cost(items: list[dict], model: str, input_ratio: float = TOKENIZER_MARGIN, output_per_turn: float = EST_OUTPUT_TOKENS) -> float:
-    pin, pout = PRICING[model]
     total, seen_cache = 0.0, set()
     for it in items:
         tin = it["est_input_tokens"] * input_ratio
+        pin, pout = prices(model, tin)
         turns = 2 if it.get("dynamic") else 1
         if it.get("cache_tools"):
             key = tuple(it["tools"])
@@ -391,7 +408,7 @@ def existing(model: str) -> tuple[dict[tuple, dict], float, int]:
         for line in open(p):
             r = json.loads(line)
             n += 1
-            spent += r.get("cost_usd") or 0.0
+            spent += record_cost(r, model)  # recomputed, so a pricing fix also corrects the spend of earlier records
             if not r.get("error"):
                 ok[_key(r)] = r
     return ok, spent, n
@@ -452,7 +469,7 @@ def run_inference(model: str, approved_budget_usd: float, workers: int = 4, effo
             return
         api, name_map = materialize(it, inv)
         rec = InferenceRecord("anthropic", model, {}, it["task_id"], it["exp"], it["condition"], [t["name"] for t in api], SEED,
-                              pricing_assumption={"usd_per_mtok": PRICING[model], "cache_write_x": CACHE_WRITE_X, "cache_read_x": CACHE_READ_X},
+                              pricing_assumption={"usd_per_mtok": PRICING[model], "long_prompt": LONG_PROMPT.get(model), "cache_write_x": CACHE_WRITE_X, "cache_read_x": CACHE_READ_X},
                               exp=it["exp"], target=it["target"], name_map=name_map)
         if it.get("dynamic"):
             shown = set(it["tools"])
@@ -567,7 +584,7 @@ def scored_frame(model: str) -> pl.DataFrame:
         rows.append({"exp": k[0], "task_id": k[1], "condition": k[2], "n_tools_shown": len(it["tools"]), **ev,
                      "input_tokens": rec.get("input_tokens"), "cache_read_tokens": rec.get("cache_read_tokens"),
                      "cache_write_tokens": rec.get("cache_write_tokens"), "output_tokens": rec.get("output_tokens"),
-                     "cost_usd": rec.get("cost_usd"), "latency_s": rec.get("latency_s"), "stop_reason": rec.get("stop_reason"),
+                     "cost_usd": record_cost(rec, model), "latency_s": rec.get("latency_s"), "stop_reason": rec.get("stop_reason"),
                      "retries": rec.get("retries"), "request_id": rec.get("request_id")})
     return pl.DataFrame(rows, infer_schema_length=None)
 
