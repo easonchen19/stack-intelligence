@@ -57,6 +57,9 @@ class R:
         self.cat = _j("e07_retrieval/catalog_environment.json")
         self.e11 = _j("e11_evolution/evolution_summary.json")
         self.plans = _j("e08_e10_inference/plan_summary.json")
+        inf = _j("e08_e10_inference/inference_summary.json")
+        self.inf = inf if inf and inf.get("record_type") == "actual_inference" else None
+        self.inf_cond = {ex: (d.to_dicts() if (d := _csv(f"e08_e10_inference/{ex}_conditions.csv")) is not None else []) for ex in ("e08", "e09", "e10")}
         self.split = _j("splits/split_summary.json")
         self.val = _j("validation/validation_report.json")
         self.rec = _j("validation/metric_reconciliation.json")
@@ -86,6 +89,82 @@ class R:
         return "reconciled" if self.rec and (self.rec["all_match"] or finding not in self.rec["unvalidated_findings"]) else "UNVALIDATED"
 
 
+def _pct_ci(row: dict, col: str) -> str:
+    v = row.get(col)
+    if v in (None, ""):
+        return "Unknown"
+    try:
+        lo, hi = json.loads(row.get(col + "_ci95") or "[null, null]")
+    except (TypeError, ValueError):
+        lo = hi = None
+    return f"{pct(float(v))} [{pct(lo, 0)}–{pct(hi, 0)}]" if lo is not None else pct(float(v))
+
+
+def inference_section(r: "R") -> str:
+    plans = r.plans or {}
+    if not r.inf:
+        return f"""### 4.5 What has not been run: controlled model inference (E08–E10)
+
+Retrieval finds candidates; whether a model then *selects* the right tool is a separate question. Provider adapters and fully specified request plans exist for
+{plans.get('pilot_tasks', 'Unknown')} stratified held-out tasks: E08 (tool abundance and semantic competition), E09 (a 2^(4−1) fractional factorial over
+metadata changes) and E10 (compressed definitions and shortlists, with every compressed definition checked against the original schema contract).
+**No model inference has been run**, so no model results are reported."""
+    inf, C = r.inf, r.inf_cond
+    ok, pn = inf.get("successful", {}), inf.get("planned", {})
+
+    def tab(ex: str, order=None) -> str:
+        rows = C.get(ex) or []
+        if order:
+            rows = sorted(rows, key=order)
+        out = ["| Condition | n | First call correct [95% CI] | Same capability | No tool call | Mean input tokens |", "|---|---|---|---|---|---|"]
+        for x in rows:
+            out.append(f"| `{x['condition']}` | {n(x['n'])} | {_pct_ci(x, 'selection_correct')} | {pct(x.get('same_capability_as_target'))} | "
+                       f"{pct(x.get('no_tool_call'))} | {n(round(float(x['mean_input_tokens'])))} |")
+        return "\n".join(out)
+
+    def e08_order(x):
+        k = x["condition"].split("_")
+        return (k[1], int(k[0][1:]))
+
+    T = inf.get("paired_tests", {})
+    tests = ["| Comparison (A vs B) | Tasks | A | B | A − B [95% CI] | Holm p |", "|---|---|---|---|---|---|"]
+    for k, t in T.items():
+        lo, hi = t["ci95"]
+        tests.append(f"| {k} | {t['n_tasks']} | {pct(t['mean_a'])} | {pct(t['mean_b'])} | {t['diff']:+.3f} [{lo:+.3f}, {hi:+.3f}] | {t.get('holm_p', float('nan')):.4f} |")
+    eff = inf.get("e09_main_effects", {})
+    effs = ["| Factor changed | Changed level | Effect [95% CI] | Tasks |", "|---|---|---|---|"]
+    for f, e in eff.items():
+        effs.append(f"| {f.replace('_', ' ')} | {e['changed_level']} | {e['diff']:+.3f} [{e['ci95'][0]:+.3f}, {e['ci95'][1]:+.3f}] | {e['n_tasks']} |")
+    return f"""### 4.5 Controlled model inference (E08–E10), {inf['model']}
+
+Retrieval finds candidates; these experiments ask whether a model then *selects* the right tool. Each request shows one model a task prompt and a tool list and
+records its **first tool call**; it is correct when it names the task's first reference tool. {plans.get('pilot_tasks', 'Unknown')} stratified held-out tasks,
+{n(sum(ok.values()))} of {n(sum(pn.values()))} planned requests with a measured response, API spend ${inf['spent_usd']:.2f} at list prices. Rates carry Wilson 95%
+intervals; differences use a task-level paired bootstrap, with exact McNemar p-values Holm-corrected within each experiment. These are measurements of one model
+in one setup, not of models in general.
+
+**E08: tool abundance and semantic competition.** The target tool plus N−1 distractors, either unrelated (no shared capability, low similarity) or the most
+similar defined tools by embedding.
+
+{tab('e08', e08_order)}
+
+**E10: exposure strategies.** The baseline is every tool of the servers the task enables (`full_enabled`). Shortlists may omit the target; the share of
+requests where the target was shown is in `e10_conditions.csv` (`target_exposed`).
+
+{tab('e10')}
+
+**E09: metadata changes** (2^(4−1) fractional factorial on the target's definition; each main effect is aliased with the three-way interaction of the
+other factors).
+
+{chr(10).join(effs) if eff else 'No E09 effects were estimable.'}
+
+**Paired comparisons.**
+
+{chr(10).join(tests) if T else 'No paired comparison had matching tasks.'}
+
+Observations: `results/e08_e10_inference/observations/` (one JSON line per request, with usage, stop reason and retries) and `observations_scored.csv`."""
+
+
 def sources_table(r: R) -> str:
     rows = ["| Source | Publisher | Revision | Licence | Redistribution | Collected records used |", "|---|---|---|---|---|---|"]
     cov = {x["source_id"]: x for x in r.cov.to_dicts()}
@@ -104,10 +183,14 @@ uv venv && uv pip sync requirements.lock          # pinned dependencies
 python run.py collect                             # pinned revisions, SHA-256 verified (about 1.2 GB)
 python run.py normalize
 python run.py embed                               # local bge-small-en-v1.5, CPU, about 40 min
-python run.py experiments                         # E01-E07, E11 and the E08-E10 dry-run plans
+python run.py experiments                         # E01-E07, E11 and the E08-E10 request plans
 python run.py validate
 python run.py report
 python -m pytest tests -q
+# optional, paid: E08-E10 on a Claude model (needs ANTHROPIC_API_KEY; stops before exceeding the budget)
+uv pip install "anthropic>=2.21,<3"
+python run.py infer --model claude-haiku-5-5 --approved-budget-usd 1
+python run.py report
 ```"""
 
 
@@ -188,7 +271,7 @@ A metadata change is not evidence of a functional change or a security incident.
     reg = e["registry_coverage"]
     return f"""# The Hidden Structure of the MCP Ecosystem
 
-*Report 1 of 3 · Agent Capability Intelligence · generated {utc_now()[:10]} from code `{git_commit()[:10]}`*
+*Report 1 of 3 · Agent Capability Intelligence · generated {utc_now()[:10]} from code `{(git_commit() or "unknown")[:10]}`*
 
 ## 1. Research question
 
@@ -315,7 +398,7 @@ outputs or are interchangeable for a task.
     sp = u["spearman_exposure_vs_calls"]
     return f"""# What AI Agents Actually Need to Solve Tasks
 
-*Report 2 of 3 · Agent Capability Intelligence · generated {utc_now()[:10]} from code `{git_commit()[:10]}`*
+*Report 2 of 3 · Agent Capability Intelligence · generated {utc_now()[:10]} from code `{(git_commit() or "unknown")[:10]}`*
 
 **Evidence type.** Everything in this report comes from the reference trajectories of the public MCP-Atlas release: one known solution per task,
 written for a benchmark. It describes what those solutions use. It is not production telemetry, market share or customer demand.
@@ -483,7 +566,7 @@ without method or score) is prepared so that humans can label how many unjudged 
     plans = r.plans or {}
     return f"""# Engineering Better Agent Tool Discovery
 
-*Report 3 of 3 · Agent Capability Intelligence · generated {utc_now()[:10]} from code `{git_commit()[:10]}`*
+*Report 3 of 3 · Agent Capability Intelligence · generated {utc_now()[:10]} from code `{(git_commit() or "unknown")[:10]}`*
 
 ## 1. Research question
 
@@ -559,12 +642,7 @@ popularity prior (exploratory). Definition efficiency (recall per serialized tok
 and K in `retrieval_token_tradeoffs.csv`; accuracy and tokens are always reported alongside it. Token counts are estimates from a documented tokenizer, not
 provider-billed tokens, and no cost saving has been observed in production.
 
-### 4.5 What has not been run: controlled model inference (E08–E10)
-
-Retrieval finds candidates; whether a model then *selects* the right tool is a separate question. Provider adapters and fully specified dry-run plans exist for
-{plans.get('pilot_tasks', 'Unknown')} stratified held-out tasks: E08 (tool abundance and semantic competition), E09 (a 2^(4−1) fractional factorial over
-metadata changes) and E10 (compressed definitions and shortlists, with every compressed definition checked against the original schema contract).
-**No model inference was run**: paid inference requires explicit budget approval and no local model was available for a smoke test. No model results are reported.
+{inference_section(r)}
 
 ## 5. Statistical uncertainty
 
@@ -590,7 +668,7 @@ coverage, not hit rate. A usage prior is a strong baseline that any discovery sy
 
 {REPRO}
 
-Pre-registration: `configs/e07_preregistration.yaml`. Outputs: `results/e07_retrieval/`, `results/splits/`, `results/e08_e10_inference/plan_summary.json`.
+Pre-registration: `configs/e07_preregistration.yaml`. Outputs: `results/e07_retrieval/`, `results/splits/`, `results/e08_e10_inference/` (request plans{', observations and paired tests' if r.inf else ''}).
 
 ## 9. Sources and attribution
 
@@ -605,7 +683,7 @@ def executive(r: R) -> str:
                       for i, x in enumerate(led.to_dicts()))
     return f"""# Executive summary — Agent Capability Intelligence
 
-*Generated {utc_now()[:10]} · code `{git_commit()[:10]}` · every value below is copied from `results/validation/findings_ledger.csv`.*
+*Generated {utc_now()[:10]} · code `{(git_commit() or "unknown")[:10]}` · every value below is copied from `results/validation/findings_ledger.csv`.*
 
 We combined four independent collections of MCP tool definitions, the Official MCP Registry, a historical change log and the 500 public MCP-Atlas tasks
 to study the supply of agent tool capabilities, what realistic tasks use, and how well prompts alone can find the right tools.
@@ -616,7 +694,7 @@ to study the supply of agent tool capabilities, what realistic tasks use, and ho
 
 ## What was not done
 
-- No model inference (E08–E10 are implemented as dry-run plans only; no budget was approved and no local model was available).
+{'- E08–E10 ran on one model only (' + r.inf['model'] + '); no other model was tested.' if r.inf else '- No model inference (E08–E10 are implemented as request plans only; no run has been made yet).'}
 - Glama's API was not collected (key required).
 - No human review yet: all review samples are prepared and unlabelled.
 
@@ -650,7 +728,7 @@ added after reviewing unclassified names, and generic words are restricted to th
 target entity, read/write behaviour and side-effect attributes where derivable.
 
 ## Experiments
-E01–E07 and E11 are executed offline. E08–E10 are implemented with dry-run plans. Configuration, raw observations and aggregates are saved per experiment
+E01–E07 and E11 are executed offline. {'E08–E10 were run on ' + r.inf['model'] + ' through the Claude API, one first tool call per request.' if r.inf else 'E08–E10 are implemented with request plans and have not been run.'} Configuration, raw observations and aggregates are saved per experiment
 (`results/<experiment>/config.json`), together with the code commit, Python version, platform and seed ({r.frozen and 20261215}).
 
 ## Benchmark protocol (E07)
@@ -673,7 +751,7 @@ hand-computed fixtures. Review samples are prepared for humans; automated checks
 
 
 def limitations(r: R) -> str:
-    return """# Limitations
+    return f"""# Limitations
 
 1. **Collections are not a census.** Each collector reaches a different slice of the ecosystem (packages, remote endpoints, third-party reports). Counts
    describe what was observed, not what exists.
@@ -686,7 +764,7 @@ def limitations(r: R) -> str:
 7. **Incomplete relevance judgments.** Retrieval recall counts only known reference tools; unjudged candidates may be suitable.
 8. **One embedding model, prompt-only queries.** Results may change with larger models or richer queries.
 9. **Token estimates.** Definition tokens use o200k_base on our serialization and are not provider-billed tokens; no cost saving has been observed.
-10. **No model inference.** E08–E10 measure nothing yet. Tool *selection* by models is untested here.
+{'10. **One model, first call only.** E08–E10 measure one model (' + r.inf['model'] + ') choosing its first tool call on 50 held-out tasks. Multi-step success, other models and other prompts are untested; 50 tasks give wide intervals.' if r.inf else '10. **No model inference.** E08–E10 measure nothing yet. Tool *selection* by models is untested here.'}
 11. **Exploratory analyses.** Only environment B's five hypotheses were pre-registered; other comparisons are exploratory.
 12. **No human review.** All review samples are pending; no inter-annotator agreement exists.
 13. **Historical data.** HISTOR covers a fixed window; metadata changes are not evidence of functional change or security incidents.
@@ -706,7 +784,9 @@ Code commit at generation: `{git_commit()}`. Seed: 20261215. Python 3.13; depend
 - Every experiment writes `config.json` with commit, platform and seed. Re-running produces identical tables, except latency columns, which are wall-clock measurements.
 - `python run.py validate` re-runs integrity checks and the independent DuckDB reconciliation; findings whose reconciliation fails are marked UNVALIDATED in the ledger.
 - Restricted sources are not redistributed; `python run.py collect` downloads them from the original publishers.
-- Inference (E08–E10) refuses to run unless `ACL_APPROVED_BUDGET_USD` is set to an approved amount.
+- Inference (E08–E10) refuses to run without an approved budget (`--approved-budget-usd` or `ACL_APPROVED_BUDGET_USD`). It sends a calibration batch first,
+  re-estimates the cost from measured token counts, and stops before the main run if the estimate does not fit. Runs resume from the saved observations.
+- The request plans in `results/e08_e10_inference/plans/` are committed, so `python run.py infer` needs neither the raw downloads nor the embeddings.
 """
 
 

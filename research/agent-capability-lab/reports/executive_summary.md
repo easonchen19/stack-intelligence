@@ -1,6 +1,6 @@
 # Executive summary — Agent Capability Intelligence
 
-*Generated 2026-12-15 · code `69b4952d25` · every value below is copied from `results/validation/findings_ledger.csv`.*
+*Generated 2026-12-16 · code `5115e3e69e` · every value below is copied from `results/validation/findings_ledger.csv`.*
 
 We combined four independent collections of MCP tool definitions, the Official MCP Registry, a historical change log and the 500 public MCP-Atlas tasks
 to study the supply of agent tool capabilities, what realistic tasks use, and how well prompts alone can find the right tools.
@@ -28,7 +28,7 @@ to study the supply of agent tool capabilities, what realistic tasks use, and ho
 
 ## What was not done
 
-- No model inference (E08–E10 are implemented as dry-run plans only; no budget was approved and no local model was available).
+- No model inference (E08–E10 are implemented as request plans only; no run has been made yet).
 - Glama's API was not collected (key required).
 - No human review yet: all review samples are prepared and unlabelled.
 

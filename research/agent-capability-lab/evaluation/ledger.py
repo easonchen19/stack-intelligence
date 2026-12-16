@@ -116,11 +116,53 @@ def findings() -> list[dict]:
             f"{ce['tasks_with_any_mapped_reference']} eval tasks with a mapped reference", "results/e07_retrieval/frozen_params.json", "experiments/e07_retrieval.py",
             "results/e07_retrieval/retrieval_summary.csv", ok("E07") + "; exploratory (not pre-registered)",
             f"{sv('C_natural_mapped', 'capability_aware', 10, 'unjudged_share'):.1%} of top-10 candidates are unjudged and may be valid substitutes; lower bound on usefulness.")
+    inf = inference_summary()
+    if inf:
+        T, model = inf.get("paired_tests", {}), inf["model"]
+        base = dict(sources=["mcp_atlas"] + sup, cfg="results/e08_e10_inference/plans/frozen_params.json", script="experiments/e08_e10.py")
+        picks = [("F14", "E08_similar_N50_vs_N5", "Change in first-call accuracy from 5 to 50 tools shown, with similar distractors (N50 minus N5)", "E08", "e08_conditions.csv"),
+                 ("F15", "E08_N20_similar_vs_unrelated", "Change in first-call accuracy at 20 tools when distractors are similar rather than unrelated", "E08", "e08_conditions.csv"),
+                 ("F16", "E10_full_inventory_vs_full_enabled", "Change in first-call accuracy when all 220 benchmark tools are shown instead of the task's enabled servers", "E10", "e10_conditions.csv"),
+                 ("F17", "E10_capability_k5_vs_full_enabled", "Change in first-call accuracy with a 5-tool capability-aware shortlist instead of the task's enabled servers", "E10", "e10_conditions.csv")]
+        for fid, key, statement, exp, table in picks:
+            t = T.get(key)
+            if not t:
+                continue
+            lo, hi = t["ci95"]
+            sig = "interval excludes zero" if lo > 0 or hi < 0 else "interval includes zero"
+            add(fid, statement, round(t["diff"], 4), f"{t['mean_a']:.4f}", f"{t['mean_b']:.4f}", "paired difference in first-call accuracy (A - B), task-level bootstrap",
+                exp, base["sources"], f"{t['n_tasks']} held-out tasks, model {model}", base["cfg"], base["script"], f"results/e08_e10_inference/{table}",
+                f"automated; single model; {sig}; Holm p {t.get('holm_p', float('nan')):.4f}",
+                f"95% CI [{lo:.3f}, {hi:.3f}]. One model, one first call per task, 50 tasks; small samples give wide intervals.")
+        eff = inf.get("e09_main_effects", {}).get("description")
+        if eff:
+            lo, hi = eff["ci95"]
+            add("F18", "Change in first-call accuracy when tool descriptions are cut to their first sentence (E09 main effect)", round(eff["diff"], 4),
+                f"{eff['mean_a']:.4f}", f"{eff['mean_b']:.4f}", "task-level mean accuracy, changed level minus original level", "E09", base["sources"],
+                f"{eff['n_tasks']} held-out tasks, model {model}", base["cfg"], base["script"], "results/e08_e10_inference/e09_effects.csv",
+                "automated; single model; " + ("interval excludes zero" if lo > 0 or hi < 0 else "interval includes zero"),
+                f"95% CI [{lo:.3f}, {hi:.3f}]. Fractional factorial: aliased with the three-way interaction of the other factors.")
     return F
+
+
+def inference_summary() -> dict | None:
+    """Measured E08-E10 summary, or None when no inference has been run."""
+    p = RESULTS / "e08_e10_inference" / "inference_summary.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    return d if d.get("record_type") == "actual_inference" else None
 
 
 def build() -> dict:
     F = findings()
+    inf = inference_summary()
+    if inf:
+        inf_exec = [f"{ex.upper()} ({inf['model']}, {inf['successful'].get(ex, 0)}/{inf['planned'].get(ex, 0)} requests)" for ex in ("e08", "e09", "e10")]
+        not_exec = {ex.upper(): f"{inf['planned'].get(ex, 0) - inf['successful'].get(ex, 0)} planned requests without a measured response"
+                    for ex in ("e08", "e09", "e10") if inf["successful"].get(ex, 0) < inf["planned"].get(ex, 0)}
+    else:
+        inf_exec, not_exec = [], {"E08": "no paid inference run yet; dry-run plans only", "E09": "same", "E10": "same"}
     pl.DataFrame(F).with_columns(pl.all().cast(pl.Utf8)).write_csv(RESULTS / "validation" / "findings_ledger.csv")
     exps = {}
     for d in sorted(RESULTS.iterdir()):
@@ -128,7 +170,8 @@ def build() -> dict:
             exps[d.name] = {"config": str((d / "config.json").relative_to(ROOT)), "outputs": sorted(p.name for p in d.iterdir() if p.is_file())}
     write_json(RESULTS / "validation" / "experiment_manifest.json", to_jsonable({
         "generated_utc": utc_now(), "code_commit": git_commit(), "experiments": exps,
-        "executed": ["E01", "E02", "E03", "E04", "E05", "E06", "E07 (A, B, C)", "E11"],
-        "implemented_not_executed": {"E08": "no paid inference approved; dry-run plans only", "E09": "same", "E10": "same"},
+        "executed": ["E01", "E02", "E03", "E04", "E05", "E06", "E07 (A, B, C)", "E11"] + inf_exec,
+        "implemented_not_executed": not_exec,
+        "inference": ({"model": inf["model"], "successful": inf["successful"], "planned": inf["planned"], "spent_usd": inf["spent_usd"]} if inf else None),
         "local_smoke_test": "not run: no local model server or weights in this environment"}))
     return {"findings": len(F)}

@@ -12,5 +12,5 @@ results/**/*.parquet
 dist/
 *.part
 *.tmp
-# dry-run inference plans embed full tool definitions; regenerate with run.py experiments --only e08_e10_plans
-results/e08_e10_inference/plans/
+# inference plans and observations are committed: every tool definition in the plans comes from a CC-BY-4.0 source
+# (see results/e08_e10_inference/plans/ATTRIBUTION.md)

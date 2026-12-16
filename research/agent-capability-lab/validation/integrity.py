@@ -148,6 +148,8 @@ def review_samples() -> dict:
     if cs.height < 100:
         cs = pl.concat([cs, tc.join(cs.select("tool_record_id", "capability_id"), on=["tool_record_id", "capability_id"], how="anti").sample(n=100 - cs.height, seed=SEED)])
     cs = cs.head(100).with_columns(pl.lit("").alias("label_correct_yes_no"), pl.lit("").alias("better_capability"), pl.lit("").alias("reviewer"))
+    from validation.redistribution import redact_by_record
+    cs, _ = redact_by_record(cs, [("tool_record_id", "description")])
     cs.write_csv(REVIEW / "capability_review_sample.csv")
     return {"parsing": ps.height, "matching": ms.height, "capability": cs.height}
 

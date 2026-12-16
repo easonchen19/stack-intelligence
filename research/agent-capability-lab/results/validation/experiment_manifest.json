@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-15T23:04:07Z",
-  "code_commit": "69b4952d25deb8e4656bcdab013fcc89e575dd5c",
+  "generated_utc": "2026-12-16T02:39:52Z",
+  "code_commit": "5115e3e69e21a8e71aac5558872513f3d7ca1b0b",
   "experiments": {
     "e01_universe": {
       "config": "results/e01_universe/config.json",
@@ -109,9 +109,10 @@
     "E11"
   ],
   "implemented_not_executed": {
-    "E08": "no paid inference approved; dry-run plans only",
+    "E08": "no paid inference run yet; dry-run plans only",
     "E09": "same",
     "E10": "same"
   },
+  "inference": null,
   "local_smoke_test": "not run: no local model server or weights in this environment"
 }

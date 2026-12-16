@@ -107,6 +107,8 @@ def cmd_validate(args: argparse.Namespace) -> None:
     from validation import coverage, data_dictionary, integrity, reconcile
     print("[validate] coverage", coverage.build())
     print("[validate] integrity", integrity.run())
+    from validation import redistribution
+    print("[validate] redistribution guard (cells withheld)", redistribution.apply_to_review_files())
     print("[validate] reconciliation", reconcile.run())
     print("[validate] data dictionary", data_dictionary.build())
 
@@ -123,6 +125,27 @@ def cmd_report(args: argparse.Namespace) -> None:
 def cmd_package(args: argparse.Namespace) -> None:
     from evaluation import package
     print("[package]", package.build())
+
+
+def cmd_infer(args: argparse.Namespace) -> None:
+    """Paid inference (E08-E10). Needs ANTHROPIC_API_KEY and an explicitly approved budget."""
+    import os
+    from experiments import e08_e10
+    budget = args.approved_budget_usd or float(os.environ.get("ACL_APPROVED_BUDGET_USD", "0") or 0)
+    if args.estimate_only:
+        _, items = e08_e10.load_plans()
+        done, spent, _ = e08_e10.existing(args.model)
+        pending = [i for i in items if e08_e10._key(i) not in done and i["exp"] in args.exp]
+        print("[infer] pending", len(pending), "spent so far", round(spent, 4), "estimate", e08_e10.estimate_cost(pending, args.model))
+        return
+    print("[infer]", e08_e10.run_inference(args.model, budget, workers=args.workers, effort=args.effort or None,
+                                           max_tokens=args.max_tokens, exps=tuple(args.exp), limit=args.limit))
+    print("[infer] analysis", e08_e10.analyze(args.model))
+
+
+def cmd_infer_analyze(args: argparse.Namespace) -> None:
+    from experiments import e08_e10
+    print("[infer-analyze]", e08_e10.analyze(args.model))
 
 
 def cmd_all(args: argparse.Namespace) -> None:
@@ -153,6 +176,19 @@ def main() -> None:
     sub.add_parser("validate", help="integrity checks, review samples, reconciliation").set_defaults(func=cmd_validate)
     sub.add_parser("report", help="findings ledger, charts, dashboard").set_defaults(func=cmd_report)
     sub.add_parser("package", help="build the two ZIP archives").set_defaults(func=cmd_package)
+    i = sub.add_parser("infer", help="PAID: E08-E10 tool-selection inference (needs an approved budget)")
+    i.add_argument("--model", default="claude-haiku-5-5")
+    i.add_argument("--approved-budget-usd", type=float, default=None)
+    i.add_argument("--workers", type=int, default=4)
+    i.add_argument("--effort", default="low")
+    i.add_argument("--max-tokens", type=int, default=4096)
+    i.add_argument("--exp", nargs="+", default=["e08", "e09", "e10"], choices=["e08", "e09", "e10"])
+    i.add_argument("--limit", type=int, default=None, help="send at most this many pending requests")
+    i.add_argument("--estimate-only", action="store_true")
+    i.set_defaults(func=cmd_infer)
+    ia = sub.add_parser("infer-analyze", help="analyze recorded E08-E10 observations (no API calls)")
+    ia.add_argument("--model", default="claude-haiku-5-5")
+    ia.set_defaults(func=cmd_infer_analyze)
     sub.add_parser("all", help="normalize -> embed -> experiments -> validate -> report").set_defaults(func=cmd_all)
     args = p.parse_args()
     args.func(args)

@@ -451,6 +451,64 @@ section("s14", "14. Statistical confidence (pre-registered hypotheses)", "ok", c
     Object.entries(H).map(([k, r]) => ({h: k, ...r, ci: r.ci95 ? `[${r.ci95.map(v => v.toFixed(4)).join(", ")}]` : "", sup: r["supported_at_0.05"] ? "yes" : "no"})), {open: true});
 });
 
+/* E08-E10: measured results when inference_summary.json exists, otherwise the dry-run plan */
+function ci(v){ try { const a = typeof v === "string" ? JSON.parse(v) : v; return Array.isArray(a) ? a : [null, null]; } catch (e) { return [null, null]; } }
+function signed(v){ return v == null ? "Unknown" : (v > 0 ? "+" : "") + (+v).toFixed(3); }
+function inference(c, X){
+  const pl = X.plan || {}, S = X.summary, C = X.conditions || {};
+  const h = document.createElement("h3"); c.appendChild(h);
+  if (!S || S.record_type !== "actual_inference"){
+    h.textContent = "Implemented but not executed: E08–E10 controlled inference";
+    p(c, "Provider adapters and dry-run request plans exist. No model inference was run: paid inference needs explicit budget approval and an API key. No model results appear anywhere in this dashboard.", "banner");
+    const rows = ["e08", "e09", "e10"].flatMap(ex => Object.entries((pl[ex] || {}).conditions || {}).map(([k, v]) => ({ex: ex.toUpperCase(), k, n: v.requests,
+      tools: v.tools_min === v.tools_max ? v.tools_min : `${v.tools_min}–${v.tools_max}`, tok: v.mean_est_input_tokens})));
+    table(c, [["ex", "Exp."], ["k", "Condition"], ["n", "Requests", F.int], ["tools", "Tools shown"], ["tok", "Mean est. input tokens", F.int]], rows, {summary: "Dry-run plan"});
+    return;
+  }
+  h.textContent = `Controlled inference (E08–E10): ${S.model}`;
+  const ok = S.successful || {}, pn = S.planned || {};
+  const done = (ok.e08 || 0) + (ok.e09 || 0) + (ok.e10 || 0), plan = (pn.e08 || 0) + (pn.e09 || 0) + (pn.e10 || 0);
+  tiles(c, [[`${F.int(done)} / ${F.int(plan)}`, "requests with a measured response"], [`$${(+S.spent_usd || 0).toFixed(2)}`, "API spend (list prices)"],
+    [F.int(pl.pilot_tasks), "held-out tasks"]]);
+  p(c, `One model, one first tool call per request, ${F.int(pl.pilot_tasks)} held-out MCP-Atlas tasks. "Correct" means the first call names the task's first reference tool. ` +
+    "Rates carry Wilson 95% intervals; differences use a task-level paired bootstrap, with Holm-corrected p-values within each experiment. " +
+    "These results describe this model and this setup, not models in general.", "banner");
+
+  const e08 = C.e08 || [];
+  if (e08.length){
+    const h2 = document.createElement("h3"); h2.textContent = "E08: first-call accuracy by number of tools shown"; c.appendChild(h2);
+    const ser = [["unrelated", "unrelated distractors", css("--s1")], ["similar", "similar distractors", css("--s2")]].map(([k, name, color]) => ({name, color, focus: true,
+      pts: e08.filter(r => r.condition.endsWith("_" + k)).map(r => [+r.condition.slice(1).split("_")[0], r.selection_correct]).sort((a, b) => a[0] - b[0])}));
+    legend(c, ser.map(x => [x.color, x.name]));
+    lines(div(c, "chart"), ser, {logx: true, xname: "tools shown", xlabel: "tools shown (log scale)", ymax: 1, right: 24, endLabels: false, xticks: [5, 10, 20, 50], aria: "E08 accuracy by tools shown"});
+  }
+  const e10 = C.e10 || [];
+  if (e10.length){
+    const h3 = document.createElement("h3"); h3.textContent = "E10: first-call accuracy by exposure strategy"; c.appendChild(h3);
+    hbar(div(c, "chart"), [...e10].sort((a, b) => b.selection_correct - a.selection_correct).map(r => {
+      const [lo, hi] = ci(r.selection_correct_ci95);
+      return {label: r.condition === "full_enabled" ? "full_enabled*" : r.condition, v: r.selection_correct, lo, hi,
+        note: `target shown in ${F.pct(r.target_exposed)} · ${F.int(r.mean_input_tokens)} input tokens on average`};
+    }), {max: 1, fmt: v => F.pct(v), tick: v => F.pct(v, 0), aria: "E10 accuracy by strategy"});
+    p(c, "*Baseline (full_enabled): every tool of the servers the task enables. Shortlists can leave the target out; the share of requests where it was shown is in the tooltip.");
+  }
+  const eff = X.effects || [];
+  if (eff.length){
+    const h4 = document.createElement("h3"); h4.textContent = "E09: effect of each metadata change on first-call accuracy"; c.appendChild(h4);
+    forest(div(c, "chart"), eff.map(r => ({label: r.factor.replace(/_/g, " "), v: r.effect, lo: r.ci_low, hi: r.ci_high, supported: r.ci_low > 0 || r.ci_high < 0,
+      tip: `<b>${esc(r.factor)}</b><br>${esc(signed(r.effect))} (95% CI ${esc((+r.ci_low).toFixed(3))} to ${esc((+r.ci_high).toFixed(3))})<br>${F.int(r.n_tasks)} tasks`})));
+    legend(c, [[css("--s1"), "95% interval excludes zero"], [css("--text2"), "includes zero"]]);
+    p(c, "2<sup>4−1</sup> fractional factorial: each main effect is aliased with the three-way interaction of the other factors.");
+  }
+  const T = Object.entries(S.paired_tests || {}).map(([k, v]) => ({k, a: v.mean_a, b: v.mean_b, d: v.diff, lo: (v.ci95 || [])[0], hi: (v.ci95 || [])[1], hp: v.holm_p, n: v.n_tasks}));
+  const num = v => v == null ? "Unknown" : (+v).toFixed(3);
+  table(c, [["k", "Comparison (A vs B)"], ["n", "Tasks", F.int], ["a", "Accuracy A", v => F.pct(v)], ["b", "Accuracy B", v => F.pct(v)], ["d", "A − B", signed],
+    ["lo", "CI low", num], ["hi", "CI high", num], ["hp", "Holm p", v => v == null ? "Unknown" : (+v).toFixed(4)]], T, {summary: "Paired comparisons"});
+  const all = ["e08", "e09", "e10"].flatMap(ex => (C[ex] || []).map(r => ({ex: ex.toUpperCase(), ...r})));
+  table(c, [["ex", "Exp."], ["condition", "Condition"], ["n", "n", F.int], ["selection_correct", "Correct", v => F.pct(v)], ["same_capability_as_target", "Same capability", v => F.pct(v)],
+    ["no_tool_call", "No tool call", v => F.pct(v)], ["invalid_tool", "Invalid tool", v => F.pct(v)], ["refusal", "Refusal", v => F.pct(v)],
+    ["mean_input_tokens", "Input tokens", F.int], ["cost_usd", "Cost", v => "$" + (+v).toFixed(3)]], all, {summary: "All conditions"});
+}
 section("s15", "15. Data quality and validation status", "auto", c => {
   const R = V.report || {}, Q = V.reconciliation || {};
   tiles(c, [[`${F.int(R.passed)} / ${F.int((R.passed || 0) + (R.failed || 0))}`, "integrity checks passed"], [F.int(R.pipeline_defects), "pipeline defects"],
@@ -462,10 +520,7 @@ section("s15", "15. Data quality and validation status", "auto", c => {
     (Q.checks || []).map(x => ({...x, primary: JSON.stringify(x.primary ?? x.polars ?? "").slice(0, 60), independent: JSON.stringify(x.independent ?? x.duckdb ?? "").slice(0, 60)})), {summary: "Metric reconciliation"});
   table(c, [["finding_id", "ID"], ["statement", "Finding"], ["value", "Value"], ["numerator", "Num."], ["denominator", "Den."], ["validation_status", "Validation"], ["output_table", "Output table", v => `<span class="mono">${esc(v)}</span>`]],
     V.ledger || [], {summary: "Findings ledger", open: true});
-  const pl = D.e08_e10 || {};
-  const h = document.createElement("h3"); h.textContent = "Implemented but not executed: E08–E10 controlled inference"; c.appendChild(h);
-  p(c, "Provider adapters and dry-run request plans exist. No model inference was run: paid inference needs explicit budget approval and no local model server was available for a smoke test. No model results appear anywhere in this dashboard.", "banner");
-  table(c, [["k", "Plan"], ["v", "Value"]], Object.entries(pl).filter(([k]) => !["note"].includes(k)).map(([k, v]) => ({k, v: typeof v === "object" ? JSON.stringify(v).slice(0, 220) : v})), {summary: "Dry-run plan summary"});
+  inference(c, D.e08_e10 || {});
   if (D.e11){ const e = D.e11.summary.ecosystem || {}; const h2 = document.createElement("h3"); h2.textContent = "Appendix: capability evolution (E11, HISTOR)"; c.appendChild(h2);
     tiles(c, [[F.pct(e.share_with_any_change), "servers observed ≥2× whose tool set changed"], [F.pct(e.share_changes_without_server_version_change), "of changes came without a server version change"]]);
     hbar(div(c, "chart"), D.e11.kinds.map(k => ({label: k.change_kind, v: k.changes, note: `${F.pct(k.share_with_version_change)} with a version change`})), {aria: "change kinds"});

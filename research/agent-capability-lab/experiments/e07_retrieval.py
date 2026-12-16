@@ -377,7 +377,7 @@ def _retrieval_review_sample(C, K, ncat, T, Q, params, g_nat, mask, split, n_tas
     rng = np.random.default_rng(SEED)
     rows_t = [(i, r) for i, r in enumerate(T.iter_rows(named=True)) if r["split"] == split and g_nat(r) is not None]
     pick = [rows_t[j] for j in sorted(rng.choice(len(rows_t), size=min(n_tasks, len(rows_t)), replace=False))]
-    names, descs = K["tool_name"].to_list(), K["desc_text"].to_list()
+    names, descs, fps = K["tool_name"].to_list(), K["desc_text"].to_list(), K["name_desc_fp"].to_list()
     review, key = [], []
     for i, r in pick:
         groups, _ = g_nat(r)
@@ -399,9 +399,11 @@ def _retrieval_review_sample(C, K, ncat, T, Q, params, g_nat, mask, split, n_tas
                            "suitability": "", "reviewer": "", "notes": ""})
             key.append({"review_id": rid, "environment": "C_natural_mapped", "method": "hybrid", "rank": rank_of(h, d),
                         "in_retrieved_top": d in retrieved, "added_as_known_reference": d == best_ref and d not in retrieved[:per_task - 1],
-                        "score": float(h[d]), "catalog_doc": d})
+                        "score": float(h[d]), "catalog_doc": d, "name_desc_fp": fps[d] if d < ncat else None})
     REVIEW.mkdir(parents=True, exist_ok=True)
-    pl.DataFrame(review).write_csv(REVIEW / "retrieval_review_sample.csv")
+    from validation.redistribution import redact_by_fingerprint
+    rv, _ = redact_by_fingerprint(pl.DataFrame(review), [k["name_desc_fp"] for k in key], "candidate_description")
+    rv.write_csv(REVIEW / "retrieval_review_sample.csv")
     pl.DataFrame(key).write_csv(REVIEW / "retrieval_review_key.csv")
     (REVIEW / "retrieval_review_README.txt").write_text(
         "suitability: fully_suitable | partially_suitable | incorrect_scope | incompatible_inputs_outputs | missing_permissions_or_auth | unknown\n"

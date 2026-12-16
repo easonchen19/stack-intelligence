@@ -23,7 +23,7 @@ added after reviewing unclassified names, and generic words are restricted to th
 target entity, read/write behaviour and side-effect attributes where derivable.
 
 ## Experiments
-E01–E07 and E11 are executed offline. E08–E10 are implemented with dry-run plans. Configuration, raw observations and aggregates are saved per experiment
+E01–E07 and E11 are executed offline. E08–E10 are implemented with request plans and have not been run. Configuration, raw observations and aggregates are saved per experiment
 (`results/<experiment>/config.json`), together with the code commit, Python version, platform and seed (20261215).
 
 ## Benchmark protocol (E07)

@@ -213,5 +213,7 @@ def _review_sample(P: pl.DataFrame, ids: pl.DataFrame) -> None:
     blind = view.select("review_id", "a", "a_tool_name", "a_description", pl.col("a_param_names").list.join(", "), "a_provider_id",
                         "b", "b_tool_name", "b_description", pl.col("b_param_names").list.join(", "), "b_provider_id").with_columns(
         pl.lit("").alias("label_fully_suitable_partial_incorrect_scope_incompatible_unknown"), pl.lit("").alias("reviewer"), pl.lit("").alias("notes"))
-    blind.sort("review_id").write_csv(REVIEW / "equivalence_review_sample.csv")
+    from validation.redistribution import redact_by_record
+    blind, _ = redact_by_record(blind.sort("review_id"), [("a", "a_description"), ("b", "b_description")])
+    blind.write_csv(REVIEW / "equivalence_review_sample.csv")
     S.select("review_id", "a", "b", "band", "same_provider", "desc_jaccard", "param_jaccard", "cosine").write_csv(REVIEW / "equivalence_review_key.csv")

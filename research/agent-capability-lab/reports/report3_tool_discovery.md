@@ -1,6 +1,6 @@
 # Engineering Better Agent Tool Discovery
 
-*Report 3 of 3 · Agent Capability Intelligence · generated 2026-12-15 from code `69b4952d25`*
+*Report 3 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `5115e3e69e`*
 
 ## 1. Research question
 
@@ -115,10 +115,10 @@ provider-billed tokens, and no cost saving has been observed in production.
 
 ### 4.5 What has not been run: controlled model inference (E08–E10)
 
-Retrieval finds candidates; whether a model then *selects* the right tool is a separate question. Provider adapters and fully specified dry-run plans exist for
+Retrieval finds candidates; whether a model then *selects* the right tool is a separate question. Provider adapters and fully specified request plans exist for
 50 stratified held-out tasks: E08 (tool abundance and semantic competition), E09 (a 2^(4−1) fractional factorial over
 metadata changes) and E10 (compressed definitions and shortlists, with every compressed definition checked against the original schema contract).
-**No model inference was run**: paid inference requires explicit budget approval and no local model was available for a smoke test. No model results are reported.
+**No model inference has been run**, so no model results are reported.
 
 ## 5. Statistical uncertainty
 
@@ -148,13 +148,17 @@ uv venv && uv pip sync requirements.lock          # pinned dependencies
 python run.py collect                             # pinned revisions, SHA-256 verified (about 1.2 GB)
 python run.py normalize
 python run.py embed                               # local bge-small-en-v1.5, CPU, about 40 min
-python run.py experiments                         # E01-E07, E11 and the E08-E10 dry-run plans
+python run.py experiments                         # E01-E07, E11 and the E08-E10 request plans
 python run.py validate
 python run.py report
 python -m pytest tests -q
+# optional, paid: E08-E10 on a Claude model (needs ANTHROPIC_API_KEY; stops before exceeding the budget)
+uv pip install "anthropic>=2.21,<3"
+python run.py infer --model claude-haiku-5-5 --approved-budget-usd 1
+python run.py report
 ```
 
-Pre-registration: `configs/e07_preregistration.yaml`. Outputs: `results/e07_retrieval/`, `results/splits/`, `results/e08_e10_inference/plan_summary.json`.
+Pre-registration: `configs/e07_preregistration.yaml`. Outputs: `results/e07_retrieval/`, `results/splits/`, `results/e08_e10_inference/` (request plans).
 
 ## 9. Sources and attribution
 

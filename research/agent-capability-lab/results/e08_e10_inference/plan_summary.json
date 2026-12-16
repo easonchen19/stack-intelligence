@@ -52,7 +52,7 @@
     "68a398aa2f58036e8d45edfc",
     "68a398aa2f58036e8d45ee19"
   ],
-  "record_type": "dry_run",
+  "record_type": "plan",
   "pricing_usd_per_mtok": {
     "claude-opus-5-5": [
       4.0,
@@ -67,70 +67,170 @@
       0.5
     ]
   },
-  "pricing_note": "Anthropic list prices as cached on 2026-11-03; OpenAI and local prices must be supplied before a run.",
+  "pricing_note": "Anthropic list prices cached 2026-11-03; cache prices are budgeting assumptions.",
   "e08": {
     "requests_per_model": 400,
-    "conditions": [
-      "N10_similar_invalid",
-      "N10_unrelated",
-      "N20_similar_invalid",
-      "N20_unrelated",
-      "N50_similar_invalid",
-      "N50_unrelated",
-      "N5_similar_invalid",
-      "N5_unrelated"
-    ],
-    "mean_est_input_tokens": 4600.955,
-    "est_cost_usd_per_model": {
-      "claude-opus-5-5": 9.76,
-      "claude-sonnet-5-5": 4.88,
-      "claude-haiku-5-5": 0.24
+    "conditions": {
+      "N10_similar": {
+        "requests": 50,
+        "tools_min": 10,
+        "tools_max": 10,
+        "mean_est_input_tokens": 2954.4
+      },
+      "N10_unrelated": {
+        "requests": 50,
+        "tools_min": 10,
+        "tools_max": 10,
+        "mean_est_input_tokens": 2318.52
+      },
+      "N20_similar": {
+        "requests": 50,
+        "tools_min": 20,
+        "tools_max": 20,
+        "mean_est_input_tokens": 6178.9
+      },
+      "N20_unrelated": {
+        "requests": 50,
+        "tools_min": 20,
+        "tools_max": 20,
+        "mean_est_input_tokens": 4085.48
+      },
+      "N50_similar": {
+        "requests": 50,
+        "tools_min": 50,
+        "tools_max": 50,
+        "mean_est_input_tokens": 16042.1
+      },
+      "N50_unrelated": {
+        "requests": 50,
+        "tools_min": 50,
+        "tools_max": 50,
+        "mean_est_input_tokens": 21258.42
+      },
+      "N5_similar": {
+        "requests": 50,
+        "tools_min": 5,
+        "tools_max": 5,
+        "mean_est_input_tokens": 1597.36
+      },
+      "N5_unrelated": {
+        "requests": 50,
+        "tools_min": 5,
+        "tools_max": 5,
+        "mean_est_input_tokens": 1414.58
+      }
     }
   },
   "e09": {
     "requests_per_model": 400,
-    "conditions": [
-      "name=neutral,desc=first_sentence,params=present,example=off",
-      "name=neutral,desc=first_sentence,params=removed,example=on",
-      "name=neutral,desc=original,params=present,example=on",
-      "name=neutral,desc=original,params=removed,example=off",
-      "name=original,desc=first_sentence,params=present,example=on",
-      "name=original,desc=first_sentence,params=removed,example=off",
-      "name=original,desc=original,params=present,example=off",
-      "name=original,desc=original,params=removed,example=on"
-    ],
-    "mean_est_input_tokens": 2322.555,
-    "est_cost_usd_per_model": {
-      "claude-opus-5-5": 6.12,
-      "claude-sonnet-5-5": 3.06,
-      "claude-haiku-5-5": 0.15
+    "conditions": {
+      "name=neutral,desc=first_sentence,params=present,example=off": {
+        "requests": 50,
+        "tools_min": 10,
+        "tools_max": 10,
+        "mean_est_input_tokens": 2877.66
+      },
+      "name=neutral,desc=first_sentence,params=removed,example=on": {
+        "requests": 50,
+        "tools_min": 10,
+        "tools_max": 10,
+        "mean_est_input_tokens": 2835.5
+      },
+      "name=neutral,desc=original,params=present,example=on": {
+        "requests": 50,
+        "tools_min": 10,
+        "tools_max": 10,
+        "mean_est_input_tokens": 2978.14
+      },
+      "name=neutral,desc=original,params=removed,example=off": {
+        "requests": 50,
+        "tools_min": 10,
+        "tools_max": 10,
+        "mean_est_input_tokens": 2890.52
+      },
+      "name=original,desc=first_sentence,params=present,example=on": {
+        "requests": 50,
+        "tools_min": 10,
+        "tools_max": 10,
+        "mean_est_input_tokens": 2899.38
+      },
+      "name=original,desc=first_sentence,params=removed,example=off": {
+        "requests": 50,
+        "tools_min": 10,
+        "tools_max": 10,
+        "mean_est_input_tokens": 2811.78
+      },
+      "name=original,desc=original,params=present,example=off": {
+        "requests": 50,
+        "tools_min": 10,
+        "tools_max": 10,
+        "mean_est_input_tokens": 2954.4
+      },
+      "name=original,desc=original,params=removed,example=on": {
+        "requests": 50,
+        "tools_min": 10,
+        "tools_max": 10,
+        "mean_est_input_tokens": 2912.26
+      }
     }
   },
   "e10": {
-    "requests_per_model": 350,
-    "conditions": [
-      "bm25_k10",
-      "bm25_k5",
-      "capability_k10",
-      "capability_k5",
-      "compressed_full",
-      "dynamic_k5",
-      "full_enabled"
-    ],
-    "mean_est_input_tokens": 3244.08,
-    "est_cost_usd_per_model": {
-      "claude-opus-5-5": 6.64,
-      "claude-sonnet-5-5": 3.32,
-      "claude-haiku-5-5": 0.17
+    "requests_per_model": 400,
+    "conditions": {
+      "bm25_k10": {
+        "requests": 50,
+        "tools_min": 10,
+        "tools_max": 10,
+        "mean_est_input_tokens": 4748.84
+      },
+      "bm25_k5": {
+        "requests": 50,
+        "tools_min": 5,
+        "tools_max": 5,
+        "mean_est_input_tokens": 2491.98
+      },
+      "capability_k10": {
+        "requests": 50,
+        "tools_min": 10,
+        "tools_max": 10,
+        "mean_est_input_tokens": 4608.74
+      },
+      "capability_k5": {
+        "requests": 50,
+        "tools_min": 5,
+        "tools_max": 5,
+        "mean_est_input_tokens": 2577.38
+      },
+      "compressed_full": {
+        "requests": 50,
+        "tools_min": 13,
+        "tools_max": 37,
+        "mean_est_input_tokens": 2356.84
+      },
+      "dynamic_k5": {
+        "requests": 50,
+        "tools_min": 5,
+        "tools_max": 5,
+        "mean_est_input_tokens": 2645.38
+      },
+      "full_enabled": {
+        "requests": 50,
+        "tools_min": 13,
+        "tools_max": 37,
+        "mean_est_input_tokens": 3846.76
+      },
+      "full_inventory": {
+        "requests": 50,
+        "tools_min": 220,
+        "tools_max": 220,
+        "mean_est_input_tokens": 59204.94
+      }
     }
   },
   "compression_contract_failures": 0,
-  "cross_model_evaluation": {
-    "tasks": 100,
-    "status": "planned; build with build_plans(100) after the pilot is reviewed"
-  },
-  "local_smoke_test": {
-    "status": "not run",
-    "reason": "no local model server (Ollama/vLLM) and no model weights available in this environment"
+  "estimate_usd": {
+    "claude-opus-5-5": 45.2979,
+    "claude-sonnet-5-5": 22.649,
+    "claude-haiku-5-5": 1.1324
   }
 }

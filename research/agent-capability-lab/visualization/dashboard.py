@@ -81,14 +81,20 @@ def _composition() -> dict:
 
 
 def _token_hist() -> list[dict]:
-    """Definition-token histogram per stream, log-spaced bins, unique definitions per stream."""
+    """Definition-token histogram per stream, log-spaced bins, unique definitions per stream. Cached as a committed CSV so
+    the dashboard can be rebuilt without the 1.2 GB normalized data."""
+    cache = RESULTS / "e01_universe" / "definition_token_histogram.csv"
+    if not (NORMALIZED / "tools.parquet").exists():
+        return _csv("e01_universe/definition_token_histogram.csv") if cache.exists() else []
     c = duckdb.connect()
     q = f"""
       with d as (select {STREAM} stream, definition_fp, any_value(def_tokens) tok
                  from '{NORMALIZED / "tools.parquet"}' where observation_type in {OBSERVED} and definition_fp is not null
                  group by all)
       select stream, least(floor(log10(greatest(tok,1)) * 8)::int, 32) b, count(*) n from d group by all order by stream, b"""
-    return [{"stream": s, "lo": round(10 ** (b / 8)), "hi": round(10 ** ((b + 1) / 8)), "n": n} for s, b, n in c.sql(q).fetchall()]
+    rows = [{"stream": s, "lo": round(10 ** (b / 8)), "hi": round(10 ** ((b + 1) / 8)), "n": n} for s, b, n in c.sql(q).fetchall()]
+    pl.DataFrame(rows).write_csv(cache)
+    return rows
 
 
 def _tasks() -> list[dict]:
@@ -152,7 +158,9 @@ def payload() -> dict:
         "e06": {"summary": e06, "rows": _round(_csv("e06_alignment/supply_demand_alignment.csv"))},
         "e07": {"stats": e07, "summary": _round(_csv("e07_retrieval/retrieval_summary.csv")), "tradeoffs": _round(_csv("e07_retrieval/retrieval_token_tradeoffs.csv")),
                 "catalog": _j("e07_retrieval/catalog_environment.json"), "frozen": _j("e07_retrieval/frozen_params.json")},
-        "e08_e10": _j("e08_e10_inference/plan_summary.json"),
+        "e08_e10": {"plan": _j("e08_e10_inference/plan_summary.json"), "summary": _j("e08_e10_inference/inference_summary.json"),
+                    "conditions": {ex: _round(_csv(f"e08_e10_inference/{ex}_conditions.csv")) for ex in ("e08", "e09", "e10")},
+                    "effects": _round(_csv("e08_e10_inference/e09_effects.csv"))},
         "e11": {"summary": e11, "kinds": _csv("e11_evolution/change_kinds.csv")} if e11 else None,
         "validation": {"report": _j("validation/validation_report.json"), "reconciliation": _j("validation/metric_reconciliation.json"),
                        "ledger": _csv("validation/findings_ledger.csv"), "manifest": _j("validation/experiment_manifest.json")},

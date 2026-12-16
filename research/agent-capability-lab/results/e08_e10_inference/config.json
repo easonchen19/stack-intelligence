@@ -1,14 +1,20 @@
 {
   "experiment": "e08_e10_inference",
-  "run_at_utc": "2026-12-15T22:22:51Z",
-  "code_commit": "b703419268e5fa96c83b961a3df73189358180ea",
+  "run_at_utc": "2026-12-16T00:25:09Z",
+  "code_commit": "5115e3e69e21a8e71aac5558872513f3d7ca1b0b",
   "python": "3.13.18",
   "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
   "seed": 20261215,
   "prompt_template": "You are an agent with access to the tools below. Make the FIRST tool call needed to start solving this task. Call exactly one tool.\n\nTask: {prompt}",
-  "max_output_tokens": 1024,
-  "temperature": "provider default (Claude 5.x rejects sampling params)",
-  "selection_correct": "first tool call equals the first reference tool; also reported: any reference tool",
+  "max_output_tokens": 4096,
+  "effort": "low (set in the request)",
+  "sampling": "provider default (Claude 5.x rejects sampling parameters)",
+  "selection_correct": "first tool call equals the task's first reference tool",
+  "also_reported": "any reference tool; same capability label as the target (lenient bound for similar distractors)",
   "argument_check": "keys and normalized values compared with the reference first-call arguments",
-  "e09_design": "2^(4-1) fractional factorial, defining relation I = ABCD; main effects aliased with 3-way interactions"
+  "e08_distractors": "similar = N-1 most similar defined tools by bge-small cosine; unrelated = length-matched tools with no shared capability label and below-median cosine; the task's reference tools are never distractors",
+  "e09_design": "2^(4-1) fractional factorial, defining relation I = ABCD; main effects aliased with 3-way interactions; target plus its 9 most similar tools",
+  "e10_shortlists": "environment B rankings over 220 tools with frozen E07 parameters",
+  "dynamic_protocol": "turn 1: top 5 capability_aware + find_more_tools; if called, BM25 (name+desc+schema) over the inventory with the model's query adds 5 unseen tools and turn 2 is sent; one expansion at most",
+  "full_inventory_caching": "identical 220-tool prefix for every task, cached with cache_control (does not change model behaviour)"
 }

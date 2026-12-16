@@ -1,6 +1,6 @@
 # What AI Agents Actually Need to Solve Tasks
 
-*Report 2 of 3 · Agent Capability Intelligence · generated 2026-12-15 from code `69b4952d25`*
+*Report 2 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `5115e3e69e`*
 
 **Evidence type.** Everything in this report comes from the reference trajectories of the public MCP-Atlas release: one known solution per task,
 written for a benchmark. It describes what those solutions use. It is not production telemetry, market share or customer demand.
@@ -120,10 +120,14 @@ uv venv && uv pip sync requirements.lock          # pinned dependencies
 python run.py collect                             # pinned revisions, SHA-256 verified (about 1.2 GB)
 python run.py normalize
 python run.py embed                               # local bge-small-en-v1.5, CPU, about 40 min
-python run.py experiments                         # E01-E07, E11 and the E08-E10 dry-run plans
+python run.py experiments                         # E01-E07, E11 and the E08-E10 request plans
 python run.py validate
 python run.py report
 python -m pytest tests -q
+# optional, paid: E08-E10 on a Claude model (needs ANTHROPIC_API_KEY; stops before exceeding the budget)
+uv pip install "anthropic>=2.21,<3"
+python run.py infer --model claude-haiku-5-5 --approved-budget-usd 1
+python run.py report
 ```
 
 Outputs: `results/e03_task_anatomy/`, `results/e04_utilization/`, `results/e05_composition/`, `results/e06_alignment/`.

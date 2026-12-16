@@ -39,6 +39,13 @@ class InferenceRecord:
     retries: int = 0
     pricing_assumption: dict | None = None
     record_type: str = "actual_inference"   # vs "dry_run" / "fixture"
+    exp: str | None = None
+    target: str | None = None
+    name_map: dict = field(default_factory=dict)   # shown tool name -> original tool name
+    turns: list[dict] = field(default_factory=list)  # per-request request id, stop reason and usage
+    stop_details: Any = None
+    retry_log: list[str] = field(default_factory=list)
+    meta: dict = field(default_factory=dict)
 
     def to_json(self) -> dict:
         return asdict(self)
@@ -56,38 +63,123 @@ def _openai_tools(tools: list[dict]) -> list[dict]:
 class AnthropicAdapter:
     """Claude via the official `anthropic` SDK. tool_choice stays "auto" (forced choice is rejected on
     current models). Server-side model fallbacks are deliberately OFF: a fallback would change the
-    model mid-experiment; refusals are recorded as outcomes (stop_reason == "refusal")."""
+    model mid-experiment; refusals are recorded as outcomes (stop_reason == "refusal"). The SDK's own
+    retries are disabled; rate-limit, overload, server and connection errors are retried here with
+    backoff, and every retry is written to the record (`retries`, `retry_log`)."""
     provider = "anthropic"
+    MAX_ATTEMPTS = 6
 
-    def __init__(self, model: str, max_tokens: int = 1024, effort: str | None = "low"):
-        import anthropic  # lazy: only when a live run is approved
-        self.client = anthropic.Anthropic()
+    def __init__(self, model: str, max_tokens: int = 4096, effort: str | None = "low", client=None):
+        if client is None:
+            import anthropic  # lazy: only when a live run is approved
+            client = anthropic.Anthropic(max_retries=0, timeout=120.0)
+        self.client = client
         self.model, self.max_tokens, self.effort = model, max_tokens, effort
 
-    def call(self, rec: InferenceRecord, prompt: str, tools: list[dict]) -> InferenceRecord:
-        kw: dict[str, Any] = {"model": self.model, "max_tokens": self.max_tokens, "tools": _anthropic_tools(tools),
-                              "tool_choice": {"type": "auto"}, "messages": [{"role": "user", "content": prompt}]}
+    def _kw(self, tools: list[dict], messages: list) -> dict:
+        kw: dict[str, Any] = {"model": self.model, "max_tokens": self.max_tokens, "tools": tools,
+                              "tool_choice": {"type": "auto"}, "messages": messages}
         if self.effort:
             kw["output_config"] = {"effort": self.effort}
+        return kw
+
+    def _create(self, rec: InferenceRecord, kw: dict):
+        try:
+            import anthropic
+            retryable: tuple = (anthropic.RateLimitError, anthropic.OverloadedError, anthropic.InternalServerError,
+                                anthropic.APIConnectionError, anthropic.APITimeoutError, anthropic.ServiceUnavailableError)
+        except ImportError:  # test doubles
+            retryable = ()
+        for attempt in range(self.MAX_ATTEMPTS):
+            try:
+                return self.client.messages.create(**kw)
+            except retryable as e:
+                if attempt == self.MAX_ATTEMPTS - 1:
+                    raise
+                ra = getattr(getattr(e, "response", None), "headers", {}) or {}
+                try:
+                    wait_s = float(ra.get("retry-after")) if ra.get("retry-after") else min(60.0, 2.0 * 2 ** attempt)
+                except (TypeError, ValueError):
+                    wait_s = min(60.0, 2.0 * 2 ** attempt)
+                rec.retries += 1
+                rec.retry_log.append(f"{type(e).__name__}: {str(e)[:200]} (waited {wait_s:.0f}s)")
+                time.sleep(wait_s)
+
+    def _absorb(self, rec: InferenceRecord, r) -> None:
+        u = r.usage
+        turn = {"request_id": getattr(r, "_request_id", None) or getattr(r, "id", None), "stop_reason": r.stop_reason,
+                "input_tokens": u.input_tokens, "output_tokens": u.output_tokens,
+                "cache_read_tokens": getattr(u, "cache_read_input_tokens", None) or 0,
+                "cache_write_tokens": getattr(u, "cache_creation_input_tokens", None) or 0}
+        rec.turns.append(turn)
+        rec.request_id = turn["request_id"] if rec.request_id is None else rec.request_id
+        rec.stop_reason = r.stop_reason
+        sd = getattr(r, "stop_details", None)
+        rec.stop_details = sd.model_dump(mode="json") if hasattr(sd, "model_dump") else sd
+        rec.input_tokens = (rec.input_tokens or 0) + (u.input_tokens or 0)
+        rec.output_tokens = (rec.output_tokens or 0) + (u.output_tokens or 0)
+        rec.cache_read_tokens = (rec.cache_read_tokens or 0) + turn["cache_read_tokens"]
+        rec.cache_write_tokens = (rec.cache_write_tokens or 0) + turn["cache_write_tokens"]
+
+    @staticmethod
+    def _tool_uses(r) -> list:
+        return [] if r.stop_reason == "refusal" else [b for b in r.content if getattr(b, "type", None) == "tool_use"]
+
+    def call(self, rec: InferenceRecord, prompt: str, tools: list[dict]) -> InferenceRecord:
+        kw = self._kw(tools, [{"role": "user", "content": prompt}])
         rec.params = {k: v for k, v in kw.items() if k not in ("tools", "messages")}
         t0 = time.perf_counter()
         try:
-            r = self.client.messages.create(**kw)
+            r = self._create(rec, kw)
         except Exception as e:  # recorded, never replaced by a mock
             rec.error, rec.latency_s = f"{type(e).__name__}: {e}", time.perf_counter() - t0
             return rec
         rec.latency_s = time.perf_counter() - t0
-        rec.request_id = getattr(r, "_request_id", None) or getattr(r, "id", None)
-        rec.stop_reason = r.stop_reason
         rec.raw_response = r.model_dump(mode="json")
-        u = r.usage
-        rec.input_tokens, rec.output_tokens = u.input_tokens, u.output_tokens
-        rec.cache_read_tokens = getattr(u, "cache_read_input_tokens", None)
-        rec.cache_write_tokens = getattr(u, "cache_creation_input_tokens", None)
-        if r.stop_reason != "refusal":
-            for b in r.content:
-                if b.type == "tool_use":
+        self._absorb(rec, r)
+        for b in self._tool_uses(r):
+            rec.selected_tools.append(b.name); rec.arguments.append(b.input)
+        return rec
+
+    def call_dynamic(self, rec: InferenceRecord, prompt: str, tools: list[dict], expand) -> InferenceRecord:
+        """Turn 1 offers the shortlist plus the meta-tool. If the model calls the meta-tool first, the
+        expansion's tools are added and turn 2 is sent with the full turn-1 content passed back
+        unchanged. One expansion at most; a second meta-tool call is recorded as no selection."""
+        meta_name = tools[-1]["name"]
+        messages: list = [{"role": "user", "content": prompt}]
+        rec.params = {k: v for k, v in self._kw(tools, messages).items() if k not in ("tools", "messages")} | {"protocol": "dynamic"}
+        t0 = time.perf_counter()
+        raws = []
+        try:
+            r1 = self._create(rec, self._kw(tools, messages))
+            raws.append(r1.model_dump(mode="json")); self._absorb(rec, r1)
+            uses = self._tool_uses(r1)
+            if uses and uses[0].name == meta_name:
+                q = (uses[0].input or {}).get("query", "")
+                add_defs, add_map = expand(q)
+                rec.meta = {"expanded": True, "query": q, "added": list(add_map.values())}
+                rec.name_map = {**rec.name_map, **add_map}
+                results = [{"type": "tool_result", "tool_use_id": b.id,
+                            "content": (f"Added tools: {', '.join(d['name'] for d in add_defs)}. They are now available."
+                                        if b.name == meta_name else "Not executed in this experiment.")} for b in uses]
+                messages = messages + [{"role": "assistant", "content": r1.content}, {"role": "user", "content": results}]
+                tools2 = tools + add_defs
+                rec.tool_names = [t["name"] for t in tools2]
+                r2 = self._create(rec, self._kw(tools2, messages))
+                raws.append(r2.model_dump(mode="json")); self._absorb(rec, r2)
+                uses = self._tool_uses(r2)
+                if uses and uses[0].name == meta_name:
+                    rec.meta["meta_called_again"] = True
+                    uses = []
+            else:
+                rec.meta = {"expanded": False}
+            for b in uses:
+                if b.name != meta_name:
                     rec.selected_tools.append(b.name); rec.arguments.append(b.input)
+        except Exception as e:  # recorded, never replaced by a mock
+            rec.error = f"{type(e).__name__}: {e}"
+        rec.latency_s = time.perf_counter() - t0
+        rec.raw_response = raws
         return rec
 
 

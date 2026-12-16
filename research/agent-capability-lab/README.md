@@ -16,7 +16,7 @@ Independent research. Every number in the reports is generated from the result f
 | `matching/` | Entity resolution with match method, evidence, confidence class and review status |
 | `taxonomy/` | Versioned hierarchical, multi-label capability taxonomy and classifier |
 | `retrieval/` | BM25, keyword, local embeddings (bge-small-en-v1.5, ONNX/CPU), document builders |
-| `experiments/` | E01–E07, E11 (executed); E08–E10 (implemented, dry-run plans only) |
+| `experiments/` | E01–E07, E11 (executed offline); E08–E10 (controlled inference; run with `run.py infer`) |
 | `providers/` | Inference adapters (Anthropic, OpenAI, OpenAI-compatible local). Never run without an approved budget |
 | `validation/` | Integrity checks, review samples, independent DuckDB/Polars reconciliation, coverage, data dictionary |
 | `evaluation/` | Findings ledger, experiment manifest, archive packaging |
@@ -36,12 +36,29 @@ uv venv && uv pip sync requirements.lock
 python run.py collect            # downloads pinned revisions (about 1.2 GB), verifies SHA-256, writes the manifest
 python run.py normalize          # unified model, entity resolution, taxonomy, tasks
 python run.py embed              # local embeddings for the observed catalog (CPU, about 40 minutes)
-python run.py experiments        # E01-E07, E11, E08-E10 dry-run plans (or --only e07 e02 ...)
+python run.py experiments        # E01-E07, E11, E08-E10 request plans (or --only e07 e02 ...)
 python run.py validate           # coverage, integrity checks, review samples, reconciliation, data dictionary
 python run.py report             # findings ledger, charts, dashboard, reports
 python run.py package            # dist/agent-capability-research-{kit,results}.zip + SHA256SUMS
 python -m pytest tests -q
 ```
+
+### Controlled inference (E08–E10, paid)
+
+The request plans in `results/e08_e10_inference/plans/` are committed, so this needs neither the downloads nor the
+embeddings. It needs `ANTHROPIC_API_KEY` and an approved budget in USD:
+
+```bash
+uv pip install "anthropic>=2.21,<3"
+python run.py infer --model claude-haiku-5-5 --estimate-only           # plan-based estimate, sends nothing
+python run.py infer --model claude-haiku-5-5 --approved-budget-usd 1   # 1,200 requests over 50 held-out tasks
+python run.py report && python run.py package
+```
+
+The runner sends a 24-request calibration batch first, re-estimates the cost from measured token counts, and stops
+before the main run if the estimate does not fit the budget. During the run it stops submitting when spend comes within
+a safety margin of the budget. It resumes from the observations already on disk, so a second call never repeats a
+finished request. Every response (usage, stop reason, retries) is kept in `results/e08_e10_inference/observations/`.
 
 Every long step is resumable and idempotent: downloads skip verified files, embeddings skip finished chunks, and raw
 files are never overwritten.
@@ -54,7 +71,8 @@ files are never overwritten.
 - Similarity is never treated as functional equivalence; cross-provider matches are hypotheses until reviewed.
 - Benchmark reference trajectories are not production telemetry.
 - Retrieval uses the task prompt only; relevance judgments are incomplete and unjudged candidates are not counted as wrong.
-- Paid inference refuses to start unless `ACL_APPROVED_BUDGET_USD` is set to an approved amount.
+- Paid inference refuses to start without an approved budget (`--approved-budget-usd` or `ACL_APPROVED_BUDGET_USD`).
+- Inference plans embed only CC BY 4.0 tool definitions; the plan builder refuses any other source (see the plans' `ATTRIBUTION.md`).
 - Restricted sources (Cohere ATE, Glama) are analysed but not redistributed.
 
 ## Status

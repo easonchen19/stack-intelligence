@@ -14,7 +14,7 @@ dependencies = [
 [project.optional-dependencies]
 test = ["pytest==9.2.0"]
 # Only for approved live inference (E08-E10). Not needed for any offline result.
-inference = ["anthropic", "openai"]
+inference = ["anthropic>=2.21,<3", "openai"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

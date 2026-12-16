@@ -1,6 +1,6 @@
 # The Hidden Structure of the MCP Ecosystem
 
-*Report 1 of 3 · Agent Capability Intelligence · generated 2026-12-15 from code `69b4952d25`*
+*Report 1 of 3 · Agent Capability Intelligence · generated 2026-12-16 from code `5115e3e69e`*
 
 ## 1. Research question
 
@@ -145,10 +145,14 @@ uv venv && uv pip sync requirements.lock          # pinned dependencies
 python run.py collect                             # pinned revisions, SHA-256 verified (about 1.2 GB)
 python run.py normalize
 python run.py embed                               # local bge-small-en-v1.5, CPU, about 40 min
-python run.py experiments                         # E01-E07, E11 and the E08-E10 dry-run plans
+python run.py experiments                         # E01-E07, E11 and the E08-E10 request plans
 python run.py validate
 python run.py report
 python -m pytest tests -q
+# optional, paid: E08-E10 on a Claude model (needs ANTHROPIC_API_KEY; stops before exceeding the budget)
+uv pip install "anthropic>=2.21,<3"
+python run.py infer --model claude-haiku-5-5 --approved-budget-usd 1
+python run.py report
 ```
 
 Outputs: `results/e01_universe/`, `results/e02_redundancy/`, `results/e11_evolution/`. Figures: `reports/figures/fig01_*`, `fig02_*`, `fig09_*`.

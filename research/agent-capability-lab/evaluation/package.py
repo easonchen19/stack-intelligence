@@ -5,7 +5,7 @@ agent-capability-research-results.zip  measured observations, aggregates, valida
 
 Excluded on purpose: raw and normalized source data (download scripts recreate them), anything
 derived row-by-row from sources whose licence does not allow redistribution (Cohere ATE, Glama),
-inference plans (they embed full third-party tool definitions), virtual environments, caches,
+virtual environments, caches,
 embedding matrices and model weights, and any file that looks like a credential.
 """
 from __future__ import annotations
@@ -32,7 +32,7 @@ KIT = ["README.md", "pyproject.toml", "requirements.in", "requirements.lock", ".
 RESULTS = ["results/**/*", "data/review/*.csv", "data/manifests/source_manifest.json", "data/manifests/source_coverage.csv",
            "data/manifests/dataset_checksums.sha256", "data/manifests/data_dictionary.md", "data/manifests/ingestion_errors.jsonl",
            "reports/*.md", "reports/*.bib", "reports/dashboard.html", "reports/figures/*"]
-RESULTS_EXCLUDE = ["results/e08_e10_inference/plans/**", "results/e08_e10_inference/plans"]
+RESULTS_EXCLUDE: list[str] = []
 
 
 ALLOW = {".env.example"}
@@ -80,6 +80,11 @@ def _zip(name: str, files: list[Path], note: str) -> dict:
 
 
 def build() -> dict:
+    from validation.redistribution import apply_to_review_files, count_unredacted
+    apply_to_review_files()
+    left = {k: v for k, v in count_unredacted().items() if v}
+    if left:
+        raise RuntimeError(f"Refusing to package: restricted source text still present in {left}")
     kit = _zip("agent-capability-research-kit.zip", _collect(KIT, []),
                "Source code, pinned dependencies, configs, dataset manifests and checksums, download scripts, tests and reproduction docs. "
                "No source data: run `python run.py collect` to download it from the pinned revisions.")
